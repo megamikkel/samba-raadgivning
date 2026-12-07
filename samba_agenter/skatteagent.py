@@ -169,7 +169,8 @@ class _Builder:
                                        ["Beskæftigelsesfradrag og skattepligtig indkomst"], False))
         rum_privat = D0
         if privat:
-            rum_privat = min(privat, max(D0, self.s("ratepension_loft") - (_dec(rate.get("employer")) or D0)))
+            ag_netto = skat.ag_efter_am(_dec(rate.get("employer")) or D0, self.s)
+            rum_privat = min(privat, max(D0, self.s("ratepension_loft") - ag_netto))
         p = skat.Person(loen_am=loen, arbejdsgiver_pension=ag or D0, privat_pension_pi=rum_privat, nki=nki,
                         kommune_pct=kommune, kirke_pct=kirke)
         return p, ids, mangler
@@ -205,22 +206,24 @@ class _Builder:
             return
         marg = skat.marginalskat(p, self.s)
         rate = self.k.val("pension.rate_contribution_yearly")
-        rum = skat.ratepension_rum(_dec((rate or {}).get("employer")), _dec((rate or {}).get("private")), self.s) \
+        rum = skat.ratepension_rum(skat.ag_efter_am(_dec((rate or {}).get("employer")), self.s),
+                                   _dec((rate or {}).get("private")), self.s) \
             if rate else skat.ratepension_rum(None, None, self.s)
         aar_til = self.k.val("pension.years_to_state_pension_age")
         sen = None if aar_til is None else int(aar_til) <= 15
-        if rum.known and rum.value > 0:
-            indb, ordning = min(over, rum.value), "ratepension"
+        if rum.known and rum.value >= over:
+            indb, ordning = over, "ratepension"
+        elif rum.known and rum.value > 0:
+            indb = min(over, rum.value + self.s("livrente_opfyldningsfradrag"))
+            ordning = f"ratepension ({skat.kr(rum.value)} kr.) og livsvarig livrente"
         elif rum.known:
             indb, ordning = min(over, self.s("livrente_opfyldningsfradrag")), "livsvarig livrente"
         else:
             indb, ordning = min(over, self.s("ratepension_loft")), "ratepension/livrente"
         eff = skat.privat_pension_effekt(p, indb, self.s, ekstra_pct_sen=sen)
-        bl = skat.bruttoloen_vs_privat(p, indb, self.s)
         c1 = self.calc("marginal", marg, "marginal_rate", ids, "VM-F §1.2")
         c2 = self.calc("pension-effekt", eff, "private_pension_deduction", ids, "VM-F §4.2")
-        c3 = self.calc("bruttoloen", bl, "salary_sacrifice", ids, "VM-F §4.3")
-        amounts = [c1, c2, c3]
+        amounts = [c1, c2]
         pens = self.k.rec("pension.rate_contribution_yearly") or self.k.rec("pension.contribution_yearly")
         m = list(mangler)
         rum_txt = ""
@@ -249,12 +252,11 @@ class _Builder:
                   finding=f"Personlig indkomst ca. {skat.kr(pi)} kr. ligger {skat.kr(over)} kr. over mellemskattegrænsen "
                           f"({self.s.kolonne}). Marginalskat på løn ca. {skat.pct(marg.value)}. En privat indbetaling på "
                           f"{skat.kr(indb)} kr. til {ordning} sparer ca. {skat.kr(eff.value)} kr. i skat "
-                          f"({skat.pct(eff.details['effektiv_pct'])}). Via arbejdsgiver (lønomlægning) spares yderligere "
-                          f"ca. {skat.kr(bl.value)} kr. (AM-bidrag)." + rum_txt,
+                          f"({skat.pct(eff.details['effektiv_pct'])}). Loftet for ratepension gælder "
+                          "arbejdsgiverbidraget efter AM-bidrag." + rum_txt,
                   significance="Skatteværdien nu skal holdes op mod skatten ved udbetaling og modregning i offentlige "
                                "ydelser. Den vurdering hører til pensionsagenten og skal ikke gives som facit.",
-                  question="Hvor meget indbetaler du og din arbejdsgiver i dag til ratepension, og kan din løn "
-                           "omlægges til pension?",
+                  question="Hvor meget indbetaler du og din arbejdsgiver i dag til ratepension og livrente?",
                   why=f"Indkomsten over grænsen beskattes med ca. {skat.pct(marg.value)}; et pensionsfradrag "
                       "trækkes fra i samme indkomst.",
                   evidence=[("information", i) for i in ids] + [("information", pens and pens["info_id"]),
@@ -328,7 +330,13 @@ class _Builder:
         if not rente or not re.search(r"rente|bolig|hus|afdrag|realkredit", self.request):
             return
         gift = self.k.val("person.civil_status") == "Gift"
-        res = skat.rentefradrag_vaerdi(rente, p.kommune_pct if p else None, p.kirke_pct if p else None, self.s, gift=gift)
+        nki = _dec(self.k.val("tax.net_capital_income"))
+        anden = (nki + rente) if nki is not None else D0
+        sp = self.k.partner("tax.spouse_net_capital_income") or self.k.partner("tax.net_capital_income")
+        if gift and sp and sp.get("value") is not None:
+            anden += _dec(sp["value"])
+        res = skat.rentefradrag_vaerdi(rente, p.kommune_pct if p else None, p.kirke_pct if p else None, self.s,
+                                       gift=gift, anden_nki=anden)
         cid = self.calc("rentefradrag", res, "interest_deduction_value", [self.k.iid("tax.interest_expenses_yearly")],
                         "VM-F §1.4")
         m = [self.mangel(x, "Kommune- og kirkeskat fra forskudsopgørelsen.", "customer", ["Rentefradragets værdi"], False)

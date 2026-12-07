@@ -74,10 +74,18 @@ def test_privat_pension_effekt_900000():
     assert r.details["ekstra_pensionsfradrag"] == D(6000)
 
 
-def test_bruttoloen_frem_for_privat_900000():
-    # AM spares med 4.000, men PI bliver 4.000 højere (AM er fradrag): 4.000 × (1 − 52,71 %) = 1.892
+def test_loenomlaegning_giver_ingen_am_besparelse():
+    # Arbejdsgiverbidrag er AM-pligtige (pensionsinstituttet indeholder 8 %, JV C.A.10.2.2.3.3).
+    # Samme indskud efter AM (50.000) via arbejdsgiver eller privat giver samme disponible indkomst.
     r = skat.bruttoloen_vs_privat(P900, D(50000), skat.Satser("2026"))
-    assert r.value == D(1892)
+    assert r.value == D(0)
+
+
+def test_ratepension_loft_gaelder_arbejdsgiverbidrag_efter_am():
+    # 52.080 × 0,92 = 47.913,6; + privat 20.000 = 67.913,6 < 68.700 -> rum 786, ingen overskridelse
+    s = skat.Satser("2026")
+    r = skat.ratepension_rum(skat.ag_efter_am(D(52080), s), D(20000), s)
+    assert skat.rund(r.value) == D(786) and r.details["overskridelse"] == 0
 
 
 def test_ratepension_rum_skatdk_eksempel():
@@ -132,6 +140,16 @@ def test_rentefradrag_enlig_og_gift():
     s = skat.Satser("2026")
     assert skat.rentefradrag_vaerdi(D(60000), D(25), D("0.7"), s).value == D(19420)
     assert skat.rentefradrag_vaerdi(D(60000), D(25), D("0.7"), s, gift=True).value == D(20220)
+
+
+def test_nedslag_beregnes_af_negativ_nettokapitalindkomst():
+    # TK-04-lignende: renter 37.832, anden kapitalindkomst +1.500 -> negativ NKI 36.332
+    # 37.832 × 26,5 % = 10.025,48 + 36.332 × 8 % = 2.906,56 -> 12.932
+    s = skat.Satser("2026")
+    assert skat.rentefradrag_vaerdi(D(37832), D("25.6"), D("0.9"), s, anden_nki=D(1500)).value == D(12932)
+    # Ægtepar: ægtefællens positive kapitalindkomst 14.000 mindsker nedslaget
+    r = skat.rentefradrag_vaerdi(D(31664), D("24.9"), D("0.65"), s, gift=True, anden_nki=D(400 + 14000))
+    assert r.details["nedslagsgrundlag"] == D(17264)
 
 
 def test_ask_rum_og_aftaleloft():
@@ -301,7 +319,7 @@ def test_testkunder_forventede_skatteobservationer(validators):
                  "TK-07": {"OPT-01": "finding", "OPT-02": "finding", "OPT-03": "finding"}}
     facit = {("TK-06", "OPT-06"): ["afgiften 0 kr", "12.090"],          # (161.200 − 80.600) × 15 %
              ("TK-07", "OPT-03"): ["232.740", "219.300", "13.440"],     # 35.000 + 570.000 aktieindkomst
-             ("TK-07", "OPT-01"): ["3.380 kr. over loftet"],            # 52.080 + 20.000 − 68.700
+             ("TK-07", "OPT-01"): ["664.480", "23.280", "rum på ratepension: 786"],  # 744.000 × 0,92 − 20.000
              ("TK-07", "OPT-02"): ["66.200"]}                           # 174.200 − 98.000 − 10.000
     for f in sorted(glob.glob(os.path.join(TK_DIR, "TK-*.json"))):
         d = json.load(open(f, encoding="utf-8"))

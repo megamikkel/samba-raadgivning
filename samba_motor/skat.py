@@ -81,7 +81,8 @@ def _res(value, expression, s: Satser, *, unit="DKK", missing=None, details=None
 class Person:
     """Indkomstårets tal for én person. None = ukendt. Beløb i kr. pr. år."""
     loen_am: Decimal | None                     # AM-bidragspligtig lønindkomst efter arbejdsgiverpension
-    arbejdsgiver_pension: Decimal = D0          # arbejdsgiveradministrerede bidrag (ikke AM-pligtige)
+    arbejdsgiver_pension: Decimal = D0          # arbejdsgiveradministrerede bidrag før AM (pensionsinstituttet
+                                                #   indeholder 8 % AM af bidraget; JV C.A.10.2.2.3.3)
     anden_pi: Decimal = D0                      # personlig indkomst uden AM, fx pensionsudbetalinger
     privat_pension_pi: Decimal = D0             # fradrag i PI for privat rate/livrente (inden for loft)
     nki: Decimal | None = D0                    # nettokapitalindkomst (negativ = fx renteudgifter)
@@ -111,8 +112,10 @@ def personskat(p: Person, s: Satser) -> Result:
         kirke = D0
         quality, missing = "conditional", missing + ["tax.church_member"]
 
-    am = p.loen_am * s("am_bidrag_pct") / H
-    pi = p.loen_am - am + p.anden_pi - p.privat_pension_pi
+    am_loen = p.loen_am * s("am_bidrag_pct") / H
+    am_pension = p.arbejdsgiver_pension * s("am_bidrag_pct") / H    # trækkes i pensionen, ikke i lønnen
+    am = am_loen + am_pension
+    pi = p.loen_am - am_loen + p.anden_pi - p.privat_pension_pi
     ai = p.loen_am + p.arbejdsgiver_pension                       # arbejdsindkomst, VM-F §1.3 [verificeres]
     besk = min(ai * s("beskaeftigelse_pct") / H, s("beskaeftigelse_max"))
     job = min(max(D0, ai - s("job_bundgraense")) * s("job_pct") / H, s("job_max"))
@@ -139,7 +142,7 @@ def personskat(p: Person, s: Satser) -> Result:
     total = sum(poster.values(), D0)
     details = {
         "poster": {k: rund(v) for k, v in poster.items()},
-        "total_eksakt": total, "personlig_indkomst": rund(pi), "skattepligtig_indkomst": rund(si),
+        "total_eksakt": total, "am_af_pension": am_pension, "personlig_indkomst": rund(pi), "skattepligtig_indkomst": rund(si),
         "beskaeftigelsesfradrag": rund(besk), "jobfradrag": rund(job),
         "kommune_pct": kommune, "kirke_pct": kirke, "skatteloft_nedslag_pct": loft_overskud,
     }
@@ -229,7 +232,9 @@ def realiseringsplan(gevinst: Decimal | None, anden_aktie_aar1: Decimal | None, 
 # ---------------------------------------------------------------------------------------------
 
 def ratepension_rum(arbejdsgiver_rate: Decimal | None, privat_rate: Decimal | None, s: Satser) -> Result:
-    """Resterende fradragsrum på rate/ophørende alderspension. Arbejdsgiverbidrag har forrang (PBL § 18, stk. 2)."""
+    """Resterende fradragsrum på rate/ophørende alderspension. Arbejdsgiverbidrag har forrang (PBL § 18, stk. 2).
+    arbejdsgiver_rate er bidraget EFTER AM-bidrag: ved loftet ses bort fra AM (JV C.A.10.2.2.3.3, S-24).
+    Brug ag_efter_am() til at omregne et bruttobidrag."""
     if arbejdsgiver_rate is None or privat_rate is None:
         return unknown("DKK", ["pension.rate_contribution_yearly (fordelt på arbejdsgiver/privat)"])
     loft = s("ratepension_loft")
@@ -238,6 +243,11 @@ def ratepension_rum(arbejdsgiver_rate: Decimal | None, privat_rate: Decimal | No
     over = max(D0, brugt - loft)
     return _res(rum, f"{kr(loft)} − ({kr(arbejdsgiver_rate)} + {kr(privat_rate)}) = {kr(loft - brugt)}", s,
                 details={"loft": loft, "overskridelse": over})
+
+
+def ag_efter_am(brutto: Decimal | None, s: Satser) -> Decimal | None:
+    """Arbejdsgiverbidrag efter det AM-bidrag, pensionsinstituttet indeholder."""
+    return None if brutto is None else brutto * (H - s("am_bidrag_pct")) / H
 
 
 def privat_pension_effekt(p: Person, indbetaling: Decimal, s: Satser, *, ekstra_pct_sen: bool | None = False) -> Result:
@@ -263,16 +273,20 @@ def privat_pension_effekt(p: Person, indbetaling: Decimal, s: Satser, *, ekstra_
 
 
 def bruttoloen_vs_privat(p: Person, beloeb: Decimal, s: Satser) -> Result:
-    """Forskel på at indbetale samme beløb via arbejdsgiver (før AM) og privat (efter AM).
-    Forudsætter, at arbejdsgiveren tilbyder lønomlægning [LSB/arbejdsgiver afklarer]."""
+    """Forskel i disponibel indkomst, når samme pensionsindskud (efter AM) betales via arbejdsgiveren
+    (lønomlægning) i stedet for privat med fradrag. Positiv = arbejdsgiver-vejen giver mest netto.
+    AM-bidrag betales begge veje (arbejdsgiverbidrag er AM-pligtige, JV C.A.10.2.2.3.3), så forskellen er
+    normalt 0; den kan opstå ved ekstra pensionsfradrag og beskæftigelsesfradrag."""
+    g = beloeb * H / (H - s("am_bidrag_pct"))          # bruttobidrag, der giver indskuddet efter AM
     priv = personskat(replace(p, privat_pension_pi=p.privat_pension_pi + beloeb), s)
-    via_ag = personskat(replace(p, loen_am=p.loen_am - beloeb,
-                                arbejdsgiver_pension=p.arbejdsgiver_pension + beloeb), s)
+    via_ag = personskat(replace(p, loen_am=p.loen_am - g, arbejdsgiver_pension=p.arbejdsgiver_pension + g), s)
     if not (priv.known and via_ag.known):
         return unknown("DKK", priv.missing or via_ag.missing)
-    diff = rund(priv.details["total_eksakt"] - via_ag.details["total_eksakt"])
-    return _res(diff, f"Skat ved privat indbetaling {kr(priv.value)} − via arbejdsgiver {kr(via_ag.value)} = {kr(diff)}",
-                s, missing=priv.missing, quality=priv.details.get("quality"))
+    disp_priv = p.loen_am - (priv.details["total_eksakt"] - priv.details["am_af_pension"]) - beloeb
+    disp_ag = p.loen_am - g - (via_ag.details["total_eksakt"] - via_ag.details["am_af_pension"])
+    diff = rund(disp_ag - disp_priv)
+    return _res(diff, f"Disponibel via arbejdsgiver {kr(disp_ag)} − privat {kr(disp_priv)} = {kr(diff)} "
+                f"(samme indskud {kr(beloeb)} efter AM)", s, missing=priv.missing, quality=priv.details.get("quality"))
 
 
 def aldersopsparing_check(indbetalt: Decimal | None, inden_for_7_aar: bool | None, s: Satser) -> Result:
@@ -292,8 +306,10 @@ def aldersopsparing_check(indbetalt: Decimal | None, inden_for_7_aar: bool | Non
 
 def rentefradrag_vaerdi(renteudgift: Decimal | None, kommune_pct: Decimal | None, kirke_pct: Decimal | None,
                         s: Satser, *, gift: bool = False, anden_nki: Decimal = D0) -> Result:
-    """Skatteværdi af renteudgifter, når nettokapitalindkomsten er negativ: kommune- og kirkeskat + nedslag
-    8 % op til 50.000 kr. (100.000 kr. for ægtepar samlet). Bundskat påvirkes ikke for en enlig."""
+    """Skatteværdi af renteudgifterne: kommune- og kirkeskat af hele beløbet + den del af nedslaget på 8 %,
+    renterne udløser. Nedslaget beregnes af den NEGATIVE NETTOKAPITALINDKOMST op til 50.000 kr. (100.000 kr.
+    for ægtepar samlet) (PSL § 11). anden_nki = øvrig kapitalindkomst (for ægtepar inkl. ægtefællens), positiv
+    eller negativ. Bundskat påvirkes ikke for en enlig."""
     if renteudgift is None:
         return unknown("DKK", ["tax.interest_expenses_yearly"])
     missing, quality = [], None
@@ -303,14 +319,17 @@ def rentefradrag_vaerdi(renteudgift: Decimal | None, kommune_pct: Decimal | None
     if kirke_pct is None:
         kirke_pct, quality = D0, "conditional"
         missing.append("tax.church_member")
-    neg = max(D0, renteudgift - max(anden_nki, D0))
     graense = s("neg_kap_graense_par") if gift else s("neg_kap_graense_enlig")
+    neg_med = max(D0, renteudgift - anden_nki)
+    neg_uden = max(D0, -anden_nki)
+    ned_grundlag = min(neg_med, graense) - min(neg_uden, graense)
     v_kom = renteudgift * (kommune_pct + kirke_pct) / H
-    v_ned = min(neg, graense) * s("neg_kap_nedslag_pct") / H
+    v_ned = ned_grundlag * s("neg_kap_nedslag_pct") / H
     v = rund(v_kom + v_ned)
-    return _res(v, f"{kr(renteudgift)} × {pct(kommune_pct + kirke_pct)} + {kr(min(neg, graense))} × "
+    return _res(v, f"{kr(renteudgift)} × {pct(kommune_pct + kirke_pct)} + {kr(ned_grundlag)} × "
                 f"{pct(s('neg_kap_nedslag_pct'))} = {kr(v)}", s, missing=missing, quality=quality,
-                details={"effektiv_pct": (v / renteudgift * H).quantize(Decimal("0.1"), ROUND_HALF_UP) if renteudgift else None})
+                details={"nedslagsgrundlag": ned_grundlag,
+                         "effektiv_pct": (v / renteudgift * H).quantize(Decimal("0.1"), ROUND_HALF_UP) if renteudgift else None})
 
 
 def ask_rum(vaerdi_ultimo_forrige: Decimal | None, nettoindskud_i_aar: Decimal | None, s: Satser) -> Result:
