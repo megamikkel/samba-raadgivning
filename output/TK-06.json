@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.1.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "e759725"
+  "git_sha": "1173ba7"
  },
  "case": {
   "customer_case_id": "TK-06",
