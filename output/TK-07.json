@@ -1,0 +1,2206 @@
+{
+ "format": "samba.cue_cards",
+ "format_version": "1.0",
+ "fictional": true,
+ "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
+ "generated_at": "2026-12-10T07:00:00+01:00",
+ "versions": {
+  "engine": "0.3.0",
+  "agents": "0.2.0",
+  "tax_agent": "0.1.0",
+  "quality_gate": "0.1.0",
+  "prioritization": "0.1.0",
+  "rule_catalogue": "0.1-udkast-ikke-godkendt",
+  "git_sha": "e759725"
+ },
+ "case": {
+  "customer_case_id": "TK-07",
+  "title": "Stort frit depot over profilen, koncentration og gevinst",
+  "testkunde_id": "TK-07"
+ },
+ "meeting": {
+  "meeting_id": "TK-07/M1",
+  "date": "2026-12-10",
+  "request_text": "Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?",
+  "topics": {
+   "version": "0.1.0",
+   "request_text": "Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?",
+   "direct_topics": [
+    "investment",
+    "pension"
+   ],
+   "derived_topics": [
+    "budget",
+    "tax"
+   ],
+   "relations": {
+    "housing": "indirect",
+    "budget": "indirect",
+    "investment": "direct",
+    "pension": "direct",
+    "tax": "indirect"
+   },
+   "matched_terms": {
+    "investment": [
+     "investering",
+     "aktie",
+     "sælge",
+     "ro på"
+    ],
+    "pension": [
+     "pension"
+    ]
+   },
+   "topics_da": [
+    "Investering",
+    "Pension"
+   ]
+  }
+ },
+ "prioritization": {
+  "engine": "samba_prioritering",
+  "version": "0.1.0",
+  "parameters": "A-053",
+  "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
+  "rule_order": [
+   "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
+   "Uafklaret eller ikke-klar → Kræver afklaring",
+   "Kundeværdiklasse K1 → K2 → K3",
+   "Nærhed til mødeønsket (eget fag før delaspekt)",
+   "Tidspres (frist)",
+   "Korttype (frist, lovkrav, risiko, fund)",
+   "Antal beregnede tal",
+   "Forretningsværdi kun som tie-breaker"
+  ]
+ },
+ "sections": {
+  "handle_first": [
+   {
+    "card_id": "TK-07/lov/L-004",
+    "section": "handle_first",
+    "section_da": "Håndtér først",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kritisk forhold: Lovkrav før rådgivning.",
+     "Lovkrav skal være opfyldt, før der kan handles."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 1,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "investment.suitability.update",
+      "investment.sustainability_preferences"
+     ],
+     "decisive_missing": [
+      "investment.suitability.update",
+      "investment.sustainability_preferences"
+     ],
+     "summary_da": "2 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/lov/L-004",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "legal_check",
+     "domain": "investment",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Egnethedsvurderingen skal opdateres før investeringsrådgivning",
+     "why": "Egnethedsvurderingen bygger på et andet mål end det, kunden har nu.",
+     "evidence_refs": [
+      {
+       "ref_type": "card",
+       "ref_id": "TK-07/inv/INV-EGNET"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-07/legal/L-004"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "investment.suitability.update",
+       "description": "Opdateret egnethedsvurdering (mål, horisont, risiko, tabsevne).",
+       "who_can_supply": "bank",
+       "affects": [
+        "Investeringsrådgivning"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "investment.sustainability_preferences",
+       "description": "Kundens bæredygtighedspræferencer.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Egnethed"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "investment.L-004",
+       "version": "0.2.0"
+      },
+      {
+       "rule_set": "regelkatalog.L-004",
+       "version": "0.1"
+      }
+     ],
+     "legal": [
+      "TK-07/legal/L-004"
+     ],
+     "observation_kind": "legal_requirement",
+     "facets": [
+      "INVESTERING",
+      "EGNETHED"
+     ],
+     "customer_need": "Kunden ønsker rådgivning om sine investeringer.",
+     "finding": "Kundens mål er ændret siden den registrerede egnethedsvurdering, og bæredygtighedspræferencer mangler.",
+     "significance": "Personlig investeringsrådgivning kræver en aktuel egnethedsvurdering.",
+     "first_question": "Skal vi opdatere din investeringsprofil på mødet?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": true,
+      "basis": "Lovkrav før rådgivning"
+     },
+     "escalation": null,
+     "notes_for_adviser": "Regel L-004 (MiFID II art. 25, stk. 2 (lov om kapitalmarkeder); delegeret forordning 2017/565 art. 54) er ikke godkendt af Compliance (regelkatalog 0.1-udkast-ikke-godkendt)."
+    }
+   }
+  ],
+  "prioritized": [
+   {
+    "card_id": "TK-07/inv/INV-KONC-XF-MEDICO",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: tilstrækkeligt belyst."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 1,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [],
+     "documented": [
+      "TK-07/OPF/pos_XF-MEDICO"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [],
+     "decisive_missing": [],
+     "summary_da": "1 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/inv/INV-KONC-XF-MEDICO",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "investment",
+     "domain": "investment",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Koncentration: Fiktiv Medico A/S (enkeltaktie) er 29,2 % af depotet",
+     "why": "En enkelt aktie udgør en stor del af depotet.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-MEDICO"
+      }
+     ],
+     "confidence": "sufficient",
+     "missing_fields": [],
+     "assumptions": [
+      "A-054"
+     ],
+     "rule_versions": [
+      {
+       "rule_set": "investment.INV-KONC-XF-MEDICO",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "risk_flag",
+     "facets": [
+      "INVESTERING"
+     ],
+     "customer_need": "Kunden skal kende risikoen ved en stor enkeltaktie.",
+     "finding": "Fiktiv Medico A/S (enkeltaktie) (540.000 kr.) udgør 29,2 % af depotet på 1.850.000 kr. Grænsen for flag er 20 % (A-054, fiktiv). Agenten anbefaler ikke salg (D-11).",
+     "significance": "Én aktie kan give store udsving, uanset den samlede aktieandel.",
+     "first_question": "Hvor stor en del af formuen ønsker du at have i Fiktiv Medico A/S (enkeltaktie)?",
+     "need_ids": [],
+     "amounts": [
+      "TK-07/OPF/pos_XF-MEDICO"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering"
+    }
+   },
+   {
+    "card_id": "TK-07/inv/INV-ANDEL",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 2,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [
+      "TK-07/calc/inv-aktieandel",
+      "TK-07/calc/inv-profilafvigelse",
+      "TK-07/calc/inv-aktieandel-med-ask"
+     ],
+     "documented": [
+      "TK-07/OPF/ask_value",
+      "TK-07/OPF/pos_XF-GLOBAL-UDL",
+      "TK-07/OPF/pos_XF-MEDICO",
+      "TK-07/OPF/pos_XF-OBL-DK",
+      "TK-07/OPF/pos_XF-TEK-AKK",
+      "TK-07/OPF/profile"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "investment.profile.frame_approved"
+     ],
+     "decisive_missing": [],
+     "summary_da": "3 beregnet, 6 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/inv/INV-ANDEL",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "investment",
+     "domain": "investment",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Aktieandel over profil Moderat: 18,4 procentpoint over rammen",
+     "why": "Aktieandelen er beregnet pr. position og holdt op mod profilens ramme.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-GLOBAL-UDL"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-MEDICO"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-TEK-AKK"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-OBL-DK"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-07/calc/inv-aktieandel"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-07/calc/inv-profilafvigelse"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-07/calc/inv-aktieandel-med-ask"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "investment.profile.frame_approved",
+       "description": "Profilrammen 40–60 % er en fiktiv antagelse (A-040) [LSB leverer].",
+       "who_can_supply": "bank",
+       "affects": [
+        "Profilafvigelse"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [
+      "A-040"
+     ],
+     "rule_versions": [
+      {
+       "rule_set": "investment.INV-ANDEL",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "INVESTERING"
+     ],
+     "customer_need": "Kundens investeringer skal passe til kundens profil og tidshorisont.",
+     "finding": "Aktieandel 78,4 % i det frie depot (1.450.000 af 1.850.000 kr.) mod profil Moderat (40–60 %): 18,4 procentpoint over rammen. Med aktiesparekontoen 79,6 %; hvilken opgørelse profilen gælder for, afhænger af egnethedsvurderingen. Kunden vil stoppe om ca. 7 år; profilens tidshorisont er 8 år: horisonten kan være for kort til profilen.",
+     "significance": "En afvigelse er et emne for egnethedsvurderingen. Agenten anbefaler ikke salg (D-11).",
+     "first_question": "Passer den nuværende risiko til, hvad du ønsker, og hvornår skal du bruge pengene?",
+     "need_ids": [],
+     "amounts": [
+      "TK-07/calc/inv-aktieandel",
+      "TK-07/calc/inv-profilafvigelse",
+      "TK-07/calc/inv-aktieandel-med-ask"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering"
+    }
+   },
+   {
+    "card_id": "TK-07/inv/INV-SALG",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [
+      "TK-07/calc/inv-salg"
+     ],
+     "documented": [
+      "TK-07/OPF/pos_XF-GLOBAL-UDL",
+      "TK-07/OPF/pos_XF-MEDICO",
+      "TK-07/OPF/pos_XF-OBL-DK",
+      "TK-07/OPF/pos_XF-TEK-AKK",
+      "TK-07/OPF/share_income_ytd"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "investment.position.value_start_of_year",
+      "tax.share_income_ytd.other_banks"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 5 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/inv/INV-SALG",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "investment",
+     "domain": "investment",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Gevinst og tab ved et salg: skatten følger af skattemotoren",
+     "why": "Et salg udløser skat af gevinsten, som afhænger af årets øvrige aktieindkomst.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-GLOBAL-UDL"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-MEDICO"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-TEK-AKK"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-OBL-DK"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-07/calc/inv-salg"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "investment.position.value_start_of_year",
+       "description": "Værdi primo året for lagerbeskattede positioner.",
+       "who_can_supply": "bank",
+       "affects": [
+        "Årets lagerskat"
+       ],
+       "decisive": false
+      },
+      {
+       "field": "tax.share_income_ytd.other_banks",
+       "description": "Aktieindkomst i år i andre banker.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Skat ved salg"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "investment.INV-SALG",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "INVESTERING",
+      "SKAT"
+     ],
+     "customer_need": "Kunden overvejer at sælge og vil kende konsekvensen.",
+     "finding": "Gevinst/tab brutto (kurs − anskaffelse): Global Aktier Udl. +210.000; Medico A/S +360.000; Teknologi Akk. −50.000 (lagerbeskattet, årets ændring mangler); Danske Obligationer −5.000 (kapitalindkomst). Skat af aktiegevinsten 570.000 kr. ved salg i 2026: 232.740 kr. (skattemotoren; se skattekortet om fordeling over årsskiftet).",
+     "significance": "Skat ved salg er én værdi i hele mødet. Agenten anbefaler ikke salg eller timing (D-11).",
+     "first_question": "Har du realiseret andre gevinster eller tab i år, også i andre banker?",
+     "need_ids": [],
+     "amounts": [
+      "TK-07/calc/inv-salg"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering"
+    }
+   },
+   {
+    "card_id": "TK-07/skat/OPT-01",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": "2026-12-31",
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Tidspres: frist 2026-12-31.",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100,
+      "T": 70
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I"
+     ],
+     "partial_weighted_sum": 40.5,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 4,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [
+      "TK-07/calc/skat-marginal",
+      "TK-07/calc/skat-pension-effekt",
+      "TK-07/calc/skat-rate-rum"
+     ],
+     "documented": [
+      "TK-07/OPF/gross",
+      "TK-07/OPF/net_capital_income",
+      "TK-07/OPF/pension_employer",
+      "TK-07/OPF/pension_rate"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.years_to_state_pension_age"
+     ],
+     "decisive_missing": [],
+     "summary_da": "3 beregnet, 4 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/skat/OPT-01",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Indkomsten ligger over mellemskattegrænsen: fradrag for pension er mere værd",
+     "why": "Indkomsten over grænsen beskattes med ca. 49,7 %; et pensionsfradrag trækkes fra i samme indkomst.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/gross"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/net_capital_income"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pension_employer"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pension_rate"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pension_rate"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-07/calc/skat-marginal"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-07/calc/skat-pension-effekt"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "pension.years_to_state_pension_age",
+       "description": "Folkepensionsalder: inden for 15 år giver 32 % i ekstra pensionsfradrag i stedet for 12 %.",
+       "who_can_supply": "bank",
+       "affects": [
+        "Skatteværdi af indbetalingen"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-01",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "PENSION"
+     ],
+     "customer_need": "Kunden betaler mellemskat af de sidste kroner og kan muligvis flytte indkomst til pension med fradrag.",
+     "finding": "Personlig indkomst ca. 664.480 kr. ligger 23.280 kr. over mellemskattegrænsen (2026). Marginalskat på løn ca. 49,7 %. En privat indbetaling på 23.280 kr. til ratepension (786 kr.) og livsvarig livrente sparer ca. 11.269 kr. i skat (48,4 %). Loftet for ratepension gælder arbejdsgiverbidraget efter AM-bidrag. Resterende rum på ratepension: 786 kr.",
+     "significance": "Skatteværdien nu skal holdes op mod skatten ved udbetaling og modregning i offentlige ydelser. Den vurdering hører til pensionsagenten og skal ikke gives som facit.",
+     "first_question": "Hvor meget indbetaler du og din arbejdsgiver i dag til ratepension og livrente?",
+     "need_ids": [],
+     "amounts": [
+      "TK-07/calc/skat-marginal",
+      "TK-07/calc/skat-pension-effekt",
+      "TK-07/calc/skat-rate-rum"
+     ],
+     "consequence_of_delay": "Årets fradragsrum på ratepension kan ikke flyttes til et senere år (JV C.A.10.2.2.3.3).",
+     "deadline": {
+      "basis": "PBL § 18 / LL § 9 L: fradrag i det indkomstår, hvor indbetalingen sker",
+      "obligated_party": "Kunden",
+      "start_event": "Indkomståret 2026",
+      "start_documented": true,
+      "start_time": "2026-01-01",
+      "calendar": "explicit_date",
+      "duration": null,
+      "last_time": "2026-12-31",
+      "recipient": "Pengeinstitut/pensionsselskab",
+      "form": "Indbetaling til ratepension/livrente",
+      "status": "known",
+      "proof_required": "Bankens interne frist for at nå årets indbetaling kan være tidligere [LSB leverer]"
+     },
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension",
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   },
+   {
+    "card_id": "TK-07/skat/OPT-02",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": "2026-12-31",
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Tidspres: frist 2026-12-31.",
+     "Grundlag: tilstrækkeligt belyst."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100,
+      "T": 70
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I"
+     ],
+     "partial_weighted_sum": 40.5,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 5,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [
+      "TK-07/calc/skat-ask-diff",
+      "TK-07/calc/skat-ask-rum"
+     ],
+     "documented": [
+      "TK-07/OPF/ask_value_prev_year_end",
+      "TK-07/OPF/pos_XF-GLOBAL-UDL",
+      "TK-07/OPF/pos_XF-MEDICO",
+      "TK-07/OPF/pos_XF-OBL-DK",
+      "TK-07/OPF/pos_XF-TEK-AKK"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [],
+     "decisive_missing": [],
+     "summary_da": "2 beregnet, 5 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/skat/OPT-02",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Aktiesparekonto: lavere skat på aktieafkast end i frit depot",
+     "why": "ASK-satsen er 17 % mod mindst 27 % i frit depot.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-GLOBAL-UDL"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-MEDICO"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-TEK-AKK"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-OBL-DK"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-07/calc/skat-ask-diff"
+      }
+     ],
+     "confidence": "sufficient",
+     "missing_fields": [],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-02",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "ASK"
+     ],
+     "customer_need": "Kunden investerer i aktier og kan muligvis få lavere skat på afkastet.",
+     "finding": "Afkast på aktiesparekonto beskattes med 17 % (lager); i frit depot med 27 %/42 %. Pr. 10.000 kr. afkast er forskellen mindst 1.000 kr. Resterende indskudsrum 66.200 kr.",
+     "significance": "Flytning af værdipapirer fra frit depot til ASK er et salg (ABL § 32) og kan udløse skat nu. Tab på ASK kan kun bruges på kontoen. Investeringsrådgivning hører til investeringsagenten.",
+     "first_question": "Har du allerede en aktiesparekonto, og hvor meget har du sat ind i år?",
+     "need_ids": [],
+     "amounts": [
+      "TK-07/calc/skat-ask-diff",
+      "TK-07/calc/skat-ask-rum"
+     ],
+     "consequence_of_delay": "Ubrugt indskudsrum i år kan ikke gemmes: loftet beregnes ud fra kontoens værdi.",
+     "deadline": {
+      "basis": "ASKL § 9: loftet gælder pr. kalenderår",
+      "obligated_party": "Kunden",
+      "start_event": "Indkomståret 2026",
+      "start_documented": true,
+      "start_time": "2026-01-01",
+      "calendar": "explicit_date",
+      "duration": null,
+      "last_time": "2026-12-31",
+      "recipient": "Pengeinstitut/pensionsselskab",
+      "form": "Indskud på aktiesparekonto",
+      "status": "known",
+      "proof_required": "Bankens interne frist for at nå årets indbetaling kan være tidligere [LSB leverer]"
+     },
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering",
+     "notes_for_adviser": "2027: gældende lov giver loft på 179.300 kr.; aftalen af 12/11 2026 (ikke vedtaget) 257.300 kr. Må ikke loves. Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   },
+   {
+    "card_id": "TK-07/skat/OPT-03",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 6,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [
+      "TK-07/calc/skat-realisering"
+     ],
+     "documented": [
+      "TK-07/OPF/share_income_ytd"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [
+      "TK-07/OPF/planned_share_gain"
+     ],
+     "missing": [
+      "tax.realized_share_income_ytd"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 1 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/skat/OPT-03",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Gevinst over progressionsgrænsen: fordeling over årsskiftet ændrer skatten",
+     "why": "Aktieindkomst over 79.400 kr. beskattes med 42 % i stedet for 27 %.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/planned_share_gain"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-07/calc/skat-realisering"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "tax.realized_share_income_ytd",
+       "description": "Årsopgørelse/depotoversigt med årets realiserede gevinster, tab og udbytter, også i andre banker.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Skat af gevinsten"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-03",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "INVESTERING"
+     ],
+     "customer_need": "Kunden overvejer at realisere en aktiegevinst.",
+     "finding": "Realiseres hele gevinsten i 2026, er skatten 232.740 kr. Fordelt med 44.400 kr. i 2026 og 525.600 kr. i 2027 er den 219.300 kr. (forskel 13.440 kr., gældende lov for 2027).",
+     "significance": "Kursrisikoen ved at vente indgår ikke. Agenten anbefaler ikke salg eller timing; det er en investeringsbeslutning (MiFID).",
+     "first_question": "Har du andre aktiegevinster, udbytter eller tab i år?",
+     "need_ids": [],
+     "amounts": [
+      "TK-07/calc/skat-realisering"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering",
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   },
+   {
+    "card_id": "TK-07/skat/OPT-09",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 7,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-07/OPF/birth_year",
+      "TK-07/OPF/within_7y"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.state_pension_age"
+     ],
+     "decisive_missing": [],
+     "summary_da": "2 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/skat/OPT-09",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Tæt på folkepensionsalder: højere lofter og større ekstra pensionsfradrag",
+     "why": "Kunden er født i 1969; lofterne skifter 7 og 15 år før folkepensionsalderen.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/birth_year"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/within_7y"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "pension.state_pension_age",
+       "description": "Kundens folkepensionsalder (fødselsdato og lov om social pension).",
+       "who_can_supply": "bank",
+       "affects": [
+        "Loft for aldersopsparing",
+        "Ekstra pensionsfradrag"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-09",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "PENSION"
+     ],
+     "customer_need": "Kunden nærmer sig pension og kan have større skattebegunstiget indbetalingsrum.",
+     "finding": "Loftet for aldersopsparing er 9.900 kr. i 2026. Inden for 15 år af folkepensionsalderen giver ekstra pensionsfradrag 32 % i stedet for 12 % af indbetalinger til rate/livrente (grundlag højst 87.800 kr.).",
+     "significance": "Folkepensionsalderen afhænger af fødselsdato og skal fastslås, før lofterne kan bruges. Udbetalingsskat og modregning hører til pensionsagenten.",
+     "first_question": "Hvornår når du folkepensionsalderen, og hvor meget er der indbetalt på aldersopsparing i år?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension",
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   },
+   {
+    "card_id": "TK-07/budget/BUD-OPSP",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K3",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 12.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 8,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [],
+     "documented": [
+      "TK-07/OPF/savings"
+     ],
+     "customer_stated": [
+      "TK-07/OPF/customer_reserve"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "savings.earmarking"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 dokumenteret, 1 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/budget/BUD-OPSP",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Opsparing 310.000 kr., heraf kundens egen reserve 100.000 kr.",
+     "why": "Et beløb kan kun have én placering (R-D07).",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/savings"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/customer_reserve"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "savings.earmarking",
+       "description": "Kundens plan for opsparingen ud over reserven.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Investerbart beløb"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-OPSP",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BUDGET"
+     ],
+     "customer_need": "Kunden skal have en buffer, før midler bindes i investering.",
+     "finding": "Opsparing 310.000 kr., heraf kundens egen reserve 100.000 kr. (kundeoplyst). De resterende 210.000 kr. har ingen registreret placering; agenten øremærker dem ikke selv.",
+     "significance": "Hvad resten skal bruges til, er kundens beslutning og påvirker investering og pension.",
+     "first_question": "Hvad skal de 210.000 kr. ud over din reserve bruges til?",
+     "need_ids": [],
+     "amounts": [
+      "TK-07/OPF/savings",
+      "TK-07/OPF/customer_reserve"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-07/budget/BUD-RAAD",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K3",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 12.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 9,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [
+      "TK-07/calc/budget-raadighed"
+     ],
+     "documented": [
+      "TK-07/OPF/net"
+     ],
+     "customer_stated": [
+      "TK-07/OPF/fixed_costs"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.income_after_retirement"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 1 dokumenteret, 1 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/budget/BUD-RAAD",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Kundens faktiske rådighedsbeløb er 20.800 kr. pr. måned",
+     "why": "Rådighedsbeløbet afgør, hvad kunden kan bære af ydelser og opsparing.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/net"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/fixed_costs"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-07/calc/budget-raadighed"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "pension.income_after_retirement",
+       "description": "Forventet indkomst efter pensionering (pensionsoversigt fra PensionsInfo).",
+       "who_can_supply": "customer",
+       "affects": [
+        "Rådighedsbeløb efter pension"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-RAAD",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BUDGET"
+     ],
+     "customer_need": "Rådgivningen skal bygge på, hvad kunden har tilbage hver måned efter faste udgifter.",
+     "finding": "Nettoindkomst 36.800 kr. minus faste udgifter 16.000 kr. giver 20.800 kr. pr. måned (faktisk rådighedsbeløb, ikke det kreditmæssige). Kunden planlægger at stoppe som 64-årig: indkomstfaldet skal med som en kendt fremtidig ændring i budgettet.",
+     "significance": "Beløbet er grundlaget for opsparing, ydelser og buffer. Det er ikke en kreditvurdering.",
+     "first_question": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+     "need_ids": [],
+     "amounts": [
+      "TK-07/calc/budget-raadighed"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   }
+  ],
+  "needs_clarification": [
+   {
+    "card_id": "TK-07/pension/PEN-STOP",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: pension.agreement_terms, pension.pensionsinfo, pension.state_pension_age.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 1,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-07/OPF/birth_year",
+      "TK-07/OPF/pension_value",
+      "TK-07/OPF/planned_retirement_age"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.agreement_terms",
+      "pension.pensionsinfo",
+      "pension.state_pension_age"
+     ],
+     "decisive_missing": [
+      "pension.agreement_terms",
+      "pension.pensionsinfo",
+      "pension.state_pension_age"
+     ],
+     "summary_da": "3 kundeoplyst, 3 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/pension/PEN-STOP",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "pension",
+     "domain": "pension",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Kan kunden stoppe som 64-årig? Det kræver ordningernes vilkår",
+     "why": "En prognose dokumenterer ikke retten til udbetaling (D-14); aftalevilkårene mangler.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/planned_retirement_age"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/birth_year"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pension_value"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-07/calc/pension-udbetalingsalder"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "pension.agreement_terms",
+       "description": "Type, udbyder og tidligste udbetalingsalder for hver ordning (aftalevilkår, ikke prognose).",
+       "who_can_supply": "third_party",
+       "affects": [
+        "Om kunden kan stoppe",
+        "Udbetalingsplan"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "pension.pensionsinfo",
+       "description": "Udskrift fra PensionsInfo med prognoser.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Indkomst efter pensionering"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "pension.state_pension_age",
+       "description": "Folkepensionsalder ud fra fødselsdato.",
+       "who_can_supply": "bank",
+       "affects": [
+        "År uden folkepension"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "pension.PEN-STOP",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "data_gap",
+     "facets": [
+      "PENSION"
+     ],
+     "customer_need": "Kunden vil vide, om økonomien kan bære at stoppe før folkepensionsalderen.",
+     "finding": "Kunden (57 år) vil stoppe som 64-årig. Pensionsformue 3.100.000 kr. (kundeoplyst). Om ordningerne kan udbetales fra den alder, og hvor meget de giver, kendes ikke.",
+     "significance": "Svaret afhænger af udbetalingsregler, skat ved udbetaling og modregning i offentlige ydelser.",
+     "first_question": "Må vi hente dine pensionsoplysninger fra PensionsInfo?",
+     "need_ids": [],
+     "amounts": [
+      "TK-07/OPF/birth_year",
+      "TK-07/OPF/pension_value"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension"
+    }
+   },
+   {
+    "card_id": "TK-07/inv/INV-EGNET",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: investment.suitability.update, investment.sustainability_preferences.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 2,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [],
+     "documented": [
+      "TK-07/OPF/suitability_date"
+     ],
+     "customer_stated": [
+      "TK-07/OPF/investment_goal"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "investment.suitability.update",
+      "investment.sustainability_preferences"
+     ],
+     "decisive_missing": [
+      "investment.suitability.update",
+      "investment.sustainability_preferences"
+     ],
+     "summary_da": "1 dokumenteret, 1 kundeoplyst, 2 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/inv/INV-EGNET",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "investment",
+     "domain": "investment",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Egnethedsvurderingen er fra 2023, og kundens mål er ændret",
+     "why": "Målet i sagen afviger fra det, egnethedsvurderingen bygger på.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/suitability_date"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/investment_goal"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "investment.suitability.update",
+       "description": "Opdateret egnethedsvurdering (mål, horisont, risiko, tabsevne).",
+       "who_can_supply": "bank",
+       "affects": [
+        "Investeringsrådgivning"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "investment.sustainability_preferences",
+       "description": "Kundens bæredygtighedspræferencer.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Egnethed"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [
+      "A-042"
+     ],
+     "rule_versions": [
+      {
+       "rule_set": "investment.INV-EGNET",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "data_gap",
+     "facets": [
+      "INVESTERING",
+      "EGNETHED"
+     ],
+     "customer_need": "Investeringsrådgivning skal bygge på kundens aktuelle mål og risikovillighed.",
+     "finding": "Egnethedsvurderingen er senest opdateret 2023-05-10. Kundens mål er nu: \"Supplement til pension fra 64 år; ønsker mindre udsving\" (kundeoplyst). Agenten markerer den ikke som forældet (A-042 har ingen aldersgrænse), men viser datoen og spørger til nye mål. Bæredygtighedspræferencer mangler.",
+     "significance": "Uden opdateret vurdering kan rådgiveren ikke give personlig investeringsrådgivning.",
+     "first_question": "Hvad er dit mål med pengene nu, og hvor store udsving kan du leve med?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering"
+    }
+   }
+  ]
+ },
+ "section_order": [
+  "handle_first",
+  "prioritized",
+  "needs_clarification"
+ ],
+ "section_labels": {
+  "handle_first": "Håndtér først",
+  "prioritized": "Prioriterede forslag",
+  "needs_clarification": "Kræver afklaring"
+ },
+ "document_checklist": [
+  {
+   "field": "investment.suitability.update",
+   "description": "Opdateret egnethedsvurdering (mål, horisont, risiko, tabsevne).",
+   "who_can_supply": "bank",
+   "card_ids": [
+    "TK-07/inv/INV-EGNET",
+    "TK-07/lov/L-004"
+   ]
+  },
+  {
+   "field": "investment.sustainability_preferences",
+   "description": "Kundens bæredygtighedspræferencer.",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-07/inv/INV-EGNET",
+    "TK-07/lov/L-004"
+   ]
+  },
+  {
+   "field": "pension.agreement_terms",
+   "description": "Type, udbyder og tidligste udbetalingsalder for hver ordning (aftalevilkår, ikke prognose).",
+   "who_can_supply": "third_party",
+   "card_ids": [
+    "TK-07/pension/PEN-STOP"
+   ]
+  },
+  {
+   "field": "pension.pensionsinfo",
+   "description": "Udskrift fra PensionsInfo med prognoser.",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-07/pension/PEN-STOP"
+   ]
+  },
+  {
+   "field": "pension.state_pension_age",
+   "description": "Folkepensionsalder ud fra fødselsdato.",
+   "who_can_supply": "bank",
+   "card_ids": [
+    "TK-07/pension/PEN-STOP"
+   ]
+  }
+ ],
+ "needs": [],
+ "calculations": [
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/budget-raadighed",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "budget.disposable_actual",
+   "engine_version": "0.3.0",
+   "formula_ref": "BUD §5 / VM-C 1.2",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-07/OPF/net",
+    "TK-07/OPF/fixed_costs"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 20800,
+    "unit": "DKK/month"
+   },
+   "result_status": "calculated",
+   "expression": "36.800 − 16.000 = 20.800 kr. pr. måned"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/inv-aktieandel",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "investment.look_through",
+   "engine_version": "0.3.0",
+   "formula_ref": "INV §6 ANDEL",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-07/OPF/pos_XF-GLOBAL-UDL",
+    "TK-07/OPF/pos_XF-MEDICO",
+    "TK-07/OPF/pos_XF-TEK-AKK",
+    "TK-07/OPF/pos_XF-OBL-DK"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 78.37837837837837,
+    "unit": "percent"
+   },
+   "result_status": "calculated",
+   "expression": "620.000 × 100 % + 540.000 × 100 % + 290.000 × 100 % + 400.000 × 0 % = 1.450.000 DKK. Ud af 1.850.000 DKK er det 78,37837837837837837837837838 %."
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/inv-aktieandel-med-ask",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "investment.look_through",
+   "engine_version": "0.3.0",
+   "formula_ref": "INV §6 ANDEL",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-07/OPF/pos_XF-GLOBAL-UDL",
+    "TK-07/OPF/pos_XF-MEDICO",
+    "TK-07/OPF/pos_XF-TEK-AKK",
+    "TK-07/OPF/pos_XF-OBL-DK",
+    "TK-07/OPF/ask_value"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 79.61264016309887,
+    "unit": "percent"
+   },
+   "result_status": "calculated",
+   "expression": "620.000 × 100 % + 540.000 × 100 % + 290.000 × 100 % + 400.000 × 0 % + 112.000 × 100 % = 1.562.000 DKK. Ud af 1.962.000 DKK er det 79,61264016309887869520897044 %."
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/inv-profilafvigelse",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "investment.profile_gap",
+   "engine_version": "0.3.0",
+   "formula_ref": "INV §6 ANDEL",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-07/OPF/pos_XF-GLOBAL-UDL",
+    "TK-07/OPF/pos_XF-MEDICO",
+    "TK-07/OPF/pos_XF-TEK-AKK",
+    "TK-07/OPF/pos_XF-OBL-DK",
+    "TK-07/OPF/profile"
+   ],
+   "parameters": [
+    "A-040"
+   ],
+   "result": {
+    "value": 18.37837837837838,
+    "unit": "percentage_points"
+   },
+   "result_status": "calculated",
+   "expression": "78,37837837837837837837837838 % mod Moderat 40–60 %: 18,37837837837837837837837838 procentpoint over rammen."
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/inv-salg",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "investment.sale_scenario",
+   "engine_version": "0.3.0",
+   "formula_ref": "INV §6 SKAT / VM-F §3",
+   "scenario_id": "salg-alt-2026",
+   "inputs": [
+    "TK-07/OPF/pos_XF-GLOBAL-UDL",
+    "TK-07/OPF/pos_XF-MEDICO",
+    "TK-07/OPF/pos_XF-TEK-AKK",
+    "TK-07/OPF/pos_XF-OBL-DK",
+    "TK-07/OPF/share_income_ytd"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 1217260,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "Salg 1.450.000 − anskaffelse = gevinst 570.000 kr. (realisation); 1 lagerbeskattet position(er) er beskattet løbende; aktieskat af gevinsten 232.740 kr. (skattemotoren, 2026, med anden aktieindkomst 35.000 kr.); 1.450.000 − skat 232.740 − gebyrer 0 = 1.217.260 kr.",
+   "quality": "conditional"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/pension-udbetalingsalder",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "pension.earliest_payout_age",
+   "engine_version": "0.3.0",
+   "formula_ref": "PEN §5 / D-14",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-07/OPF/planned_retirement_age"
+   ],
+   "parameters": [],
+   "result": {
+    "value": null,
+    "unit": "years"
+   },
+   "result_status": "unknown",
+   "expression": "Kan ikke beregnes: mangler dokumenteret udbetalingsalder for alle",
+   "quality": "unresolved"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/skat-ask-diff",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "tax.ask_vs_free_custody",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §3.3",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-07/OPF/pos_XF-GLOBAL-UDL",
+    "TK-07/OPF/pos_XF-MEDICO",
+    "TK-07/OPF/pos_XF-TEK-AKK",
+    "TK-07/OPF/pos_XF-OBL-DK"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 1000,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "Frit depot 2.700 − ASK 1.700 = 1.000 af afkast 10.000 · Kilder: S-02, S-03, S-04, S-05, S-13, S-16"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/skat-ask-rum",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "tax.ask_room",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §3.2",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-07/OPF/ask_value_prev_year_end"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 66200,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "174.200 − 98.000 − 10.000 = 66.200 · Kilder: S-02, S-03, S-04, S-05, S-13"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/skat-marginal",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "tax.marginal_rate",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §1.2",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-07/OPF/gross",
+    "TK-07/OPF/net_capital_income",
+    "TK-07/OPF/pension_employer",
+    "TK-07/OPF/pension_rate"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 49.7,
+    "unit": "percent"
+   },
+   "result_status": "calculated",
+   "expression": "Skat af 1.000 kr. ekstra loen_am: 49,7 % · Kilder: S-02, S-03, S-04, S-13"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/skat-pension-effekt",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "tax.private_pension_deduction",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §4.2",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-07/OPF/gross",
+    "TK-07/OPF/net_capital_income",
+    "TK-07/OPF/pension_employer",
+    "TK-07/OPF/pension_rate"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 11269,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "Skat før 279.540 − skat efter 268.271 = 11.269 (indbetaling 23.280, ekstra pensionsfradrag 2.794) · Kilder: S-02, S-03, S-04, S-13",
+   "quality": "conditional"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/skat-rate-rum",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "tax.rate_pension_room",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §4.2",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-07/OPF/gross",
+    "TK-07/OPF/net_capital_income",
+    "TK-07/OPF/pension_employer",
+    "TK-07/OPF/pension_rate"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 786.4,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "68.700 − (47.914 + 20.000) = 786 · Kilder: S-02, S-03, S-04, S-13"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/skat-realisering",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "tax.realisation_timing",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §3.5",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-07/OPF/planned_share_gain",
+    "TK-07/OPF/share_income_ytd"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 13440,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "Alt i 2026: 232.740; 44.400 i 2026 og 525.600 i 2027: 219.300; forskel 13.440 · Kilder: S-02"
+  }
+ ],
+ "legal_instances": [
+  {
+   "record_type": "legal_instance",
+   "contract_version": "2.0",
+   "legal_instance_id": "TK-07/legal/L-004",
+   "rule_id": "L-004",
+   "rule_version": "0.1",
+   "catalogue_version": "0.1-udkast-ikke-godkendt",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "status": "unresolved",
+   "trigger_evidence": [
+    {
+     "ref_type": "card",
+     "ref_id": "TK-07/inv/INV-EGNET"
+    }
+   ],
+   "deadline": null,
+   "action": "Opdatér egnethedsvurderingen (mål, horisont, risiko, tabsevne, bæredygtighedspræferencer) før personlig investeringsrådgivning.",
+   "display": "show",
+   "missing_fields": [
+    {
+     "field": "investment.suitability.update",
+     "description": "Opdateret egnethedsvurdering (mål, horisont, risiko, tabsevne).",
+     "who_can_supply": "bank",
+     "affects": [
+      "Investeringsrådgivning"
+     ],
+     "decisive": true
+    },
+    {
+     "field": "investment.sustainability_preferences",
+     "description": "Kundens bæredygtighedspræferencer.",
+     "who_can_supply": "customer",
+     "affects": [
+      "Egnethed"
+     ],
+     "decisive": true
+    }
+   ]
+  }
+ ],
+ "product_screening": [],
+ "quality_log": [
+  {
+   "card_id": "TK-07/budget/BUD-OPSP",
+   "check": "relation",
+   "action": "direct → indirect"
+  },
+  {
+   "card_id": "TK-07/skat/OPT-01",
+   "check": "relation",
+   "action": "indirect → direct"
+  },
+  {
+   "card_id": "TK-07/skat/OPT-02",
+   "check": "relation",
+   "action": "indirect → direct"
+  }
+ ],
+ "trace": [
+  {
+   "step": "moedeindgang",
+   "version": "0.1.0",
+   "direct_topics": [
+    "investment",
+    "pension"
+   ],
+   "derived_topics": [
+    "budget",
+    "tax"
+   ]
+  },
+  {
+   "step": "agent.budget",
+   "version": "0.2.0",
+   "cards": 2,
+   "needs": 0
+  },
+  {
+   "step": "agent.housing",
+   "version": "0.2.0",
+   "cards": 0,
+   "needs": 0
+  },
+  {
+   "step": "agent.pension",
+   "version": "0.2.0",
+   "cards": 1,
+   "needs": 0
+  },
+  {
+   "step": "agent.investment",
+   "version": "0.2.0",
+   "cards": 4,
+   "needs": 0
+  },
+  {
+   "step": "agent.tax",
+   "version": "0.1.0",
+   "cards": 4
+  },
+  {
+   "step": "bankprodukt",
+   "register_version": "0.2.0-lsbdk-20261207",
+   "proposals": 0
+  },
+  {
+   "step": "lovkontrol",
+   "catalogue": "0.1-udkast-ikke-godkendt",
+   "instances": 1
+  },
+  {
+   "step": "kvalitetsport",
+   "version": "0.1.0",
+   "in": 12,
+   "out": 12,
+   "withheld": 0
+  },
+  {
+   "step": "prioritering",
+   "version": "0.1.0",
+   "parameters": "A-053 (foreløbig)"
+  }
+ ],
+ "content_hash": "1821864a7f2cf5a4"
+}

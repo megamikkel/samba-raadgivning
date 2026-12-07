@@ -1,0 +1,225 @@
+{
+  "catalogue_id": "samba.regelkatalog",
+  "catalogue_version": "0.1-udkast-ikke-godkendt",
+  "status": "UDKAST – ingen regel er godkendt af Compliance (R-L01). Kun til prototype med fiktive data.",
+  "rules": [
+    {
+      "record_type": "legal_rule",
+      "contract_version": "2.0",
+      "rule_version": "0.1",
+      "catalogue_version": "0.1-udkast-ikke-godkendt",
+      "valid_from": null,
+      "valid_to": null,
+      "verification": {
+        "status": "unverified",
+        "checked_at": null,
+        "checked_by": null
+      },
+      "assumptions": [
+        "A-001"
+      ],
+      "rule_id": "L-001",
+      "title": "Købers fortrydelsesret ved køb af fast ejendom",
+      "norm_type": "statute",
+      "citation": "Lov om forbrugerbeskyttelse ved erhvervelse af fast ejendom §§ 8 og 13",
+      "source_ref": "https://www.retsinformation.dk/eli/lta/2015/1123 (P-08; ikke kontrolleret ordret)",
+      "applicability": "triggered",
+      "domains": [
+        "housing"
+      ],
+      "trigger": {
+        "description": "Forbruger har indgået aftale om køb af fast ejendom til beboelse.",
+        "condition_key": "housing.purchase_agreement.start_time",
+        "required_information": [
+          "housing.purchase_agreement.start_event",
+          "housing.purchase_agreement.start_time"
+        ]
+      },
+      "timing": {
+        "moment": "within_deadline",
+        "deadline_rule": "6 hverdage fra startbegivenheden; startdagen tælles ikke (A-045)."
+      },
+      "required_action": "Vis fristen. Ingen kursaftale eller opsigelse før fortrydelsesfristen er udløbet.",
+      "documentation_required": [
+        "Dokumenteret startbegivenhed og tidspunkt"
+      ],
+      "forbidden_statements": [
+        "Frist beregnet fra sælgers underskriftsdato alene"
+      ]
+    },
+    {
+      "record_type": "legal_rule",
+      "contract_version": "2.0",
+      "rule_version": "0.1",
+      "catalogue_version": "0.1-udkast-ikke-godkendt",
+      "valid_from": null,
+      "valid_to": null,
+      "verification": {
+        "status": "unverified",
+        "checked_at": null,
+        "checked_by": null
+      },
+      "assumptions": [
+        "A-001"
+      ],
+      "rule_id": "L-002",
+      "title": "Kreditværdighedsvurdering før kreditaftale",
+      "norm_type": "statute",
+      "citation": "Kreditaftaleloven § 7 c; VM-C 1.1.1 og 1.1.8",
+      "source_ref": "VM-C (L-01/L-04 gengivet, ikke læst ordret)",
+      "applicability": "triggered",
+      "domains": [
+        "budget",
+        "housing"
+      ],
+      "trigger": {
+        "description": "Kunden ønsker ny kredit eller lån, eller at samle gæld.",
+        "condition_key": "need.loans_credit"
+      },
+      "timing": {
+        "moment": "before_agreement"
+      },
+      "required_action": "Kreditværdighedsvurdering efter bankens regler, uanset beløb. Systemet træffer ingen kreditafgørelse (R-L04).",
+      "documentation_required": [
+        "Dokumenteret indkomst",
+        "Dokumenterede udgifter",
+        "Opslag om betalingsanmærkninger"
+      ],
+      "forbidden_statements": [
+        "godkendt",
+        "bevilget",
+        "kan ikke få"
+      ]
+    },
+    {
+      "record_type": "legal_rule",
+      "contract_version": "2.0",
+      "rule_version": "0.1",
+      "catalogue_version": "0.1-udkast-ikke-godkendt",
+      "valid_from": null,
+      "valid_to": null,
+      "verification": {
+        "status": "unverified",
+        "checked_at": null,
+        "checked_by": null
+      },
+      "assumptions": [
+        "A-001"
+      ],
+      "rule_id": "L-003",
+      "title": "Kundekendskab: legitimation før ny aftale",
+      "norm_type": "statute",
+      "citation": "Hvidvaskloven § 11 (kundekendskabsprocedurer)",
+      "source_ref": "VM-A (ikke læst ordret) [verificeres af compliance]",
+      "applicability": "always_check",
+      "domains": [
+        "budget",
+        "housing",
+        "investment",
+        "pension"
+      ],
+      "trigger": {
+        "description": "Kontrolleres ved alle møder; vises, når legitimation mangler, og der kan blive tale om en ny aftale.",
+        "condition_key": "always",
+        "required_information": [
+          "kyc.id_document"
+        ]
+      },
+      "timing": {
+        "moment": "before_agreement"
+      },
+      "required_action": "Indhent gyldig legitimation, før en ny aftale indgås.",
+      "documentation_required": [
+        "Gyldig legitimation"
+      ]
+    },
+    {
+      "record_type": "legal_rule",
+      "contract_version": "2.0",
+      "rule_version": "0.1",
+      "catalogue_version": "0.1-udkast-ikke-godkendt",
+      "valid_from": null,
+      "valid_to": null,
+      "verification": {
+        "status": "unverified",
+        "checked_at": null,
+        "checked_by": null
+      },
+      "assumptions": [
+        "A-001"
+      ],
+      "rule_id": "L-004",
+      "title": "Egnethedsvurdering før investeringsrådgivning",
+      "norm_type": "eu_regulation",
+      "citation": "MiFID II art. 25, stk. 2 (lov om kapitalmarkeder); delegeret forordning 2017/565 art. 54",
+      "source_ref": "INV-specifikationen og VM-A (ikke læst ordret) [verificeres af compliance]",
+      "applicability": "triggered",
+      "domains": [
+        "investment"
+      ],
+      "trigger": {
+        "description": "Mødet handler om investering, og kundens mål afviger fra den registrerede egnethedsvurdering eller præferencer mangler.",
+        "condition_key": "investment.suitability.update_needed",
+        "required_information": [
+          "investment.suitability.last_updated",
+          "investment.goal",
+          "investment.sustainability_preferences"
+        ]
+      },
+      "timing": {
+        "moment": "before_advice"
+      },
+      "required_action": "Opdatér egnethedsvurderingen (mål, horisont, risiko, tabsevne, bæredygtighedspræferencer) før personlig investeringsrådgivning.",
+      "documentation_required": [
+        "Egnethedserklæring"
+      ],
+      "forbidden_statements": [
+        "Du bør sælge",
+        "Du bør købe"
+      ]
+    },
+    {
+      "record_type": "legal_rule",
+      "contract_version": "2.0",
+      "rule_id": "L-005",
+      "rule_version": "0.1",
+      "catalogue_version": "0.1-udkast-ikke-godkendt",
+      "title": "Variabel rente eller afdragsfrihed: låntager skal kunne godkendes til fastforrentet lån med afdrag",
+      "norm_type": "executive_order",
+      "citation": "BEK nr. 1443 af 27/11/2025 om god skik for boligkredit § 19, stk. 1 og 6",
+      "source_ref": "RS-06/B-01, https://www.retsinformation.dk/eli/lta/2025/1443 (ordlyd verificeret 7/12 2026 af revisionstråden)",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "verification": {
+        "status": "unverified",
+        "checked_at": null,
+        "checked_by": null
+      },
+      "applicability": "triggered",
+      "domains": [
+        "housing",
+        "budget"
+      ],
+      "trigger": {
+        "description": "Kunden har eller ønsker afdragsfrihed eller variabel rente på boligkredit over 100.000 kr.",
+        "condition_key": "housing.mortgage.interest_only_or_variable",
+        "required_information": [
+          "housing.mortgage.interest_only",
+          "housing.mortgage.rate_type",
+          "housing.mortgage.balance_customer_share"
+        ]
+      },
+      "timing": {
+        "moment": "before_agreement"
+      },
+      "required_action": "Ved ny afdragsfrihed eller variabel rente: vurdér betalingsevnen mod et 30-årigt fastforrentet lån uden afdragsfrihed.",
+      "documentation_required": [
+        "Betalingsevne ved fastforrentet annuitetslån med afdrag"
+      ],
+      "assumptions": [
+        "A-001",
+        "A-048"
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from decimal import Decimal, getcontext
 
-from .core import Parameters, Result, kr, pct, unknown
+from .core import Parameters, Result, kr, pct, unknown, sikker
 
 getcontext().prec = 28
 HUNDRED = Decimal(100)
@@ -42,6 +42,7 @@ def contribution_rate(ltv_from_pct: Decimal, ltv_to_pct: Decimal, params: Parame
     return total / width
 
 
+@sikker("DKK/month")
 def standard_payment(principal: Decimal | None, property_value: Decimal | None, prior_debt: Decimal = Decimal(0),
                      params: Parameters | None = None) -> Result:
     """Månedlig standardydelse (A-048): annuitet + bidrag i første år, efter skat ikke medregnet."""
@@ -52,13 +53,23 @@ def standard_payment(principal: Decimal | None, property_value: Decimal | None, 
     term = annuity_payment(principal, c, yrs, tpy)
     ltv_a = prior_debt / property_value * HUNDRED
     ltv_b = (prior_debt + principal) / property_value * HUNDRED
+    top = max(Decimal(t["to_ltv_pct"]) for t in p.get("A-048", "contribution_tiers"))
+    limit = min(top, p.dec("A-051", "owner_home_pct"))
+    if ltv_b > limit:  # F-001: bidragstrappen dækker kun op til lånegrænsen; ydelsen må ikke falde med stigende belåning
+        r = unknown("DKK/month", [f"realkredit over lånegrænsen {pct(limit)} (belåning {pct(ltv_b.quantize(Decimal('0.1')))})"],
+                    f"Belåning {pct(ltv_b.quantize(Decimal('0.1')))} er over lånegrænsen {pct(limit)}: standardydelsen beregnes ikke. "
+                    "Delen over grænsen skal finansieres på anden vis (banklån) og vurderes særskilt.")
+        r.parameters = ["A-048", "A-051"]
+        r.details = {"over_loan_limit": True, "ltv_after_pct": ltv_b}
+        return r
     bid = contribution_rate(ltv_a, ltv_b, p)
     monthly = term * tpy / 12 + principal * bid / HUNDRED / 12
-    return Result(_q(monthly), "DKK/month", parameters=["A-048"],
+    return Result(_q(monthly), "DKK/month", parameters=["A-048", "A-051"],
                   expression=f"Hovedstol {kr(principal)} kr., {pct(c)} over {yrs} år: ydelse {kr(_q(term))} kr. pr. termin; bidrag {pct(bid.quantize(Decimal('0.0001')))} = {kr(_q(monthly))} kr. pr. måned (første år)",
                   details={"term_payment": term, "contribution_pct": bid, "ltv_after_pct": ltv_b})
 
 
+@sikker("DKK")
 def top_up_room(property_value: Decimal | None, existing_mortgage: Decimal | None, params: Parameters | None = None) -> Result:
     """Illustrativt bruttorum for tillægslån = lånegrænse × værdi − eksisterende belåning. Negativt -> 0."""
     p = params or Parameters()
@@ -72,6 +83,7 @@ def top_up_room(property_value: Decimal | None, existing_mortgage: Decimal | Non
                   details={"raw_room": room})
 
 
+@sikker("DKK")
 def top_up_principal(net_need: Decimal | None, costs: Decimal | None, params: Parameters | None = None) -> Result:
     """Hovedstol, der giver et ønsket nettoprovenu ved tilbudskursen (A-048). Omkostninger skal være kendt."""
     p = params or Parameters()
@@ -83,6 +95,7 @@ def top_up_principal(net_need: Decimal | None, costs: Decimal | None, params: Pa
                   expression=f"({kr(net_need)} + omkostninger {kr(costs)}) / {str(k).replace('.', ',')} % = hovedstol {kr(_q(h))} kr.")
 
 
+@sikker("DKK")
 def refinance(old_debt: Decimal | None, old_coupon_pct: Decimal | None, old_years_left: int | None,
               redemption_price: Decimal | None, costs: Decimal | None, property_value: Decimal | None,
               params: Parameters | None = None) -> Result:

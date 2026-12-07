@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://samba.example/schema/product_register.schema.json",
+  "title": "Produktregister v0.2 [FORSLAG]",
+  "description": "Bankproduktagentens versionerede produktregister. Hvert tal har en kilde. Ukendt er null med status 'unknown', aldrig 0 (R-D03). Gratis er 0 med status 'documented'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["register_id", "register_version", "status", "as_of", "scope", "max_age_days", "sources", "rules", "products", "need_types"],
+  "properties": {
+    "register_id": {"type": "string"},
+    "register_version": {"type": "string", "minLength": 1},
+    "status": {"type": "string"},
+    "as_of": {"type": "string", "format": "date"},
+    "scope": {"type": "string"},
+    "max_age_days": {"type": "integer", "minimum": 1},
+    "max_age_note": {"type": "string"},
+    "sources": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["source_id", "title", "url", "fetched", "valid_from", "kind"],
+        "properties": {
+          "source_id": {"type": "string", "pattern": "^[A-Z0-9-]+$"},
+          "title": {"type": "string", "minLength": 1},
+          "url": {"type": ["string", "null"], "pattern": "^https://"},
+          "fetched": {"type": "string", "format": "date"},
+          "valid_from": {"type": ["string", "null"], "format": "date"},
+          "kind": {"enum": ["project", "price_list", "product_page", "internal"]}
+        }
+      }
+    },
+    "rules": {"type": "object"},
+    "p21_mapping_notes": {"type": "object", "additionalProperties": {"type": "string"}},
+    "need_types": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["label_da", "categories", "candidates"],
+        "properties": {
+          "label_da": {"type": "string"},
+          "categories": {"type": "array", "items": {"$ref": "#/$defs/category"}, "minItems": 1},
+          "candidates": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+        }
+      }
+    },
+    "products": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/product"}}
+  },
+  "$defs": {
+    "category": {"enum": ["accounts_savings", "loans_credit", "investment", "pension", "insurance", "payments_services"]},
+    "fact_status": {"enum": ["documented", "unclear", "conflicting", "unknown"]},
+    "eligibility_rule": {
+      "type": "object", "additionalProperties": false, "required": ["rule", "source"],
+      "properties": {
+        "rule": {"enum": ["union_member", "student", "not_student", "age_range", "closed_for_new"]},
+        "min": {"type": "integer"}, "max": {"type": "integer"},
+        "text_da": {"type": "string"},
+        "source": {"type": "string"}
+      },
+      "if": {"properties": {"rule": {"const": "age_range"}}},
+      "then": {"required": ["min", "max"]}
+    },
+    "rate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rate_id", "type", "basis", "status", "source"],
+      "properties": {
+        "rate_id": {"type": "string"},
+        "type": {"enum": ["deposit", "lending"]},
+        "basis": {"enum": ["flat", "marginal", "unclear", "range"]},
+        "tiers": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["from_dkk", "to_dkk", "rate_pct"], "properties": {"from_dkk": {"type": "number"}, "to_dkk": {"type": ["number", "null"]}, "rate_pct": {"type": "number"}}}},
+        "range_pct": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "debtor_range_pct": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "aop_range_pct": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "aop_assumption": {"type": "string"},
+        "rate_driver": {"type": "string"},
+        "condition": {"type": "string"},
+        "requires": {"type": "string"},
+        "accrual": {"type": "string"},
+        "label": {"type": "string"},
+        "note": {"type": "string"},
+        "also_in": {"type": "array", "items": {"type": "string"}},
+        "status": {"$ref": "#/$defs/fact_status"},
+        "source": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "deposit"}}}, "then": {"required": ["tiers"]}},
+        {"if": {"properties": {"type": {"const": "lending"}}}, "then": {"required": ["range_pct"]}},
+        {"if": {"properties": {"status": {"const": "unknown"}}}, "then": {"properties": {"range_pct": {"type": "null"}}}}
+      ]
+    },
+    "fee": {
+      "type": "object", "additionalProperties": false,
+      "required": ["fee_id", "label", "per", "status", "source"],
+      "properties": {
+        "fee_id": {"type": "string"},
+        "label": {"type": "string"},
+        "amount_dkk": {"type": ["number", "null"], "minimum": 0},
+        "pct": {"type": "number"},
+        "min_dkk": {"type": "number"},
+        "per": {"enum": ["one_off", "year", "quarter", "month", "transaction", "hour"]},
+        "rule": {"type": "string"},
+        "note": {"type": "string"},
+        "status": {"$ref": "#/$defs/fact_status"},
+        "source": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "unknown"}}}, "then": {"properties": {"amount_dkk": {"type": "null"}}, "not": {"required": ["pct"]}}},
+        {"if": {"properties": {"status": {"enum": ["documented", "unclear", "conflicting"]}}}, "then": {"anyOf": [{"required": ["amount_dkk"], "properties": {"amount_dkk": {"type": "number"}}}, {"required": ["pct"]}]}}
+      ]
+    },
+    "term": {
+      "type": "object", "additionalProperties": false, "required": ["term", "status", "source"],
+      "properties": {
+        "term": {"type": "string"}, "value": {}, "unit": {"type": "string"},
+        "status": {"$ref": "#/$defs/fact_status"}, "source": {"type": "string"}
+      }
+    },
+    "product": {
+      "type": "object", "additionalProperties": false,
+      "required": ["product_id", "name", "p21_names", "category", "kind", "sale_status", "summary_da", "customer_benefit_da", "eligibility", "conditions_da", "rates", "fees", "terms", "unknowns", "conflicts", "pages"],
+      "properties": {
+        "product_id": {"type": "string", "pattern": "^LSB\\.[A-Z]+\\.[A-Z0-9-]+$"},
+        "name": {"type": "string", "minLength": 1},
+        "p21_names": {"type": "array", "items": {"type": "string"}},
+        "category": {"$ref": "#/$defs/category"},
+        "also_category": {"$ref": "#/$defs/category"},
+        "kind": {"enum": ["deposit_account", "credit_facility", "credit_card", "loan", "card", "service", "channel", "intermediated_insurance"]},
+        "provider": {"type": "string"},
+        "sale_status": {"enum": ["active", "closed_for_new", "unclear"]},
+        "summary_da": {"type": "string", "minLength": 1, "maxLength": 260},
+        "customer_benefit_da": {"type": "string", "minLength": 1},
+        "eligibility": {"type": "array", "items": {"$ref": "#/$defs/eligibility_rule"}},
+        "conditions_da": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "requires_products": {"type": "array", "items": {"type": "string"}},
+        "credit_assessment": {"type": "boolean"},
+        "pension_link": {"enum": ["possible", "likely"]},
+        "rates": {"type": "array", "items": {"$ref": "#/$defs/rate"}},
+        "fees": {"type": "array", "items": {"$ref": "#/$defs/fee"}},
+        "terms": {"type": "array", "items": {"$ref": "#/$defs/term"}},
+        "unknowns": {"type": "array", "items": {"type": "string"}},
+        "conflicts": {"type": "array", "items": {"type": "string"}},
+        "pages": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}
