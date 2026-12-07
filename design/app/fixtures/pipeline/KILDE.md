@@ -2,6 +2,8 @@
 
 Kopieret fra `output/` efter `python -m samba_pipeline` på grenen
 `claude/project-thread-pcslil` (PR 6), commit 4110975, 7/12 2026.
+PR 6 er merget til main (117083e); en ny kørsel på main giver samme indhold
+(kontrolleret 7/12 uden tidsstempler og hash).
 `antagelser.json` er titler og status for A-numre fra samme commits
 `parametre/parametre.json`. Testkundefilerne i `../testkunder/` er fra samme commit
 (`testdata/testkunder/`).
