@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://samba.example/schema/common.schema.json",
+  "title": "Samba fælles typer v2.0 [FORSLAG, fase 1]",
+  "description": "Fælles byggesten for oplysninger, beregninger, kort, lovkort og overleveringer. Feltnavne på engelsk, visning på dansk (arbejdsantagelse Q-50). Afventer projektejerens godkendelse.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9._:@/-]+$"
+    },
+    "assumption_ref": {
+      "description": "Henvisning til en række i ASSUMPTIONS.md.",
+      "type": "string",
+      "pattern": "^A-[0-9]{3}$"
+    },
+    "date": { "type": "string", "format": "date" },
+    "datetime": { "type": "string", "format": "date-time" },
+    "information_status": {
+      "description": "Status pr. oplysning (DATAKVALITET §2).",
+      "enum": ["documented", "customer_stated", "calculated", "forecast", "assumed", "missing", "conflicting", "outdated"]
+    },
+    "conclusion_status": {
+      "description": "Status pr. konklusion (DATAKVALITET §3). Svarer til P-22's felt confidence.",
+      "enum": ["sufficient", "conditional", "unresolved"]
+    },
+    "domain_agent": {
+      "description": "Fagagenter (lag 1, D-27).",
+      "enum": ["housing", "budget", "investment", "pension", "tax"]
+    },
+    "product_category": {
+      "description": "Produktforslagslagets seks kategorier (lag 2, D-27, P-22 §1).",
+      "enum": ["accounts_savings", "loans_credit", "investment", "pension", "insurance", "payments_services"]
+    },
+    "source_agent": {
+      "description": "Den agent, der har dannet kortet.",
+      "enum": [
+        "housing", "budget", "investment", "pension", "tax",
+        "product.accounts_savings", "product.loans_credit", "product.investment",
+        "product.pension", "product.insurance", "product.payments_services",
+        "legal_check"
+      ]
+    },
+    "who_can_supply": {
+      "enum": ["customer", "co_owner_or_partner", "bank", "bank_compliance", "third_party", "unknown"]
+    },
+    "missing_item": {
+      "description": "En manglende eller uafklaret oplysning. P-22 kalder listen missing_fields.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "description", "who_can_supply", "affects", "decisive"],
+      "properties": {
+        "field": { "type": "string", "minLength": 1, "description": "Begrebsnøgle fra begrebsmodellen eller fritekst-felt." },
+        "description": { "type": "string", "minLength": 1 },
+        "who_can_supply": { "$ref": "#/$defs/who_can_supply" },
+        "supplier_detail": { "type": "string" },
+        "affects": {
+          "description": "Hvilke konklusioner, tal eller spørgsmål ændrer sig, når oplysningen kommer.",
+          "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1
+        },
+        "decisive": { "type": "boolean", "description": "Afgørende mangel: skal altid vises ved navn (R-K08)." }
+      }
+    },
+    "evidence_ref": {
+      "description": "Belæg. Mindst ét pr. kort; et kort uden belæg afvises.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref_type", "ref_id"],
+      "properties": {
+        "ref_type": { "enum": ["information", "calculation", "document", "legal_instance", "card", "need"] },
+        "ref_id": { "$ref": "#/$defs/id" },
+        "source_label": { "type": "string", "minLength": 1 },
+        "date": { "$ref": "#/$defs/date" },
+        "summary": { "type": "string", "minLength": 1 }
+      }
+    },
+    "rule_version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule_set", "version"],
+      "properties": {
+        "rule_set": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "duration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": ["number", "null"], "minimum": 0 },
+        "unit": { "enum": ["calendar_days", "weekdays", "banking_days", "months", "years"] }
+      }
+    },
+    "deadline": {
+      "description": "Frist efter R-K05. Uden dokumenteret startbegivenhed må der ikke angives en slutdato.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basis", "obligated_party", "start_event", "start_documented", "start_time", "calendar", "duration", "last_time", "recipient", "form", "status"],
+      "properties": {
+        "basis": { "type": "string", "minLength": 1, "description": "Hjemmel eller præcis klausul." },
+        "basis_legal_rule_id": { "$ref": "#/$defs/id" },
+        "obligated_party": { "type": "string", "minLength": 1 },
+        "start_event": { "type": "string", "minLength": 1 },
+        "start_documented": { "type": "boolean" },
+        "start_time": { "anyOf": [{ "$ref": "#/$defs/date" }, { "$ref": "#/$defs/datetime" }, { "type": "null" }] },
+        "calendar": { "enum": ["calendar_days", "weekdays", "banking_days", "explicit_date", "unknown"] },
+        "duration": { "anyOf": [{ "$ref": "#/$defs/duration" }, { "type": "null" }] },
+        "last_time": { "anyOf": [{ "$ref": "#/$defs/date" }, { "$ref": "#/$defs/datetime" }, { "type": "null" }] },
+        "recipient": { "type": "string", "minLength": 1 },
+        "form": { "type": "string", "minLength": 1 },
+        "proof_required": { "type": "string" },
+        "calculation_ref": { "$ref": "#/$defs/id" },
+        "status": { "enum": ["known", "possibly_running", "unknown"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "start_documented": { "const": false } } },
+          "then": { "properties": { "last_time": { "type": "null" }, "status": { "enum": ["possibly_running", "unknown"] } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "known" } } },
+          "then": { "properties": { "last_time": { "not": { "type": "null" } }, "start_documented": { "const": true } } }
+        }
+      ]
+    },
+    "meeting_request_link": {
+      "description": "Kobling til kundens mødeønske i Samba (D-01).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relation", "text"],
+      "properties": {
+        "relation": { "enum": ["direct", "indirect", "none"] },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "subject_ref": {
+      "description": "Hvem eller hvad oplysningen eller kortet gælder, fx 'person:anne', 'household', 'agreement:G1', 'account:frit-depot'.",
+      "type": "string",
+      "pattern": "^(person|household|agreement|account|property|case):?[A-Za-z0-9._/-]*$"
+    }
+  }
+}

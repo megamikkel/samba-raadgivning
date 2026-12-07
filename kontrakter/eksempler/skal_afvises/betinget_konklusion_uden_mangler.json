@@ -1,0 +1,86 @@
+{
+  "schema": "card",
+  "instance": {
+    "contract_version": "2.0",
+    "card_version": 1,
+    "supersedes": null,
+    "fictional": true,
+    "card_type": "observation",
+    "created_at": "2026-12-07T12:00:00+01:00",
+    "assumptions": [],
+    "rule_versions": [
+      {
+        "rule_set": "budget.payment_calendar",
+        "version": "1"
+      }
+    ],
+    "legal": [],
+    "need_ids": [
+      "SB-B01/need/engangsinvestering"
+    ],
+    "amounts": [
+      "SB-B01/calc/loft",
+      "SB-B01/calc/behov-i-dag"
+    ],
+    "consequence_of_delay": null,
+    "deadline": null,
+    "critical_flag": {
+      "is_critical": false,
+      "basis": null
+    },
+    "observation_kind": "finding",
+    "card_id": "SB-B01/bil-betalingsdato",
+    "customer_case_id": "SB-B01",
+    "meeting_id": "SB-B01",
+    "source_agent": "budget",
+    "domain": "budget",
+    "scope": [
+      "household"
+    ],
+    "meeting_request_link": {
+      "relation": "direct",
+      "text": "Ønske om at investere 120.000 kr. som engangsbeløb nu."
+    },
+    "headline": "Afklar bilens betalingsdato",
+    "customer_need": "Investere 120.000 kr. nu og samtidig fastholde reserve, bolig og bil.",
+    "finding": "Ved bilbetaling i juni 2029 skal 60.000 kr. af opsparingen blive stående til reserve og bolig. Ved betaling i juni 2028 stiger det samlede behov til 120.000 kr.",
+    "significance": "Den ønskede investering på 120.000 kr. kan rummes i det sene scenarie. I det tidlige scenarie mangler 40.000 kr., hvis reserve og mål fastholdes.",
+    "first_question": "Hvornår vil I tidligst have brug for at kunne betale de 120.000 kr. for bilen?",
+    "why": "Efter boligbetalingen skal ny opsparing gå til bilen. Et år mindre til at spare op øger behovet fra dagens opsparing med 60.000 kr.",
+    "evidence_refs": [
+      {
+        "ref_type": "information",
+        "ref_id": "SB-B01/saldo-2026-12-31",
+        "source_label": "Kontosaldo",
+        "date": "2026-12-31",
+        "summary": "200.000 kr."
+      },
+      {
+        "ref_type": "calculation",
+        "ref_id": "SB-B01/calc/afstemt-budget-2026",
+        "source_label": "Afstemt budget 2026",
+        "summary": "5.000 kr./md. til målene."
+      },
+      {
+        "ref_type": "document",
+        "ref_id": "SB-B01/boligtilbud",
+        "source_label": "Boligtilbud",
+        "summary": "60.000 kr."
+      },
+      {
+        "ref_type": "information",
+        "ref_id": "SB-B01/samba-reserve-bil",
+        "source_label": "Samba",
+        "summary": "Reserve, bilpris og seneste købstidspunkt."
+      },
+      {
+        "ref_type": "calculation",
+        "ref_id": "SB-B01/calc/loft",
+        "source_label": "Budgetmotor",
+        "summary": "Loft 140.000 kr. (sen) / 80.000 kr. (tidlig)."
+      }
+    ],
+    "confidence": "conditional",
+    "missing_fields": []
+  }
+}

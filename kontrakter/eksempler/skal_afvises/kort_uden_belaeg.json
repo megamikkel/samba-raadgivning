@@ -1,0 +1,82 @@
+{
+  "schema": "card",
+  "instance": {
+    "contract_version": "2.0",
+    "card_version": 1,
+    "supersedes": null,
+    "fictional": true,
+    "card_type": "observation",
+    "created_at": "2026-12-07T12:00:00+01:00",
+    "assumptions": [
+      "A-040",
+      "A-041"
+    ],
+    "rule_versions": [
+      {
+        "rule_set": "investment.look_through",
+        "version": "test-1"
+      }
+    ],
+    "legal": [],
+    "need_ids": [],
+    "amounts": [
+      "TEST-A/calc/look-through",
+      "TEST-A/calc/salgsscenarie"
+    ],
+    "consequence_of_delay": null,
+    "deadline": null,
+    "critical_flag": {
+      "is_critical": false,
+      "basis": null
+    },
+    "observation_kind": "finding",
+    "card_id": "TEST-A-BOLIG",
+    "customer_case_id": "TEST-A",
+    "meeting_id": "TEST-A",
+    "source_agent": "investment",
+    "domain": "investment",
+    "scope": [
+      "account:anne/frit-depot"
+    ],
+    "facets": [
+      "MAAL",
+      "ANDEL",
+      "PERIODE",
+      "SKAT"
+    ],
+    "meeting_request_link": {
+      "relation": "direct",
+      "text": "Fælles boligkøb om cirka to år."
+    },
+    "headline": "Boligkøbet ændrer tidshorisonten for en del af Annes opsparing",
+    "customer_need": "Boligudbetaling om cirka to år",
+    "finding": "Det nye boligformål kan ændre hvilken del af depotet den registrerede profil passer til.",
+    "significance": "Den registrerede profil Moderat bygger på otte års fri opsparing. Afklar, hvilken del af pengene der nu har et boligformål.",
+    "first_question": "Hvor meget af boligudbetalingen forventer du skal komme fra dit eget depot?",
+    "why": "Aktieandelen er 67,5 %, 7,5 procentpoint over testprofilens øvre grænse, og fondenes anbefalede perioder er tre til fem år. Pengene skal måske bruges om cirka to år.",
+    "evidence_refs": [],
+    "confidence": "conditional",
+    "missing_fields": [
+      {
+        "field": "housing.down_payment.own_share",
+        "description": "Kunden: beløb fra eget depot, øvrig opsparing og hvem 'vi' omfatter.",
+        "who_can_supply": "customer",
+        "affects": [
+          "Hvilken del af depotet har boligformål",
+          "Om profilafvigelsen er relevant for boligmidlerne"
+        ],
+        "decisive": true
+      },
+      {
+        "field": "access.co_owner_data",
+        "description": "Banken: eventuel adgang til medejers data og individuel skatteberegning.",
+        "who_can_supply": "bank",
+        "affects": [
+          "Fælles datagrundlag",
+          "Faktisk skat ved salg"
+        ],
+        "decisive": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "contract_version": "2.0",
+  "card_version": 1,
+  "supersedes": null,
+  "fictional": true,
+  "card_type": "observation",
+  "created_at": "2026-12-07T12:00:00+01:00",
+  "assumptions": [],
+  "rule_versions": [
+    {
+      "rule_set": "pension.household_timeline",
+      "version": "1"
+    }
+  ],
+  "legal": [],
+  "need_ids": [],
+  "amounts": [
+    "PEN-TEST-A/calc/tidslinje",
+    "PEN-TEST-A/calc/foelsomhed"
+  ],
+  "consequence_of_delay": null,
+  "deadline": null,
+  "critical_flag": {
+    "is_critical": false,
+    "basis": null
+  },
+  "observation_kind": "finding",
+  "card_id": "PEN-TEST-A/stop-62",
+  "customer_case_id": "PEN-TEST-A",
+  "meeting_id": "PEN-TEST-A",
+  "source_agent": "pension",
+  "domain": "pension",
+  "scope": [
+    "person:anne",
+    "household"
+  ],
+  "meeting_request_link": {
+    "relation": "direct",
+    "text": "Anne vil stoppe som 62-årig og bevare husstandens reserve på 100.000 kr."
+  },
+  "headline": "Kan Anne stoppe ved 62 og bevare reserven?",
+  "customer_need": "Anne vil stoppe som 62-årig og bevare husstandens reserve på 100.000 kr.",
+  "finding": "Muligt i grundscenariet. Laveste forventede saldo er 160.000 kr. i december 2034.",
+  "significance": "Et varigt merforbrug på 1.000 kr. om måneden bryder reservekravet allerede før folkepensionen. Efter rateophør er det månedlige overskud kun 1.000 kr.",
+  "first_question": "Når I siger 30.000 kr. om måneden, har I så også sat penge af til de større udgifter, I forventer mellem dit arbejdsstop og jeres folkepension?",
+  "why": "De skal selv finansiere 240.000 kr., før de varige pensioner starter. De har 300.000 kr. til rådighed over reserven.",
+  "evidence_refs": [
+    {
+      "ref_type": "information",
+      "ref_id": "PEN-TEST-A/husstandsbudget",
+      "source_label": "Fiktivt husstandsbudget"
+    },
+    {
+      "ref_type": "information",
+      "ref_id": "PEN-TEST-A/frie-midler",
+      "source_label": "Frie midler"
+    },
+    {
+      "ref_type": "document",
+      "ref_id": "PEN-TEST-A/udbydertillaeg",
+      "source_label": "Udbydertillæg om aldersret"
+    },
+    {
+      "ref_type": "document",
+      "ref_id": "PEN-TEST-A/prognose",
+      "source_label": "Prognose med bidragsstop ved 62"
+    },
+    {
+      "ref_type": "calculation",
+      "ref_id": "PEN-TEST-A/calc/tidslinje",
+      "source_label": "Pensionsmotor: husstandstidslinje",
+      "summary": "Laveste saldo 160.000 kr. i december 2034."
+    }
+  ],
+  "confidence": "conditional",
+  "missing_fields": [
+    {
+      "field": "pension.survivor_cover",
+      "description": "Efterladtedækning og økonomien for længstlevende mangler.",
+      "who_can_supply": "customer",
+      "affects": [
+        "Om planen holder, hvis én ægtefælle dør"
+      ],
+      "decisive": true
+    }
+  ]
+}

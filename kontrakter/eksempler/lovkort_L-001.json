@@ -1,0 +1,47 @@
+{
+  "record_type": "legal_rule",
+  "contract_version": "2.0",
+  "rule_id": "L-001",
+  "rule_version": "0.1",
+  "catalogue_version": "0.1-udkast",
+  "title": "Købers fortrydelsesret ved køb af fast ejendom",
+  "norm_type": "statute",
+  "citation": "Lov om forbrugerbeskyttelse ved erhvervelse af fast ejendom §§ 8 og 13",
+  "source_ref": "https://www.retsinformation.dk/eli/lta/2015/1123 (citeret i P-08, ikke kontrolleret)",
+  "valid_from": null,
+  "valid_to": null,
+  "verification": {
+    "status": "unverified",
+    "checked_at": null,
+    "checked_by": null
+  },
+  "applicability": "triggered",
+  "domains": [
+    "housing"
+  ],
+  "trigger": {
+    "description": "Forbruger har indgået aftale om køb af fast ejendom til beboelse.",
+    "condition_key": "housing.purchase_agreement.concluded",
+    "required_information": [
+      "housing.purchase_agreement.start_event",
+      "housing.purchase_agreement.start_time"
+    ]
+  },
+  "timing": {
+    "moment": "within_deadline",
+    "deadline_rule": "6 hverdage efter aftalens indgåelse; ved købers accept af sælgers salgstilbud fra købers kundskab. Startdagen tælles ikke."
+  },
+  "required_action": "Vis fristen som eget kort. Ingen kursaftale eller opsigelse før fortrydelsesfristen er udløbet (referat af 2.6).",
+  "documentation_required": [
+    "Dokumenteret startbegivenhed og tidspunkt",
+    "Modtager og form for fortrydelse"
+  ],
+  "forbidden_statements": [
+    "Frist beregnet fra sælgers underskriftsdato alene",
+    "Slutdato uden dokumenteret startbegivenhed"
+  ],
+  "assumptions": [
+    "A-029",
+    "A-045"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "card",
+  "instance": {
+    "contract_version": "2.0",
+    "card_version": 1,
+    "supersedes": null,
+    "fictional": true,
+    "card_type": "observation",
+    "created_at": "2026-12-07T12:00:00+01:00",
+    "assumptions": [
+      "A-040",
+      "A-041"
+    ],
+    "rule_versions": [
+      {
+        "rule_set": "investment.look_through",
+        "version": "test-1"
+      }
+    ],
+    "legal": [],
+    "need_ids": [],
+    "amounts": [
+      "TEST-A/calc/look-through",
+      "TEST-A/calc/salgsscenarie"
+    ],
+    "consequence_of_delay": null,
+    "deadline": null,
+    "critical_flag": {
+      "is_critical": false,
+      "basis": null
+    },
+    "observation_kind": "finding",
+    "card_id": "TEST-A-BOLIG",
+    "customer_case_id": "TEST-A",
+    "meeting_id": "TEST-A",
+    "source_agent": "investment",
+    "domain": "investment",
+    "scope": [
+      "account:anne/frit-depot"
+    ],
+    "facets": [
+      "MAAL",
+      "ANDEL",
+      "PERIODE",
+      "SKAT"
+    ],
+    "meeting_request_link": {
+      "relation": "direct",
+      "text": "Fælles boligkøb om cirka to år."
+    },
+    "headline": "Boligkøbet ændrer tidshorisonten for en del af Annes opsparing",
+    "customer_need": "Boligudbetaling om cirka to år",
+    "finding": "Det nye boligformål kan ændre hvilken del af depotet den registrerede profil passer til.",
+    "significance": "Den registrerede profil Moderat bygger på otte års fri opsparing. Afklar, hvilken del af pengene der nu har et boligformål.",
+    "first_question": "Hvor meget af boligudbetalingen forventer du skal komme fra dit eget depot?",
+    "why": "Aktieandelen er 67,5 %, 7,5 procentpoint over testprofilens øvre grænse, og fondenes anbefalede perioder er tre til fem år. Pengene skal måske bruges om cirka to år.",
+    "evidence_refs": [
+      {
+        "ref_type": "document",
+        "ref_id": "TEST-A/moedeoenske",
+        "source_label": "Test/mødeønske",
+        "date": "2026-12-04",
+        "summary": "Fælles boligkøb om cirka to år."
+      },
+      {
+        "ref_type": "document",
+        "ref_id": "TEST-A/profil",
+        "source_label": "Test/profil og ramme",
+        "date": "2026-11-30",
+        "summary": "Moderat, langsigtet fri opsparing, otte år, 40–60 % aktier."
+      },
+      {
+        "ref_type": "calculation",
+        "ref_id": "TEST-A/calc/look-through",
+        "source_label": "Test/depot og fondsfordeling",
+        "date": "2026-11-30",
+        "summary": "140.000 × 100 % + 200.000 × 65 % + 60.000 × 0 % = 270.000 DKK. Ud af 400.000 DKK er det 67,5 %, 7,5 procentpoint over rammen."
+      },
+      {
+        "ref_type": "document",
+        "ref_id": "TEST-A/KID",
+        "source_label": "Test/KID aktiefond, blandet fond og obligationsfond",
+        "date": "2026-11-30",
+        "summary": "Anbefalede perioder henholdsvis fem, fire og tre år."
+      },
+      {
+        "ref_type": "calculation",
+        "ref_id": "TEST-A/calc/salgsscenarie",
+        "source_label": "Test/skattepositioner og scenariemotor",
+        "date": "2026-11-30",
+        "summary": "Fuld realisation til testkurser. Anskaffelser 120.000, 180.000 og 60.000 DKK. Gevinst 40.000 DKK, fiktiv skattereserve 10.000 DKK, gebyrer 0 DKK, disponibelt efter reserve 390.000 DKK."
+      }
+    ],
+    "confidence": "conditional",
+    "missing_fields": [
+      {
+        "field": "housing.down_payment.own_share",
+        "description": "Kunden: beløb fra eget depot, øvrig opsparing og hvem 'vi' omfatter.",
+        "who_can_supply": "customer",
+        "affects": [
+          "Hvilken del af depotet har boligformål",
+          "Om profilafvigelsen er relevant for boligmidlerne"
+        ],
+        "decisive": true
+      },
+      {
+        "field": "access.co_owner_data",
+        "description": "Banken: eventuel adgang til medejers data og individuel skatteberegning.",
+        "who_can_supply": "bank",
+        "affects": [
+          "Fælles datagrundlag",
+          "Faktisk skat ved salg"
+        ],
+        "decisive": false
+      }
+    ],
+    "product_id": "X"
+  }
+}

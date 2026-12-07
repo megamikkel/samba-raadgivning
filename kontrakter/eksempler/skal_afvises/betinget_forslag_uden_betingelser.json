@@ -1,0 +1,86 @@
+{
+  "schema": "card",
+  "instance": {
+    "contract_version": "2.0",
+    "card_id": "BOL-TEST-A/pf/tagfinansiering",
+    "card_version": 1,
+    "supersedes": null,
+    "customer_case_id": "BOL-TEST-A",
+    "meeting_id": "BOL-TEST-A",
+    "fictional": true,
+    "card_type": "product_proposal",
+    "source_agent": "product.loans_credit",
+    "created_at": "2026-12-07T12:00:00+01:00",
+    "scope": [
+      "household",
+      "property:nuvaerende"
+    ],
+    "meeting_request_link": {
+      "relation": "direct",
+      "text": "Finansiering af nyt tag."
+    },
+    "headline": "Mulig lånefinansiering af taget",
+    "why": "Saldoen dækker ikke tilbuddet på 620.000 kr. Om der skal lånes, og hvor meget, afhænger af kundens egenbetaling og accept.",
+    "evidence_refs": [
+      {
+        "ref_type": "card",
+        "ref_id": "BOL-TEST-A/tag-betaling"
+      },
+      {
+        "ref_type": "need",
+        "ref_id": "BOL-TEST-A/need/tagfinansiering"
+      }
+    ],
+    "confidence": "conditional",
+    "missing_fields": [
+      {
+        "field": "savings.earmarked_for_roof",
+        "description": "Kundens ønskede egenbetaling.",
+        "who_can_supply": "customer",
+        "affects": [
+          "volume"
+        ],
+        "decisive": true
+      }
+    ],
+    "assumptions": [
+      "A-022",
+      "A-026",
+      "A-027",
+      "A-044"
+    ],
+    "rule_versions": [
+      {
+        "rule_set": "product_register",
+        "version": "0.1-arbejdsliste"
+      }
+    ],
+    "legal": [],
+    "proposal_id": "BOL-TEST-A/pf/tagfinansiering",
+    "product_category": "loans_credit",
+    "product_id": "REG-PENDING-boliglaan",
+    "product_name": "Boligfinansiering [LSB leverer: konkret produkt fra produktregistret]",
+    "product_register_version": "0.1-arbejdsliste",
+    "recommendation_status": "conditional",
+    "need_id": "BOL-TEST-A/need/tagfinansiering",
+    "need_description": "Betale for nyt tag, tilbud 620.000 kr.",
+    "need_source_cards": [
+      "BOL-TEST-A/tag-betaling"
+    ],
+    "customer_benefit": "Taget kan betales til forfald uden at bruge hele den frie saldo.",
+    "consequence_of_delay": null,
+    "deadline_date": null,
+    "deadline_source": null,
+    "volume": null,
+    "volume_unit": "DKK",
+    "volume_kind": "new",
+    "expected_duration": {
+      "value": null,
+      "unit": "years",
+      "basis": "Ukendt: lånetype og løbetid ikke valgt."
+    },
+    "dependencies": [],
+    "alternatives_or_conflicts": [],
+    "conditions": []
+  }
+}

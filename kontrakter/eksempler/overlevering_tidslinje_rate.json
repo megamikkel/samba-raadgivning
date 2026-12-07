@@ -1,0 +1,23 @@
+{
+  "record_type": "timeline_event",
+  "contract_version": "2.0",
+  "event_id": "PEN-TEST-B/ev/rate-G1",
+  "customer_case_id": "PEN-TEST-B",
+  "fictional": true,
+  "owner_agent": "pension",
+  "event_type": "pension.rate_start",
+  "date": "2030-01-01",
+  "date_status": "documented",
+  "amount_ref": "PEN-TEST-B/P1/rate-8000",
+  "direction": "inflow",
+  "gross_net": "unknown",
+  "recurrence": {
+    "kind": "monthly",
+    "until": null
+  },
+  "placement": "operating",
+  "scenario_ids": [
+    "behold-G1"
+  ],
+  "status": "forecast"
+}

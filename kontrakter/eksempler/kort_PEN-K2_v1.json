@@ -1,0 +1,74 @@
+{
+  "contract_version": "2.0",
+  "card_version": 1,
+  "supersedes": null,
+  "fictional": true,
+  "card_type": "observation",
+  "created_at": "2026-12-07T12:00:00+01:00",
+  "assumptions": [],
+  "rule_versions": [
+    {
+      "rule_set": "pension.payout_age_lookup",
+      "version": "1"
+    }
+  ],
+  "legal": [
+    "PEN-TEST-B/legal/pbl-41-42a"
+  ],
+  "need_ids": [],
+  "amounts": [],
+  "consequence_of_delay": null,
+  "deadline": null,
+  "critical_flag": {
+    "is_critical": false,
+    "basis": null
+  },
+  "observation_kind": "finding",
+  "card_id": "PEN-TEST-B/kort2-samle",
+  "customer_case_id": "PEN-TEST-B",
+  "meeting_id": "PEN-TEST-B",
+  "source_agent": "pension",
+  "domain": "pension",
+  "scope": [
+    "person:anne",
+    "agreement:G1",
+    "agreement:N1"
+  ],
+  "meeting_request_link": {
+    "relation": "direct",
+    "text": "Anne ønsker overblik efter jobskiftet."
+  },
+  "headline": "Hvad betyder det at samle pensionerne?",
+  "customer_need": "Anne ønsker overblik efter jobskiftet.",
+  "escalation": "Pensionsspecialist [LSB leverer: mandat]",
+  "finding": "N1 angiver 65 år. Både G1's aktuelle ret og vilkårene ved en ny flytning mangler afklaring.",
+  "significance": "En sammenlægning kan ændre muligheden for at bruge raten fra januar 2030.",
+  "first_question": "Hvad vil du helst opnå ved at samle ordningerne – bedre overblik, lavere omkostninger eller en anden udbetalingsplan?",
+  "why": "Prognosen fra den gamle leverandør viser en rate fra januar 2030. Den nye aftale angiver en senere alder.",
+  "evidence_refs": [
+    {
+      "ref_type": "document",
+      "ref_id": "PEN-TEST-B/G1"
+    },
+    {
+      "ref_type": "document",
+      "ref_id": "PEN-TEST-B/P1"
+    },
+    {
+      "ref_type": "document",
+      "ref_id": "PEN-TEST-B/N1"
+    }
+  ],
+  "confidence": "unresolved",
+  "missing_fields": [
+    {
+      "field": "pension.transfer_terms",
+      "description": "Bekræftelse fra gammel leverandør samt modtagerens overførselstilbud, oprettelsesdato, relevant historik, garantier, dækninger og omkostninger.",
+      "who_can_supply": "third_party",
+      "affects": [
+        "Virkningen af sammenlægning"
+      ],
+      "decisive": true
+    }
+  ]
+}

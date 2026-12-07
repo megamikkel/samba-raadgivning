@@ -1,0 +1,85 @@
+{
+  "contract_version": "2.0",
+  "card_version": 1,
+  "supersedes": null,
+  "fictional": true,
+  "card_type": "observation",
+  "created_at": "2026-12-07T12:00:00+01:00",
+  "assumptions": [],
+  "rule_versions": [
+    {
+      "rule_set": "pension.household_timeline",
+      "version": "1"
+    }
+  ],
+  "legal": [],
+  "need_ids": [],
+  "amounts": [
+    "PEN-TEST-B/calc/aar1-saldo",
+    "PEN-TEST-B/calc/reservegraense"
+  ],
+  "consequence_of_delay": null,
+  "deadline": null,
+  "critical_flag": {
+    "is_critical": false,
+    "basis": null
+  },
+  "observation_kind": "finding",
+  "card_id": "PEN-TEST-B/kort1-stop-62",
+  "customer_case_id": "PEN-TEST-B",
+  "meeting_id": "PEN-TEST-B",
+  "source_agent": "pension",
+  "domain": "pension",
+  "scope": [
+    "person:anne",
+    "household",
+    "agreement:G1"
+  ],
+  "meeting_request_link": {
+    "relation": "direct",
+    "text": "Anne vil stoppe som 62-årig og bevare reserven."
+  },
+  "headline": "Kan Anne stoppe ved 62?",
+  "customer_need": "Anne vil stoppe som 62-årig og bevare husstandens reserve.",
+  "finding": "Første år kan finansieres. Uden rate nås reserven i juni 2031.",
+  "significance": "Svaret for hele forløbet afhænger af G1.",
+  "first_question": "Vil du stadig stoppe ved 62, hvis vi først kan bruge pensionen som 65-årig og derfor kommer under jeres reserve?",
+  "why": "Der er 300.000 kr. over reserven. Uden rate bruger husstanden 10.000 kr. af dem pr. måned.",
+  "evidence_refs": [
+    {
+      "ref_type": "information",
+      "ref_id": "PEN-TEST-B/S1"
+    },
+    {
+      "ref_type": "information",
+      "ref_id": "PEN-TEST-B/B1"
+    },
+    {
+      "ref_type": "information",
+      "ref_id": "PEN-TEST-B/I1"
+    },
+    {
+      "ref_type": "information",
+      "ref_id": "PEN-TEST-B/P1"
+    },
+    {
+      "ref_type": "information",
+      "ref_id": "PEN-TEST-B/F1"
+    }
+  ],
+  "confidence": "conditional",
+  "missing_fields": [
+    {
+      "field": "pension.G1.earliest_payout_age",
+      "description": "G1's tidligste ordinære udbetalingsalder efter overførslen i 2021.",
+      "who_can_supply": "third_party",
+      "affects": [
+        "Om raten kan starte januar 2030",
+        "Laveste saldo",
+        "Hele forløbets holdbarhed"
+      ],
+      "decisive": true,
+      "supplier_detail": "Nuværende leverandør, bekræftelse på ordnings-ID"
+    }
+  ]
+}

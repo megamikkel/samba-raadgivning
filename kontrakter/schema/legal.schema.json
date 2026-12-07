@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://samba.example/schema/legal.schema.json",
+  "title": "Lovkort v2.0: katalogregel og sagsanvendelse [FORSLAG, fase 1]",
+  "description": "Et lovkort består af en regel i et versioneret regelkatalog (legal_rule) og en anvendelse af reglen på en sag (legal_instance). Kun compliance-godkendte regler må bruges i produktion (R-L01). En bankintern regel mærkes aldrig som lovkrav (R-L02).",
+  "oneOf": [
+    { "$ref": "#/$defs/legal_rule" },
+    { "$ref": "#/$defs/legal_instance" }
+  ],
+  "$defs": {
+    "legal_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "contract_version", "rule_id", "rule_version", "catalogue_version", "title", "norm_type", "citation", "source_ref", "valid_from", "valid_to", "verification", "applicability", "domains", "trigger", "timing", "required_action", "documentation_required", "assumptions"],
+      "properties": {
+        "record_type": { "const": "legal_rule" },
+        "contract_version": { "const": "2.0" },
+        "rule_id": { "type": "string", "pattern": "^L-[0-9]{3}$" },
+        "rule_version": { "type": "string", "minLength": 1 },
+        "catalogue_version": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "norm_type": {
+          "enum": ["statute", "executive_order", "eu_regulation", "authority_guidance", "industry_standard", "agreement_term", "bank_internal", "assumption"],
+          "description": "R-L02: lov, bekendtgørelse, EU-forordning, myndighedsvejledning, branchestandard, aftalevilkår, bankintern regel eller antagelse."
+        },
+        "citation": { "type": "string", "minLength": 1, "description": "Præcis bestemmelse, fx 'Lov om forbrugerbeskyttelse ved erhvervelse af fast ejendom §§ 8 og 13'." },
+        "source_ref": { "type": "string", "minLength": 1, "description": "SOURCES-ID (P-/I-) eller URL." },
+        "valid_from": { "anyOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] },
+        "valid_to": { "anyOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "checked_at", "checked_by"],
+          "properties": {
+            "status": { "enum": ["unverified", "verified_by_compliance", "rejected_by_compliance"] },
+            "checked_at": { "anyOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] },
+            "checked_by": { "type": ["string", "null"] }
+          }
+        },
+        "applicability": {
+          "enum": ["always_check", "triggered"],
+          "description": "Arbejdsantagelse Q-03 (D-28): 'always_check' kontrolleres ved alle møder, men vises kun når kravet er udestående; 'triggered' vises med kilde, når udløseren er opfyldt."
+        },
+        "domains": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/domain_agent" } },
+        "trigger": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["description", "condition_key"],
+          "properties": {
+            "description": { "type": "string", "minLength": 1 },
+            "condition_key": { "type": "string", "minLength": 1, "description": "Maskinlæsbar nøgle, som regelmotoren evaluerer mod oplysninger, fx 'housing.purchase_agreement.signed'. 'always' for always_check." },
+            "required_information": { "type": "array", "items": { "type": "string" }, "description": "Begrebsnøgler, der skal kendes for at afgøre udløseren." }
+          }
+        },
+        "timing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["moment"],
+          "properties": {
+            "moment": { "enum": ["before_advice", "at_meeting", "before_agreement", "before_disbursement", "within_deadline", "after_meeting"] },
+            "deadline_rule": { "type": ["string", "null"], "description": "Fx '6 hverdage fra startbegivenhed, startdag tælles ikke'." }
+          }
+        },
+        "required_action": { "type": "string", "minLength": 1 },
+        "documentation_required": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "forbidden_statements": { "type": "array", "items": { "type": "string" }, "description": "Formuleringer, kortet ikke må indeholde, når reglen er udløst (R-L03, R-L05)." },
+        "assumptions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/assumption_ref" } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "norm_type": { "const": "assumption" } } },
+          "then": { "properties": { "assumptions": { "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "verification": { "properties": { "status": { "const": "unverified" } } } } },
+          "then": { "properties": { "assumptions": { "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "applicability": { "const": "always_check" } } },
+          "then": { "properties": { "trigger": { "properties": { "condition_key": { "const": "always" } } } } }
+        }
+      ]
+    },
+    "legal_instance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "contract_version", "legal_instance_id", "rule_id", "rule_version", "catalogue_version", "customer_case_id", "fictional", "status", "trigger_evidence", "action", "display"],
+      "properties": {
+        "record_type": { "const": "legal_instance" },
+        "contract_version": { "const": "2.0" },
+        "legal_instance_id": { "$ref": "common.schema.json#/$defs/id" },
+        "rule_id": { "type": "string", "pattern": "^L-[0-9]{3}$" },
+        "rule_version": { "type": "string", "minLength": 1 },
+        "catalogue_version": { "type": "string", "minLength": 1 },
+        "customer_case_id": { "$ref": "common.schema.json#/$defs/id" },
+        "fictional": { "const": true },
+        "status": {
+          "enum": ["not_triggered", "conditional", "current", "unresolved", "fulfilled"],
+          "description": "Mapping fra v1: betinget→conditional, aktuel→current, uafklaret→unresolved, opfyldt→fulfilled. Nyt: not_triggered."
+        },
+        "trigger_evidence": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/evidence_ref" } },
+        "deadline": { "anyOf": [{ "$ref": "common.schema.json#/$defs/deadline" }, { "type": "null" }] },
+        "action": { "type": "string", "minLength": 1 },
+        "display": { "enum": ["show", "hide_fulfilled", "hide_not_triggered"], "description": "always_check-regler vises kun, når de er udestående (Q-03)." },
+        "missing_fields": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/missing_item" } }
+      },
+      "allOf": [
+        { "if": { "properties": { "status": { "enum": ["current", "conditional", "unresolved"] } } }, "then": { "properties": { "display": { "const": "show" }, "trigger_evidence": { "minItems": 1 } } } },
+        { "if": { "properties": { "status": { "const": "unresolved" } } }, "then": { "required": ["missing_fields"], "properties": { "missing_fields": { "minItems": 1 } } } }
+      ]
+    }
+  }
+}

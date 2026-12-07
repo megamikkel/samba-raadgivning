@@ -1,0 +1,101 @@
+{
+  "schema": "card",
+  "instance": {
+    "contract_version": "2.0",
+    "card_version": 1,
+    "supersedes": null,
+    "fictional": true,
+    "card_type": "observation",
+    "created_at": "2026-12-07T12:00:00+01:00",
+    "assumptions": [
+      "A-022",
+      "A-023"
+    ],
+    "rule_versions": [
+      {
+        "rule_set": "housing.build_buffer",
+        "version": "referat-2.10"
+      }
+    ],
+    "legal": [],
+    "need_ids": [
+      "BOL-TEST-A/need/tagfinansiering"
+    ],
+    "amounts": [
+      "BOL-TEST-A/calc/egenbetaling-mangler",
+      "BOL-TEST-A/calc/byggebuffer"
+    ],
+    "consequence_of_delay": null,
+    "deadline": null,
+    "critical_flag": {
+      "is_critical": false,
+      "basis": null
+    },
+    "observation_kind": "deadline",
+    "card_id": "BOL-TEST-A/tag-betaling",
+    "customer_case_id": "BOL-TEST-A",
+    "meeting_id": "BOL-TEST-A",
+    "source_agent": "housing",
+    "domain": "housing",
+    "scope": [
+      "household",
+      "property:nuvaerende"
+    ],
+    "meeting_request_link": {
+      "relation": "direct",
+      "text": "Finansiering af nyt tag."
+    },
+    "headline": "Betaling for taget",
+    "customer_need": "Betale for et nyt tag (tilbud 620.000 kr.).",
+    "finding": "Dokumenteret: saldo 350.000 kr. den 4/12 og tilbudspris 620.000 kr. den 2/12. Hele saldoen dækker ikke tilbuddet; der mangler 270.000 kr. ved fuld egenbetaling.",
+    "significance": "Finansieringsbehovet er betinget af accept, betalingsdato og hvor meget af saldoen der er afsat til taget.",
+    "first_question": "Har I accepteret tilbuddet, og hvornår skal I i så fald betale første rate?",
+    "why": "Betalingsplanen viser, hvornår pengene skal være til rådighed. Kontoudtoget viser saldoen, mens kunden skal afklare, hvor meget der er afsat til taget.",
+    "evidence_refs": [
+      {
+        "ref_type": "document",
+        "ref_id": "BOL-TEST-A/kontoudtog",
+        "source_label": "Kontoudtog",
+        "date": "2026-12-04",
+        "summary": "Saldo 350.000 kr."
+      },
+      {
+        "ref_type": "document",
+        "ref_id": "BOL-TEST-A/tagtilbud",
+        "source_label": "Håndværkertilbud",
+        "date": "2026-12-02",
+        "summary": "620.000 kr."
+      }
+    ],
+    "confidence": "conditional",
+    "missing_fields": [
+      {
+        "field": "housing.offer.accepted",
+        "description": "Accept af tilbuddet.",
+        "who_can_supply": "customer",
+        "affects": [
+          "Om der er et finansieringsbehov nu"
+        ],
+        "decisive": true
+      },
+      {
+        "field": "housing.offer.payment_date",
+        "description": "Betalingsdato for første rate.",
+        "who_can_supply": "customer",
+        "affects": [
+          "Hvornår pengene skal være til rådighed"
+        ],
+        "decisive": true
+      },
+      {
+        "field": "savings.earmarked_for_roof",
+        "description": "Fri egenbetaling: hvor meget af saldoen er afsat til taget.",
+        "who_can_supply": "customer",
+        "affects": [
+          "Restbehov og lånebehov"
+        ],
+        "decisive": true
+      }
+    ]
+  }
+}

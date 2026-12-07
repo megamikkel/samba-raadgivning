@@ -1,0 +1,87 @@
+{
+  "contract_version": "2.0",
+  "card_version": 2,
+  "supersedes": 1,
+  "fictional": true,
+  "card_type": "observation",
+  "created_at": "2026-12-07T12:00:00+01:00",
+  "assumptions": [],
+  "rule_versions": [
+    {
+      "rule_set": "pension.household_timeline",
+      "version": "1"
+    }
+  ],
+  "legal": [],
+  "need_ids": [],
+  "amounts": [
+    "PEN-TEST-B/calc/tidslinje-G1"
+  ],
+  "consequence_of_delay": null,
+  "deadline": null,
+  "critical_flag": {
+    "is_critical": false,
+    "basis": null
+  },
+  "observation_kind": "finding",
+  "card_id": "PEN-TEST-B/kort1-stop-62",
+  "customer_case_id": "PEN-TEST-B",
+  "meeting_id": "PEN-TEST-B",
+  "source_agent": "pension",
+  "domain": "pension",
+  "scope": [
+    "person:anne",
+    "household",
+    "agreement:G1"
+  ],
+  "meeting_request_link": {
+    "relation": "direct",
+    "text": "Anne vil stoppe som 62-årig og bevare reserven."
+  },
+  "headline": "Kan Anne stoppe ved 62?",
+  "customer_need": "Anne vil stoppe som 62-årig og bevare husstandens reserve.",
+  "change_note": "G2 modtaget: aldersretten er dokumenteret på G1. Ingen inputbeløb ændret.",
+  "finding": "Ved at beholde G1 kan Anne stoppe ved 62 under testens forudsætninger. Laveste saldo er 160.000 kr. i december 2034.",
+  "significance": "Den dokumenterede 60-årsret på G1 gør forløbet med rate fra januar 2030 til hovedforløb.",
+  "first_question": "Er de 30.000 kr. om måneden også nok i de år, hvor I forventer større udgifter til fx bil eller bolig?",
+  "why": "Frem til 2035 bruges 240.000 kr. af de frie midler. Der er 60.000 kr. tilbage over reserven.",
+  "evidence_refs": [
+    {
+      "ref_type": "information",
+      "ref_id": "PEN-TEST-B/S1"
+    },
+    {
+      "ref_type": "information",
+      "ref_id": "PEN-TEST-B/B1"
+    },
+    {
+      "ref_type": "information",
+      "ref_id": "PEN-TEST-B/I1"
+    },
+    {
+      "ref_type": "information",
+      "ref_id": "PEN-TEST-B/P1"
+    },
+    {
+      "ref_type": "information",
+      "ref_id": "PEN-TEST-B/F1"
+    },
+    {
+      "ref_type": "document",
+      "ref_id": "PEN-TEST-B/G2",
+      "source_label": "G2: bekræftelse af aldersret på G1"
+    }
+  ],
+  "confidence": "conditional",
+  "missing_fields": [
+    {
+      "field": "pension.net_at_income_shifts",
+      "description": "Forbrug, forventet fri saldo og nettoberegningen ved de to indkomstskift skal efterprøves før kundens endelige beslutning.",
+      "who_can_supply": "customer",
+      "affects": [
+        "Laveste saldo 160.000 kr."
+      ],
+      "decisive": true
+    }
+  ]
+}

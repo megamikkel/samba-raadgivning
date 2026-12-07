@@ -1,0 +1,28 @@
+{
+  "record_type": "need",
+  "contract_version": "2.0",
+  "need_id": "BOL-TEST-A/need/tagfinansiering",
+  "customer_case_id": "BOL-TEST-A",
+  "fictional": true,
+  "source_agent": "housing",
+  "description": "Betale for nyt tag, tilbud 620.000 kr.",
+  "basis": "meeting_request",
+  "evidence_refs": [
+    {
+      "ref_type": "document",
+      "ref_id": "BOL-TEST-A/tagtilbud",
+      "date": "2026-12-02"
+    }
+  ],
+  "documented_by_cards": [
+    "BOL-TEST-A/tag-betaling"
+  ],
+  "consequence_of_inaction": null,
+  "deadline_date": null,
+  "candidate_categories": [
+    "loans_credit",
+    "accounts_savings"
+  ],
+  "confidence": "conditional",
+  "related_needs": []
+}

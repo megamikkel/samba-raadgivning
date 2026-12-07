@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://samba.example/schema/card.schema.json",
+  "title": "Kortkontrakt v2.0 [FORSLAG, fase 1]",
+  "description": "Ét kort er enten en observation fra en fagagent (lag 1) eller et produktforslag fra produktforslagslaget (lag 2), jf. D-27. Kortet indeholder ingen rangering, score eller prioritet (D-03, R-K09); rækkefølgen sættes alene af prioriteringsmotoren (P-22). Afløser Samba-kort.schema.json v1.0 (D-18).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version", "card_id", "card_version", "supersedes", "customer_case_id", "meeting_id",
+    "fictional", "card_type", "source_agent", "created_at", "scope", "meeting_request_link",
+    "headline", "why", "evidence_refs", "confidence", "missing_fields", "assumptions", "rule_versions", "legal"
+  ],
+  "properties": {
+    "contract_version": { "const": "2.0" },
+    "card_id": { "$ref": "common.schema.json#/$defs/id", "description": "Stabilt ID: samme emne giver samme card_id ved genkørsel (R-G08)." },
+    "card_version": { "type": "integer", "minimum": 1 },
+    "supersedes": { "type": ["integer", "null"], "minimum": 1, "description": "Forrige card_version, som denne afløser (R-K07). null for første version." },
+    "change_note": { "type": "string", "description": "Hvad er ændret siden forrige version, og hvilket nyt input udløste det." },
+    "customer_case_id": { "$ref": "common.schema.json#/$defs/id" },
+    "meeting_id": { "$ref": "common.schema.json#/$defs/id" },
+    "fictional": { "const": true, "description": "R-T05/D-28." },
+    "card_type": { "enum": ["observation", "product_proposal"] },
+    "source_agent": { "$ref": "common.schema.json#/$defs/source_agent" },
+    "created_at": { "$ref": "common.schema.json#/$defs/datetime" },
+    "scope": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/subject_ref" }, "minItems": 1 },
+    "meeting_request_link": { "$ref": "common.schema.json#/$defs/meeting_request_link" },
+    "headline": { "type": "string", "minLength": 1, "maxLength": 140, "description": "Kortets overskrift som rådgiveren ser den." },
+    "why": {
+      "type": "string", "minLength": 1, "maxLength": 360,
+      "description": "'Se hvorfor': 1–2 korte sætninger, der kobler en konkret oplysning til spørgsmålet (D-08, arbejdsantagelse Q-07). Sætningsantal kontrolleres i kvalitetskontrollen (R-T01)."
+    },
+    "evidence_refs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/evidence_ref" }, "minItems": 1 },
+    "confidence": { "$ref": "common.schema.json#/$defs/conclusion_status" },
+    "missing_fields": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/missing_item" } },
+    "assumptions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/assumption_ref" }, "uniqueItems": true, "description": "Alle antagelser, kortet hviler på, direkte eller via beregninger. Tom liste er tilladt, men skal angives." },
+    "rule_versions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/rule_version" } },
+    "legal": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "description": "legal_instance_id for lovkort-anvendelser, kortet rejser. Tom liste: kortet rejser intet særskilt lovkrav." },
+    "notes_for_adviser": { "type": "string" },
+
+    "domain": { "$ref": "common.schema.json#/$defs/domain_agent" },
+    "observation_kind": { "enum": ["finding", "deadline", "legal_requirement", "data_gap", "conflict", "risk_flag"] },
+    "facets": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "description": "Fagagentens delaspekter, fx investeringsagentens MAAL/ANDEL/PERIODE/SKAT." },
+    "customer_need": { "type": "string", "minLength": 1 },
+    "finding": { "type": "string", "minLength": 1, "description": "Observation (hovedfund)." },
+    "significance": { "type": "string", "minLength": 1, "description": "Betydning for mødeønsket." },
+    "first_question": { "type": "string", "minLength": 1, "description": "Ét spørgsmål (R-K02)." },
+    "need_ids": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "description": "Behov, som kortet dokumenterer eller påvirker (overlevering til lag 2)." },
+    "amounts": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "description": "calc_id/info_id for alle tal i kortets tekst. Ingen tal uden reference (R-B01)." },
+    "consequence_of_delay": { "type": ["string", "null"] },
+    "deadline": { "anyOf": [{ "$ref": "common.schema.json#/$defs/deadline" }, { "type": "null" }] },
+    "critical_flag": {
+      "type": "object", "additionalProperties": false, "required": ["is_critical", "basis"],
+      "properties": { "is_critical": { "type": "boolean" }, "basis": { "type": ["string", "null"] } },
+      "description": "Dokumenteret kritisk kundekonsekvens (P-22 §6 før scoring). Fagagenten flager faktum; motoren afgør placering."
+    },
+    "escalation": { "type": ["string", "null"], "description": "Specialist, sagen skal til (R-L07)." },
+
+    "proposal_id": { "$ref": "common.schema.json#/$defs/id" },
+    "product_category": { "$ref": "common.schema.json#/$defs/product_category" },
+    "product_id": { "$ref": "common.schema.json#/$defs/id" },
+    "product_name": { "type": "string", "minLength": 1 },
+    "product_register_version": { "type": "string", "minLength": 1 },
+    "recommendation_status": { "enum": ["ready", "conditional", "insufficient_data", "rejected"] },
+    "need_id": { "$ref": "common.schema.json#/$defs/id" },
+    "need_description": { "type": "string", "minLength": 1 },
+    "need_source_cards": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "minItems": 1, "description": "card_id for de fagagent-observationer, der dokumenterer behovet. Lag 2 må ikke opfinde behov (P-22 §1)." },
+    "customer_benefit": { "type": "string", "minLength": 1 },
+    "deadline_date": { "anyOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }], "description": "P-22 'deadline'. Navngivet deadline_date for ikke at kollidere med fristobjektet." },
+    "deadline_source": { "type": ["string", "null"] },
+    "volume": { "type": ["number", "null"], "minimum": 0, "description": "null = ukendt, aldrig 0 for ukendt (P-22 §2.5)." },
+    "volume_unit": { "type": "string", "minLength": 1 },
+    "volume_kind": { "enum": ["new", "moved", "unknown"], "description": "P-22 §5: ny vs. flyttet volumen." },
+    "expected_duration": {
+      "type": "object", "additionalProperties": false, "required": ["value", "unit", "basis"],
+      "properties": { "value": { "type": ["number", "null"] }, "unit": { "enum": ["months", "years"] }, "basis": { "type": "string", "minLength": 1 } }
+    },
+    "dependencies": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" } },
+    "alternatives_or_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["proposal_id", "relation"],
+        "properties": {
+          "proposal_id": { "$ref": "common.schema.json#/$defs/id" },
+          "relation": { "enum": ["alternative", "mutually_exclusive", "overlaps", "same_funds"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "conditions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "rejection_reason": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "card_type": { "const": "observation" } } },
+      "then": {
+        "required": ["domain", "observation_kind", "customer_need", "finding", "significance", "first_question", "need_ids", "amounts", "consequence_of_delay", "deadline", "critical_flag"],
+        "not": { "anyOf": [
+          { "required": ["proposal_id"] }, { "required": ["product_id"] }, { "required": ["recommendation_status"] }, { "required": ["volume"] }
+        ] },
+        "properties": { "source_agent": { "enum": ["housing", "budget", "investment", "pension", "tax", "legal_check"] } }
+      }
+    },
+    {
+      "if": { "properties": { "card_type": { "const": "product_proposal" } } },
+      "then": {
+        "required": ["proposal_id", "product_category", "product_id", "product_name", "product_register_version", "recommendation_status", "need_id", "need_description", "need_source_cards", "customer_benefit", "consequence_of_delay", "deadline_date", "deadline_source", "volume", "volume_unit", "volume_kind", "expected_duration", "dependencies", "alternatives_or_conflicts"],
+        "properties": { "source_agent": { "pattern": "^product\\." } }
+      }
+    },
+    {
+      "if": { "properties": { "observation_kind": { "const": "deadline" } }, "required": ["observation_kind"] },
+      "then": { "properties": { "deadline": { "type": "object" } } }
+    },
+    {
+      "if": { "properties": { "recommendation_status": { "const": "conditional" } }, "required": ["recommendation_status"] },
+      "then": { "required": ["conditions"], "properties": { "conditions": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "recommendation_status": { "const": "rejected" } }, "required": ["recommendation_status"] },
+      "then": { "required": ["rejection_reason"] }
+    },
+    {
+      "if": { "properties": { "deadline_date": { "type": "string" } }, "required": ["deadline_date"] },
+      "then": { "properties": { "deadline_source": { "type": "string", "minLength": 1 } } }
+    },
+    {
+      "if": { "properties": { "confidence": { "enum": ["conditional", "unresolved"] } } },
+      "then": { "properties": { "missing_fields": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "critical_flag": { "properties": { "is_critical": { "const": true } } } }, "required": ["critical_flag"] },
+      "then": { "properties": { "critical_flag": { "properties": { "basis": { "type": "string", "minLength": 1 } } } } }
+    }
+  ]
+}

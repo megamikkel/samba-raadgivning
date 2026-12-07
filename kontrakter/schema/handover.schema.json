@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://samba.example/schema/handover.schema.json",
+  "title": "Overleveringskontrakter v2.0 [FORSLAG, fase 1]",
+  "description": "Det, agenterne giver hinanden ud over kort: behov (lag 1 → lag 2), tidslinjehændelser (alle → budget, arbejdsantagelse Q-06), øremærkninger (R-D07) og forespørgsler mellem agenter (fx pension → skat).",
+  "oneOf": [
+    { "$ref": "#/$defs/need" },
+    { "$ref": "#/$defs/timeline_event" },
+    { "$ref": "#/$defs/earmark" },
+    { "$ref": "#/$defs/agent_request" },
+    { "$ref": "#/$defs/agent_answer" }
+  ],
+  "$defs": {
+    "need": {
+      "description": "Et dokumenteret kundebehov fra en fagagent. Produktforslagslaget må kun foreslå produkter til behov, der findes her (P-22 §1).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "contract_version", "need_id", "customer_case_id", "fictional", "source_agent", "description", "basis", "evidence_refs", "documented_by_cards", "consequence_of_inaction", "deadline_date", "confidence", "related_needs"],
+      "properties": {
+        "record_type": { "const": "need" },
+        "contract_version": { "const": "2.0" },
+        "need_id": { "$ref": "common.schema.json#/$defs/id" },
+        "customer_case_id": { "$ref": "common.schema.json#/$defs/id" },
+        "fictional": { "const": true },
+        "source_agent": { "$ref": "common.schema.json#/$defs/domain_agent" },
+        "description": { "type": "string", "minLength": 1 },
+        "basis": { "enum": ["meeting_request", "documented_situation", "legal_trigger", "adviser_input"], "description": "Hvor behovet kommer fra. Lag 2 må ikke opfinde behov." },
+        "evidence_refs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/evidence_ref" }, "minItems": 1 },
+        "documented_by_cards": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "minItems": 1 },
+        "consequence_of_inaction": { "type": ["string", "null"] },
+        "deadline_date": { "anyOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] },
+        "amount_ref": { "$ref": "common.schema.json#/$defs/id" },
+        "candidate_categories": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/product_category" }, "description": "Fagagentens henvisning til relevante kategorier. Ikke et produktforslag." },
+        "confidence": { "$ref": "common.schema.json#/$defs/conclusion_status" },
+        "related_needs": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["need_id", "relation"], "properties": { "need_id": { "$ref": "common.schema.json#/$defs/id" }, "relation": { "enum": ["same_funds", "depends_on", "conflicts_with", "duplicate_of"] } } } }
+      }
+    },
+    "timeline_event": {
+      "description": "En dateret ind- eller udbetaling, som budgetagentens husstandstidslinje skal medregne (Q-06: budget ejer tidslinjen; pension ejer pensions- og dækningshændelser; bolig ejer boligens betalinger).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "contract_version", "event_id", "customer_case_id", "fictional", "owner_agent", "event_type", "date", "date_status", "amount_ref", "direction", "recurrence", "placement", "scenario_ids", "status"],
+      "properties": {
+        "record_type": { "const": "timeline_event" },
+        "contract_version": { "const": "2.0" },
+        "event_id": { "$ref": "common.schema.json#/$defs/id" },
+        "customer_case_id": { "$ref": "common.schema.json#/$defs/id" },
+        "fictional": { "const": true },
+        "owner_agent": { "$ref": "common.schema.json#/$defs/domain_agent" },
+        "event_type": { "type": "string", "minLength": 1, "description": "Fx 'pension.rate_start', 'housing.takeover', 'housing.down_payment', 'budget.car_purchase', 'income.stop'." },
+        "date": { "anyOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] },
+        "date_status": { "$ref": "common.schema.json#/$defs/information_status" },
+        "amount_ref": { "$ref": "common.schema.json#/$defs/id" },
+        "direction": { "enum": ["inflow", "outflow"] },
+        "gross_net": { "enum": ["gross", "net", "unknown"] },
+        "recurrence": { "type": "object", "additionalProperties": false, "required": ["kind"], "properties": { "kind": { "enum": ["once", "monthly", "yearly"] }, "until": { "anyOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] } } },
+        "placement": { "enum": ["operating", "reserve", "earmarked", "free", "unknown"] },
+        "earmark_id": { "$ref": "common.schema.json#/$defs/id" },
+        "scenario_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "status": { "$ref": "common.schema.json#/$defs/information_status" }
+      }
+    },
+    "earmark": {
+      "description": "Øremærkning: et beløb er afsat til ét mål og må kun tælles én gang (R-D07, D-10). Budgetagenten fører registret.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "contract_version", "earmark_id", "customer_case_id", "fictional", "goal", "amount_ref", "source_account", "registered_by", "status"],
+      "properties": {
+        "record_type": { "const": "earmark" },
+        "contract_version": { "const": "2.0" },
+        "earmark_id": { "$ref": "common.schema.json#/$defs/id" },
+        "customer_case_id": { "$ref": "common.schema.json#/$defs/id" },
+        "fictional": { "const": true },
+        "goal": { "type": "string", "minLength": 1 },
+        "need_id": { "$ref": "common.schema.json#/$defs/id" },
+        "amount_ref": { "$ref": "common.schema.json#/$defs/id" },
+        "source_account": { "$ref": "common.schema.json#/$defs/subject_ref" },
+        "registered_by": { "$ref": "common.schema.json#/$defs/domain_agent" },
+        "status": { "enum": ["customer_stated", "documented", "proposed_by_agent"] }
+      }
+    },
+    "agent_request": {
+      "description": "En agent beder en anden om et svar, fx pension → skat om netto, bolig → budget om rådighedsbeløb i tre perioder.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "contract_version", "request_id", "customer_case_id", "fictional", "from_agent", "to_agent", "question_key", "inputs", "needed_for"],
+      "properties": {
+        "record_type": { "const": "agent_request" },
+        "contract_version": { "const": "2.0" },
+        "request_id": { "$ref": "common.schema.json#/$defs/id" },
+        "customer_case_id": { "$ref": "common.schema.json#/$defs/id" },
+        "fictional": { "const": true },
+        "from_agent": { "$ref": "common.schema.json#/$defs/domain_agent" },
+        "to_agent": { "$ref": "common.schema.json#/$defs/domain_agent" },
+        "question_key": { "type": "string", "minLength": 1 },
+        "inputs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "minItems": 1 },
+        "needed_for": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "minItems": 1 }
+      }
+    },
+    "agent_answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "contract_version", "request_id", "customer_case_id", "fictional", "answered_by", "result_refs", "confidence", "missing_fields", "assumptions"],
+      "properties": {
+        "record_type": { "const": "agent_answer" },
+        "contract_version": { "const": "2.0" },
+        "request_id": { "$ref": "common.schema.json#/$defs/id" },
+        "customer_case_id": { "$ref": "common.schema.json#/$defs/id" },
+        "fictional": { "const": true },
+        "answered_by": { "$ref": "common.schema.json#/$defs/domain_agent" },
+        "result_refs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" } },
+        "confidence": { "$ref": "common.schema.json#/$defs/conclusion_status" },
+        "missing_fields": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/missing_item" } },
+        "assumptions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/assumption_ref" } }
+      }
+    }
+  }
+}

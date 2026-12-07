@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://samba.example/schema/information.schema.json",
+  "title": "Oplysningskontrakt og beregningskontrakt v2.0 [FORSLAG, fase 1]",
+  "description": "En oplysning er én værdi med ejer, kilde, dato og status (R-D01). En beregning er et deterministisk resultat med motorversion og input (R-D02, R-B01). Manglende værdi er null med status 'missing', aldrig 0 (R-D03).",
+  "oneOf": [
+    { "$ref": "#/$defs/information" },
+    { "$ref": "#/$defs/calculation" }
+  ],
+  "$defs": {
+    "information": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "contract_version", "info_id", "customer_case_id", "fictional", "concept", "subject", "value", "unit", "valid", "source", "received_at", "status"],
+      "properties": {
+        "record_type": { "const": "information" },
+        "contract_version": { "const": "2.0" },
+        "info_id": { "$ref": "common.schema.json#/$defs/id" },
+        "customer_case_id": { "$ref": "common.schema.json#/$defs/id" },
+        "fictional": { "const": true, "description": "R-T05/D-28: kun fiktive data indtil Q-01 er besluttet." },
+        "concept": { "type": "string", "pattern": "^[a-z_]+(\\.[a-z0-9_]+)*$", "description": "Begrebsnøgle fra begrebsmodellen, fx 'income.net_monthly' eller 'housing.proceeds'." },
+        "subject": { "$ref": "common.schema.json#/$defs/subject_ref" },
+        "owner": { "type": "string", "description": "Ejer af beløb/aftale, når den adskiller sig fra subject." },
+        "value": { "description": "Selve værdien. null når status er missing.", "type": ["number", "string", "boolean", "object", "array", "null"] },
+        "unit": { "type": "string", "minLength": 1, "description": "Fx DKK, DKK/month, percent, percentage_points, date, years, text." },
+        "amount_details": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gross_net": { "enum": ["gross", "net", "unknown", "not_applicable"] },
+            "price_level": { "type": "string", "description": "'nominal' eller 'real_ÅÅÅÅ'." },
+            "placement": { "enum": ["operating", "reserve", "earmarked", "free", "unknown"], "description": "R-D07: ét beløb har én placering." },
+            "earmark_id": { "$ref": "common.schema.json#/$defs/id" },
+            "proceeds_status": { "enum": ["expected", "agreed_conditional", "final", "available"], "description": "Kun for provenu (R-B05, D-15)." }
+          }
+        },
+        "valid": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "as_of": { "$ref": "common.schema.json#/$defs/date" },
+            "period_from": { "$ref": "common.schema.json#/$defs/date" },
+            "period_to": { "$ref": "common.schema.json#/$defs/date" }
+          },
+          "anyOf": [{ "required": ["as_of"] }, { "required": ["period_from", "period_to"] }]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_type"],
+          "properties": {
+            "source_type": { "enum": ["document", "customer_statement", "bank_system", "samba_meeting_request", "calculation", "assumption", "none"] },
+            "document_id": { "$ref": "common.schema.json#/$defs/id" },
+            "document_type": { "type": "string" },
+            "issuer": { "type": "string" },
+            "location": { "type": "string", "description": "Side, afsnit, linje eller felt i dokumentet." },
+            "document_date": { "$ref": "common.schema.json#/$defs/date" }
+          }
+        },
+        "received_at": { "$ref": "common.schema.json#/$defs/datetime" },
+        "status": { "$ref": "common.schema.json#/$defs/information_status" },
+        "calculation_ref": { "$ref": "common.schema.json#/$defs/id" },
+        "assumption_ref": { "$ref": "common.schema.json#/$defs/assumption_ref" },
+        "conflicts_with": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" } },
+        "staleness_rule": { "type": "string", "description": "Regel eller antagelse, der gør oplysningen forældet." },
+        "supersedes": { "$ref": "common.schema.json#/$defs/id" },
+        "access_basis": { "type": "string", "description": "R-D06: grundlag for at læse en medejers/partners data." }
+      },
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "missing" } } }, "then": { "properties": { "value": { "type": "null" } } } },
+        { "if": { "properties": { "value": { "type": "null" } } }, "then": { "properties": { "status": { "enum": ["missing", "conflicting"] } } } },
+        { "if": { "properties": { "status": { "const": "documented" } } }, "then": { "properties": { "source": { "required": ["source_type", "document_id", "document_date"], "properties": { "source_type": { "enum": ["document", "bank_system"] } } } } } },
+        { "if": { "properties": { "status": { "const": "customer_stated" } } }, "then": { "properties": { "source": { "properties": { "source_type": { "enum": ["customer_statement", "samba_meeting_request", "document"] } } } } } },
+        { "if": { "properties": { "status": { "const": "assumed" } } }, "then": { "required": ["assumption_ref"] } },
+        { "if": { "properties": { "status": { "const": "calculated" } } }, "then": { "required": ["calculation_ref"] } },
+        { "if": { "properties": { "status": { "const": "conflicting" } } }, "then": { "required": ["conflicts_with"], "properties": { "conflicts_with": { "minItems": 1 } } } },
+        { "if": { "properties": { "status": { "const": "outdated" } } }, "then": { "required": ["staleness_rule"] } }
+      ]
+    },
+    "calculation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "contract_version", "calc_id", "customer_case_id", "fictional", "engine", "engine_version", "formula_ref", "scenario_id", "inputs", "parameters", "result", "result_status"],
+      "properties": {
+        "record_type": { "const": "calculation" },
+        "contract_version": { "const": "2.0" },
+        "calc_id": { "$ref": "common.schema.json#/$defs/id" },
+        "customer_case_id": { "$ref": "common.schema.json#/$defs/id" },
+        "fictional": { "const": true },
+        "engine": { "type": "string", "minLength": 1, "description": "Fx 'budget.payment_calendar', 'pension.household_timeline', 'investment.look_through', 'housing.proceeds', 'calendar.deadline'." },
+        "engine_version": { "type": "string", "minLength": 1 },
+        "formula_ref": { "type": "string", "minLength": 1 },
+        "scenario_id": { "type": "string", "minLength": 1 },
+        "scenario_label": { "type": "string" },
+        "inputs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "minItems": 1, "description": "info_id eller calc_id for alle input." },
+        "parameters": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/assumption_ref" }, "description": "Bankparametre og antagelser, som beregningen bruger (R-B10). Tom liste, hvis ingen." },
+        "result": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "unit"],
+          "properties": {
+            "value": { "type": ["number", "string", "object", "array", "null"] },
+            "unit": { "type": "string", "minLength": 1 },
+            "interval": { "type": "object", "additionalProperties": false, "required": ["low", "high"], "properties": { "low": { "type": "number" }, "high": { "type": "number" } } }
+          }
+        },
+        "result_status": { "enum": ["calculated", "interval_only", "unknown"], "description": "unknown når et afgørende input mangler; værdien er da null." },
+        "expression": { "type": "string", "description": "Læsbar udregning til 'Se grundlag', fx '140.000 × 100 % + 200.000 × 65 % + 60.000 × 0 % = 270.000'." },
+        "quality": { "$ref": "common.schema.json#/$defs/conclusion_status" }
+      },
+      "allOf": [
+        { "if": { "properties": { "result_status": { "const": "unknown" } } }, "then": { "properties": { "result": { "properties": { "value": { "type": "null" } } } } } },
+        { "if": { "properties": { "result_status": { "const": "interval_only" } } }, "then": { "properties": { "result": { "required": ["value", "unit", "interval"] } } } }
+      ]
+    }
+  }
+}

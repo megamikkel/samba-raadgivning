@@ -1,0 +1,10 @@
+# Ændringslog for kode/ (D-30)
+
+Koden ligger i projektmappen uden versionshistorik. Hver ændring noteres her med dato, motorversion og hvad der er ændret.
+
+| Dato | Motorversion | Ændring |
+|---|---|---|
+| 7/12 2026 | 0.1.0 | Fase 2 påbegyndt: motorramme, parameterfil fra ASSUMPTIONS, fristkalender, investering. |
+| 7/12 2026 | – | D-30 rettet: koden flyttes til et privat GitHub-repository, når det er oprettet. |
+| 7/12 2026 | 0.1.0 | Budget, pension, bolig tilføjet. `to_calculation` kræver input-ID'er. 42 facittests bestået. |
+| 7/12 2026 | 0.1.0 | Flyttet til GitHub-repositoriet megamikkel/samba-raadgivning (D-30). Fase 1-kontrakter ligger i kontrakter/. |

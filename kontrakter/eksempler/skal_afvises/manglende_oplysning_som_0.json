@@ -1,0 +1,22 @@
+{
+  "schema": "information",
+  "instance": {
+    "record_type": "information",
+    "contract_version": "2.0",
+    "info_id": "X/1",
+    "customer_case_id": "X",
+    "fictional": true,
+    "concept": "income.net_monthly",
+    "subject": "person:x",
+    "value": 0,
+    "unit": "DKK/month",
+    "valid": {
+      "as_of": "2026-12-01"
+    },
+    "source": {
+      "source_type": "none"
+    },
+    "received_at": "2026-12-07T12:00:00+01:00",
+    "status": "missing"
+  }
+}

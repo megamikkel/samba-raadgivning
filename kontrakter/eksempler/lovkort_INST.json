@@ -1,0 +1,40 @@
+{
+  "record_type": "legal_instance",
+  "contract_version": "2.0",
+  "legal_instance_id": "BOL-KAL/legal/L-001",
+  "rule_id": "L-001",
+  "rule_version": "0.1",
+  "catalogue_version": "0.1-udkast",
+  "customer_case_id": "BOL-KAL",
+  "fictional": true,
+  "status": "current",
+  "trigger_evidence": [
+    {
+      "ref_type": "information",
+      "ref_id": "BOL-KAL/start-event",
+      "source_label": "Dokumenteret § 8-start",
+      "date": "2026-12-07",
+      "summary": "Mandag 7/12 2026"
+    }
+  ],
+  "deadline": {
+    "basis": "Lov om forbrugerbeskyttelse ved erhvervelse af fast ejendom § 8",
+    "basis_legal_rule_id": "L-001",
+    "obligated_party": "Køber",
+    "start_event": "Aftalens indgåelse",
+    "start_documented": true,
+    "start_time": "2026-12-07",
+    "calendar": "weekdays",
+    "duration": {
+      "value": 6,
+      "unit": "weekdays"
+    },
+    "last_time": "2026-12-15",
+    "recipient": "[fra aftalen]",
+    "form": "[fra aftalen]",
+    "calculation_ref": "BOL-KAL/calc/frist",
+    "status": "known"
+  },
+  "action": "Rådgiveren gør opmærksom på fristen; ingen kursaftale før fristen er udløbet.",
+  "display": "show"
+}

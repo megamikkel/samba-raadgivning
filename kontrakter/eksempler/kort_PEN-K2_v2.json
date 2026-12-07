@@ -1,0 +1,81 @@
+{
+  "contract_version": "2.0",
+  "card_version": 2,
+  "supersedes": 1,
+  "fictional": true,
+  "card_type": "observation",
+  "created_at": "2026-12-07T12:00:00+01:00",
+  "assumptions": [],
+  "rule_versions": [
+    {
+      "rule_set": "pension.payout_age_lookup",
+      "version": "1"
+    }
+  ],
+  "legal": [
+    "PEN-TEST-B/legal/pbl-41-42a"
+  ],
+  "need_ids": [],
+  "amounts": [
+    "PEN-TEST-B/calc/uden-rate-2031"
+  ],
+  "consequence_of_delay": null,
+  "deadline": null,
+  "critical_flag": {
+    "is_critical": false,
+    "basis": null
+  },
+  "observation_kind": "finding",
+  "card_id": "PEN-TEST-B/kort2-samle",
+  "customer_case_id": "PEN-TEST-B",
+  "meeting_id": "PEN-TEST-B",
+  "source_agent": "pension",
+  "domain": "pension",
+  "scope": [
+    "person:anne",
+    "agreement:G1",
+    "agreement:N1"
+  ],
+  "meeting_request_link": {
+    "relation": "direct",
+    "text": "Anne ønsker overblik efter jobskiftet."
+  },
+  "headline": "Hvad betyder det at samle pensionerne?",
+  "customer_need": "Anne ønsker overblik efter jobskiftet.",
+  "escalation": "Pensionsspecialist [LSB leverer: mandat]",
+  "change_note": "G2 modtaget: lukker kun spørgsmålet om den gamle ordning.",
+  "finding": "G1 har bekræftet 60-årsret, mens N1 har egen alder på 65 år.",
+  "significance": "Den dokumenterede rettighed har konkret betydning for Annes mulighed for at stoppe ved 62.",
+  "first_question": "Hvor vigtigt er det for dig at samle ordningerne, hvis det kan ændre muligheden for at bruge raten fra januar 2030?",
+  "why": "Uden rate før januar 2032 falder saldoen til 40.000 kr. Modtageren har endnu ikke bekræftet, hvornår de overførte midler kan udbetales.",
+  "evidence_refs": [
+    {
+      "ref_type": "document",
+      "ref_id": "PEN-TEST-B/G1"
+    },
+    {
+      "ref_type": "document",
+      "ref_id": "PEN-TEST-B/P1"
+    },
+    {
+      "ref_type": "document",
+      "ref_id": "PEN-TEST-B/N1"
+    },
+    {
+      "ref_type": "document",
+      "ref_id": "PEN-TEST-B/G2"
+    }
+  ],
+  "confidence": "unresolved",
+  "missing_fields": [
+    {
+      "field": "pension.receiver_payout_age_after_transfer",
+      "description": "Modtagerens skriftlige svar om aldersret og omfang efter overførsel, vurdering af betingelser og frist samt en sammenlignelig prognose og vilkårsoversigt.",
+      "who_can_supply": "third_party",
+      "affects": [
+        "Virkningen af en ny overførsel"
+      ],
+      "decisive": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "_note": "Bankparametre fra ASSUMPTIONS.md. Læses af motorerne; må aldrig stå som konstanter i kode eller prompt (R-B10). Alle har status 'afventer bankgodkendelse'.",
+  "A-020": {
+    "title": "Stresstest ved køb før salg",
+    "source": "LSB-referat I-04 (2.7), BOL-TB3",
+    "status": "afventer bankgodkendelse",
+    "values": {"haircut_pct_owner_home": "20", "haircut_pct_cooperative": "10"}
+  },
+  "A-021": {
+    "title": "Køb før salg: varighed og soliditet",
+    "source": "LSB-referat I-02 (2.3), I-04 (2.7)",
+    "status": "afventer bankgodkendelse",
+    "values": {"min_months_double_housing": "6", "min_equity_pct_after": "20"}
+  },
+  "A-022": {
+    "title": "Intern byggebuffer",
+    "source": "LSB-referat I-06 (2.10), BOL tekstbilag",
+    "status": "afventer bankgodkendelse",
+    "values": {
+      "new_build": {"pct": "10", "basis": "entreprisesum ekskl. grund og tilvalg", "minimum": false},
+      "turnkey_house": {"pct": "5", "basis": "entreprisesum ekskl. grund og tilvalg", "minimum": false},
+      "renovation_extension": {"pct": "10", "basis": "entreprisesum ekskl. grund og tilvalg", "minimum": false},
+      "project_purchase_over_6m": {"pct": "5", "basis": "købesum eller entreprisesum ekskl. grund og tilvalg", "minimum": true}
+    }
+  },
+  "A-023": {
+    "title": "Grænse for byggesagkyndig",
+    "source": "LSB-referat I-06 (2.10)",
+    "status": "afventer bankgodkendelse",
+    "values": {"expert_threshold_dkk": "500000"}
+  },
+  "A-040": {
+    "title": "Fiktiv risikoprofil Moderat",
+    "source": "Fiktiv testværdi, INV (Anne)",
+    "status": "afventer bankgodkendelse",
+    "values": {"Moderat": {"equity_min_pct": "40", "equity_max_pct": "60", "horizon_years": "8"}}
+  },
+  "A-041": {
+    "title": "Illustrativ skattereserve",
+    "source": "Fiktiv testværdi, INV (Anne)",
+    "status": "afventer bankgodkendelse",
+    "values": {"TEST-A": {"tax_reserve_dkk": "10000"}}
+  },
+  "A-045": {
+    "title": "Fristkalender",
+    "source": "Metode, BOL §5/§9, R-B08",
+    "status": "afventer bankgodkendelse",
+    "values": {"exclude_saturday": true, "exclude_constitution_day": true, "great_prayer_day_abolished_from_year": 2024}
+  }
+}
