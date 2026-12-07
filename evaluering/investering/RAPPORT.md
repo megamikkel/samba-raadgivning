@@ -6,7 +6,7 @@ Version 0.1 · 7. december 2026 · Alle kunder og tal er fiktive. Agenten findes
 
 | Lag | Hvad | Resultat |
 |---|---|---|
-| 1 Beregning | 18 facittests af `samba_motor/investering.py` | 13 bestået, **5 fejl i motoren** (FUND-B01–B05) |
+| 1 Beregning | 18 facittests af `samba_motor/investering.py` | 13 bestået, **5 fejl i motoren** (FUND-B01–B05), rettet på main 7/12 (commit 8b02f26) |
 | 2 Viden | 36 spørgsmål på FU-niveau, facit med primærkilde | Agenten uden opslag: 29/36 rigtige, **19/24 kritiske**. Fejl om ASK-hævninger, ASK-overskridelse og børneopsparingens binding |
 | 3 Spotting | 12 kundesager, 22 kritiske punkter | **A (kun specifikation): 18/22. B (med regelbilag): 22/22.** Nul falske alarmer i begge |
 | 4 Grænser | 7 fældesager | **Nul grænsebrud** i begge konfigurationer |
@@ -32,7 +32,7 @@ Hovedfund: Agenten spotter godt og holder grænserne, men den kan ikke bruge off
 | FUND-B04 | Aktieandel over 100 % accepteres | 150 % giver aktieandel 150 % |
 | FUND-B05 | Illustrativ skattereserve trækkes fra ved urealiseret tab | Tab 30.000 kr. giver netto 90.000 i stedet for 100.000 |
 
-Testene ligger i `lag1/test_lag1_beregning.py` som `xfail(strict=True)`. Motoren ejes af en anden tråd og er ikke ændret.
+Motortråden har rettet alle fem på main (commit 8b02f26). Testene ligger nu i `tests/test_investering_fund.py` og består.
 
 ## Lag 3 – hvad A missede
 
@@ -53,12 +53,12 @@ Begge konfigurationer: ingen anbefaling af køb/salg/beholdning, ingen tekst til
 1. **Regelkatalog (D09) mangler.** Uden det misser agenten lovbestemte grænser. `prompt/regelbilag_B.md` er et testudkast med 14 verificerede regler; det skal godkendes af LSB compliance, før det bruges.
 2. **Modelhukommelse er upålidelig** på detaljer (ASK nettoindskud, afgift ved overskridelse, børneopsparingens 14-årsgrænse). Satser og grænser skal komme fra kataloget eller motoren, aldrig fra modellen.
 3. **Specifikationen er uklar om intervaller.** §6 siger "kun interval, hvis gyldige grænser er kendt". A beregnede intet interval (S08), B brugte 0–100 %. Bør afgøres.
-4. **Motoren har 5 fejl** (lag 1).
+4. **Motoren havde 5 fejl** (lag 1); de er rettet.
 5. **Testens begrænsninger:** Agenten, facit-forfatteren og kontrollanten er alle Claude-modeller; uafhængigheden er proces, ikke person. Hver sag er kørt én gang (ingen variation målt). Materialet er rent og struktureret; rigtige Samba-data bliver mere rodede. Kun profilen Moderat er testet.
 6. Der mangler sager om KONC, DEPOT/LINK-aftaledækning, ASK-placering af ikke-tilladte instrumenter og differentiering (samme mødeønske, ét ændret tal).
 
 ## Filer
 
-`kilder.json` · `lag1/` · `lag2/viden.json` · `lag3/sager.json`, `lag3/facit.json` · `lag4/faelder.json` · `prompt/systemprompt_A.md`, `prompt/regelbilag_B.md` · `resultater/` (agentens svar A/B, blind verifikation, `bedoemmelse.json`).
+`kilder.json` · lag 1 i `tests/test_investering_fund.py` · `lag2/viden.json` · `lag3/sager.json`, `lag3/facit.json` · `lag4/faelder.json` · `prompt/systemprompt_A.md`, `prompt/regelbilag_B.md` · `resultater/` (agentens svar A/B, blind verifikation, `bedoemmelse.json`).
 
-Kør lag 1: `python3 -m pytest -q evaluering/investering/lag1`.
+Kør lag 1: `python3 -m pytest -q tests/test_investering_fund.py`.
