@@ -109,7 +109,7 @@
  },
  "pipeline": {
   "format": "samba.cue_cards",
-  "format_version": "1.0",
+  "format_version": "1.1",
   "fictional": true,
   "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
   "generated_at": "2026-12-14T07:00:00+01:00",
@@ -118,7 +118,7 @@
    "agents": "0.2.0",
    "tax_agent": "0.1.0",
    "quality_gate": "0.1.0",
-   "prioritization": "0.1.0",
+   "prioritization": "0.2.0",
    "rule_catalogue": "0.1-udkast-ikke-godkendt",
    "git_sha": null
   },
@@ -163,15 +163,164 @@
     ]
    }
   },
+  "meeting_history": {
+   "version": "0.1.0",
+   "assumption": "A-055",
+   "invented": true,
+   "window_months": 3,
+   "window_start": "2026-09-14",
+   "last_meeting": {
+    "meeting_id": "TK-04/H2",
+    "date": "2026-10-08",
+    "days_before": 67,
+    "within_window": true,
+    "kind": "Rådgivningsmøde",
+    "topics": [
+     "investment"
+    ],
+    "topics_da": [
+     "Investering"
+    ],
+    "summary": "Depotgennemgang: koncentrationen i Novo Nordisk B og aktieandelen over profilen drøftet. Kunden ønskede at beholde depotet uændret indtil videre."
+   },
+   "recent_topics": [
+    "investment"
+   ],
+   "recent_topics_da": [
+    "Investering"
+   ],
+   "unresolved_tasks": [
+    {
+     "task_id": "TK-04/H2/T2",
+     "meeting_id": "TK-04/H2",
+     "meeting_date": "2026-10-08",
+     "text": "Sende årsrapport 2025 for virksomheden",
+     "owner": "customer",
+     "status": "open",
+     "status_da": "ikke løst",
+     "linked_card_id": "TK-04/budget/BUD-SELVST"
+    }
+   ],
+   "reminder_da": "Seneste møde 8/10 2026 (67 dage siden): investering. 3 punkter er nedtonet, fordi de blev drøftet for nylig. 1 opgave fra tidligere møder er ikke løst.",
+   "effects": [
+    {
+     "card_id": "TK-04/inv/INV-KONC-DK0062498333",
+     "section": "prioritized",
+     "effect": "demoted",
+     "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+    },
+    {
+     "card_id": "TK-04/inv/INV-ANDEL",
+     "section": "prioritized",
+     "effect": "demoted",
+     "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+    },
+    {
+     "card_id": "TK-04/skat/OPT-02",
+     "section": "prioritized",
+     "effect": "demoted",
+     "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+    },
+    {
+     "card_id": "TK-04/budget/BUD-SELVST",
+     "section": "needs_clarification",
+     "effect": "lifted",
+     "reason": "Uløst opgave fra mødet 8/10 2026: sende årsrapport 2025 for virksomheden (ikke løst)."
+    }
+   ],
+   "meetings": [
+    {
+     "meeting_id": "TK-04/H2",
+     "date": "2026-10-08",
+     "kind": "Rådgivningsmøde",
+     "adviser": "Fiktiv rådgiver",
+     "topics": [
+      "investment"
+     ],
+     "summary": "Depotgennemgang: koncentrationen i Novo Nordisk B og aktieandelen over profilen drøftet. Kunden ønskede at beholde depotet uændret indtil videre.",
+     "discussed_points": [
+      "inv/INV-KONC-DK0062498333",
+      "inv/INV-ANDEL",
+      "skat/OPT-02"
+     ],
+     "days_before": 67,
+     "within_window": true,
+     "topics_da": [
+      "Investering"
+     ],
+     "tasks": [
+      {
+       "task_id": "TK-04/H2/T1",
+       "text": "Sende depotrapport med aktieandel",
+       "owner": "bank",
+       "topic": "investment",
+       "status": "done",
+       "due": "2026-10-15",
+       "closed_at": "2026-10-09",
+       "status_da": "løst",
+       "owner_da": "banken",
+       "linked_card_id": null
+      },
+      {
+       "task_id": "TK-04/H2/T2",
+       "text": "Sende årsrapport 2025 for virksomheden",
+       "owner": "customer",
+       "topic": "budget",
+       "status": "open",
+       "due": "2026-11-01",
+       "closed_at": null,
+       "related_point": "budget/BUD-SELVST",
+       "status_da": "ikke løst",
+       "owner_da": "kunden",
+       "linked_card_id": "TK-04/budget/BUD-SELVST"
+      }
+     ]
+    },
+    {
+     "meeting_id": "TK-04/H1",
+     "date": "2025-06-20",
+     "kind": "Rådgivningsmøde",
+     "adviser": "Fiktiv rådgiver",
+     "topics": [
+      "housing"
+     ],
+     "summary": "Omlægning af realkreditlånet drøftet; kunderne ønskede at vente.",
+     "discussed_points": [
+      "bolig/BOL-AFDRAG"
+     ],
+     "days_before": 542,
+     "within_window": false,
+     "topics_da": [
+      "Bolig"
+     ],
+     "tasks": [
+      {
+       "task_id": "TK-04/H1/T1",
+       "text": "Sende låneberegning",
+       "owner": "bank",
+       "topic": "housing",
+       "status": "done",
+       "due": "2025-06-27",
+       "closed_at": "2025-06-23",
+       "status_da": "løst",
+       "owner_da": "banken",
+       "linked_card_id": null
+      }
+     ]
+    }
+   ]
+  },
   "prioritization": {
    "engine": "samba_prioritering",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "parameters": "A-053",
    "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
    "rule_order": [
     "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
     "Uafklaret eller ikke-klar → Kræver afklaring",
+    "Nyligt drøftet emne, som kunden ikke selv har bedt om → sidst i sektionen (A-055)",
     "Kundeværdiklasse K1 → K2 → K3",
+    "Uløst opgave fra tidligere møde først i klassen (A-055)",
     "Nærhed til mødeønsket (eget fag før delaspekt)",
     "Tidspres (frist)",
     "Korttype (frist, lovkrav, risiko, fund)",
@@ -683,117 +832,13 @@
      }
     },
     {
-     "card_id": "TK-04/inv/INV-KONC-DK0062498333",
-     "section": "prioritized",
-     "section_da": "Prioriterede forslag",
-     "customer_value_class": "K2",
-     "deadline": null,
-     "priority_reasons": [
-      "Kundeværdiklasse K2 (risiko for kunden).",
-      "Grundlag: tilstrækkeligt belyst."
-     ],
-     "advisory_priority_score": {
-      "score_status": "provisional",
-      "known_subscores": {
-       "K": 70
-      },
-      "missing_criteria": [
-       "O",
-       "S",
-       "F",
-       "I",
-       "T"
-      ],
-      "partial_weighted_sum": 21.0,
-      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
-     },
-     "business_value": {
-      "score": null,
-      "status": "unknown",
-      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
-     },
-     "rank": 5,
-     "default_selected": false,
-     "data_basis": {
-      "calculated": [],
-      "documented": [
-       "TK-04/pos_K010-E_DK0062498333"
-      ],
-      "customer_stated": [],
-      "assumed": [],
-      "other": [],
-      "missing": [],
-      "decisive_missing": [],
-      "summary_da": "1 dokumenteret"
-     },
-     "card": {
-      "contract_version": "2.0",
-      "card_id": "TK-04/inv/INV-KONC-DK0062498333",
-      "card_version": 1,
-      "supersedes": null,
-      "customer_case_id": "TK-04",
-      "meeting_id": "TK-04/M1",
-      "fictional": true,
-      "card_type": "observation",
-      "source_agent": "investment",
-      "domain": "investment",
-      "created_at": "2026-12-14T07:00:00+01:00",
-      "scope": [
-       "person:kunde"
-      ],
-      "meeting_request_link": {
-       "relation": "indirect",
-       "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
-      },
-      "headline": "Koncentration: Novo Nordisk B er 51,0 % af depotet",
-      "why": "En enkelt aktie udgør en stor del af depotet.",
-      "evidence_refs": [
-       {
-        "ref_type": "information",
-        "ref_id": "TK-04/pos_K010-E_DK0062498333"
-       }
-      ],
-      "confidence": "sufficient",
-      "missing_fields": [],
-      "assumptions": [
-       "A-054"
-      ],
-      "rule_versions": [
-       {
-        "rule_set": "investment.INV-KONC-DK0062498333",
-        "version": "0.2.0"
-       }
-      ],
-      "legal": [],
-      "observation_kind": "risk_flag",
-      "facets": [
-       "INVESTERING"
-      ],
-      "customer_need": "Kunden skal kende risikoen ved en stor enkeltaktie.",
-      "finding": "Novo Nordisk B (112.200 kr.) udgør 51,0 % af depotet på 220.000 kr. Grænsen for flag er 20 % (A-054, fiktiv). Agenten anbefaler ikke salg (D-11).",
-      "significance": "Én aktie kan give store udsving, uanset den samlede aktieandel.",
-      "first_question": "Hvor stor en del af formuen ønsker du at have i Novo Nordisk B?",
-      "need_ids": [],
-      "amounts": [
-       "TK-04/pos_K010-E_DK0062498333"
-      ],
-      "consequence_of_delay": null,
-      "deadline": null,
-      "critical_flag": {
-       "is_critical": false,
-       "basis": null
-      },
-      "escalation": "Investering"
-     }
-    },
-    {
      "card_id": "TK-04/skat/OPT-04",
      "section": "prioritized",
      "section_da": "Prioriterede forslag",
      "customer_value_class": "K2",
      "deadline": null,
      "priority_reasons": [
-      "Kundeværdiklasse K2 (risiko for kunden).",
+      "Kundeværdiklasse K2 (risiko for kunden eller uløst opgave).",
       "Grundlag: betinget."
      ],
      "advisory_priority_score": {
@@ -816,7 +861,7 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
-     "rank": 6,
+     "rank": 5,
      "default_selected": false,
      "data_basis": {
       "calculated": [],
@@ -909,14 +954,161 @@
      }
     },
     {
-     "card_id": "TK-04/inv/INV-ANDEL",
+     "card_id": "TK-04/skat/OPT-07",
+     "section": "prioritized",
+     "section_da": "Prioriterede forslag",
+     "customer_value_class": "K3",
+     "deadline": "2026-12-31",
+     "priority_reasons": [
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+      "Tidspres: frist 2026-12-31.",
+      "Grundlag: betinget."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40,
+       "T": 70
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I"
+      ],
+      "partial_weighted_sum": 22.5,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 6,
+     "default_selected": false,
+     "data_basis": {
+      "calculated": [
+       "TK-04/calc/skat-boerneopsparing"
+      ],
+      "documented": [
+       "TK-04/OPF/child_savings_ytd"
+      ],
+      "customer_stated": [
+       "TK-04/children_home"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "household.children_at_home"
+      ],
+      "decisive_missing": [],
+      "summary_da": "1 beregnet, 1 dokumenteret, 1 kundeoplyst"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-04/skat/OPT-07",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-04",
+      "meeting_id": "TK-04/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "tax",
+      "domain": "tax",
+      "created_at": "2026-12-14T07:00:00+01:00",
+      "scope": [
+       "household"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+      },
+      "headline": "Børneopsparing: skattefrit afkast og årligt indskudsrum",
+      "why": "Husstanden har 1 børn hjemme.",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-04/children_home"
+       },
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-04/calc/skat-boerneopsparing"
+       }
+      ],
+      "confidence": "conditional",
+      "missing_fields": [
+       {
+        "field": "household.children_at_home",
+        "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Kortets sikkerhed"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "tax.OPT-07",
+        "version": "0.1.0"
+       },
+       {
+        "rule_set": "tax.engine",
+        "version": "0.1.0"
+       },
+       {
+        "rule_set": "skattesatser.2026",
+        "version": "2026-12-07"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "finding",
+      "facets": [
+       "SKAT",
+       "BOERN"
+      ],
+      "customer_need": "Forældre med børn kan spare op med skattefrit afkast til barnet.",
+      "finding": "Der kan indsættes op til 6.000 kr. om året pr. barn, i alt 72.000 kr. Afkastet er skattefrit i bindingsperioden (PBL § 51). Resterende rum i år: 6.000 kr.",
+      "significance": "Indskuddet tæller med i forældrenes afgiftsfri gavebeløb til barnet. Der må kun være én konto pr. barn.",
+      "first_question": "Har børnene en børneopsparing, og er der indbetalt i år?",
+      "need_ids": [],
+      "amounts": [
+       "TK-04/calc/skat-boerneopsparing"
+      ],
+      "consequence_of_delay": "Årets indskudsrum kan ikke flyttes til næste år.",
+      "deadline": {
+       "basis": "PBL § 51, stk. 3: højst 6.000 kr. pr. kalenderår",
+       "obligated_party": "Kunden",
+       "start_event": "Indkomståret 2026",
+       "start_documented": true,
+       "start_time": "2026-01-01",
+       "calendar": "explicit_date",
+       "duration": null,
+       "last_time": "2026-12-31",
+       "recipient": "Pengeinstitut/pensionsselskab",
+       "form": "Indskud på børneopsparing",
+       "status": "known",
+       "proof_required": "Bankens interne frist for at nå årets indbetaling kan være tidligere [LSB leverer]"
+      },
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+     }
+    },
+    {
+     "card_id": "TK-04/inv/INV-KONC-DK0062498333",
      "section": "prioritized",
      "section_da": "Prioriterede forslag",
      "customer_value_class": "K2",
      "deadline": null,
      "priority_reasons": [
-      "Kundeværdiklasse K2 (risiko for kunden).",
-      "Grundlag: betinget."
+      "Kundeværdiklasse K2 (risiko for kunden eller uløst opgave).",
+      "Grundlag: tilstrækkeligt belyst.",
+      "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
      ],
      "advisory_priority_score": {
       "score_status": "provisional",
@@ -938,7 +1130,128 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
+     "history": {
+      "effect": "demoted",
+      "meeting_id": "TK-04/H2",
+      "date": "2026-10-08",
+      "days_before": 67,
+      "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
+      "note_da": "Drøftet 8/10 2026: tag kun op, hvis kunden spørger"
+     },
      "rank": 7,
+     "default_selected": false,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-04/pos_K010-E_DK0062498333"
+      ],
+      "customer_stated": [],
+      "assumed": [],
+      "other": [],
+      "missing": [],
+      "decisive_missing": [],
+      "summary_da": "1 dokumenteret"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-04/inv/INV-KONC-DK0062498333",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-04",
+      "meeting_id": "TK-04/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "investment",
+      "domain": "investment",
+      "created_at": "2026-12-14T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+      },
+      "headline": "Koncentration: Novo Nordisk B er 51,0 % af depotet",
+      "why": "En enkelt aktie udgør en stor del af depotet.",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-04/pos_K010-E_DK0062498333"
+       }
+      ],
+      "confidence": "sufficient",
+      "missing_fields": [],
+      "assumptions": [
+       "A-054"
+      ],
+      "rule_versions": [
+       {
+        "rule_set": "investment.INV-KONC-DK0062498333",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "risk_flag",
+      "facets": [
+       "INVESTERING"
+      ],
+      "customer_need": "Kunden skal kende risikoen ved en stor enkeltaktie.",
+      "finding": "Novo Nordisk B (112.200 kr.) udgør 51,0 % af depotet på 220.000 kr. Grænsen for flag er 20 % (A-054, fiktiv). Agenten anbefaler ikke salg (D-11).",
+      "significance": "Én aktie kan give store udsving, uanset den samlede aktieandel.",
+      "first_question": "Hvor stor en del af formuen ønsker du at have i Novo Nordisk B?",
+      "need_ids": [],
+      "amounts": [
+       "TK-04/pos_K010-E_DK0062498333"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": "Investering"
+     }
+    },
+    {
+     "card_id": "TK-04/inv/INV-ANDEL",
+     "section": "prioritized",
+     "section_da": "Prioriterede forslag",
+     "customer_value_class": "K2",
+     "deadline": null,
+     "priority_reasons": [
+      "Kundeværdiklasse K2 (risiko for kunden eller uløst opgave).",
+      "Grundlag: betinget.",
+      "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 70
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 21.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "history": {
+      "effect": "demoted",
+      "meeting_id": "TK-04/H2",
+      "date": "2026-10-08",
+      "days_before": 67,
+      "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
+      "note_da": "Drøftet 8/10 2026: tag kun op, hvis kunden spørger"
+     },
+     "rank": 8,
      "default_selected": false,
      "data_basis": {
       "calculated": [
@@ -1066,7 +1379,7 @@
      "priority_reasons": [
       "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
       "Tidspres: frist 2026-12-31.",
-      "Grundlag: betinget."
+      "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
      ],
      "advisory_priority_score": {
       "score_status": "provisional",
@@ -1088,7 +1401,15 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
-     "rank": 8,
+     "history": {
+      "effect": "demoted",
+      "meeting_id": "TK-04/H2",
+      "date": "2026-10-08",
+      "days_before": 67,
+      "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
+      "note_da": "Drøftet 8/10 2026: tag kun op, hvis kunden spørger"
+     },
+     "rank": 9,
      "default_selected": false,
      "data_basis": {
       "calculated": [
@@ -1212,31 +1533,33 @@
       "escalation": "Investering",
       "notes_for_adviser": "2027: gældende lov giver loft på 179.300 kr.; aftalen af 12/11 2026 (ikke vedtaget) 257.300 kr. Må ikke loves. Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
      }
-    },
+    }
+   ],
+   "needs_clarification": [
     {
-     "card_id": "TK-04/skat/OPT-07",
-     "section": "prioritized",
-     "section_da": "Prioriterede forslag",
-     "customer_value_class": "K3",
-     "deadline": "2026-12-31",
+     "card_id": "TK-04/budget/BUD-SELVST",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K1",
+     "deadline": null,
      "priority_reasons": [
-      "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
-      "Tidspres: frist 2026-12-31.",
-      "Grundlag: betinget."
+      "Afgørende mangel: income.business_result.",
+      "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+      "Uløst opgave fra mødet 8/10 2026: sende årsrapport 2025 for virksomheden (ikke løst)."
      ],
      "advisory_priority_score": {
       "score_status": "provisional",
       "known_subscores": {
-       "K": 40,
-       "T": 70
+       "K": 100
       },
       "missing_criteria": [
        "O",
        "S",
        "F",
-       "I"
+       "I",
+       "T"
       ],
-      "partial_weighted_sum": 22.5,
+      "partial_weighted_sum": 30.0,
       "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
      },
      "business_value": {
@@ -1244,123 +1567,108 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
-     "rank": 9,
+     "history": {
+      "effect": "lifted",
+      "reason": "Uløst opgave fra mødet 8/10 2026: sende årsrapport 2025 for virksomheden (ikke løst).",
+      "task_ids": [
+       "TK-04/H2/T2"
+      ],
+      "meeting_id": "TK-04/H2",
+      "date": "2026-10-08",
+      "note_da": "Opgave fra 8/10 2026 ikke løst"
+     },
+     "rank": 1,
      "default_selected": false,
      "data_basis": {
-      "calculated": [
-       "TK-04/calc/skat-boerneopsparing"
-      ],
-      "documented": [
-       "TK-04/OPF/child_savings_ytd"
-      ],
+      "calculated": [],
+      "documented": [],
       "customer_stated": [
-       "TK-04/children_home"
+       "TK-04/employment"
       ],
       "assumed": [],
-      "other": [],
-      "missing": [
-       "household.children_at_home"
+      "other": [
+       "TK-04/gross_salary"
       ],
-      "decisive_missing": [],
-      "summary_da": "1 beregnet, 1 dokumenteret, 1 kundeoplyst"
+      "missing": [
+       "income.business_result"
+      ],
+      "decisive_missing": [
+       "income.business_result"
+      ],
+      "summary_da": "1 kundeoplyst, 1 afgørende mangler"
      },
      "card": {
       "contract_version": "2.0",
-      "card_id": "TK-04/skat/OPT-07",
+      "card_id": "TK-04/budget/BUD-SELVST",
       "card_version": 1,
       "supersedes": null,
       "customer_case_id": "TK-04",
       "meeting_id": "TK-04/M1",
       "fictional": true,
       "card_type": "observation",
-      "source_agent": "tax",
-      "domain": "tax",
+      "source_agent": "budget",
+      "domain": "budget",
       "created_at": "2026-12-14T07:00:00+01:00",
       "scope": [
-       "household"
+       "person:kunde"
       ],
       "meeting_request_link": {
-       "relation": "indirect",
+       "relation": "direct",
        "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
       },
-      "headline": "Børneopsparing: skattefrit afkast og årligt indskudsrum",
-      "why": "Husstanden har 1 børn hjemme.",
+      "headline": "Selvstændig: indkomsten skal opgøres ud fra virksomhedens resultat",
+      "why": "Kunden er registreret som selvstændig og har ingen lønindkomst i data.",
       "evidence_refs": [
        {
         "ref_type": "information",
-        "ref_id": "TK-04/children_home"
+        "ref_id": "TK-04/employment"
        },
        {
-        "ref_type": "calculation",
-        "ref_id": "TK-04/calc/skat-boerneopsparing"
+        "ref_type": "information",
+        "ref_id": "TK-04/gross_salary"
        }
       ],
-      "confidence": "conditional",
+      "confidence": "unresolved",
       "missing_fields": [
        {
-        "field": "household.children_at_home",
-        "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+        "field": "income.business_result",
+        "description": "Virksomhedens resultat (årsregnskab) og årsopgørelse.",
         "who_can_supply": "customer",
         "affects": [
-         "Kortets sikkerhed"
+         "Indkomst",
+         "Rådighedsbeløb",
+         "Pension"
         ],
-        "decisive": false
+        "decisive": true
        }
       ],
       "assumptions": [],
       "rule_versions": [
        {
-        "rule_set": "tax.OPT-07",
-        "version": "0.1.0"
-       },
-       {
-        "rule_set": "tax.engine",
-        "version": "0.1.0"
-       },
-       {
-        "rule_set": "skattesatser.2026",
-        "version": "2026-12-07"
+        "rule_set": "budget.BUD-SELVST",
+        "version": "0.2.0"
        }
       ],
       "legal": [],
-      "observation_kind": "finding",
+      "observation_kind": "data_gap",
       "facets": [
-       "SKAT",
-       "BOERN"
+       "BUDGET"
       ],
-      "customer_need": "Forældre med børn kan spare op med skattefrit afkast til barnet.",
-      "finding": "Der kan indsættes op til 6.000 kr. om året pr. barn, i alt 72.000 kr. Afkastet er skattefrit i bindingsperioden (PBL § 51). Resterende rum i år: 6.000 kr.",
-      "significance": "Indskuddet tæller med i forældrenes afgiftsfri gavebeløb til barnet. Der må kun være én konto pr. barn.",
-      "first_question": "Har børnene en børneopsparing, og er der indbetalt i år?",
+      "customer_need": "Kundens indkomst skal kendes, før betalingsevne kan vurderes.",
+      "finding": "Bruttoløn er ikke registreret (mangler, ikke 0). For en selvstændig skal virksomhedens resultat og udtræk indgå i stedet for en lønseddel.",
+      "significance": "Uden indkomst kan hverken rådighedsbeløb, pension eller skat vurderes sikkert.",
+      "first_question": "Må vi se de seneste to årsregnskaber og årsopgørelser?",
       "need_ids": [],
-      "amounts": [
-       "TK-04/calc/skat-boerneopsparing"
-      ],
-      "consequence_of_delay": "Årets indskudsrum kan ikke flyttes til næste år.",
-      "deadline": {
-       "basis": "PBL § 51, stk. 3: højst 6.000 kr. pr. kalenderår",
-       "obligated_party": "Kunden",
-       "start_event": "Indkomståret 2026",
-       "start_documented": true,
-       "start_time": "2026-01-01",
-       "calendar": "explicit_date",
-       "duration": null,
-       "last_time": "2026-12-31",
-       "recipient": "Pengeinstitut/pensionsselskab",
-       "form": "Indskud på børneopsparing",
-       "status": "known",
-       "proof_required": "Bankens interne frist for at nå årets indbetaling kan være tidligere [LSB leverer]"
-      },
+      "amounts": [],
+      "consequence_of_delay": null,
+      "deadline": null,
       "critical_flag": {
        "is_critical": false,
        "basis": null
       },
-      "escalation": null,
-      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+      "escalation": null
      }
-    }
-   ],
-   "needs_clarification": [
+    },
     {
      "card_id": "TK-04/bolig/BOL-AFDRAG",
      "section": "needs_clarification",
@@ -1391,7 +1699,7 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
-     "rank": 1,
+     "rank": 2,
      "default_selected": false,
      "data_basis": {
       "calculated": [],
@@ -1529,7 +1837,7 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
-     "rank": 2,
+     "rank": 3,
      "default_selected": false,
      "data_basis": {
       "calculated": [],
@@ -1608,128 +1916,6 @@
       "amounts": [
        "TK-04/fixed_costs_hh"
       ],
-      "consequence_of_delay": null,
-      "deadline": null,
-      "critical_flag": {
-       "is_critical": false,
-       "basis": null
-      },
-      "escalation": null
-     }
-    },
-    {
-     "card_id": "TK-04/budget/BUD-SELVST",
-     "section": "needs_clarification",
-     "section_da": "Kræver afklaring",
-     "customer_value_class": "K1",
-     "deadline": null,
-     "priority_reasons": [
-      "Afgørende mangel: income.business_result.",
-      "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
-     ],
-     "advisory_priority_score": {
-      "score_status": "provisional",
-      "known_subscores": {
-       "K": 100
-      },
-      "missing_criteria": [
-       "O",
-       "S",
-       "F",
-       "I",
-       "T"
-      ],
-      "partial_weighted_sum": 30.0,
-      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
-     },
-     "business_value": {
-      "score": null,
-      "status": "unknown",
-      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
-     },
-     "rank": 3,
-     "default_selected": false,
-     "data_basis": {
-      "calculated": [],
-      "documented": [],
-      "customer_stated": [
-       "TK-04/employment"
-      ],
-      "assumed": [],
-      "other": [
-       "TK-04/gross_salary"
-      ],
-      "missing": [
-       "income.business_result"
-      ],
-      "decisive_missing": [
-       "income.business_result"
-      ],
-      "summary_da": "1 kundeoplyst, 1 afgørende mangler"
-     },
-     "card": {
-      "contract_version": "2.0",
-      "card_id": "TK-04/budget/BUD-SELVST",
-      "card_version": 1,
-      "supersedes": null,
-      "customer_case_id": "TK-04",
-      "meeting_id": "TK-04/M1",
-      "fictional": true,
-      "card_type": "observation",
-      "source_agent": "budget",
-      "domain": "budget",
-      "created_at": "2026-12-14T07:00:00+01:00",
-      "scope": [
-       "person:kunde"
-      ],
-      "meeting_request_link": {
-       "relation": "direct",
-       "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
-      },
-      "headline": "Selvstændig: indkomsten skal opgøres ud fra virksomhedens resultat",
-      "why": "Kunden er registreret som selvstændig og har ingen lønindkomst i data.",
-      "evidence_refs": [
-       {
-        "ref_type": "information",
-        "ref_id": "TK-04/employment"
-       },
-       {
-        "ref_type": "information",
-        "ref_id": "TK-04/gross_salary"
-       }
-      ],
-      "confidence": "unresolved",
-      "missing_fields": [
-       {
-        "field": "income.business_result",
-        "description": "Virksomhedens resultat (årsregnskab) og årsopgørelse.",
-        "who_can_supply": "customer",
-        "affects": [
-         "Indkomst",
-         "Rådighedsbeløb",
-         "Pension"
-        ],
-        "decisive": true
-       }
-      ],
-      "assumptions": [],
-      "rule_versions": [
-       {
-        "rule_set": "budget.BUD-SELVST",
-        "version": "0.2.0"
-       }
-      ],
-      "legal": [],
-      "observation_kind": "data_gap",
-      "facets": [
-       "BUDGET"
-      ],
-      "customer_need": "Kundens indkomst skal kendes, før betalingsevne kan vurderes.",
-      "finding": "Bruttoløn er ikke registreret (mangler, ikke 0). For en selvstændig skal virksomhedens resultat og udtræk indgå i stedet for en lønseddel.",
-      "significance": "Uden indkomst kan hverken rådighedsbeløb, pension eller skat vurderes sikkert.",
-      "first_question": "Må vi se de seneste to årsregnskaber og årsopgørelser?",
-      "need_ids": [],
-      "amounts": [],
       "consequence_of_delay": null,
       "deadline": null,
       "critical_flag": {
@@ -2321,6 +2507,12 @@
     "instances": 1
    },
    {
+    "step": "moedehistorik",
+    "version": "0.1.0",
+    "meetings": 2,
+    "followup_cards": 0
+   },
+   {
     "step": "kvalitetsport",
     "version": "0.1.0",
     "in": 14,
@@ -2329,11 +2521,11 @@
    },
    {
     "step": "prioritering",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "4062f2aa9c8d13ce"
+  "content_hash": "1a34009ec63e52c2"
  },
  "information": {
   "TK-04/birth_year": {
@@ -3148,7 +3340,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -3213,8 +3405,8 @@
     "existing_card_ids": [
      "TK-04/skat/OPT-05",
      "TK-04/skat/OPT-04",
-     "TK-04/skat/OPT-02",
-     "TK-04/skat/OPT-07"
+     "TK-04/skat/OPT-07",
+     "TK-04/skat/OPT-02"
     ],
     "proposed_item": null,
     "missing": [],
@@ -3263,7 +3455,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -3379,7 +3571,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -3524,6 +3716,12 @@
       "decisive": false
      },
      {
+      "field": "household.children_at_home",
+      "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+      "who_can_supply": "customer",
+      "decisive": false
+     },
+     {
       "field": "investment.profile.frame",
       "description": "Profilrammen er en demoramme fra datasættet (A-052, Q-53) [LSB leverer: faktiske profiler].",
       "who_can_supply": "bank",
@@ -3533,12 +3731,6 @@
       "field": "investment.profile.frame_approved",
       "description": "Profilrammen 30–70 % er en fiktiv antagelse (A-052) [LSB leverer].",
       "who_can_supply": "bank",
-      "decisive": false
-     },
-     {
-      "field": "household.children_at_home",
-      "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
-      "who_can_supply": "customer",
       "decisive": false
      }
     ],
@@ -3591,7 +3783,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -3667,12 +3859,12 @@
     ],
     "existing_card_ids": [
      "TK-04/skat/OPT-05",
-     "TK-04/inv/INV-KONC-DK0062498333",
      "TK-04/skat/OPT-04",
+     "TK-04/inv/INV-KONC-DK0062498333",
      "TK-04/inv/INV-ANDEL",
+     "TK-04/budget/BUD-SELVST",
      "TK-04/bolig/BOL-AFDRAG",
-     "TK-04/budget/BUD-DOK",
-     "TK-04/budget/BUD-SELVST"
+     "TK-04/budget/BUD-DOK"
     ],
     "proposed_item": null,
     "missing": [],
@@ -3725,7 +3917,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -3834,7 +4026,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -3926,7 +4118,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -4230,7 +4422,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -4531,7 +4723,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -4832,7 +5024,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -5133,7 +5325,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -5434,7 +5626,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -5735,7 +5927,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -6036,7 +6228,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -6337,7 +6529,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -6638,7 +6830,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -6939,7 +7131,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -7240,7 +7432,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -7352,7 +7544,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -7410,9 +7602,9 @@
      "TK-04/lov/L-005",
      "TK-04/budget/BUD-NETTO",
      "TK-04/budget/BUD-RAAD",
+     "TK-04/budget/BUD-SELVST",
      "TK-04/bolig/BOL-AFDRAG",
-     "TK-04/budget/BUD-DOK",
-     "TK-04/budget/BUD-SELVST"
+     "TK-04/budget/BUD-DOK"
     ],
     "proposed_item": null,
     "missing": [],
@@ -7461,7 +7653,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -7567,7 +7759,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -7672,7 +7864,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",
@@ -7730,8 +7922,8 @@
     "existing_card_ids": [
      "TK-04/skat/OPT-05",
      "TK-04/skat/OPT-04",
-     "TK-04/skat/OPT-02",
-     "TK-04/skat/OPT-07"
+     "TK-04/skat/OPT-07",
+     "TK-04/skat/OPT-02"
     ],
     "proposed_item": null,
     "missing": [],
@@ -7780,7 +7972,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "4062f2aa9c8d13ce"
+      "pipeline_hash": "1a34009ec63e52c2"
      },
      {
       "step": "5 dokumentation",

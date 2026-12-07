@@ -6,7 +6,7 @@
 import { useState } from 'react'
 import type { CaseModel, ObsItem } from '../../domain/adapter'
 import { isSelected, type WorkState } from '../../domain/state'
-import { AddedNote, DecisiveLine, Observation, SelectBox, Title, WhyLink } from './parts'
+import { AddedNote, DecisiveLine, HistoryLine, Observation, SelectBox, Title, WhyLink } from './parts'
 
 export type Variant = 'A' | 'B' | 'C'
 const SHOW_FIRST = 5
@@ -75,6 +75,7 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight }: { o: ObsItem; 
           <div className="ra-c-body">
             <Observation item={o} />
             <DecisiveLine item={o} />
+            <HistoryLine item={o} />
             <div className="ra-actions"><WhyLink item={o} onWhy={onWhy} /><AddedNote item={o} /></div>
           </div>
         )}
@@ -87,6 +88,7 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight }: { o: ObsItem; 
         <Title item={o} />
         <Observation item={o} />
         <DecisiveLine item={o} />
+        <HistoryLine item={o} />
         <div className="ra-actions"><WhyLink item={o} onWhy={onWhy} /><AddedNote item={o} /></div>
       </div>
       <SelectBox item={o} checked={checked} onToggle={onToggle} />

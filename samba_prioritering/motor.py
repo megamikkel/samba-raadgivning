@@ -12,8 +12,12 @@ et kort forbi et andet med højere kundeværdi. Rækkefølgen er derfor (A-053, 
 
 Kundeværdiklasser (K-klasser):
   K1  Direkte svar på mødeønsket (relation 'direct') med fund, frist eller risiko
-  K2  Risiko for kunden (risk_flag) eller afvigelse, også uden direkte relation
+  K2  Risiko for kunden (risk_flag), afvigelse eller uløst opgave fra et tidligere møde, også uden direkte relation
   K3  Muligheder og øvrige fund
+Mødehistorik (A-055, foreløbig): et kort, hvis emne er drøftet inden for vinduet (3 måneder), nedtones til sidst i
+sin sektion og er ikke forvalgt, medmindre kunden selv har bedt om emnet (relation 'direct'), kortet er i Håndtér
+først, er lovkrav eller frist, eller har en uløst opgave. Kort med en uløst eller mangelfuld opgave løftes først i
+deres kundeværdiklasse. Historikken flytter aldrig et kort ind i eller ud af Håndtér først.
 P-22-scoren beregnes kun af kendte delscorer; mangler et kriterium, er scoren 'provisional' og listes ikke som tal
 (P-22 §4.1). Forretningsværdi er 'unknown', fordi LSB ikke har leveret økonomidata (P-22 §5); den vises separat.
 Motoren ændrer aldrig et kort og træffer ingen egnetheds-, kredit- eller complianceafgørelse.
@@ -25,12 +29,13 @@ import os
 from datetime import date
 from decimal import Decimal
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 _PARAM = os.path.join(os.path.dirname(__file__), "..", "parametre", "parametre.json")
 
 SEKTIONER = {"handle_first": "Håndtér først", "prioritized": "Prioriterede forslag",
              "needs_clarification": "Kræver afklaring"}
-KLASSE_DA = {"K1": "direkte svar på mødeønsket", "K2": "risiko for kunden", "K3": "mulighed eller øvrigt fund"}
+KLASSE_DA = {"K1": "direkte svar på mødeønsket", "K2": "risiko for kunden eller uløst opgave",
+             "K3": "mulighed eller øvrigt fund"}
 
 
 def parametre() -> dict:
@@ -53,6 +58,8 @@ def _klasse(card: dict) -> str:
         return "K1" if rel == "direct" else "K3"
     if rel == "direct":
         return "K1"
+    if "OPFOELGNING" in (card.get("facets") or []):
+        return "K2"
     if kind == "risk_flag" or "over rammen" in card.get("finding", "") or "afvig" in card.get("headline", "").lower():
         return "K2"
     return "K3"
@@ -92,12 +99,51 @@ def _naerhed(card: dict, direct_topics: list[str]) -> int:
     return 0 if card.get("domain") in direct_topics or card.get("source_agent") == "legal_check" else 1
 
 
+def _dato(d: str) -> str:
+    x = date.fromisoformat(d)
+    return f"{x.day}/{x.month} {x.year}"
+
+
+def _historik(card: dict, sek: str, ctx: dict | None) -> dict | None:
+    """A-055: afgør historikkens virkning på et kort ud fra kontekst fra samba_agenter.moedehistorik."""
+    if not ctx:
+        return None
+    opg = ctx.get("open_tasks") or []
+    rec = ctx.get("recent")
+    if opg:
+        t = opg[0]
+        tekst = (f"Uløst opgave fra mødet {_dato(t['meeting_date'])}: {t['text'][0].lower() + t['text'][1:]} "
+                 f"({t['status_da']}).")
+        return {"effect": "lifted", "reason": tekst, "task_ids": [x["task_id"] for x in opg],
+                "meeting_id": t["meeting_id"], "date": t["meeting_date"],
+                "note_da": f"Opgave fra {_dato(t['meeting_date'])} {t['status_da']}"}
+    if not rec:
+        return None
+    if card["meeting_request_link"]["relation"] == "direct":
+        if rec.get("match") != "point":   # samme emne, men ikke samme punkt: ingen bemærkning (undgår støj)
+            return None
+        return {"effect": "requested_again", "meeting_id": rec["meeting_id"], "date": rec["date"],
+                "reason": f"Drøftet på mødet {_dato(rec['date'])}; kunden har selv bedt om emnet igen.",
+                "note_da": f"Drøftet {_dato(rec['date'])}, kunden spørger igen"}
+    if sek == "handle_first" or card.get("observation_kind") in ("legal_requirement", "deadline") \
+            or card.get("source_agent") == "legal_check":
+        return {"effect": "kept", "meeting_id": rec["meeting_id"], "date": rec["date"],
+                "reason": f"Drøftet på mødet {_dato(rec['date'])}, men lovkrav, frist eller kritisk forhold nedtones ikke.",
+                "note_da": None}
+    return {"effect": "demoted", "meeting_id": rec["meeting_id"], "date": rec["date"],
+            "days_before": rec["days_before"],
+            "reason": f"Drøftet på mødet {_dato(rec['date'])} ({rec['days_before']} dage før); tag det kun op, "
+                      "hvis kunden selv spørger (A-055).",
+            "note_da": f"Drøftet {_dato(rec['date'])}: tag kun op, hvis kunden spørger"}
+
+
 KIND_ORDEN = {"deadline": 0, "legal_requirement": 1, "risk_flag": 2, "conflict": 3, "finding": 4, "data_gap": 5}
 
 
 def prioriter(cards: list[dict], meeting_date: date, business_value: dict | None = None,
-              direct_topics: list[str] | None = None) -> dict:
-    """Returnerer {'sections': {...: [item]}, 'items': [...], 'rules': ...}. business_value: card_id -> 0-100 (valgfri)."""
+              direct_topics: list[str] | None = None, history: dict | None = None) -> dict:
+    """Returnerer {'sections': {...: [item]}, 'items': [...], 'rules': ...}. business_value: card_id -> 0-100 (valgfri).
+    history: card_id -> kontekst fra samba_agenter.moedehistorik (valgfri, A-055)."""
     a053 = parametre()
     w = a053["values"]["advisory_weights"]
     bv = business_value or {}
@@ -127,13 +173,19 @@ def prioriter(cards: list[dict], meeting_date: date, business_value: dict | None
             if fr:
                 reasons.append(f"Tidspres: frist {fr}.")
             reasons.append("Grundlag: " + {"sufficient": "tilstrækkeligt belyst", "conditional": "betinget"}[c["confidence"]] + ".")
+        hist = _historik(c, sek, (history or {}).get(c["card_id"]))
+        reasons = reasons[:3]
+        if hist:
+            reasons = reasons[:2] + [hist["reason"]]
         items.append({
             "card_id": c["card_id"], "section": sek, "section_da": SEKTIONER[sek], "customer_value_class": kl,
-            "deadline": fr, "priority_reasons": reasons[:3],
+            "deadline": fr, "priority_reasons": reasons,
             "advisory_priority_score": _p22_score(c, kl, fr, meeting_date, w),
             "business_value": {"score": bv.get(c["card_id"]), "status": "known" if c["card_id"] in bv else "unknown",
                                "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"},
         })
+        if hist:
+            items[-1]["history"] = hist
 
     def key(it):
         c = next(x for x in cards if x["card_id"] == it["card_id"])
@@ -141,9 +193,11 @@ def prioriter(cards: list[dict], meeting_date: date, business_value: dict | None
         legal = 0 if c.get("observation_kind") == "legal_requirement" else 1
         bank = -(it["business_value"]["score"] or 0)
         if it["section"] == "handle_first":
-            return (fr, legal, it["customer_value_class"], c["card_id"])
-        return (it["customer_value_class"], _naerhed(c, direct_topics or []), fr,
-                KIND_ORDEN.get(c.get("observation_kind"), 6), -len(c.get("amounts", [])), bank, c["card_id"])
+            return (0, (fr, legal, it["customer_value_class"], c["card_id"]))
+        eff = (it.get("history") or {}).get("effect")
+        return (1, (eff == "demoted", it["customer_value_class"], 0 if eff == "lifted" else 1,
+                    _naerhed(c, direct_topics or []), fr,
+                    KIND_ORDEN.get(c.get("observation_kind"), 6), -len(c.get("amounts", [])), bank, c["card_id"]))
 
     sections = {s: [] for s in SEKTIONER}
     for it in sorted(items, key=key):
@@ -152,12 +206,15 @@ def prioriter(cards: list[dict], meeting_date: date, business_value: dict | None
         for i, it in enumerate(lst, 1):
             it["rank"] = i
             it["default_selected"] = s == "handle_first" or (s == "prioritized" and i <= 3
-                                                             and it["customer_value_class"] in ("K1", "K2"))
+                                                             and it["customer_value_class"] in ("K1", "K2")
+                                                             and (it.get("history") or {}).get("effect") != "demoted")
     return {"engine": "samba_prioritering", "version": VERSION, "parameters": "A-053",
             "parameter_status": a053["status"],
             "rule_order": ["Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
                            "Uafklaret eller ikke-klar → Kræver afklaring",
-                           "Kundeværdiklasse K1 → K2 → K3", "Nærhed til mødeønsket (eget fag før delaspekt)",
+                           "Nyligt drøftet emne, som kunden ikke selv har bedt om → sidst i sektionen (A-055)",
+                           "Kundeværdiklasse K1 → K2 → K3", "Uløst opgave fra tidligere møde først i klassen (A-055)",
+                           "Nærhed til mødeønsket (eget fag før delaspekt)",
                            "Tidspres (frist)", "Korttype (frist, lovkrav, risiko, fund)", "Antal beregnede tal",
                            "Forretningsværdi kun som tie-breaker"],
             "sections": sections}

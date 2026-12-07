@@ -1489,5 +1489,70 @@
       "value_in_dataset": 23000,
       "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
     }
-  ]
+  ],
+  "meeting_history": {
+    "invented": true,
+    "note": "[OPFUNDET] Fiktiv mødehistorik til test af mødehistorikken (A-055). Findes ikke i datasættet P-23. Emner: housing, budget, investment, pension, tax. Drøftede punkter er kortnøgler fra en tidligere mødeforberedelse (card_id uden kundepræfiks).",
+    "meetings": [
+      {
+        "meeting_id": "TK-05/H1",
+        "date": "2026-06-18",
+        "kind": "Rådgivningsmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "pension"
+        ],
+        "summary": "Første snak om nedsat tid og tidlig tilbagetrækning.",
+        "discussed_points": [
+          "pension/PEN-STOP"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-05/H1/T1",
+            "text": "Sende oversigt fra PensionsInfo med alle ordninger",
+            "owner": "customer",
+            "topic": "pension",
+            "status": "incomplete",
+            "due": "2026-07-02",
+            "closed_at": "2026-07-10",
+            "note": "Kun én af ordningerne er sendt; vilkår for udbetaling mangler.",
+            "related_point": "pension/PEN-STOP"
+          },
+          {
+            "task_id": "TK-05/H1/T2",
+            "text": "Booke møde med pensionsspecialist",
+            "owner": "bank",
+            "topic": "pension",
+            "status": "open",
+            "due": "2026-08-01",
+            "closed_at": null
+          }
+        ]
+      },
+      {
+        "meeting_id": "TK-05/H2",
+        "date": "2026-11-20",
+        "kind": "Telefonmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "budget"
+        ],
+        "summary": "Budget ved nedsat tid gennemgået.",
+        "discussed_points": [
+          "budget/BUD-RAAD"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-05/H2/T1",
+            "text": "Sende opdateret budget",
+            "owner": "bank",
+            "topic": "budget",
+            "status": "done",
+            "due": "2026-11-27",
+            "closed_at": "2026-11-21"
+          }
+        ]
+      }
+    ]
+  }
 }

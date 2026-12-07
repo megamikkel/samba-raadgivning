@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.0",
+ "format_version": "1.1",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-14T07:00:00+01:00",
@@ -9,9 +9,9 @@
   "agents": "0.2.0",
   "tax_agent": "0.1.0",
   "quality_gate": "0.1.0",
-  "prioritization": "0.1.0",
+  "prioritization": "0.2.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "1173ba7"
+  "git_sha": "e1dd4de"
  },
  "case": {
   "customer_case_id": "TK-03",
@@ -57,15 +57,170 @@
    ]
   }
  },
+ "meeting_history": {
+  "version": "0.1.0",
+  "assumption": "A-055",
+  "invented": true,
+  "window_months": 3,
+  "window_start": "2026-09-14",
+  "last_meeting": {
+   "meeting_id": "TK-03/H2",
+   "date": "2026-11-05",
+   "days_before": 39,
+   "within_window": true,
+   "kind": "Onlinemøde",
+   "topics": [
+    "investment",
+    "tax"
+   ],
+   "topics_da": [
+    "Investering",
+    "Skat"
+   ],
+   "summary": "Aktiesparekonto nævnt kort; kunderne ville vende tilbage. Børneopsparing og fordeling af fradrag mellem ægtefællerne gennemgået."
+  },
+  "recent_topics": [
+   "investment",
+   "tax"
+  ],
+  "recent_topics_da": [
+   "Investering",
+   "Skat"
+  ],
+  "unresolved_tasks": [
+   {
+    "task_id": "TK-03/H2/T1",
+    "meeting_id": "TK-03/H2",
+    "meeting_date": "2026-11-05",
+    "text": "Bekræfte, om kunden stadig arbejder i udlandet (skattemæssigt hjemsted)",
+    "owner": "customer",
+    "status": "open",
+    "status_da": "ikke løst",
+    "linked_card_id": "TK-03/skat/DQ-01"
+   }
+  ],
+  "reminder_da": "Seneste møde 5/11 2026 (39 dage siden): investering, skat. 2 punkter er nedtonet, fordi de blev drøftet for nylig. 1 opgave fra tidligere møder er ikke løst.",
+  "effects": [
+   {
+    "card_id": "TK-03/skat/OPT-07",
+    "section": "prioritized",
+    "effect": "demoted",
+    "reason": "Drøftet på mødet 5/11 2026 (39 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+   },
+   {
+    "card_id": "TK-03/skat/OPT-04",
+    "section": "prioritized",
+    "effect": "demoted",
+    "reason": "Drøftet på mødet 5/11 2026 (39 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+   },
+   {
+    "card_id": "TK-03/skat/OPT-02",
+    "section": "needs_clarification",
+    "effect": "requested_again",
+    "reason": "Drøftet på mødet 5/11 2026; kunden har selv bedt om emnet igen."
+   },
+   {
+    "card_id": "TK-03/skat/DQ-01",
+    "section": "needs_clarification",
+    "effect": "lifted",
+    "reason": "Uløst opgave fra mødet 5/11 2026: bekræfte, om kunden stadig arbejder i udlandet (skattemæssigt hjemsted) (ikke løst)."
+   }
+  ],
+  "meetings": [
+   {
+    "meeting_id": "TK-03/H2",
+    "date": "2026-11-05",
+    "kind": "Onlinemøde",
+    "adviser": "Fiktiv rådgiver",
+    "topics": [
+     "investment",
+     "tax"
+    ],
+    "summary": "Aktiesparekonto nævnt kort; kunderne ville vende tilbage. Børneopsparing og fordeling af fradrag mellem ægtefællerne gennemgået.",
+    "discussed_points": [
+     "skat/OPT-02",
+     "skat/OPT-07",
+     "skat/OPT-04"
+    ],
+    "days_before": 39,
+    "within_window": true,
+    "topics_da": [
+     "Investering",
+     "Skat"
+    ],
+    "tasks": [
+     {
+      "task_id": "TK-03/H2/T1",
+      "text": "Bekræfte, om kunden stadig arbejder i udlandet (skattemæssigt hjemsted)",
+      "owner": "customer",
+      "topic": "tax",
+      "status": "open",
+      "due": "2026-11-19",
+      "closed_at": null,
+      "related_point": "skat/DQ-01",
+      "status_da": "ikke løst",
+      "owner_da": "kunden",
+      "linked_card_id": "TK-03/skat/DQ-01"
+     },
+     {
+      "task_id": "TK-03/H2/T2",
+      "text": "Oprette børneopsparing",
+      "owner": "bank",
+      "topic": "tax",
+      "status": "done",
+      "due": "2026-11-12",
+      "closed_at": "2026-11-09",
+      "status_da": "løst",
+      "owner_da": "banken",
+      "linked_card_id": null
+     }
+    ]
+   },
+   {
+    "meeting_id": "TK-03/H1",
+    "date": "2026-02-10",
+    "kind": "Rådgivningsmøde",
+    "adviser": "Fiktiv rådgiver",
+    "topics": [
+     "budget"
+    ],
+    "summary": "Familiens budget gennemgået efter barsel.",
+    "discussed_points": [
+     "budget/BUD-RAAD"
+    ],
+    "days_before": 307,
+    "within_window": false,
+    "topics_da": [
+     "Privatøkonomi og kredit"
+    ],
+    "tasks": [
+     {
+      "task_id": "TK-03/H1/T1",
+      "text": "Sende budgetudkast til begge",
+      "owner": "bank",
+      "topic": "budget",
+      "status": "done",
+      "due": "2026-02-17",
+      "closed_at": "2026-02-12",
+      "status_da": "løst",
+      "owner_da": "banken",
+      "linked_card_id": null
+     }
+    ]
+   }
+  ]
+ },
  "prioritization": {
   "engine": "samba_prioritering",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "parameters": "A-053",
   "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
   "rule_order": [
    "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
    "Uafklaret eller ikke-klar → Kræver afklaring",
+   "Nyligt drøftet emne, som kunden ikke selv har bedt om → sidst i sektionen (A-055)",
    "Kundeværdiklasse K1 → K2 → K3",
+   "Uløst opgave fra tidligere møde først i klassen (A-055)",
    "Nærhed til mødeønsket (eget fag før delaspekt)",
    "Tidspres (frist)",
    "Korttype (frist, lovkrav, risiko, fund)",
@@ -355,6 +510,141 @@
     }
    },
    {
+    "card_id": "TK-03/budget/BUD-RAAD",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K3",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 12.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [
+      "TK-03/calc/budget-raadighed"
+     ],
+     "documented": [],
+     "customer_stated": [
+      "TK-03/fixed_costs_hh",
+      "TK-03/net_income_hh"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "budget.fixed_costs_monthly",
+      "income.net_monthly"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 2 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-03/budget/BUD-RAAD",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-03",
+     "meeting_id": "TK-03/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Vi vil gerne høre om aktiesparekonto, og om vi skal binde renten på huset."
+     },
+     "headline": "Husstandens faktiske rådighedsbeløb er 40.887 kr. pr. måned",
+     "why": "Rådighedsbeløbet afgør, hvad kunden kan bære af ydelser og opsparing.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-03/net_income_hh"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-03/fixed_costs_hh"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-03/calc/budget-raadighed"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "budget.fixed_costs_monthly",
+       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Kortets sikkerhed"
+       ],
+       "decisive": false
+      },
+      {
+       "field": "income.net_monthly",
+       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Kortets sikkerhed"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-RAAD",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BUDGET"
+     ],
+     "customer_need": "Rådgivningen skal bygge på, hvad kunden har tilbage hver måned efter faste udgifter.",
+     "finding": "Nettoindkomst 64.900 kr. minus faste udgifter 24.013 kr. giver 40.887 kr. pr. måned (faktisk rådighedsbeløb, ikke det kreditmæssige).",
+     "significance": "Beløbet er grundlaget for opsparing, ydelser og buffer. Det er ikke en kreditvurdering.",
+     "first_question": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+     "need_ids": [],
+     "amounts": [
+      "TK-03/calc/budget-raadighed"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
     "card_id": "TK-03/skat/OPT-07",
     "section": "prioritized",
     "section_da": "Prioriterede forslag",
@@ -363,7 +653,7 @@
     "priority_reasons": [
      "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
      "Tidspres: frist 2026-12-31.",
-     "Grundlag: betinget."
+     "Drøftet på mødet 5/11 2026 (39 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
     ],
     "advisory_priority_score": {
      "score_status": "provisional",
@@ -385,7 +675,15 @@
      "status": "unknown",
      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
     },
-    "rank": 3,
+    "history": {
+     "effect": "demoted",
+     "meeting_id": "TK-03/H2",
+     "date": "2026-11-05",
+     "days_before": 39,
+     "reason": "Drøftet på mødet 5/11 2026 (39 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
+     "note_da": "Drøftet 5/11 2026: tag kun op, hvis kunden spørger"
+    },
+    "rank": 4,
     "default_selected": false,
     "data_basis": {
      "calculated": [
@@ -501,141 +799,6 @@
     }
    },
    {
-    "card_id": "TK-03/budget/BUD-RAAD",
-    "section": "prioritized",
-    "section_da": "Prioriterede forslag",
-    "customer_value_class": "K3",
-    "deadline": null,
-    "priority_reasons": [
-     "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
-     "Grundlag: betinget."
-    ],
-    "advisory_priority_score": {
-     "score_status": "provisional",
-     "known_subscores": {
-      "K": 40
-     },
-     "missing_criteria": [
-      "O",
-      "S",
-      "F",
-      "I",
-      "T"
-     ],
-     "partial_weighted_sum": 12.0,
-     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
-    },
-    "business_value": {
-     "score": null,
-     "status": "unknown",
-     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
-    },
-    "rank": 4,
-    "default_selected": false,
-    "data_basis": {
-     "calculated": [
-      "TK-03/calc/budget-raadighed"
-     ],
-     "documented": [],
-     "customer_stated": [
-      "TK-03/fixed_costs_hh",
-      "TK-03/net_income_hh"
-     ],
-     "assumed": [],
-     "other": [],
-     "missing": [
-      "budget.fixed_costs_monthly",
-      "income.net_monthly"
-     ],
-     "decisive_missing": [],
-     "summary_da": "1 beregnet, 2 kundeoplyst"
-    },
-    "card": {
-     "contract_version": "2.0",
-     "card_id": "TK-03/budget/BUD-RAAD",
-     "card_version": 1,
-     "supersedes": null,
-     "customer_case_id": "TK-03",
-     "meeting_id": "TK-03/M1",
-     "fictional": true,
-     "card_type": "observation",
-     "source_agent": "budget",
-     "domain": "budget",
-     "created_at": "2026-12-14T07:00:00+01:00",
-     "scope": [
-      "household"
-     ],
-     "meeting_request_link": {
-      "relation": "indirect",
-      "text": "[OPFUNDET] Vi vil gerne høre om aktiesparekonto, og om vi skal binde renten på huset."
-     },
-     "headline": "Husstandens faktiske rådighedsbeløb er 40.887 kr. pr. måned",
-     "why": "Rådighedsbeløbet afgør, hvad kunden kan bære af ydelser og opsparing.",
-     "evidence_refs": [
-      {
-       "ref_type": "information",
-       "ref_id": "TK-03/net_income_hh"
-      },
-      {
-       "ref_type": "information",
-       "ref_id": "TK-03/fixed_costs_hh"
-      },
-      {
-       "ref_type": "calculation",
-       "ref_id": "TK-03/calc/budget-raadighed"
-      }
-     ],
-     "confidence": "conditional",
-     "missing_fields": [
-      {
-       "field": "budget.fixed_costs_monthly",
-       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
-       "who_can_supply": "customer",
-       "affects": [
-        "Kortets sikkerhed"
-       ],
-       "decisive": false
-      },
-      {
-       "field": "income.net_monthly",
-       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
-       "who_can_supply": "customer",
-       "affects": [
-        "Kortets sikkerhed"
-       ],
-       "decisive": false
-      }
-     ],
-     "assumptions": [],
-     "rule_versions": [
-      {
-       "rule_set": "budget.BUD-RAAD",
-       "version": "0.2.0"
-      }
-     ],
-     "legal": [],
-     "observation_kind": "finding",
-     "facets": [
-      "BUDGET"
-     ],
-     "customer_need": "Rådgivningen skal bygge på, hvad kunden har tilbage hver måned efter faste udgifter.",
-     "finding": "Nettoindkomst 64.900 kr. minus faste udgifter 24.013 kr. giver 40.887 kr. pr. måned (faktisk rådighedsbeløb, ikke det kreditmæssige).",
-     "significance": "Beløbet er grundlaget for opsparing, ydelser og buffer. Det er ikke en kreditvurdering.",
-     "first_question": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
-     "need_ids": [],
-     "amounts": [
-      "TK-03/calc/budget-raadighed"
-     ],
-     "consequence_of_delay": null,
-     "deadline": null,
-     "critical_flag": {
-      "is_critical": false,
-      "basis": null
-     },
-     "escalation": null
-    }
-   },
-   {
     "card_id": "TK-03/skat/OPT-04",
     "section": "prioritized",
     "section_da": "Prioriterede forslag",
@@ -643,7 +806,8 @@
     "deadline": null,
     "priority_reasons": [
      "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
-     "Grundlag: betinget."
+     "Grundlag: betinget.",
+     "Drøftet på mødet 5/11 2026 (39 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
     ],
     "advisory_priority_score": {
      "score_status": "provisional",
@@ -664,6 +828,14 @@
      "score": null,
      "status": "unknown",
      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "history": {
+     "effect": "demoted",
+     "meeting_id": "TK-03/H2",
+     "date": "2026-11-05",
+     "days_before": 39,
+     "reason": "Drøftet på mødet 5/11 2026 (39 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
+     "note_da": "Drøftet 5/11 2026: tag kun op, hvis kunden spørger"
     },
     "rank": 5,
     "default_selected": false,
@@ -935,7 +1107,8 @@
     "deadline": null,
     "priority_reasons": [
      "Afgørende mangel: kyc.tax_residence.",
-     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Drøftet på mødet 5/11 2026; kunden har selv bedt om emnet igen."
     ],
     "advisory_priority_score": {
      "score_status": "provisional",
@@ -956,6 +1129,13 @@
      "score": null,
      "status": "unknown",
      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "history": {
+     "effect": "requested_again",
+     "meeting_id": "TK-03/H2",
+     "date": "2026-11-05",
+     "reason": "Drøftet på mødet 5/11 2026; kunden har selv bedt om emnet igen.",
+     "note_da": "Drøftet 5/11 2026, kunden spørger igen"
     },
     "rank": 2,
     "default_selected": false,
@@ -1058,7 +1238,7 @@
     "priority_reasons": [
      "Modstridende oplysninger skal afklares.",
      "Afgørende mangel: kyc.tax_residence.",
-     "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     "Uløst opgave fra mødet 5/11 2026: bekræfte, om kunden stadig arbejder i udlandet (skattemæssigt hjemsted) (ikke løst)."
     ],
     "advisory_priority_score": {
      "score_status": "provisional",
@@ -1079,6 +1259,16 @@
      "score": null,
      "status": "unknown",
      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "history": {
+     "effect": "lifted",
+     "reason": "Uløst opgave fra mødet 5/11 2026: bekræfte, om kunden stadig arbejder i udlandet (skattemæssigt hjemsted) (ikke løst).",
+     "task_ids": [
+      "TK-03/H2/T1"
+     ],
+     "meeting_id": "TK-03/H2",
+     "date": "2026-11-05",
+     "note_da": "Opgave fra 5/11 2026 ikke løst"
     },
     "rank": 3,
     "default_selected": false,
@@ -1580,6 +1770,12 @@
    "instances": 0
   },
   {
+   "step": "moedehistorik",
+   "version": "0.1.0",
+   "meetings": 2,
+   "followup_cards": 0
+  },
+  {
    "step": "kvalitetsport",
    "version": "0.1.0",
    "in": 9,
@@ -1588,9 +1784,9 @@
   },
   {
    "step": "prioritering",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "0a147fe5dca37907"
+ "content_hash": "a34c9479e8e0adc6"
 }

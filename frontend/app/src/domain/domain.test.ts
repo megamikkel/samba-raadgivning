@@ -63,3 +63,27 @@ describe('arbejdstilstand: afkrydsning, faglig vurdering og færdigbehandling er
     expect(reducer(s, { type: 'add', item: a.proposed_item! }).added).toHaveLength(1)
   })
 })
+
+describe('mødehistorik (A-055)', () => {
+  it('nedtonede punkter får en neutral historiklinje og er ikke forvalgt', () => {
+    const m = buildCase(CASES['TK-04'])
+    const o = m.byId['TK-04/inv/INV-ANDEL']
+    expect(o.historyNote).toBe('Drøftet 8/10 2026: tag kun op, hvis kunden spørger')
+    expect(o.defaultSelected).toBe(false)
+    expect(o.marker).toBeNull()
+    const pri = m.sections.find((s) => s.key === 'prioritized')!.items.map((x) => x.id)
+    expect(pri.slice(-3)).toEqual(['TK-04/inv/INV-KONC-DK0062498333', 'TK-04/inv/INV-ANDEL', 'TK-04/skat/OPT-02'])
+  })
+  it('opfølgningskort gentager ikke historikken under titlen', () => {
+    const m = buildCase(CASES['TK-05'])
+    const o = m.byId['TK-05/historik/OPF-H1-T2']
+    expect(o.title).toMatch(/^Uløst opgave fra mødet 18\/6 2026/)
+    expect(o.historyNote).toBeNull()
+    expect(m.byId['TK-05/pension/PEN-STOP'].historyNote).toBe('Opgave fra 18/6 2026 mangelfuld')
+  })
+  it('påmindelsen om seneste møde kommer fra backend', () => {
+    const m = buildCase(CASES['TK-06'])
+    expect(m.history?.reminder_da).toBe('Seneste møde 14/4 2026 (239 dage siden): bolig, privatøkonomi og kredit.')
+    expect(m.history?.meetings).toHaveLength(1)
+  })
+})

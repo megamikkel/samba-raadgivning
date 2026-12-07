@@ -11,8 +11,8 @@ import json
 import subprocess
 from datetime import date, datetime
 
-from samba_agenter import (boligagent, budgetagent, investeringsagent, kvalitet, lovkontrol, moedeindgang,
-                           pensionsagent, skatteagent)
+from samba_agenter import (boligagent, budgetagent, investeringsagent, kvalitet, lovkontrol, moedehistorik,
+                           moedeindgang, pensionsagent, skatteagent)
 from samba_agenter.kort import AGENT_VERSION, Builder
 from samba_agenter.opslag import Kundedata
 from samba_motor.core import ENGINE_VERSION
@@ -20,7 +20,7 @@ from samba_prioritering import motor
 from samba_produkt.agent import propose
 from samba_produkt.register import ProductRegister
 
-FORMAT_VERSION = "1.0"
+FORMAT_VERSION = "1.1"   # 1.1: meeting_history og items[].history (additivt, A-055)
 
 
 def _git_sha() -> str | None:
@@ -96,13 +96,20 @@ def koer(sag: dict, created_at: str | None = None, include_git_sha: bool = True)
     kvalitet.adgangskort(f, k)
     cards += f.cards
 
+    # Mødehistorik (A-055): opfølgningskort for uløste opgaver, som intet kort dækker
+    hist = moedehistorik.analyser(sag, k, meeting, created, moede, cards)
+    cards += hist.cards
+    trace.append({"step": "moedehistorik", "version": moedehistorik.VERSION, "meetings": len(hist.meetings),
+                  "followup_cards": len(hist.cards)})
+
     # Kvalitetsport
     ok, qlog, basis = kvalitet.kontroller(cards, calcs, k, moede)
     trace.append({"step": "kvalitetsport", "version": kvalitet.VERSION, "in": len(cards), "out": len(ok),
                   "withheld": sum(1 for x in qlog if x["action"] == "tilbageholdt")})
 
     # Prioritering
-    pr = motor.prioriter(ok, mdate, direct_topics=moede["direct_topics"])
+    hctx = {c["card_id"]: x for c in ok if (x := hist.kontekst(c))}
+    pr = motor.prioriter(ok, mdate, direct_topics=moede["direct_topics"], history=hctx)
     trace.append({"step": "prioritering", "version": motor.VERSION, "parameters": "A-053 (foreløbig)"})
 
     by_id = {c["card_id"]: c for c in ok}
@@ -119,6 +126,9 @@ def koer(sag: dict, created_at: str | None = None, include_git_sha: bool = True)
             d = docs.setdefault(m["field"], {"field": m["field"], "description": m["description"],
                                              "who_can_supply": m["who_can_supply"], "card_ids": []})
             d["card_ids"].append(c["card_id"])
+    effekter = [{"card_id": it["card_id"], "section": s, "effect": it["history"]["effect"],
+                 "reason": it["history"]["reason"]}
+                for s, lst in pr["sections"].items() for it in lst if it.get("history")]
     out_needs = [{k_: v for k_, v in n.items() if k_ != "_need_type"} for n in needs]
     out = {
         "format": "samba.cue_cards", "format_version": FORMAT_VERSION, "fictional": True,
@@ -130,6 +140,7 @@ def koer(sag: dict, created_at: str | None = None, include_git_sha: bool = True)
         "case": {"customer_case_id": case_id, "title": sag.get("title"), "testkunde_id": sag.get("testkunde_id")},
         "meeting": {"meeting_id": meeting["meeting_id"], "date": meeting["date"],
                     "request_text": moede["request_text"], "topics": moede},
+        "meeting_history": hist.blok(set(by_id), effekter),
         "prioritization": {k_: v for k_, v in pr.items() if k_ != "sections"},
         "sections": sections,
         "section_order": list(motor.SEKTIONER),
