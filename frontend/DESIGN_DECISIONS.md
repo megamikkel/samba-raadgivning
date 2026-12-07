@@ -19,6 +19,7 @@
 | DD-12 | 7/12 | Assistentens svar dannes i backend (Python) med de eksisterende agenter; frontendens simulering slår forudberegnede svar op. Samme hensigtskatalog i begge, paritetstestet. | Kravet om at genbruge agenter og validerede beregninger; robust demo uden netværk. |
 | DD-13 | 7/12 | Fiktive visningsnavne og sagsemner til TK-01–07 (fx "Hanne Testrup"), mærket "fiktiv" i kundenummeret. | Samba viser navn og nummer; ingen rigtige data må bruges. |
 | DD-15 | 7/12 | **Variant B (samlet observationsliste) er standard.** A og C bevares kun i prototypevisningen til sammenligning; ny funktionalitet bygges til B. | Projektejerens valg 7/12 kl. 21.35. Skal stadig bekræftes ved brugertest (FRONTEND_ACCEPTANCE). |
+| DD-16 | 7/12 | **Mødehistorik:** påmindelse om seneste møde som én nedtonet linje under mødeønsket; nedtonede/løftede punkter får én nedtonet linje; historikken åbnes i stedet for listen. Ingen ny farve, boks eller badge. Rækkefølgen kommer fortsat uændret fra motoren (A-055). | Brugerens ønske 7/12 om at blive mindet om møder inden for 3 måneder og om uløste opgaver; UX P2, P5, P6. |
 | DD-14 | 7/12 | Hjælpetekst bruger #6f6f6f i assistenten; Sambas #777 bevares i Sambas egen opgaveliste. | #777 giver 4,47:1 (under AA). |
 
 ## Åbne (kræver projektejer, LSB eller brugertest)

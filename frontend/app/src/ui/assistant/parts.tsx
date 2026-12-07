@@ -31,6 +31,12 @@ export function Observation({ item, clamp = true }: { item: ObsItem; clamp?: boo
   return <p className={`ra-obs${clamp ? ' clamp' : ''}`}>{item.observation}</p>
 }
 
+/** Mødehistorik (A-055): neutral, nedtonet linje. Ingen farve, fordi den ikke bærer lovkrav eller mangel (UX P6). */
+export function HistoryLine({ item }: { item: ObsItem }) {
+  if (!item.historyNote) return null
+  return <p className="ra-histline" data-testid={`history-${item.id}`}>{item.historyNote}</p>
+}
+
 export function DecisiveLine({ item }: { item: ObsItem }) {
   if (!item.decisiveMissing.length) return null
   const first = item.decisiveMissing[0].replace(/\.$/, '')

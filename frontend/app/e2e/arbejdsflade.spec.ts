@@ -81,6 +81,23 @@ test('mødemateriale: valgt, fagligt vurderet og færdigbehandlet er adskilte ti
   await expect(page.getByTestId('material-view')).toHaveCount(0)                // AK-05: ingen permanent gentagelse
 })
 
+test('mødehistorik: påmindelse, nedtonet punkt og historikvisning', async ({ page }) => {
+  await open(page, 'B', 'TK-04')
+  await expect(page.getByTestId('history-reminder')).toContainText('Seneste møde 8/10 2026')
+  await expect(page.getByTestId('item-TK-04/inv/INV-ANDEL')).toHaveCount(0)        // nedtonet: bag "Vis n mere"
+  await page.locator('.ra-section-prioritized').getByRole('button', { name: /^Vis \d+ mere$/ }).click()
+  await expect(page.getByTestId('history-TK-04/inv/INV-ANDEL')).toHaveText(/Drøftet 8\/10 2026/)
+  await expect(page.getByTestId('check-TK-04/inv/INV-ANDEL')).not.toBeChecked()
+  await page.getByTestId('open-history').click()
+  const hv = page.getByTestId('history-view')
+  await expect(hv.getByTestId('hmeeting-TK-04/H2')).toContainText('Investering')
+  await expect(hv.getByTestId('htask-TK-04/H2/T2')).toContainText('ikke løst')
+  const r = await new AxeBuilder({ page }).include('.ra-panel').analyze()
+  expect(r.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => x.id)).toEqual([])
+  await hv.getByRole('button', { name: 'Vis punktet' }).click()
+  await expect(page.getByTestId('item-TK-04/budget/BUD-SELVST')).toBeVisible()
+})
+
 test('to områder og ingen vandret rulning i 1366×768', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 })
   await open(page)

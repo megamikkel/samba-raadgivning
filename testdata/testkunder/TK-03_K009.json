@@ -1709,5 +1709,72 @@
       "value_in_dataset": 78000,
       "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
     }
-  ]
+  ],
+  "meeting_history": {
+    "invented": true,
+    "note": "[OPFUNDET] Fiktiv mødehistorik til test af mødehistorikken (A-055). Findes ikke i datasættet P-23. Emner: housing, budget, investment, pension, tax. Drøftede punkter er kortnøgler fra en tidligere mødeforberedelse (card_id uden kundepræfiks).",
+    "meetings": [
+      {
+        "meeting_id": "TK-03/H1",
+        "date": "2026-02-10",
+        "kind": "Rådgivningsmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "budget"
+        ],
+        "summary": "Familiens budget gennemgået efter barsel.",
+        "discussed_points": [
+          "budget/BUD-RAAD"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-03/H1/T1",
+            "text": "Sende budgetudkast til begge",
+            "owner": "bank",
+            "topic": "budget",
+            "status": "done",
+            "due": "2026-02-17",
+            "closed_at": "2026-02-12"
+          }
+        ]
+      },
+      {
+        "meeting_id": "TK-03/H2",
+        "date": "2026-11-05",
+        "kind": "Onlinemøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "investment",
+          "tax"
+        ],
+        "summary": "Aktiesparekonto nævnt kort; kunderne ville vende tilbage. Børneopsparing og fordeling af fradrag mellem ægtefællerne gennemgået.",
+        "discussed_points": [
+          "skat/OPT-02",
+          "skat/OPT-07",
+          "skat/OPT-04"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-03/H2/T1",
+            "text": "Bekræfte, om kunden stadig arbejder i udlandet (skattemæssigt hjemsted)",
+            "owner": "customer",
+            "topic": "tax",
+            "status": "open",
+            "due": "2026-11-19",
+            "closed_at": null,
+            "related_point": "skat/DQ-01"
+          },
+          {
+            "task_id": "TK-03/H2/T2",
+            "text": "Oprette børneopsparing",
+            "owner": "bank",
+            "topic": "tax",
+            "status": "done",
+            "due": "2026-11-12",
+            "closed_at": "2026-11-09"
+          }
+        ]
+      }
+    ]
+  }
 }

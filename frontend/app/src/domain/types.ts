@@ -1,4 +1,4 @@
-// Datakontrakter fra backend (samba.cue_cards v1.0 og samba.assistent.svar v0.1). Kun de felter, frontenden bruger.
+// Datakontrakter fra backend (samba.cue_cards v1.1 og samba.assistent.svar v0.1). Kun de felter, frontenden bruger.
 
 export type SectionKey = 'handle_first' | 'prioritized' | 'needs_clarification'
 export type Confidence = 'sufficient' | 'conditional' | 'unresolved'
@@ -92,6 +92,57 @@ export interface PipelineItem {
   card: Card
   origin?: 'assistant'
   calculations?: Calculation[]
+  /** Mødehistorikkens virkning på punktet (A-055). Mangler, når historikken ikke berører punktet. */
+  history?: ItemHistory
+}
+
+export interface ItemHistory {
+  effect: 'demoted' | 'lifted' | 'requested_again' | 'kept'
+  reason: string
+  note_da: string | null
+  meeting_id: string
+  date: string
+  task_ids?: string[]
+}
+
+export type TaskStatus = 'done' | 'incomplete' | 'open'
+
+export interface HistoryTask {
+  task_id: string
+  text: string
+  owner: 'customer' | 'bank'
+  owner_da: string
+  topic: string
+  status: TaskStatus
+  status_da: string
+  due: string | null
+  closed_at: string | null
+  note?: string
+  linked_card_id: string | null
+}
+
+export interface HistoryMeeting {
+  meeting_id: string
+  date: string
+  kind?: string
+  topics: string[]
+  topics_da: string[]
+  summary?: string
+  days_before: number
+  within_window: boolean
+  tasks: HistoryTask[]
+}
+
+export interface MeetingHistory {
+  version: string
+  assumption: string
+  window_months: number
+  window_start: string
+  reminder_da: string
+  last_meeting: { meeting_id: string; date: string; days_before: number; within_window: boolean } | null
+  unresolved_tasks: { task_id: string; status: TaskStatus; linked_card_id: string | null }[]
+  effects: { card_id: string; section: SectionKey; effect: ItemHistory['effect']; reason: string }[]
+  meetings: HistoryMeeting[]
 }
 
 export interface Pipeline {
@@ -105,6 +156,8 @@ export interface Pipeline {
     request_text: string
     topics: { direct_topics: string[]; derived_topics: string[]; topics_da: string[] }
   }
+  /** Fra v1.1 (A-055). Ældre output uden historik har ikke feltet. */
+  meeting_history?: MeetingHistory
   section_order: SectionKey[]
   section_labels: Record<SectionKey, string>
   sections: Record<SectionKey, PipelineItem[]>

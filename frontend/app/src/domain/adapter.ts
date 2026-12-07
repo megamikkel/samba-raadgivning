@@ -1,7 +1,7 @@
 // Adapter: backendens format → frontendens visningsmodel. Ingen faglige regler her; kun gruppering og udvælgelse
 // af felter til visning. Rækkefølge og sektioner kommer uændret fra prioriteringsmotoren.
 
-import type { Calculation, CaseFixture, InfoRecord, LegalInstance, PipelineItem, SectionKey } from './types'
+import type { Calculation, CaseFixture, InfoRecord, LegalInstance, MeetingHistory, PipelineItem, SectionKey } from './types'
 import { SECTION_DA } from './labels'
 import { shortDate, stripInvented } from './format'
 
@@ -17,6 +17,8 @@ export interface ObsItem {
   /** Tidspunkt uden lovkrav (fx skattemæssig årsskiftefrist): vises nedtonet, ikke som obligatorisk. */
   timing: string | null
   decisiveMissing: string[]
+  /** Neutral linje fra mødehistorikken (A-055), fx "Drøftet 8/10 2026: tag kun op, hvis kunden spørger". */
+  historyNote: string | null
   defaultSelected: boolean
   origin: 'agent' | 'assistant'
   /** Ét kort, eller flere produktforslag til samme behov (alternativer) samlet i én linje. */
@@ -27,6 +29,7 @@ export interface CaseModel {
   id: string
   fixture: CaseFixture
   meeting: { date: string; request: string; topics: string[]; derived: string[] }
+  history: MeetingHistory | null
   sections: { key: SectionKey; label: string; items: ObsItem[] }[]
   byId: Record<string, ObsItem>
   cardIndex: Record<string, ObsItem>
@@ -71,6 +74,8 @@ export function toObsItem(it: PipelineItem, origin: 'agent' | 'assistant' = it.o
     marker: marker(it),
  timing: it.deadline && !['deadline', 'legal_requirement'].includes(c.observation_kind ?? '') ? `Inden ${shortDate(it.deadline)}` : null,
     decisiveMissing: decisive(it),
+    // Opfølgningskort siger det selv i titlen; ingen gentagelse (UX P5)
+    historyNote: c.facets?.includes('OPFOELGNING') ? null : (it.history?.note_da ?? null),
     defaultSelected: it.default_selected,
     origin,
     items: [it],
@@ -133,6 +138,7 @@ export function buildCase(fx: CaseFixture, added: PipelineItem[] = []): CaseMode
       topics: p.meeting.topics.direct_topics.map((t) => TOPIC_DA[t] ?? t),
       derived: p.meeting.topics.derived_topics.map((t) => TOPIC_DA[t] ?? t),
     },
+    history: p.meeting_history ?? null,
     sections,
     byId,
     cardIndex,

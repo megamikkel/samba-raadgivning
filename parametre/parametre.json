@@ -215,5 +215,20 @@
       "near_tie_points": "5",
       "bank_criteria_role": "tie_breaker_within_class"
     }
+  },
+  "A-055": {
+    "title": "Mødehistorik: nedtoning af nyligt drøftede emner og opfølgning på uløste opgaver",
+    "source": "Brugerens ønske 7/12 2026 (\"inden for 3 måneder\"); [FORSLAG] Claude: reglerne nedenfor. Ingen LSB-regel kendt",
+    "status": "foreløbig – projektejer har foreslået 3 måneder; reglerne er ikke godkendt af banken",
+    "values": {
+      "recent_window_months": "3",
+      "demote_rule": "Et kort nedtones, når et af dets emner eller kortnøglen er drøftet på et møde inden for vinduet, og kortet ikke er direkte relateret til mødeønsket, ikke er i Håndtér først, ikke er lovkrav eller frist og ikke har en uløst opgave.",
+      "lift_rule": "Uløste (open) og mangelfulde (incomplete) opgaver løftes: et kort med en tilknyttet uløst opgave sorteres først i sin kundeværdiklasse; en uløst opgave uden kort bliver et opfølgningskort (K1 hvis emnet er direkte, ellers K2).",
+      "task_statuses": [
+        "done",
+        "incomplete",
+        "open"
+      ]
+    }
   }
 }

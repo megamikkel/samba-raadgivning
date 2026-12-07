@@ -17,6 +17,7 @@ python -m pytest -q                 # alle tests
 | 3. Fagagenter (lag 1) | `budgetagent.py`, `boligagent.py`, `pensionsagent.py`, `investeringsagent.py`, `skatteagent.py` | Deterministiske regler. Alle tal fra `samba_motor`. Kort efter kortkontrakt v2 og behov (`need`). |
 | 4. Bankprodukt (lag 2) | `samba_produkt/agent.py` | Produktforslag kun til registrerede behov. |
 | 5. Lovkontrol | `samba_agenter/lovkontrol.py`, `regelkatalog/regelkatalog_v0.json` | L-001 fortrydelse, L-002 kreditværdighed, L-003 legitimation, L-004 egnethed, L-005 § 19 (variabel rente/afdragsfrihed). Udkast. |
+| 5b. Mødehistorik | `samba_agenter/moedehistorik.py` | Læser sagens `meeting_history` (tidligere møder, emner, drøftede punkter, opgaver løst/mangelfuld/ikke løst). Giver kontekst pr. kort til motoren og danner opfølgningskort for uløste opgaver, som intet kort dækker (A-055). |
 | 6. Kvalitetsport | `samba_agenter/kvalitet.py` | Confidence afledes af inputstatus (F-012), tal skal have reference, forbudte formuleringer og skemafejl tilbageholdes, konflikt- og adgangskort dannes. |
 | 7. Prioritering | `samba_prioritering/motor.py` | Regler før vægte (se nedenfor). |
 
@@ -28,19 +29,24 @@ Ingen sprogmodel indgår i tal, fund eller rangering. Samme input giver byte-ide
 2. **Kræver afklaring:** `unresolved`, konflikter, datamangler og produktforslag, der ikke er `ready`.
 3. **Prioriterede forslag:** resten, ordnet efter kundeværdiklasse (K1 direkte svar på mødeønsket → K2 risiko → K3 muligheder), nærhed til mødeønsket, frist, korttype, antal beregnede tal. **Forretningsværdi bruges kun som tie-breaker inden for samme klasse** (F-036). En egenskabstest sikrer, at bankværdi aldrig flytter et kort på tværs af klasser eller sektioner.
 
+**Mødehistorik (A-055, foreløbig, vindue 3 måneder):** et kort, hvis emne eller kortnøgle er drøftet på et møde inden for vinduet, lægges sidst i sin sektion og er ikke forvalgt (`history.effect = "demoted"`). Undtaget er kort, kunden selv har bedt om i mødeønsket (`requested_again`, kun ved samme punkt), "Håndtér først", lovkrav og frister (`kept`) og kort med en uløst opgave. Kort med en uløst eller mangelfuld opgave fra et tidligere møde (også uden for vinduet) løftes først i deres kundeværdiklasse (`lifted`). Uløste opgaver uden kort bliver opfølgningskort (facet `OPFOELGNING`, K1 hvis emnet er direkte, ellers K2). Historikken flytter aldrig kort ind i eller ud af "Håndtér først" og ændrer ikke kortenes indhold.
+
 P-22-scoren vises kun som delscorer (K og T). Ø, S, F og I kræver LSB-data, så scoren er altid `provisional`.
 
-## Outputformat `samba.cue_cards` v1.0 (til frontenden)
+## Outputformat `samba.cue_cards` v1.1 (til frontenden)
+
+v1.1 (7/12 2026) er additiv i forhold til v1.0: `meeting_history` og `items[].history` er nye; intet eksisterende felt er ændret.
 
 Én JSON-fil pr. møde: `output/TK-xx.json`. Indeks: `output/index.json`.
 
 | Felt | Indhold |
 |---|---|
-| `format`, `format_version` | `"samba.cue_cards"`, `"1.0"` |
+| `format`, `format_version` | `"samba.cue_cards"`, `"1.1"` |
 | `fictional`, `status` | Altid `true` og en prototype-tekst, der skal vises |
 | `versions` | Motor-, agent-, kvalitets-, prioriterings- og katalogversion samt `git_sha` |
 | `case` | `customer_case_id`, `title`, `testkunde_id` |
 | `meeting` | `meeting_id`, `date`, `request_text`, `topics` (`direct_topics`, `derived_topics`, `relations`, `topics_da`) |
+| `meeting_history` | `reminder_da` (påmindelse til arbejdsfladen), `last_meeting`, `window_months`, `window_start`, `recent_topics`, `unresolved_tasks[]` (med `linked_card_id`), `effects[]` (kort, virkning, begrundelse), `meetings[]` (nyeste først; `days_before`, `within_window`, `topics_da`, `summary`, `discussed_points`, `tasks[]` med `status`/`status_da`, `owner_da`, `note`, `linked_card_id`). Uden historik: `meetings = []` og `reminder_da = "Ingen tidligere møder registreret."` |
 | `section_order`, `section_labels` | `["handle_first","prioritized","needs_clarification"]` og danske navne |
 | `sections.<sektion>[]` | Liste af **items** i rækkefølge (se nedenfor) |
 | `document_checklist[]` | Afgørende mangler på tværs af kort: `field`, `description`, `who_can_supply`, `card_ids` |
@@ -64,6 +70,7 @@ P-22-scoren vises kun som delscorer (K og T). Ø, S, F og I kræver LSB-data, s�
 | `data_basis` | Til rådgiverens valg: `calculated[]` (calc_id), `documented[]`, `customer_stated[]`, `assumed[]` (info_id), `missing[]`, `decisive_missing[]`, `summary_da` (fx "2 beregnet, 1 kundeoplyst, 1 afgørende mangler") |
 | `advisory_priority_score` | Foreløbige delscorer, altid `provisional` |
 | `business_value` | `unknown` indtil LSB leverer økonomidata |
+| `history` | Kun når historikken berører kortet: `effect` (`demoted`/`lifted`/`requested_again`/`kept`), `reason` (også sidste linje i `priority_reasons`), `note_da` (kort linje til listen), `meeting_id`, `date`, evt. `task_ids` |
 
 `card.confidence` vises som: `sufficient` = Tilstrækkeligt belyst, `conditional` = Betinget, `unresolved` = Uafklaret.
 

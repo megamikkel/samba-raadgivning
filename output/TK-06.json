@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.0",
+ "format_version": "1.1",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-09T07:00:00+01:00",
@@ -9,9 +9,9 @@
   "agents": "0.2.0",
   "tax_agent": "0.1.0",
   "quality_gate": "0.1.0",
-  "prioritization": "0.1.0",
+  "prioritization": "0.2.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "1173ba7"
+  "git_sha": "e1dd4de"
  },
  "case": {
   "customer_case_id": "TK-06",
@@ -62,15 +62,93 @@
    ]
   }
  },
+ "meeting_history": {
+  "version": "0.1.0",
+  "assumption": "A-055",
+  "invented": true,
+  "window_months": 3,
+  "window_start": "2026-09-09",
+  "last_meeting": {
+   "meeting_id": "TK-06/H1",
+   "date": "2026-04-14",
+   "days_before": 239,
+   "within_window": false,
+   "kind": "Rådgivningsmøde",
+   "topics": [
+    "housing",
+    "budget"
+   ],
+   "topics_da": [
+    "Bolig",
+    "Privatøkonomi og kredit"
+   ],
+   "summary": "Forhåndsgodkendelse til huskøb (købsbevis) og budget for to voksne."
+  },
+  "recent_topics": [],
+  "recent_topics_da": [],
+  "unresolved_tasks": [],
+  "reminder_da": "Seneste møde 14/4 2026 (239 dage siden): bolig, privatøkonomi og kredit.",
+  "effects": [],
+  "meetings": [
+   {
+    "meeting_id": "TK-06/H1",
+    "date": "2026-04-14",
+    "kind": "Rådgivningsmøde",
+    "adviser": "Fiktiv rådgiver",
+    "topics": [
+     "housing",
+     "budget"
+    ],
+    "summary": "Forhåndsgodkendelse til huskøb (købsbevis) og budget for to voksne.",
+    "discussed_points": [
+     "budget/BUD-RAAD"
+    ],
+    "days_before": 239,
+    "within_window": false,
+    "topics_da": [
+     "Bolig",
+     "Privatøkonomi og kredit"
+    ],
+    "tasks": [
+     {
+      "task_id": "TK-06/H1/T1",
+      "text": "Sende lønsedler for begge",
+      "owner": "customer",
+      "topic": "budget",
+      "status": "done",
+      "due": "2026-04-28",
+      "closed_at": "2026-04-20",
+      "status_da": "løst",
+      "owner_da": "kunden",
+      "linked_card_id": null
+     },
+     {
+      "task_id": "TK-06/H1/T2",
+      "text": "Udstede købsbevis",
+      "owner": "bank",
+      "topic": "housing",
+      "status": "done",
+      "due": "2026-04-30",
+      "closed_at": "2026-04-24",
+      "status_da": "løst",
+      "owner_da": "banken",
+      "linked_card_id": null
+     }
+    ]
+   }
+  ]
+ },
  "prioritization": {
   "engine": "samba_prioritering",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "parameters": "A-053",
   "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
   "rule_order": [
    "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
    "Uafklaret eller ikke-klar → Kræver afklaring",
+   "Nyligt drøftet emne, som kunden ikke selv har bedt om → sidst i sektionen (A-055)",
    "Kundeværdiklasse K1 → K2 → K3",
+   "Uløst opgave fra tidligere møde først i klassen (A-055)",
    "Nærhed til mødeønsket (eget fag før delaspekt)",
    "Tidspres (frist)",
    "Korttype (frist, lovkrav, risiko, fund)",
@@ -2327,6 +2405,12 @@
    "instances": 1
   },
   {
+   "step": "moedehistorik",
+   "version": "0.1.0",
+   "meetings": 1,
+   "followup_cards": 0
+  },
+  {
    "step": "kvalitetsport",
    "version": "0.1.0",
    "in": 13,
@@ -2335,9 +2419,9 @@
   },
   {
    "step": "prioritering",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "9cdda52c5c4fcf7a"
+ "content_hash": "f2d82778a9174c41"
 }

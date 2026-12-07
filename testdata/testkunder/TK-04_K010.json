@@ -1572,5 +1572,71 @@
       "value_in_dataset": 239000,
       "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
     }
-  ]
+  ],
+  "meeting_history": {
+    "invented": true,
+    "note": "[OPFUNDET] Fiktiv mødehistorik til test af mødehistorikken (A-055). Findes ikke i datasættet P-23. Emner: housing, budget, investment, pension, tax. Drøftede punkter er kortnøgler fra en tidligere mødeforberedelse (card_id uden kundepræfiks).",
+    "meetings": [
+      {
+        "meeting_id": "TK-04/H1",
+        "date": "2025-06-20",
+        "kind": "Rådgivningsmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "housing"
+        ],
+        "summary": "Omlægning af realkreditlånet drøftet; kunderne ønskede at vente.",
+        "discussed_points": [
+          "bolig/BOL-AFDRAG"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-04/H1/T1",
+            "text": "Sende låneberegning",
+            "owner": "bank",
+            "topic": "housing",
+            "status": "done",
+            "due": "2025-06-27",
+            "closed_at": "2025-06-23"
+          }
+        ]
+      },
+      {
+        "meeting_id": "TK-04/H2",
+        "date": "2026-10-08",
+        "kind": "Rådgivningsmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "investment"
+        ],
+        "summary": "Depotgennemgang: koncentrationen i Novo Nordisk B og aktieandelen over profilen drøftet. Kunden ønskede at beholde depotet uændret indtil videre.",
+        "discussed_points": [
+          "inv/INV-KONC-DK0062498333",
+          "inv/INV-ANDEL",
+          "skat/OPT-02"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-04/H2/T1",
+            "text": "Sende depotrapport med aktieandel",
+            "owner": "bank",
+            "topic": "investment",
+            "status": "done",
+            "due": "2026-10-15",
+            "closed_at": "2026-10-09"
+          },
+          {
+            "task_id": "TK-04/H2/T2",
+            "text": "Sende årsrapport 2025 for virksomheden",
+            "owner": "customer",
+            "topic": "budget",
+            "status": "open",
+            "due": "2026-11-01",
+            "closed_at": null,
+            "related_point": "budget/BUD-SELVST"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1167,5 +1167,62 @@
       }
     }
   ],
-  "not_mapped_columns": []
+  "not_mapped_columns": [],
+  "meeting_history": {
+    "invented": true,
+    "note": "[OPFUNDET] Fiktiv mødehistorik til test af mødehistorikken (A-055). Findes ikke i datasættet P-23. Emner: housing, budget, investment, pension, tax. Drøftede punkter er kortnøgler fra en tidligere mødeforberedelse (card_id uden kundepræfiks).",
+    "meetings": [
+      {
+        "meeting_id": "TK-07/H1",
+        "date": "2023-05-10",
+        "kind": "Rådgivningsmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "investment"
+        ],
+        "summary": "Egnethedstest udfyldt; profil Moderat.",
+        "discussed_points": [
+          "inv/INV-EGNET"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-07/H1/T1",
+            "text": "Udfylde egnethedstest",
+            "owner": "customer",
+            "topic": "investment",
+            "status": "done",
+            "due": "2023-05-10",
+            "closed_at": "2023-05-10"
+          }
+        ]
+      },
+      {
+        "meeting_id": "TK-07/H2",
+        "date": "2026-11-12",
+        "kind": "Rådgivningsmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "pension",
+          "tax"
+        ],
+        "summary": "Udbetaling af pension fra 64 år og fradrag for pensionsindbetalinger drøftet.",
+        "discussed_points": [
+          "skat/OPT-01",
+          "skat/OPT-09"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-07/H2/T1",
+            "text": "Sende udbetalingsplan for ratepensionen",
+            "owner": "customer",
+            "topic": "pension",
+            "status": "open",
+            "due": "2026-11-26",
+            "closed_at": null,
+            "related_point": "pension/PEN-STOP"
+          }
+        ]
+      }
+    ]
+  }
 }
