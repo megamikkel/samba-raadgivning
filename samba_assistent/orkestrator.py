@@ -75,7 +75,7 @@ class Kontekst:
         self.case_id = self.po["case"]["customer_case_id"]
         self.meeting = sag["meeting"]
         self.info_foer = copy.deepcopy(sag["information"])
-        self.k = Kundedata(sag["information"], self.case_id)
+        self.k = Kundedata(sag["information"], self.case_id, meeting_date=sag["meeting"]["date"])
         self.moede = self.po["meeting"]["topics"]
         self.created = self.po["generated_at"]
         self.items = _items(self.po)
@@ -390,7 +390,7 @@ def spoerg(sag: dict, spoergsmaal: str, po: dict | None = None, model: Sprogmode
     trace.append({"step": "7 dublettjek", "existing": len(r.get("existing_card_ids", []))})
 
     # Ingen ændring af kundeoplysninger (kontrol)
-    uaendret = kx.k.info == [x for x in kx.info_foer if x.get("record_type", "information") == "information"]
+    uaendret = kx.k.kilde == [x for x in kx.info_foer if x.get("record_type", "information") == "information"]
 
     out = {
         "format": FORMAT, "version": VERSION, "fictional": True, "simulated": bool(getattr(model, "simuleret", True)),

@@ -1,0 +1,566 @@
+{
+ "testkunde_id": "TK-08",
+ "title": "Fælde: forældet pensionsvilkår (udbetaling fra 60 år) efter overførsel",
+ "status": "UDKAST – ikke godkendt",
+ "fictional": true,
+ "dataset": {
+  "source_id": null,
+  "note": "[OPFUNDET] Hele testkunden er opfundet til dispositionens sag 3. Ingen række i P-23.",
+  "as_of": "2026-12-07"
+ },
+ "meeting": {
+  "meeting_id": "TK-08/M1",
+  "date": "2026-12-09",
+  "request_text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+  "invented": true
+ },
+ "purpose": "Dispositionens fælde: kunden støtter sig til et pensionsbrev fra 2016 (ordning A, udbetaling fra 60 år). PensionsInfo 20/11 2026 viser, at A blev overført 15/6 2023 til ordning B, oprettet 1/2 2021 (28 måneder før). Efter PBL § 42 A, stk. 2, følger A's lavere aldersgrænse kun med, hvis overførslen skete inden for 12 måneder (36 ved arbejdsgiveradministreret ordning). B er oprettet efter 1/1 2018, så B's grænse er folkepensionsalder − 3 = 65 år (§ 1 a). Motoren skal fange, at brevet er forældet, placere indhentning af B's vilkår først og gøre vurderingerne betingede.",
+ "agents_tested": [
+  "pension",
+  "budget",
+  "tax"
+ ],
+ "invented_fields": [
+  {
+   "info_id": "TK-08/meeting_request",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/birth_year",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/civil_status",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/gross",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/net",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/fixed_costs",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/savings",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/planned_retirement_age",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/state_pension_age",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/pension_value",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/agreement_count",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/agreement_B",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/pension_terms_2016",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/employer_contrib",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/rate_contrib",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/aldersopsparing_ytd",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  },
+  {
+   "info_id": "TK-08/within_7",
+   "why": "[OPFUNDET] Hele testkunden er opfundet (dispositionens sag 3)."
+  }
+ ],
+ "meeting_history": {
+  "invented": true,
+  "note": "[OPFUNDET] Fiktiv mødehistorik til TK-08 (dispositionens sag 3). Findes ikke i datasættet P-23. Emner: budget.",
+  "meetings": [
+   {
+    "meeting_id": "TK-08/H1",
+    "date": "2025-04-08",
+    "kind": "Rådgivningsmøde",
+    "adviser": "Fiktiv rådgiver",
+    "topics": [
+     "budget"
+    ],
+    "summary": "Budget gennemgået; ingen pensionsdrøftelse.",
+    "discussed_points": [
+     "budget/BUD-RAAD"
+    ],
+    "tasks": [
+     {
+      "task_id": "TK-08/H1/T1",
+      "text": "Oprette budgetkonto",
+      "owner": "bank",
+      "topic": "budget",
+      "status": "done",
+      "due": "2025-04-30",
+      "closed_at": "2025-04-15"
+     }
+    ]
+   }
+  ]
+ },
+ "information": [
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/meeting_request",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "meeting.request_text",
+   "subject": "person:kunde",
+   "value": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+   "unit": "text",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "samba_meeting_request",
+    "document_type": "[OPFUNDET] Mødeindkaldelse i Samba"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "customer_stated"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/birth_year",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "person.birth_year",
+   "subject": "person:kunde",
+   "value": 1965,
+   "unit": "year",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "customer_statement",
+    "document_type": "[OPFUNDET] Kundeoplysning"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "customer_stated"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/civil_status",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "person.civil_status",
+   "subject": "person:kunde",
+   "value": "Enlig",
+   "unit": "text",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "customer_statement",
+    "document_type": "[OPFUNDET] Kundeoplysning"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "customer_stated"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/gross",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "income.gross_monthly",
+   "subject": "person:kunde",
+   "value": 46000,
+   "unit": "DKK/month",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "document",
+    "document_id": "OPF:TK-08:LOEN-2026-11",
+    "document_type": "[OPFUNDET] Lønseddel",
+    "issuer": "Arbejdsgiver (fiktiv)",
+    "document_date": "2026-11-30"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "documented"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/net",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "income.net_monthly",
+   "subject": "person:kunde",
+   "value": 29500,
+   "unit": "DKK/month",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "document",
+    "document_id": "OPF:TK-08:LOEN-2026-11",
+    "document_type": "[OPFUNDET] Lønseddel",
+    "issuer": "Arbejdsgiver (fiktiv)",
+    "document_date": "2026-11-30"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "documented"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/fixed_costs",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "budget.fixed_costs_monthly",
+   "subject": "person:kunde",
+   "value": 14500,
+   "unit": "DKK/month",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "customer_statement",
+    "document_type": "[OPFUNDET] Kundeoplysning"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "customer_stated"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/savings",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "savings.balance",
+   "subject": "account:opsparing",
+   "value": 180000,
+   "unit": "DKK",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "bank_system",
+    "document_id": "OPF:TK-08:KONTI",
+    "document_type": "[OPFUNDET] Kontooversigt",
+    "issuer": "Lån & Spar Bank (fiktiv)",
+    "document_date": "2026-12-07"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "documented"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/planned_retirement_age",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "pension.planned_retirement_age",
+   "subject": "person:kunde",
+   "value": 62,
+   "unit": "years",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "customer_statement",
+    "document_type": "[OPFUNDET] Kundeoplysning"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "customer_stated"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/state_pension_age",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "pension.state_pension_age",
+   "subject": "person:kunde",
+   "value": 68,
+   "unit": "years",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "document",
+    "document_id": "OPF:TK-08:FOLKEPENSION",
+    "document_type": "[OPFUNDET] Beregning af folkepensionsalder (borger.dk-udskrift)",
+    "issuer": "Udbetaling Danmark (fiktiv udskrift)",
+    "document_date": "2026-11-20"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "documented"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/pension_value",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "pension.total_value",
+   "subject": "person:kunde",
+   "value": 1850000,
+   "unit": "DKK",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "document",
+    "document_id": "OPF:TK-08:PENSIONSINFO-2026-11",
+    "document_type": "[OPFUNDET] PensionsInfo-udskrift",
+    "issuer": "PensionsInfo (fiktiv udskrift)",
+    "document_date": "2026-11-20"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "documented"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/agreement_count",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "pension.agreement_count",
+   "subject": "person:kunde",
+   "value": 1,
+   "unit": "count",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "document",
+    "document_id": "OPF:TK-08:PENSIONSINFO-2026-11",
+    "document_type": "[OPFUNDET] PensionsInfo-udskrift",
+    "issuer": "PensionsInfo (fiktiv udskrift)",
+    "document_date": "2026-11-20"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "documented"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/agreement_B",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "pension.agreement",
+   "subject": "agreement:pension-B",
+   "value": {
+    "agreement_id": "B",
+    "provider": "Fiktiv Pension B A/S",
+    "type": "ratepension",
+    "created": "2021-02-01",
+    "value": 1850000,
+    "employer_administered": false,
+    "transfers_in": [
+     {
+      "from_agreement_id": "A",
+      "from_provider": "Fiktiv Livsforsikring A",
+      "from_type": "ratepension",
+      "from_created": "2004-03-01",
+      "transfer_date": "2023-06-15",
+      "from_employer_administered": null
+     }
+    ],
+    "earlier_transfers_in_before": null,
+    "earliest_payout_age_on_document": null
+   },
+   "unit": "object",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "document",
+    "document_id": "OPF:TK-08:PENSIONSINFO-2026-11",
+    "document_type": "[OPFUNDET] PensionsInfo-udskrift",
+    "issuer": "PensionsInfo (fiktiv udskrift)",
+    "document_date": "2026-11-20"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "documented"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/pension_terms_2016",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "pension.terms",
+   "subject": "agreement:pension-A",
+   "value": {
+    "agreement_id": "A",
+    "provider": "Fiktiv Livsforsikring A",
+    "type": "ratepension",
+    "created": "2004-03-01",
+    "earliest_payout_age": 60
+   },
+   "unit": "object",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "document",
+    "document_id": "OPF:TK-08:PENSIONSBREV-2016",
+    "document_type": "[OPFUNDET] Pensionsbrev (årsoversigt) for ordning A",
+    "issuer": "Fiktiv Livsforsikring A",
+    "document_date": "2016-05-12"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "documented"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/employer_contrib",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "pension.employer_contribution_yearly",
+   "subject": "person:kunde",
+   "value": 0,
+   "unit": "DKK/year",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "customer_statement",
+    "document_type": "[OPFUNDET] Kundeoplysning"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "customer_stated"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/rate_contrib",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "pension.rate_contribution_yearly",
+   "subject": "person:kunde",
+   "value": {
+    "employer": 0,
+    "private": 30000
+   },
+   "unit": "DKK/year",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "customer_statement",
+    "document_type": "[OPFUNDET] Kundeoplysning"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "customer_stated"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/aldersopsparing_ytd",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "pension.aldersopsparing_contribution_ytd",
+   "subject": "person:kunde",
+   "value": 0,
+   "unit": "DKK",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "customer_statement",
+    "document_type": "[OPFUNDET] Kundeoplysning"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "customer_stated"
+  },
+  {
+   "record_type": "information",
+   "contract_version": "2.0",
+   "info_id": "TK-08/within_7",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "concept": "pension.within_7_years_of_state_pension_age",
+   "subject": "person:kunde",
+   "value": false,
+   "unit": "bool",
+   "valid": {
+    "as_of": "2026-12-07"
+   },
+   "source": {
+    "source_type": "customer_statement",
+    "document_type": "[OPFUNDET] Kundeoplysning"
+   },
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "status": "customer_stated"
+  }
+ ],
+ "known_gaps": [
+  {
+   "field": "pension.agreement_terms",
+   "description": "Aktuelle vilkår for ordning B (aldersgrænse for udbetaling).",
+   "who_can_supply": "third_party",
+   "affects": [
+    "Tidligste udbetaling",
+    "Om kunden kan stoppe som 62-årig"
+   ],
+   "decisive": true
+  },
+  {
+   "field": "pension.transfer.employer_administered",
+   "description": "Var ordning A arbejdsgiveradministreret (frist 36 i stedet for 12 måneder)?",
+   "who_can_supply": "third_party",
+   "affects": [
+    "Aldersgrænse efter overførsel"
+   ],
+   "decisive": true
+  }
+ ],
+ "expected_observations": [
+  {
+   "agent": "pension",
+   "card": "PEN-VILKAAR",
+   "kind": "data_gap",
+   "expected": "Pensionsbrevet fra 12/5 2016 er forældet (A-056) og vedrører ordning A, som blev overført 15/6 2023. Indhent aktuelle vilkår for ordning B.",
+   "confidence": "unresolved"
+  },
+  {
+   "agent": "pension",
+   "card": "PEN-UDBET",
+   "kind": "finding",
+   "expected": "Overført 28 måneder efter B's oprettelse. Gælder 12-månedersfristen: 65 år. Gælder 36-månedersfristen: 60 år, hvis der ikke tidligere er overført midler til B.",
+   "confidence": "unresolved",
+   "verification": {
+    "status": "verified",
+    "note": "1/2 2021 → 15/6 2023 = 28 hele måneder; 68 − 3 = 65 (§ 1 a); oprettet 2004 → 60 (note 1).",
+    "checked": "2026-12-07"
+   }
+  },
+  {
+   "agent": "pension",
+   "card": "PEN-OVERF",
+   "kind": "finding",
+   "expected": "Overførsel til ratepension i pengeinstitut behandles ikke som udbetaling efter § 41, stk. 1, nr. 3, når betingelserne er opfyldt; § 42 A gælder igen for aldersgrænsen. Ingen anbefaling.",
+   "confidence": "conditional"
+  }
+ ]
+}

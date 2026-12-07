@@ -43,7 +43,7 @@ def koer(sag: dict, created_at: str | None = None, include_git_sha: bool = True)
     created = created_at or f"{meeting['date']}T07:00:00+01:00"
     aar = mdate.year if mdate.month > 1 else mdate.year - 1
     aar = 2026 if aar < 2026 else aar
-    k = Kundedata(sag["information"], case_id)
+    k = Kundedata(sag["information"], case_id, meeting_date=meeting["date"])
     moede = moedeindgang.fortolk(meeting.get("request_text", "").replace("[OPFUNDET] ", ""))
     trace = [{"step": "moedeindgang", "version": moedeindgang.VERSION, "direct_topics": moede["direct_topics"],
               "derived_topics": moede["derived_topics"]}]

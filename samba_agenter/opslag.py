@@ -60,6 +60,7 @@ class Kundedata:
 
     def __post_init__(self):
         self.info = [r for r in self.info if r.get("record_type", "information") == "information"]
+        self.kilde = self.info          # oplysningerne som modtaget (ændres aldrig)
         if self.meeting_date:
             self.info = [self._aktualitet(r) for r in self.info]
         self.by_id = {r["info_id"]: r for r in self.info}
