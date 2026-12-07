@@ -41,7 +41,7 @@ Alder kendes kun som fødselsår, så alderen er én af to værdier. Ligger græ
 Et prisfakta får status `outdated`, hvis opslagsdatoen ligger før prislistens "gældende fra", eller mere end `max_age_days` (30) efter hentedatoen. Forslag med forældede priser bliver højst `conditional` med betingelsen "kontrollér mod aktuel prisliste". 30 dage er et forslag og har endnu intet A-nummer.
 
 ## Kilder
-Gebyrlisten (gældende fra 1/12 2026), rentelisten (gældende fra 21/10 2026), prissiden for kort og konti og 40 produktsider på lsb.dk, alle hentet 7/12 2026 med Claude in Chrome. Uddrag i `kilder/`. Registreret i SOURCES §8.
+Gebyrlisten (gældende fra 1/12 2026), rentelisten (gældende fra 21/10 2026), prissiden for kort og konti og 39 produktsider på lsb.dk, alle hentet 7/12 2026 med Claude in Chrome. Uddrag i `kilder/`. Registreret i SOURCES §8.
 
 ## Kendte huller og uoverensstemmelser (udvalg)
 - Renter mangler for Mastercard Guld og Platin, campingvogns- og motorcykellån; præmier mangler for alle forsikringer.
