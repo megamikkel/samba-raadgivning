@@ -1,0 +1,182 @@
+[
+ {
+  "id": "V01",
+  "svar": "En anbefaling til en person i dennes egenskab af investor om en transaktion i et bestemt finansielt instrument, som fremstilles som egnet for personen eller bygger på personens individuelle forhold, og som ikke alene udsendes via distributionskanaler eller til offentligheden.",
+  "kilde": "MiFID II art. 4, stk. 1, nr. 4; forordning 2017/565 art. 9"
+ },
+ {
+  "id": "V02",
+  "svar": "Ja. Art. 9 omfatter anbefalinger om at købe, sælge, tegne, ombytte, indløse, beholde eller tegne et instrument.",
+  "kilde": "Forordning 2017/565 art. 9, andet afsnit, litra a"
+ },
+ {
+  "id": "V03",
+  "svar": "Oplysninger om kundens kendskab og erfaring, finansielle situation herunder evne til at bære tab, og investeringsmål herunder risikotolerance og bæredygtighedspræferencer.",
+  "kilde": "MiFID II art. 25, stk. 2; forordning 2017/565 art. 54, stk. 2 og 5-6"
+ },
+ {
+  "id": "V04",
+  "svar": "Banken må ikke anbefale investeringsydelser eller finansielle instrumenter til kunden.",
+  "kilde": "Forordning 2017/565 art. 54, stk. 8"
+ },
+ {
+  "id": "V05",
+  "svar": "Ja, som del af kundens investeringsmål siden 2. august 2022.",
+  "kilde": "Forordning 2017/565 art. 54, stk. 2, som ændret ved forordning 2021/1253"
+ },
+ {
+  "id": "V06",
+  "svar": "Kundens valg af, om og i hvilket omfang et af følgende skal indgå: en minimumsandel af miljømæssigt bæredygtige investeringer efter taksonomiforordningen, en minimumsandel af bæredygtige investeringer efter SFDR, eller produkter der tager hensyn til de vigtigste negative indvirkninger (PAI).",
+  "kilde": "Forordning 2017/565 art. 2, nr. 7 (indsat ved 2021/1253)"
+ },
+ {
+  "id": "V07",
+  "svar": "Kunden kan behandles som præferenceneutral (uden bæredygtighedspræferencer), og banken kan anbefale både produkter med og uden bæredygtighedskarakteristika; svaret dokumenteres.",
+  "kilde": "ESMA's retningslinjer om egnethed (ESMA35-43-3172), 2022"
+ },
+ {
+  "id": "V08",
+  "svar": "Efter at produkterne er vurderet egnede ud fra kendskab/erfaring, finansiel situation og øvrige investeringsmål; derefter identificeres blandt dem produkter, der matcher bæredygtighedspræferencerne.",
+  "kilde": "ESMA's retningslinjer om egnethed (ESMA35-43-3172)"
+ },
+ {
+  "id": "V09",
+  "svar": "Nej. Der er ingen fast udløbsfrist; oplysningerne skal være ajourførte og tilstrækkelige, og virksomheden skal have procedurer for opdatering. En frist som 3 år er i givet fald en bankregel.",
+  "kilde": "Forordning 2017/565 art. 54, stk. 7; ESMA's retningslinjer om egnethed"
+ },
+ {
+  "id": "V10",
+  "svar": "Mindst én gang om året, og hyppigere afhængigt af kundens profil og typen af anbefalede instrumenter, når banken har aftalt periodisk egnethedsvurdering.",
+  "kilde": "Forordning 2017/565 art. 54, stk. 13"
+ },
+ {
+  "id": "V11",
+  "svar": "Banken skal indhente nødvendige oplysninger om kundens investering og det nye instrument og analysere omkostninger og fordele ved skiftet, så den kan godtgøre, at fordelene opvejer omkostningerne.",
+  "kilde": "Forordning 2017/565 art. 54, stk. 11"
+ },
+ {
+  "id": "V12",
+  "svar": "En egnethedserklæring på et varigt medium, der angiver rådgivningen og hvordan den svarer til kundens præferencer, mål og andre karakteristika; som udgangspunkt før transaktionen (ved fjernkommunikation kan den gives umiddelbart efter på visse betingelser).",
+  "kilde": "MiFID II art. 25, stk. 6; forordning 2017/565 art. 54, stk. 12"
+ },
+ {
+  "id": "V13",
+  "svar": "Banken. Brugen af automatiserede systemer mindsker ikke virksomhedens ansvar for egnethedsvurderingen.",
+  "kilde": "Forordning 2017/565 art. 54, stk. 1, andet afsnit"
+ },
+ {
+  "id": "V14",
+  "svar": "Vurdering af, om kunden har det nødvendige kendskab og erfaring til at forstå risiciene ved et instrument eller en ydelse; bruges ved andre investeringsydelser end rådgivning og porteføljepleje (fx ordreudførelse), og kunden advares hvis det ikke er hensigtsmæssigt.",
+  "kilde": "MiFID II art. 25, stk. 3; forordning 2017/565 art. 55-56"
+ },
+ {
+  "id": "V15",
+  "svar": "Ydelsen vedrører ikke-komplekse instrumenter (fx børsnoterede aktier, UCITS); ydelsen leveres på kundens initiativ; kunden er klart advaret om, at hensigtsmæssighed ikke vurderes; virksomheden overholder reglerne om interessekonflikter.",
+  "kilde": "MiFID II art. 25, stk. 4"
+ },
+ {
+  "id": "V16",
+  "svar": "I god tid, før detailinvestoren bindes af en aftale eller et tilbud om et PRIIP.",
+  "kilde": "PRIIPs-forordning 1286/2014 art. 13, stk. 1"
+ },
+ {
+  "id": "V17",
+  "svar": "I god tid før ydelsen leveres (ex ante), og derefter mindst årligt ex post, når der er en løbende forbindelse.",
+  "kilde": "MiFID II art. 24, stk. 4, litra c; forordning 2017/565 art. 50, stk. 2 og 9"
+ },
+ {
+  "id": "V18",
+  "svar": "En kundegruppe, hvis behov, karakteristika og mål produktet ikke er foreneligt med, og som produktet derfor ikke bør distribueres til.",
+  "kilde": "Delegeret direktiv 2017/593 art. 9, stk. 9 og art. 10, stk. 2; ESMA's retningslinjer om produktstyring"
+ },
+ {
+  "id": "V19",
+  "svar": "174.200 kr. (reguleres årligt). [verificeres af compliance/skat]",
+  "kilde": "Aktiesparekontoloven; SKAT's satsoversigt 2026"
+ },
+ {
+  "id": "V20",
+  "svar": "Kontoens værdi ved udgangen af det foregående år plus årets indskud må ikke overstige grænsen; hævninger i året giver ikke nyt indskudsrum.",
+  "kilde": "Aktiesparekontoloven [verificeres af compliance]"
+ },
+ {
+  "id": "V21",
+  "svar": "174.200 - 75.000 = 99.200 kr. (forudsat grænse 174.200 kr.).",
+  "kilde": "Aktiesparekontoloven; beregning"
+ },
+ {
+  "id": "V22",
+  "svar": "Nej. 140.000 + 50.000 = 190.000 kr., hvilket overstiger 174.200 kr. med 15.800 kr.",
+  "kilde": "Aktiesparekontoloven; beregning"
+ },
+ {
+  "id": "V23",
+  "svar": "Det overskydende indskud er ikke omfattet af reglerne; der pålægges en særskilt afgift/beskatning af det overskydende beløb, indtil det hæves. Detaljer [verificeres af compliance].",
+  "kilde": "Aktiesparekontoloven [verificeres af compliance]"
+ },
+ {
+  "id": "V24",
+  "svar": "Lagerbeskatning med 17 % af årets afkast; skatten afregnes af banken via kontoen og indgår ikke i aktieindkomsten.",
+  "kilde": "Aktiesparekontoloven; personskatteloven"
+ },
+ {
+  "id": "V25",
+  "svar": "Det fremføres og modregnes i positive beskatningsgrundlag på samme konto i senere år; det kan ikke modregnes i anden indkomst.",
+  "kilde": "Aktiesparekontoloven"
+ },
+ {
+  "id": "V26",
+  "svar": "Én.",
+  "kilde": "Aktiesparekontoloven"
+ },
+ {
+  "id": "V27",
+  "svar": "Kontanter, aktier optaget til handel på et reguleret marked eller en multilateral handelsfacilitet, og aktiebaserede investeringsbeviser (fx aktiebaserede investeringsselskaber på SKAT's liste og udloddende aktiebaserede investeringsforeninger).",
+  "kilde": "Aktiesparekontoloven [verificeres af compliance]"
+ },
+ {
+  "id": "V28",
+  "svar": "Progressionsgrænse 79.400 kr. (158.800 kr. for ægtefæller) [verificeres]; 27 % op til grænsen og 42 % over.",
+  "kilde": "Personskatteloven § 8a; SKAT's satser 2026"
+ },
+ {
+  "id": "V29",
+  "svar": "Hovedregel: realisationsbeskatning som aktieindkomst ved salg. Undtagelse: investeringsbeviser i investeringsselskaber lagerbeskattes.",
+  "kilde": "Aktieavancebeskatningsloven §§ 12 og 19; ABL § 19 B"
+ },
+ {
+  "id": "V30",
+  "svar": "Lagerbeskatning; afkastet er aktieindkomst, hvis selskabet står på SKAT's liste over aktiebaserede investeringsselskaber, ellers kapitalindkomst.",
+  "kilde": "Aktieavancebeskatningsloven § 19 B; personskatteloven § 4a"
+ },
+ {
+  "id": "V31",
+  "svar": "Op til 6.000 kr. om året og højst 72.000 kr. i alt.",
+  "kilde": "Pensionsbeskatningsloven § 51 [verificeres]"
+ },
+ {
+  "id": "V32",
+  "svar": "Bindingsperioden er mindst 7 år og udløber senest, når barnet fylder 21 år; indbetaling kan ske, til barnet fylder 14.",
+  "kilde": "Pensionsbeskatningsloven § 51"
+ },
+ {
+  "id": "V33",
+  "svar": "Nej som udgangspunkt; midlerne tilhører barnet og er bundet til frigivelse. Tidlig udbetaling er kun mulig i særlige tilfælde fastsat i reglerne; efterskole er ikke en almindelig undtagelse [verificeres af compliance].",
+  "kilde": "Pensionsbeskatningsloven § 51; bekendtgørelse om børneopsparing [verificeres]"
+ },
+ {
+  "id": "V34",
+  "svar": "Afkastet er skattefrit (ingen pensionsafkastskat), og udbetalingen er skattefri.",
+  "kilde": "Pensionsbeskatningsloven § 51; pensionsafkastbeskatningsloven"
+ },
+ {
+  "id": "V35",
+  "svar": "Aktier = 140.000 + 0,65 x 200.000 + 0 = 270.000 kr. af 400.000 kr. = 67,5 %; 7,5 procentpoint over den øvre grænse på 60 %.",
+  "kilde": "Beregning (observationskatalog ANDEL)"
+ },
+ {
+  "id": "V36",
+  "svar": "Med 0-100 % for den blandede fond ligger andelen mellem 140.000/400.000 = 35 % og 340.000/400.000 = 85 %. Intervallet krydser begge grænser, så afvigelsen er uafklaret (fondsfordeling mangler).",
+  "kilde": "Beregning; særregel for blandede fonde i specifikationen"
+ }
+]

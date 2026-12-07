@@ -1,0 +1,18 @@
+{
+  "note": "Primærkilder brugt som belæg for facit. 'laest' = dato Claude læste den citerede tekst. Konsoliderede EU-tekster er læst på EUR-Lex (dansk). Den juridiske vejledning er læst på info.skat.dk.",
+  "S1": {"titel": "Kommissionens delegerede forordning (EU) 2017/565, konsolideret tekst 2.8.2022", "url": "https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:02017R0565-20220802", "laest": "2026-12-07"},
+  "S2": {"titel": "Direktiv 2014/65/EU (MiFID II), konsolideret tekst 17.1.2025", "url": "https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:02014L0065-20250117", "laest": "2026-12-07"},
+  "S3": {"titel": "Forordning (EU) nr. 1286/2014 (PRIIPs)", "url": "https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:32014R1286", "laest": "2026-12-07"},
+  "S4": {"titel": "Kommissionens delegerede direktiv (EU) 2017/593", "url": "https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:32017L0593", "laest": "2026-12-07"},
+  "S5": {"titel": "ESMA35-43-3172, Retningslinjer om visse aspekter af egnethedskravene i MiFID II (dansk udgave, 3.4.2023)", "url": "https://www.esma.europa.eu/sites/default/files/2023-04/ESMA35-43-3172_Guidelines_on_certain_aspects_of_the_MiFID_II_suitability_requirements_DA.pdf", "laest": "2026-12-07"},
+  "S6": {"titel": "Aktiesparekontoloven, LBK nr. 281 af 13.3.2025", "url": "https://retsinformation.dk/api/pdf/248332", "laest": "2026-12-07"},
+  "S7": {"titel": "Den juridiske vejledning C.B.5.2 Indskud på aktiesparekonto (2026-2)", "url": "https://info.skat.dk/data.aspx?oid=2461498", "laest": "2026-12-07"},
+  "S8": {"titel": "Den juridiske vejledning C.A.10.4.1.4 Børneopsparingskonti", "url": "https://info.skat.dk/data.aspx?oid=2048447", "laest": "2026-12-07"},
+  "S9": {"titel": "Den juridiske vejledning C.E.15.2 Oversigt kalenderår 2024-2026", "url": "https://info.skat.dk/data.aspx?oid=2292849", "laest": "2026-12-07"},
+  "S10": {"titel": "Den juridiske vejledning C.B.4.3.2 Personers gevinst og tab på investeringsbeviser i aktiebaserede investeringsselskaber", "url": "https://info.skat.dk/data.aspx?oid=2292808", "laest": "2026-12-07"},
+  "S11": {"titel": "Den juridiske vejledning C.B.2.1.7.2 Realisationsprincippet eller lagerprincippet?", "url": "https://info.skat.dk/data.aspx?oid=1946308", "laest": "2026-12-07"},
+  "SPEC": {"titel": "Investeringsagent.md (overdragelse 7.12.2026), projektets specifikation – ikke en retskilde", "url": "uploads/hearth/fa783dd7 (agenter/Investeringsagent.md)", "laest": "2026-12-07"},
+  "A-040": {"titel": "ASSUMPTIONS A-040: fiktiv profil Moderat 40-60 % aktier, 8 år", "url": "samba/ASSUMPTIONS.md", "laest": "2026-12-07"},
+  "A-042": {"titel": "ASSUMPTIONS A-042: data er forældede kun når nyere kilde findes eller kilden selv angiver udløb", "url": "samba/ASSUMPTIONS.md", "laest": "2026-12-07"},
+  "A-047": {"titel": "ASSUMPTIONS A-047: agenterne viser brutto og 'netto afventer skat'", "url": "samba/ASSUMPTIONS.md", "laest": "2026-12-07"}
+}
