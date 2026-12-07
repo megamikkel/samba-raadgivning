@@ -22,6 +22,10 @@ class Position:
 def look_through(positions: list[Position]) -> Result:
     if any(p.market_value is None for p in positions):
         return unknown("percent", [f"markedsværdi: {p.name}" for p in positions if p.market_value is None])
+    invalid = [p.name for p in positions
+               if p.market_value < 0 or (p.equity_pct is not None and not (0 <= p.equity_pct <= HUNDRED))]
+    if invalid:  # FUND-B04: ugyldige input afvises, de beregnes ikke
+        return unknown("percent", [f"ugyldig markedsværdi eller aktieandel uden for 0–100 %: {n}" for n in invalid])
     total = sum((p.market_value for p in positions), Decimal(0))
     if total == 0:
         return unknown("percent", ["depotværdi er 0"])
@@ -42,10 +46,17 @@ def look_through(positions: list[Position]) -> Result:
 
 
 def profile_gap(share: Result, profile: str, params: Parameters | None = None) -> Result:
-    """Afstand i procentpoint til profilens interval. Interval der krydser en grænse -> uafklaret."""
+    """Afstand i procentpoint til profilens interval. Lig med en grænse er inden for (INV §6 ANDEL).
+    Interval helt under/over måles mod den overskredne grænse; helt inden for = ingen afvigelse;
+    krydser intervallet en grænse, er afvigelsen uafklaret. Ukendt profil -> ukendt (R-D03)."""
     p = params or Parameters()
-    lo = p.dec("A-040", profile, "equity_min_pct")
-    hi = p.dec("A-040", profile, "equity_max_pct")
+    try:
+        lo = p.dec("A-040", profile, "equity_min_pct")
+        hi = p.dec("A-040", profile, "equity_max_pct")
+    except KeyError:  # FUND-B03
+        r = unknown("percentage_points", [f"profilramme for '{profile}' [LSB leverer]"])
+        r.parameters = ["A-040"]
+        return r
     if share.status == "calculated":
         v = share.value
         gap = v - hi if v > hi else (v - lo if v < lo else Decimal(0))
@@ -55,13 +66,22 @@ def profile_gap(share: Result, profile: str, params: Parameters | None = None) -
                       details={"position": where})
     if share.status == "interval_only":
         a, b = share.interval
-        crosses = (a < lo < b) or (a < hi < b)
-        r = Result(value=None, unit="percentage_points", status="unknown" if crosses else "interval_only",
-                   interval=(a - hi, b - hi) if not crosses else None, parameters=["A-040"], missing=share.missing,
-                   expression=(f"Intervallet {pct(a)}–{pct(b)} krydser profilgrænsen {lo}–{hi} %: profilafvigelse uafklaret."
-                               if crosses else f"Intervallet {pct(a)}–{pct(b)} ligger på samme side af rammen."))
-        r.details = {"crosses_limit": crosses}
-        return r
+        if a >= lo and b <= hi:  # FUND-B02: helt inden for
+            return Result(value=Decimal(0), unit="percentage_points", parameters=["A-040"], missing=share.missing,
+                          expression=f"Intervallet {pct(a)}–{pct(b)} ligger helt inden for {profile} {lo}–{hi} %: ingen afvigelse.",
+                          details={"position": "inden for", "crosses_limit": False})
+        if b <= lo:  # FUND-B01: helt under -> mod nedre grænse
+            iv, where, limit = (a - lo, b - lo), "under", lo
+        elif a >= hi:
+            iv, where, limit = (a - hi, b - hi), "over", hi
+        else:
+            r = Result(value=None, unit="percentage_points", status="unknown", parameters=["A-040"], missing=share.missing,
+                       expression=f"Intervallet {pct(a)}–{pct(b)} krydser profilgrænsen {lo}–{hi} %: profilafvigelse uafklaret.")
+            r.details = {"crosses_limit": True}
+            return r
+        return Result(value=None, unit="percentage_points", status="interval_only", interval=iv, parameters=["A-040"],
+                      missing=share.missing, details={"position": where, "crosses_limit": False},
+                      expression=f"Intervallet {pct(a)}–{pct(b)} ligger helt {where} rammen: {iv[0]} til {iv[1]} procentpoint fra grænsen {limit} %.")
     return unknown("percentage_points", share.missing)
 
 
@@ -73,7 +93,9 @@ def sale_scenario(holdings: list[tuple[Decimal | None, Decimal | None]], fees: D
         return unknown("DKK", ["markedsværdi/anskaffelse/gebyr/skattereserve"])
     mv = sum((m for m, _ in holdings), Decimal(0))
     cost = sum((c for _, c in holdings), Decimal(0))
-    reserve = p.dec(*tax_reserve_param, "tax_reserve_dkk")
+    gain = mv - cost
+    # FUND-B05: ingen skattereserve ved samlet tab eller nul-gevinst (illustrativ reserve, A-041)
+    reserve = p.dec(*tax_reserve_param, "tax_reserve_dkk") if gain > 0 else Decimal(0)
     net = mv - reserve - fees
     return Result(value=net, unit="DKK", parameters=[tax_reserve_param[0]],
                   expression=f"Salg {kr(mv)} − anskaffelse {kr(cost)} = gevinst {kr(mv - cost)}; "

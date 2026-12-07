@@ -8,3 +8,4 @@ Koden ligger i projektmappen uden versionshistorik. Hver ændring noteres her me
 | 7/12 2026 | – | D-30 rettet: koden flyttes til et privat GitHub-repository, når det er oprettet. |
 | 7/12 2026 | 0.1.0 | Budget, pension, bolig tilføjet. `to_calculation` kræver input-ID'er. 42 facittests bestået. |
 | 7/12 2026 | 0.1.0 | Flyttet til GitHub-repositoriet megamikkel/samba-raadgivning (D-30). Fase 1-kontrakter ligger i kontrakter/. |
+| 7/12 2026 | 0.1.1 | Investeringsmotor: FUND-B01–B05 fra PR #4 rettet (interval under/inden for rammen, ukendt profil, aktieandel uden for 0–100 %, ingen skattereserve ved tab). |
