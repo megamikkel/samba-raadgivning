@@ -11,6 +11,18 @@ Deterministiske motorer. Sprogmodellen må kun skrive forklaringen, aldrig talle
 | `samba_motor/pension.py` | Månedlig husstandstidslinje med reserve |
 | `samba_motor/bolig.py` | Provenu, stresstest, provenustatus (D-15), byggebuffer, byggesagkyndig, betalingsscenarier |
 
+
+## Bankproduktagent (`samba_produkt/`, `produktregister/`)
+
+| Fil | Indhold |
+|---|---|
+| `produktregister/produktregister.json` | Versioneret produktregister: P-21's produkter med fælles `product_id`, renter, gebyrer, vilkår, egnethed, ukendte felter og uoverensstemmelser. Hvert tal har en kilde (URL, hentedato, gældende fra). |
+| `produktregister/product_register.schema.json` | Skema for registret. Ukendt = `null` med status `unknown`, aldrig 0. |
+| `produktregister/kilder/` | Tekstuddrag af gebyrlisten, rentelisten og prisside for kort og konti, hentet 7/12 2026. |
+| `produktregister/SPEC.md` | Agentens mandat, input, output, regler og kendte huller. |
+| `samba_produkt/register.py` | Indlæsning og integritetskontrol, kildebelagte opslag med aktualitetskontrol, årlig indlånsrente efter rentetrin, forretningsomfang og gebyrfritagelse. |
+| `samba_produkt/agent.py` | `propose(need, need_type, information, register, ...)`: produktforslagskort (kontrakt v2) til et registreret behov, med screeningslog. |
+
 Kør testene fra roden: `python3 -m pytest -q -p no:cacheprovider tests`
 Validér kontrakteksemplerne: `python3 -I kontrakter/valider.py kontrakter`
 
