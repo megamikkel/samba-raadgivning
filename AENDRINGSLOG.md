@@ -8,3 +8,4 @@ Koden ligger i projektmappen uden versionshistorik. Hver ændring noteres her me
 | 7/12 2026 | – | D-30 rettet: koden flyttes til et privat GitHub-repository, når det er oprettet. |
 | 7/12 2026 | 0.1.0 | Budget, pension, bolig tilføjet. `to_calculation` kræver input-ID'er. 42 facittests bestået. |
 | 7/12 2026 | 0.1.0 | Flyttet til GitHub-repositoriet megamikkel/samba-raadgivning (D-30). Fase 1-kontrakter ligger i kontrakter/. |
+| 7/12 2026 | 0.2.0 | Realkredit (standardydelse, tillægslån, omlægning), kreditmæssigt rådighedsbeløb/gældsfaktor/formue og opsparing med afkast. Parametre A-026, A-048–A-051 fra offentlige kilder pr. 7/12 2026. 59 tests. |
