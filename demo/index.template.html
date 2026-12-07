@@ -79,6 +79,23 @@ summary{cursor:pointer;color:var(--blue);font-weight:500;min-height:32px;display
 .ck.delvis{border-color:var(--clarify);color:var(--clarify)}
 .ck.ikke_relevant{opacity:.5}
 .msg{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin-bottom:10px}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.gl{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:6px;padding:10px 14px}
+.gl .big{font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.gl span{display:block;font-size:13px;color:var(--mute)}
+.lead{font-size:16px;margin:0 0 12px}
+@media(max-width:700px){.glance{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.why{font-size:13px;color:var(--mute);margin:6px 0 0}
+pre.raw{background:var(--soft);border-radius:4px;padding:8px 10px;font-size:12px;max-height:340px;overflow:auto;white-space:pre}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+.st{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:6px;padding:10px 12px;font-size:14px;position:relative}
+.st b{display:block;font-size:15px;margin-bottom:4px}
+.st .big{font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.st.demo{border-top-color:var(--clarify);border-style:dashed;border-top-style:solid}
+.st:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:40%;color:var(--mute);font-weight:700}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.rules li{margin:6px 0}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st::after{display:none}.cols{grid-template-columns:minmax(0,1fr)}}
 .foot{color:var(--mute);font-size:13px;margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.panels{grid-template-columns:minmax(0,1fr)}.pick{margin-left:0;width:100%}.pick select{flex:1}.case{padding:14px}}
@@ -96,6 +113,7 @@ summary{cursor:pointer;color:var(--blue);font-weight:500;min-height:32px;display
     <button role="tab" id="t-beskeder" data-v="beskeder" aria-selected="false">Beskeder</button>
     <button role="tab" id="t-opgaver" data-v="opgaver" aria-selected="false">Opgaver</button>
     <button role="tab" id="t-cue" data-v="cue" aria-selected="true">Cue Cards</button>
+    <button role="tab" id="t-arch" data-v="arch" aria-selected="false">Bag kortene</button>
   </nav>
   <section class="view" id="view"></section>
   <p class="foot" id="foot"></p>
@@ -136,7 +154,7 @@ function caseHtml(k) {
   </div>
   <div class="panels">
     <div class="pan"><h3>Kunden</h3>${facts}</div>
-    <div class="pan"><h3>Testformål</h3>${esc(k.purpose)}</div>
+    <div class="pan"><h3>Det, testkunden skal vise</h3>${esc(k.purpose)}</div>
   </div>`;
 }
 
@@ -170,6 +188,8 @@ function cardHtml(c, color) {
       <h5>Manglende data</h5>${miss ? `<ul>${miss}</ul>` : '<div class="lbl">Ingen registreret.</div>'}
       <h5>Kilder</h5><div class="lbl" style="overflow-wrap:anywhere">${src || 'Testkundens facit-udkast'}${rules ? ' · regler ' + rules : ''}</div>
       ${c.notes ? `<h5>Note til rådgiveren</h5><div>${esc(c.notes)}</div>` : ''}
+      <h5>Hvorfor i denne sektion</h5><div>${esc(c.section_reason)}</div>
+      ${c.raw ? `<h5>Kortet efter kortkontrakt v2 (som agenten afleverede det)</h5><pre class="raw">${esc(JSON.stringify(c.raw, null, 2))}</pre>` : ''}
     </div></details>
   </article>`;
 }
@@ -185,7 +205,17 @@ function cueHtml(k) {
     : '<div class="lbl">Ingen produktforslag for kunden.</div>';
   const gaps = k.gaps.map(g => `<li>${esc(g.description)} <span class="lbl">· ${esc(g.who)}${g.decisive ? ' · afgørende' : ''}</span></li>`).join('');
   const openTasks = k.tasks.filter(t => t.status === 'mangler' || t.status === 'delvis').map(t => `<li>${esc(t.titel)} <span class="lbl">· ${esc(TASK[t.status][1].toLowerCase())}</span></li>`).join('');
-  return `<div class="legend"><span class="tag p-agent">Agent-output</span> skrevet af en agent
+  const n = id => k.cards.filter(c => c.section === id).length;
+  const nextDl = k.cards.filter(c => c.deadline && c.deadline.last_time).map(c => c.deadline.last_time).sort()[0];
+  const openN = k.tasks.filter(t => t.status === 'mangler' || t.status === 'delvis').length + k.gaps.filter(g => g.who === 'Kunden').length;
+  const glance = `<p class="lead">Mødet på ét blik: ${n('first') ? `<b>${n('first')} ${n('first') === 1 ? 'forhold skal' : 'forhold skal'} håndteres først</b>` : 'intet tidskritisk'}${nextDl ? `, første frist ${esc(fmtDate(nextDl))}` : ''}. Kundens behov og frister styrer rækkefølgen; forretningsværdien står for sig.</p>
+  <div class="glance">
+    <div class="gl" style="--c:var(--first)"><div class="big">${n('first')}</div><span>Håndtér først: frister og lovkrav</span></div>
+    <div class="gl" style="--c:var(--ranked)"><div class="big">${n('ranked')}</div><span>Emner og forslag til mødet</span></div>
+    <div class="gl" style="--c:var(--clarify)"><div class="big">${n('clarify')}</div><span>Skal afklares med kunden</span></div>
+    <div class="gl" style="--c:var(--mute)"><div class="big">${openN}</div><span>Dokumenter og oplysninger, kunden mangler at levere</span></div>
+  </div>`;
+  return glance + `<div class="legend"><span class="tag p-agent">Agent-output</span> skrevet af en agent
     <span class="tag p-motor">Beregnet af motor</span> tal fra beregningsmotoren, tekst fra demo-skabelon
     <span class="tag p-forhaandsskrevet">Forhåndsskrevet facit-udkast</span> ikke beregnet</div>
   <div class="grid"><div>${secs}</div>
@@ -206,6 +236,35 @@ function msgHtml(k) {
   <div class="msg"><b>Kunden</b> <span class="lbl">· mødeønske</span><p style="margin:4px 0 0">${esc(k.meeting.request_text)}</p></div>`;
 }
 
+function archHtml(k) {
+  const t = k.stats, bp = t.by_prov;
+  const nsec = id => k.cards.filter(c => c.section === id).length;
+  return `<div class="flow">
+    <div class="st"><b>1. Oplysninger</b><span class="big">${t.information}</span> poster i oplysningskontrakt v2<br><span class="lbl">${t.documented} dokumenteret, ${t.customer_stated} kundeoplyst, ${t.missing} mangler${t.conflicting ? ', ' + t.conflicting + ' i modstrid' : ''}. ${t.invented} felter opfundet til testen.</span></div>
+    <div class="st"><b>2. Motorer</b><span class="big">${t.calcs}</span> beregninger<br><span class="lbl">Deterministiske. Ukendt input giver status ukendt, aldrig 0.</span></div>
+    <div class="st"><b>3. Fagagenter</b><span class="big">${bp.agent + bp.motor}</span> kort<br><span class="lbl">${bp.agent} fra skatte- og bankproduktagent, ${bp.motor} fra motorer med demo-tekst.</span></div>
+    <div class="st demo"><b>4. Prioritering</b><span class="big">${nsec('first')}·${nsec('ranked')}·${nsec('clarify')}</span> først · forslag · afklaring<br><span class="lbl">Demo-regel efter P-22 §6. Motoren med score er ikke bygget.</span></div>
+    <div class="st"><b>5. Rådgiveren</b><span class="big">${k.cards.length}</span> kort i Cue Cards<br><span class="lbl">Plus ${bp.forhaandsskrevet} forhåndsskrevne facit-kort, mærket.</span></div>
+  </div>
+  <div class="cols">
+    <div class="pan" style="background:var(--panel)"><h3>Regler, som kortene overholder</h3><ul class="rules">
+      <li><b>Ingen tal uden beregning.</b> Sprogmodellen skriver aldrig tallene; hvert tal har et beregnings-ID (R-B01).</li>
+      <li><b>Ukendt er ikke 0.</b> Manglende oplysninger bliver mangler med ansvarlig, ikke gæt (R-D03).</li>
+      <li><b>Ingen rangering i kortet.</b> Fagagenten leverer observationer; kun prioriteringen sætter rækkefølgen (D-03, R-K09).</li>
+      <li><b>Lag 2 opfinder ikke behov.</b> Et produktforslag skal pege på et behov fra en fagagent (P-22 §1, D-27).</li>
+      <li><b>Ingen salgsråd og ingen kreditafgørelse.</b> Agenten anbefaler ikke salg (D-11) og bevilger ikke (R-L04).</li>
+      <li><b>Antagelser er synlige.</b> Hver bankparameter har et A-nummer og status "afventer bankgodkendelse".</li>
+    </ul></div>
+    <div class="pan" style="background:var(--panel)"><h3>Det, demoen ikke er</h3><ul class="rules">
+      <li>Prioriteringsmotoren (score 30/25/15/15/10/5 og forretningsværdi 75/25) er ikke bygget. Sektionerne følger en enkel regel, og forretningsværdi står som ukendt.</li>
+      <li>Kun skatte- og bankproduktagenten skriver kort selv. Budget, investering og bolig vises som motortal med en tekstskabelon.</li>
+      <li>Behovene til bankproduktagenten er forhåndsskrevet ud fra mødeønsket.</li>
+      <li>Alle kunder er fiktive. Facit-udkastene er ikke godkendt af banken.</li>
+      <li>Layoutet efterligner sagsbilledet neutralt og er ikke integreret med Samba.</li>
+    </ul></div>
+  </div>`;
+}
+
 function render() {
   const k = DATA.kunder[state.k];
   sel.value = String(state.k);
@@ -215,7 +274,7 @@ function render() {
     if (b.dataset.v === 'cue') b.innerHTML = `Cue Cards<span class="n">${k.cards.length}</span>`;
     if (b.dataset.v === 'opgaver') b.innerHTML = `Opgaver<span class="n">${k.tasks.filter(t => t.status === 'leveret').length}/${k.tasks.filter(t => t.status !== 'ikke_relevant').length}</span>`;
   }
-  document.getElementById('view').innerHTML = state.v === 'cue' ? cueHtml(k) : state.v === 'opgaver' ? tasksHtml(k) : msgHtml(k);
+  document.getElementById('view').innerHTML = state.v === 'cue' ? cueHtml(k) : state.v === 'opgaver' ? tasksHtml(k) : state.v === 'arch' ? archHtml(k) : msgHtml(k);
   try { localStorage.setItem('cue-demo', JSON.stringify({id: k.id, v: state.v})); } catch (e) {}
 }
 sel.addEventListener('change', () => { state.k = Number(sel.value); history.replaceState(null, '', '#' + DATA.kunder[state.k].id.toLowerCase()); render(); });

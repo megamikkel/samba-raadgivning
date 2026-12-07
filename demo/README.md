@@ -1,10 +1,12 @@
 # Demo: Cue Cards i sagsbilledet (9/12 2026)
 
-En enkel webapp, der viser mødeforberedelseskort for de fiktive testkunder TK-01 til TK-07 i en neutral efterligning af Samba-sagsbilledet (ARCHITECTURE §13, D-32). Ingen bankens logo, navne eller kundenumre.
+En enkel webapp til præsentationen for bankens ledelse, der viser mødeforberedelseskort for de fiktive testkunder TK-01 til TK-07 i en neutral efterligning af Samba-sagsbilledet (ARCHITECTURE §13, D-32). Ingen bankens logo, navne eller kundenumre.
 
 **Åbn:** `demo/dist/index.html` direkte i en browser. Siden har alle data indlejret og kræver ingen server.
 
 ## Hvad er beregnet, og hvad er forhåndsskrevet
+
+Fanen "Cue Cards" åbner med "Mødet på ét blik". Fanen "Bag kortene" viser kæden fra oplysninger til kort, og "Se hvorfor" på hvert kort viser beregning, kilder, antagelser, mangler, sektionsbegrundelse og agentens rå kortkontrakt.
 
 Hvert kort har et mærke:
 

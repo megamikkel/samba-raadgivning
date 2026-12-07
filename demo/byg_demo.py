@@ -200,7 +200,7 @@ def _bolighandel(tk: TK) -> list[dict]:
         "finding": (f"Fristen er 6 hverdage fra købers kundskab om accept ({st.strftime('%-d/%-m %Y')}). Startdagen tælles ikke." if fr.known
                     else "Starttidspunktet er ikke dokumenteret, så slutdatoen kan ikke beregnes."),
         "significance": f"Mødet er {meet.strftime('%-d/%-m')}. Skal kunden fortryde, skal det ske skriftligt inden fristen, og der betales godtgørelse på 1 % af købesummen.",
-        "why": f"Starttidspunktet er dokumenteret: {start['value'] if isinstance(start['value'], str) else ''} ({tk.val('housing.purchase_agreement.start_event') or 'startbegivenhed'}).",
+        "why": f"Starttidspunktet er dokumenteret: {datetime.fromisoformat(start['value']).strftime('%-d/%-m %Y kl. %H.%M')} ({(tk.val('housing.purchase_agreement.start_event') or 'startbegivenhed').lower()}).",
         "confidence": "sufficient" if fr.known else "unresolved",
         "deadline": {"last_time": fr.value, "basis": "Lov om forbrugerbeskyttelse ved erhvervelse af fast ejendom (L-001) [verificeres af compliance]", "status": "known"} if fr.known else None,
         "calcs": [calc_view(fr, "kalender.add_weekdays", "L-001")],
@@ -342,6 +342,7 @@ def from_contract(card: dict, calcs: dict, provenance: str, agent_label: str) ->
     who = {"customer": "Kunden", "bank": "Banken", "third_party": "Tredjepart", "co_owner_or_partner": "Partner/medejer",
            "unknown": "Ukendt"}
     v = {
+        "raw": card,
         "card_id": card["card_id"], "provenance": provenance, "agent_label": agent_label,
         "source_agent": card["source_agent"], "card_type": card["card_type"],
         "observation_kind": card.get("observation_kind"),
@@ -445,16 +446,26 @@ def sektion(c: dict, meeting: date) -> str:
     2. Kræver afklaring: uafklaret kort, modstrid, datamangel eller et produktforslag, der ikke er 'ready'.
     3. Prioriterede forslag: resten (tilstrækkeligt eller betinget dokumenteret)."""
     dl = c.get("deadline")
-    if c.get("observation_kind") == "legal_requirement" or c.get("critical"):
-        return "first"
+    if c.get("observation_kind") == "legal_requirement":
+        return "first", "Lovkrav, der skal håndteres i mødet (P-22 §6, trin 1)."
+    if c.get("critical"):
+        return "first", "Kritisk kundekonsekvens ved udsættelse (P-22 §6, trin 1)."
     if c.get("observation_kind") == "deadline":
-        if not dl or not dl.get("last_time") or (date.fromisoformat(dl["last_time"]) - meeting).days <= 365:
-            return "first"
+        if not dl or not dl.get("last_time"):
+            return "first", "Frist uden dokumenteret slutdato: muligvis i gang, afklar straks (R-K05)."
+        days = (date.fromisoformat(dl["last_time"]) - meeting).days
+        if days <= 365:
+            return "first", f"Fristkort med frist {days} dage efter mødet (P-22 §6, trin 1)."
     if c["card_type"] == "product_proposal":
-        return "ranked" if c.get("recommendation_status") == "ready" else "clarify"
-    if c["confidence"] == "unresolved" or c.get("observation_kind") in ("conflict", "data_gap"):
-        return "clarify"
-    return "ranked"
+        if c.get("recommendation_status") == "ready":
+            return "ranked", "Produktforslag med status 'ready' (P-22 §3)."
+        return "clarify", f"Produktforslag med status '{c.get('recommendation_status')}': kun 'ready' rangordnes (P-22 §3)."
+    if c["confidence"] == "unresolved":
+        return "clarify", "Konklusionen er uafklaret, til de afgørende mangler er leveret (P-22 §6, trin 4)."
+    if c.get("observation_kind") in ("conflict", "data_gap"):
+        return "clarify", "Modstrid eller datamangel kræver afklaring før rådgivning (P-22 §7)."
+    extra = " Har en årsfrist, men er en mulighed, ikke en tvingende frist." if dl else ""
+    return "ranked", ("Tilstrækkeligt dokumenteret." if c["confidence"] == "sufficient" else "Betinget dokumenteret: konklusionen holder under de viste betingelser.") + extra
 
 
 def reasons(c: dict) -> list[str]:
@@ -483,7 +494,7 @@ def build(args):
         covered = [cv for c in mc for cv in c.pop("covers", [])]
         cards += prewritten(tk, covered)
         for c in cards:
-            c["section"] = sektion(c, meet)
+            c["section"], c["section_reason"] = sektion(c, meet)
             c["reasons"] = reasons(c)
         order = {"direct": 0, "indirect": 1, "none": 2}
         prov = {"motor": 0, "agent": 1, "forhaandsskrevet": 2}
@@ -503,6 +514,14 @@ def build(args):
                               "co_owner_or_partner": "Partner/medejer"}.get(g["who_can_supply"], g["who_can_supply"]),
                       "decisive": g.get("decisive", False)} for g in tk.d.get("known_gaps", [])],
             "cards": cards,
+            "stats": {"information": len(tk.info),
+                      "documented": sum(1 for r in tk.info if r["status"] == "documented"),
+                      "customer_stated": sum(1 for r in tk.info if r["status"] == "customer_stated"),
+                      "missing": sum(1 for r in tk.info if r["status"] == "missing"),
+                      "conflicting": sum(1 for r in tk.info if r["status"] == "conflicting"),
+                      "invented": len(tk.d.get("invented_fields", [])),
+                      "calcs": len(sc) + sum(len(c["calcs"]) for c in mc),
+                      "by_prov": {p: sum(1 for c in cards if c["provenance"] == p) for p in ("agent", "motor", "forhaandsskrevet")}},
         })
     meta = {"built_at": datetime.now().astimezone().isoformat(timespec="minutes"),
             "motor_commit": git_head(args.motor), "fictional": True,
