@@ -1,6 +1,6 @@
-# Testrapport · fase 2 (motorversion 0.1.0, 7/12 2026)
+# Testrapport · fase 2 (motorversion 0.2.1, 7/12 2026)
 
-Kørsel: `python3 -m pytest -q -p no:cacheprovider tests` → **42 bestået, 0 fejlet.**
+Kørsel: `python3 -m pytest -q -p no:cacheprovider tests` → **77 bestået, 0 fejlet** (42 facit fra overdragelsen + 17 fiktive facit på antagelser + 18 investeringstests fra PR #4, hvor FUND-B01–B05 er rettet).
 
 ## Facit fra overdragelsen (alle reproduceret)
 
@@ -23,8 +23,22 @@ Kørsel: `python3 -m pytest -q -p no:cacheprovider tests` → **42 bestået, 0 f
 
 Købers kontantbehov, mellemfinansiering og opsparingsbehov ved to starttidspunkter. Der findes ingen gennemregnede eksempler, så tallene er mine egne enkle testtal. De tester formlen, ikke en bankregel.
 
-## Ikke dækket i v0.1
+## Fiktive facit på antagelser fra offentlige kilder (v0.2)
 
-- Opsparingsbehov med andet afkast end 0 %. Det kræver en godkendt afkastmetode [LSB leverer].
-- Tillægslån og omlægning (BOL §5 pkt. 4–5). Der er ingen facit, og beregningen kræver institutdata.
-- Kreditmæssigt rådighedsbeløb (2.2). Formlen mangler, og der findes kun et referat.
+Overdragelsen har ingen facit for disse beregninger. Tallene er Claudes egne udregninger med parametrene pr. 7/12 2026 (A-026, A-048–A-051). De er regressionstest, ikke bankens facit.
+
+| Område | Fiktivt facit |
+|---|---|
+| Standardydelse | 2.000.000 kr. ved 4 % over 30 år: 28.694 kr. pr. termin. Bidrag 0,645 %, i alt 10.640 kr. pr. måned i første år |
+| Tillægslån | Rum: 80 % × 3.000.000 − 1.900.000 = 500.000 kr. Negativt rum giver 0. Nettobehov 300.000 kr. + omkostninger 15.000 kr. ved kurs 95,56 kræver hovedstol 329.636 kr. Ukendte omkostninger giver "ukendt" |
+| Omlægning | 1.500.000 kr. 1 %-lån til indfrielseskurs 80, ny hovedstol 1.276.685 kr. Restgælden falder 223.315 kr., og ydelsen stiger fra 6.320 til 7.256 kr. pr. måned. Indfrielseskurs over 100 regnes som 100 |
+| Kreditmæssigt rådighedsbeløb | 55.000 − 15.200 − 10.640 = 29.160 kr. pr. måned. En manglende udgiftskategori giver "ukendt" |
+| Gældsfaktor og formue | 2,42. Kort med 100 % revolvering udelades. Formue 1.200.000 kr., soliditet 35,3 %. Flag under −150.000 kr. |
+| Opsparing med afkast | 50 % aktier, 0,8 % omkostninger, efter PAL: 3,5574 % p.a. Mål 500.000 kr. om 120 måneder med 100.000 kr. i dag kræver 2.497 kr. pr. måned. 0 % afkast giver samme resultat som den simple metode |
+
+## Ikke dækket i v0.2
+
+- Skatteberegning (fase 4). Kreditberegningen kræver nettoindkomst efter skat som input.
+- LSB's mindstebeløb for vedligehold og brændstof (2.2) [LSB leverer].
+- Omkostninger ved tillægslån og omlægning (lånesagsgebyr, kursskæring, tinglysning). De er input, ikke parametre.
+- Afkast for andre aktivklasser end obligationer og globale aktier.

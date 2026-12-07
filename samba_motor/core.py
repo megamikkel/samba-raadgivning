@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
-ENGINE_VERSION = "0.1.0"
+ENGINE_VERSION = "0.2.1"
 _PARAM_FILE = os.path.join(os.path.dirname(__file__), "..", "parametre", "parametre.json")
 
 

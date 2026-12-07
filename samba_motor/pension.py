@@ -85,3 +85,43 @@ def earliest_payout_age(agreement_id: str, documents: list[dict]) -> Result:
     latest = max(docs, key=lambda d: d["date"])
     return Result(Decimal(latest["earliest_age"]), "years", inputs=[latest["document_id"]],
                   expression=f"{agreement_id}: {latest['earliest_age']} år ifølge {latest['document_id']} ({latest['date']})")
+
+
+def portfolio_return(equity_share_pct: Decimal | None, annual_costs_pct: Decimal | None, pal: bool,
+                     params: "Parameters | None" = None) -> Result:
+    """Forventet årligt afkast efter omkostninger (og PAL for pension), A-049/A-050. Kun to aktivklasser i v0.2."""
+    from .core import Parameters
+    p = params or Parameters()
+    if equity_share_pct is None or annual_costs_pct is None:
+        return unknown("percent", [n for n, v in [("aktieandel", equity_share_pct), ("årlige omkostninger", annual_costs_pct)] if v is None])
+    eq, bd = p.dec("A-049", "global_equities_pct"), p.dec("A-049", "bonds_dk_gov_mortgage_pct")
+    gross = equity_share_pct / 100 * eq + (100 - equity_share_pct) / 100 * bd
+    net = gross - annual_costs_pct
+    used = ["A-049"]
+    if pal:
+        net = net * (1 - p.dec("A-050", "pal_pct") / 100)
+        used.append("A-050")
+    return Result(net.quantize(Decimal("0.0001")), "percent", parameters=used,
+                  expression=f"{equity_share_pct}% × {eq}% + {100 - equity_share_pct}% × {bd}% − omkostninger {annual_costs_pct}%"
+                             + (" efter PAL" if pal else "") + f" = {net.quantize(Decimal('0.01'))}% p.a. (1-5 års forventning)")
+
+
+def monthly_saving_need_with_return(goal: Decimal | None, existing: Decimal | None, start: Month, target: Month,
+                                    annual_return: Result) -> Result:
+    """Månedligt indskud ved månedlig rentetilskrivning; indskud ved månedens udgang."""
+    if goal is None or existing is None or not annual_return.known:
+        return unknown("DKK/month", (["mål"] if goal is None else []) + (["eksisterende"] if existing is None else []) + annual_return.missing)
+    n = (target[0] - start[0]) * 12 + (target[1] - start[1]) + 1
+    if n <= 0:
+        return unknown("DKK/month", ["start efter mål"])
+    r = annual_return.value / 100
+    i = (1 + r) ** (Decimal(1) / 12) - 1 if r != 0 else Decimal(0)
+    fv_existing = existing * (1 + i) ** n
+    rest = goal - fv_existing
+    if rest <= 0:
+        v = Decimal(0)
+    else:
+        v = rest / n if i == 0 else rest * i / ((1 + i) ** n - 1)
+    v = v.quantize(Decimal(1))
+    return Result(v, "DKK/month", parameters=annual_return.parameters,
+                  expression=f"Mål {kr(goal)} kr. om {n} måneder, eksisterende {kr(existing)} kr., afkast {annual_return.value.quantize(Decimal('0.01'))} % p.a.: {kr(v)} kr. pr. måned")
