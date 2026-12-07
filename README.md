@@ -9,6 +9,8 @@ Deterministiske motorer. Sprogmodellen må kun skrive forklaringen, aldrig talle
 | `samba_motor/investering.py` | Look-through-aktieandel, interval, profilafvigelse, salgsscenarie |
 | `samba_motor/budget.py` | Faktisk rådighedsbeløb, opsparingsrum, betalingskalender, loft, tidligste betalingsmåned |
 | `samba_motor/pension.py` | Månedlig husstandstidslinje med reserve |
+| `samba_motor/realkredit.py` | Standardydelse, tillægslån og omlægning (A-048, A-051) |
+| `samba_motor/kredit.py` | Kreditmæssigt rådighedsbeløb, gældsfaktor, formue (A-026, A-028) |
 | `samba_motor/bolig.py` | Provenu, stresstest, provenustatus (D-15), byggebuffer, byggesagkyndig, betalingsscenarier |
 
 
