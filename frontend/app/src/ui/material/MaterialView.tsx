@@ -1,0 +1,75 @@
+// Mødemateriale: separat arbejdsvisning med de afkrydsede observationer (INTERACTION_SPEC §5).
+// Tre adskilte tilstande pr. punkt: valgt (afkrydset) · fagligt vurderet · færdigbehandlet.
+// Intet her vises for kunden; visningen er rådgiverens arbejdsmateriale.
+
+import type { CaseModel } from '../../domain/adapter'
+import { selectedItems, type Action, type WorkState } from '../../domain/state'
+import { WHO_DA } from '../../domain/labels'
+import { sambaDate } from '../../domain/format'
+import { MarkerText } from '../assistant/parts'
+
+export function MaterialView({ model, state, dispatch, onBack }: { model: CaseModel; state: WorkState; dispatch: (a: Action) => void; onBack: () => void }) {
+  const items = selectedItems(model, state)
+  const approved = items.filter((o) => state.approved[o.id]).length
+  const done = items.filter((o) => state.done[o.id]).length
+  const docs = new Map<string, { description: string; who: string; titles: string[] }>()
+  for (const o of items) for (const it of o.items) for (const m of it.card.missing_fields) {
+    if (!m.decisive || m.field === 'need.confidence') continue
+    const d = docs.get(m.field) ?? { description: m.description, who: WHO_DA[m.who_can_supply] ?? m.who_can_supply, titles: [] }
+    if (!d.titles.includes(o.title)) d.titles.push(o.title)
+    docs.set(m.field, d)
+  }
+  const s = model.fixture.samba
+  return (
+    <main className="mm" aria-label="Mødemateriale" data-testid="material-view">
+      <button type="button" className="samba-crumb" onClick={onBack}>Tilbage til sagen</button>
+      <h1 className="samba-title">Mødemateriale</h1>
+      <div className="samba-customer"><b>Kunde:</b> {s.customer_name} ({s.customer_no}) · Møde {sambaDate(model.meeting.date)}</div>
+
+      <div className="mm-note">
+        Rådgiverens arbejdsmateriale. Afkrydsning er ikke en faglig godkendelse, og interne vurderinger vises ikke for kunden.
+      </div>
+
+      <div className="mm-grid">
+        <section className="mm-list">
+          <p className="mm-status" data-testid="material-status">{items.length} valgt · {approved} fagligt vurderet · {done} færdigbehandlet</p>
+          {items.length === 0 && <p className="ra-muted">Ingen punkter er valgt. Kryds punkter af i rådgivningsassistenten.</p>}
+          <ol>
+            {items.map((o) => {
+              const c = o.items[0].card
+              const by = state.selection[o.id]?.by
+              return (
+                <li key={o.id} className={`mm-item${state.done[o.id] ? ' is-done' : ''}`} data-testid={`mm-${o.id}`}>
+                  <h3><MarkerText item={o} />{o.title}</h3>
+                  <p>{o.observation}</p>
+                  {c.significance && o.items.length === 1 && <p className="ra-muted">{c.significance}</p>}
+                  {c.first_question && <p className="mm-q">Spørg kunden: {c.first_question}</p>}
+                  <div className="mm-controls">
+                    <label><input type="checkbox" checked={!!state.approved[o.id]} onChange={(e) => dispatch({ type: 'approve', id: o.id, value: e.target.checked })} data-testid={`approve-${o.id}`} /> Fagligt vurderet</label>
+                    <label><input type="checkbox" checked={!!state.done[o.id]} onChange={(e) => dispatch({ type: 'done', id: o.id, value: e.target.checked })} data-testid={`done-${o.id}`} /> Færdigbehandlet</label>
+                    <button type="button" className="ra-btn-text" onClick={() => dispatch({ type: 'toggle', id: o.id })}>Fjern fra mødemateriale</button>
+                    <span className="ra-muted mm-by">{by === 'forvalg' ? 'Forvalgt af assistenten' : 'Valgt af dig'}</span>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+        </section>
+        <aside className="mm-side">
+          <h2 className="ra-label">Skal indhentes før mødet</h2>
+          {docs.size === 0 ? <p className="ra-muted">Ingen afgørende mangler i de valgte punkter.</p> : (
+            <ul className="ra-missing">
+              {[...docs.entries()].map(([f, d]) => (
+                <li key={f} className="decisive">{d.description} <span className="ra-muted">({d.who})</span></li>
+              ))}
+            </ul>
+          )}
+        </aside>
+      </div>
+      <div className="samba-footer">
+        <button className="samba-btn-ghost" type="button" onClick={onBack}>Tilbage</button>
+        <button className="samba-btn-red" type="button" onClick={() => window.print()}>Udskriv</button>
+      </div>
+    </main>
+  )
+}

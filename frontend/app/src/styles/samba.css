@@ -1,0 +1,55 @@
+/* Sambas eksisterende sagsbillede (venstre side). Genskabt efter skærmbillede; ingen redesign. */
+@import '@fontsource/lato/400.css';
+@import '@fontsource/lato/700.css';
+@import '@fontsource/lato/900.css';
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--s-page); color: var(--s-text); font-family: var(--s-font); font-size: var(--s-fs-body); }
+button { font-family: inherit; }
+:focus-visible { outline: none; box-shadow: var(--s-focus); border-radius: 2px; }
+
+.samba-case { padding: 14px 0 60px; min-width: 0; }
+.samba-crumb { display: inline-flex; align-items: center; gap: 6px; color: var(--s-label); font-size: var(--s-fs-small); text-decoration: none; margin-left: 2px; background: none; border: 0; cursor: pointer; padding: 2px; }
+.samba-crumb::before { content: '‹'; font-size: 14px; color: var(--s-text-muted); }
+.samba-title { display: flex; align-items: center; gap: 12px; margin: 34px 0 0 22px; font-size: var(--s-fs-title); font-weight: 900; color: var(--s-text-strong); }
+.samba-edit { width: 16px; height: 16px; color: #8d8d8d; flex: none; }
+.samba-edit.red { color: #e88; width: 11px; height: 11px; }
+.samba-customer { margin: 22px 0 10px 22px; font-size: var(--s-fs-small); color: var(--s-text); display: flex; align-items: center; gap: 6px; }
+.samba-customer b { color: var(--s-text-panel); }
+
+.samba-boxes { display: grid; grid-template-columns: 315fr 395fr; gap: 11px; max-width: 721px; }
+.samba-box { background: var(--s-panel); display: flex; flex-direction: column; min-height: 87px; }
+.samba-box-head { display: flex; gap: 10px; padding: 12px 20px 14px; flex: 1; color: var(--s-text-panel); font-size: 11px; }
+.samba-box-head b { font-size: 14px; font-weight: 700; white-space: nowrap; }
+.samba-box-bar { display: flex; gap: 2px; }
+.samba-box-bar button { flex: 1 1 auto; background: var(--s-panel-bar); border: 0; height: 31px; font-size: 8.5px; letter-spacing: .14em; font-weight: 700; color: #1d1d1d; cursor: pointer; text-transform: uppercase; padding: 0 6px; white-space: nowrap; }
+.samba-box-bar button:hover { background: #b9c6c3; }
+
+.samba-activity-row { display: flex; justify-content: flex-end; margin-top: 0; }
+.samba-btn-teal { background: var(--s-teal); color: #fff; border: 0; height: 33px; padding: 0 14px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.samba-btn-teal:hover { background: var(--s-teal-hover); }
+
+.samba-tabs { background: var(--s-panel); display: flex; align-items: flex-end; height: 43px; padding-left: 8px; gap: 4px; }
+.samba-tab { height: 37px; border: 0; background: transparent; display: flex; align-items: center; gap: 9px; padding: 0 16px; font-size: 8.5px; font-weight: 700; letter-spacing: .08em; color: var(--s-text-panel); cursor: pointer; text-transform: uppercase; text-align: left; }
+.samba-tab[aria-selected='true'] { background: var(--s-surface); border-radius: 6px 6px 0 0; height: 43px; }
+.samba-tab[aria-selected='true'] .samba-tab-label { color: var(--s-red); }
+.samba-tab small { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 8px; color: var(--s-text); margin-top: 2px; }
+.samba-tab svg { width: 12px; height: 12px; flex: none; }
+
+.samba-sheet { background: var(--s-surface); padding: 20px 22px 28px; }
+.samba-created { font-size: 11px; margin-bottom: 10px; }
+.samba-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 24px; column-gap: 20px; }
+.samba-field dt { display: flex; align-items: center; gap: 6px; color: var(--s-label); font-weight: 700; font-size: 11.5px; margin-bottom: 5px; }
+.samba-field dd { margin: 0; font-size: 11.5px; color: var(--s-text); }
+.samba-pill { border: 1.5px solid #3c3c3c; border-radius: var(--s-radius-pill); background: #fff; font-size: 9px; height: 18px; padding: 0 10px; color: #3c3c3c; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.samba-afbryd { margin: 30px 0 34px; }
+.samba-h2 { display: flex; align-items: center; gap: 12px; font-size: var(--s-fs-h2); font-weight: 900; color: #3a3a3a; margin: 0 0 20px; }
+.samba-tasks { list-style: none; margin: 0; padding: 0; max-width: 363px; }
+.samba-tasks li { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--s-text-task); height: 21.8px; }
+.samba-tasks .tick { color: #9a9a9a; width: 12px; height: 12px; }
+.samba-tasks .pending { font-size: 10px; color: var(--s-text-muted); font-style: italic; }
+.samba-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 11px; }
+.samba-btn-ghost { height: 31px; padding: 0 16px; border-radius: var(--s-radius-pill); background: #fff; border: 1.5px solid #3c3c3c; font-size: 11px; cursor: pointer; color: #333; }
+.samba-btn-red { height: 31px; padding: 0 16px; border-radius: var(--s-radius-pill); background: var(--s-red); border: 0; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+.samba-btn-red:hover { background: var(--s-red-hover); }
+.samba-messages { font-size: 12px; color: var(--s-text-muted); padding: 30px 0; }
