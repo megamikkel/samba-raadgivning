@@ -28,16 +28,29 @@ def _dec(v):
     return None if v is None else Decimal(str(v))
 
 
+PARTNER = ("person:partner", "person:b")
+PRIMAER = ("person:kunde", "person:a", "household")
+
+
 @dataclass
 class Kunde:
+    """Oplysninger for én sag. Uden subject foretrækkes kunden (person:kunde/person:a), derefter husstand og
+    konti; ægtefællens/partnerens oplysninger (person:partner/person:b) bruges kun, når de efterspørges."""
     info: list[dict]
     case_id: str
 
     def rec(self, concept: str, subject: str | None = None) -> dict | None:
-        for r in self.info:
-            if r.get("concept") == concept and (subject is None or r.get("subject") == subject):
+        kand = [r for r in self.info if r.get("concept") == concept]
+        if subject is not None:
+            return next((r for r in kand if r.get("subject") == subject), None)
+        for s in PRIMAER:
+            r = next((r for r in kand if r.get("subject") == s), None)
+            if r:
                 return r
-        return None
+        return next((r for r in kand if r.get("subject") not in PARTNER), None)
+
+    def partner(self, concept: str) -> dict | None:
+        return next((r for r in self.info if r.get("concept") == concept and r.get("subject") in PARTNER), None)
 
     def val(self, concept: str, subject: str | None = None):
         r = self.rec(concept, subject)
@@ -128,7 +141,14 @@ class _Builder:
                 loen = (pi_sidste / Decimal("0.92")).quantize(Decimal(1))   # PI er efter AM-bidrag
                 ids.append(k.iid("tax.personal_income_yearly"))
         rente = _dec(k.val("tax.interest_expenses_yearly"))
-        ids.append(k.iid("tax.interest_expenses_yearly"))
+        nki = _dec(k.val("tax.net_capital_income"))
+        ids.append(k.iid("tax.net_capital_income") or k.iid("tax.interest_expenses_yearly"))
+        if nki is None:
+            nki = -(rente or D0)
+        ag = _dec(k.val("pension.employer_contribution_yearly"))
+        rate = k.val("pension.rate_contribution_yearly") or {}
+        privat = _dec(rate.get("private"))
+        ids += [k.iid("pension.employer_contribution_yearly"), k.iid("pension.rate_contribution_yearly")]
         kommune = _dec(k.val("tax.municipality_rate"))
         kirke = _dec(k.val("tax.church_rate"))
         mangler = []
@@ -143,10 +163,15 @@ class _Builder:
         if kirke is None:
             mangler.append(self.mangel("tax.church_member", "Medlemskab af folkekirken (kirkeskat).", "customer",
                                        ["Skatteværdi af fradrag (op til ca. 1 procentpoint)"], False))
-        mangler.append(self.mangel("pension.employer_contribution_yearly", "Arbejdsgiverens pensionsbidrag og øvrige "
-                                   "ligningsmæssige fradrag (befordring, fagforening) fra forskudsopgørelsen.",
-                                   "customer", ["Beskæftigelsesfradrag og skattepligtig indkomst"], False))
-        p = skat.Person(loen_am=loen, nki=-(rente or D0), kommune_pct=kommune, kirke_pct=kirke)
+        if ag is None:
+            mangler.append(self.mangel("pension.employer_contribution_yearly", "Arbejdsgiverens pensionsbidrag fra "
+                                       "lønsedlen eller forskudsopgørelsen.", "customer",
+                                       ["Beskæftigelsesfradrag og skattepligtig indkomst"], False))
+        rum_privat = D0
+        if privat:
+            rum_privat = min(privat, max(D0, self.s("ratepension_loft") - (_dec(rate.get("employer")) or D0)))
+        p = skat.Person(loen_am=loen, arbejdsgiver_pension=ag or D0, privat_pension_pi=rum_privat, nki=nki,
+                        kommune_pct=kommune, kirke_pct=kirke)
         return p, ids, mangler
 
     # --- regler ---------------------------------------------------------------------------------
@@ -179,19 +204,43 @@ class _Builder:
         if over <= 0:
             return
         marg = skat.marginalskat(p, self.s)
-        indb = min(over, self.s("ratepension_loft"))
-        eff = skat.privat_pension_effekt(p, indb, self.s, ekstra_pct_sen=None)
+        rate = self.k.val("pension.rate_contribution_yearly")
+        rum = skat.ratepension_rum(_dec((rate or {}).get("employer")), _dec((rate or {}).get("private")), self.s) \
+            if rate else skat.ratepension_rum(None, None, self.s)
+        aar_til = self.k.val("pension.years_to_state_pension_age")
+        sen = None if aar_til is None else int(aar_til) <= 15
+        if rum.known and rum.value > 0:
+            indb, ordning = min(over, rum.value), "ratepension"
+        elif rum.known:
+            indb, ordning = min(over, self.s("livrente_opfyldningsfradrag")), "livsvarig livrente"
+        else:
+            indb, ordning = min(over, self.s("ratepension_loft")), "ratepension/livrente"
+        eff = skat.privat_pension_effekt(p, indb, self.s, ekstra_pct_sen=sen)
         bl = skat.bruttoloen_vs_privat(p, indb, self.s)
         c1 = self.calc("marginal", marg, "marginal_rate", ids, "VM-F §1.2")
         c2 = self.calc("pension-effekt", eff, "private_pension_deduction", ids, "VM-F §4.2")
         c3 = self.calc("bruttoloen", bl, "salary_sacrifice", ids, "VM-F §4.3")
-        pens = self.k.rec("pension.contribution_yearly")
-        m = list(mangler) + [
-            self.mangel("pension.rate_contribution_yearly", "Hvor meget af pensionsindbetalingen der i forvejen går "
-                        "til ratepension/ophørende alderspension (arbejdsgiver og privat), så loftet ikke overskrides.",
-                        "third_party", ["Resterende fradragsrum på ratepension"], True),
-            self.mangel("pension.years_to_state_pension_age", "Folkepensionsalder: inden for 15 år giver 32 % i "
-                        "ekstra pensionsfradrag i stedet for 12 %.", "bank", ["Skatteværdi af indbetalingen"], False)]
+        amounts = [c1, c2, c3]
+        pens = self.k.rec("pension.rate_contribution_yearly") or self.k.rec("pension.contribution_yearly")
+        m = list(mangler)
+        rum_txt = ""
+        if rum.known:
+            amounts.append(self.calc("rate-rum", rum, "rate_pension_room", ids, "VM-F §4.2"))
+            if rum.details["overskridelse"] > 0:
+                rum_txt = (f" Indbetalingerne til ratepension er {skat.kr(rum.details['overskridelse'])} kr. over loftet; "
+                           "det overskydende beløb giver intet fradrag og bør håndteres efter PBL § 21 A.")
+            elif rum.value == 0:
+                rum_txt = " Ratepensionsloftet er brugt; livsvarig livrente har intet tilsvarende loft."
+            else:
+                rum_txt = f" Resterende rum på ratepension: {skat.kr(rum.value)} kr."
+        else:
+            m.append(self.mangel("pension.rate_contribution_yearly", "Hvor meget af pensionsindbetalingen der i forvejen "
+                                 "går til ratepension/ophørende alderspension (arbejdsgiver og privat).",
+                                 "third_party", ["Resterende fradragsrum på ratepension"], True))
+        if sen is None:
+            m.append(self.mangel("pension.years_to_state_pension_age", "Folkepensionsalder: inden for 15 år giver 32 % "
+                                 "i ekstra pensionsfradrag i stedet for 12 %.", "bank", ["Skatteværdi af indbetalingen"],
+                                 False))
         top = " og topskat" if pi > self.s("topskat_graense") else ""
         self.card("OPT-01", kind="finding", facets=["SKAT", "PENSION"],
                   headline=f"Indkomsten ligger over mellemskattegrænsen: fradrag for pension er mere værd",
@@ -199,9 +248,9 @@ class _Builder:
                        "til pension med fradrag.",
                   finding=f"Personlig indkomst ca. {skat.kr(pi)} kr. ligger {skat.kr(over)} kr. over mellemskattegrænsen "
                           f"({self.s.kolonne}). Marginalskat på løn ca. {skat.pct(marg.value)}. En privat indbetaling på "
-                          f"{skat.kr(indb)} kr. til ratepension/livrente sparer ca. {skat.kr(eff.value)} kr. i skat "
+                          f"{skat.kr(indb)} kr. til {ordning} sparer ca. {skat.kr(eff.value)} kr. i skat "
                           f"({skat.pct(eff.details['effektiv_pct'])}). Via arbejdsgiver (lønomlægning) spares yderligere "
-                          f"ca. {skat.kr(bl.value)} kr. (AM-bidrag).",
+                          f"ca. {skat.kr(bl.value)} kr. (AM-bidrag)." + rum_txt,
                   significance="Skatteværdien nu skal holdes op mod skatten ved udbetaling og modregning i offentlige "
                                "ydelser. Den vurdering hører til pensionsagenten og skal ikke gives som facit.",
                   question="Hvor meget indbetaler du og din arbejdsgiver i dag til ratepension, og kan din løn "
@@ -210,7 +259,7 @@ class _Builder:
                       "trækkes fra i samme indkomst.",
                   evidence=[("information", i) for i in ids] + [("information", pens and pens["info_id"]),
                                                                 ("calculation", c1), ("calculation", c2)],
-                  amounts=[c1, c2, c3], missing=m, escalation="Pension",
+                  amounts=amounts, missing=m, escalation="Pension",
                   deadline=self.aarsfrist("PBL § 18 / LL § 9 L: fradrag i det indkomstår, hvor indbetalingen sker",
                                           "Indbetaling til ratepension/livrente"),
                   consequence="Årets fradragsrum på ratepension kan ikke flyttes til et senere år (JV C.A.10.2.2.3.3).")
@@ -304,6 +353,11 @@ class _Builder:
     def r_civil(self):
         cs = self.k.val("person.civil_status")
         if cs == "Gift":
+            sp_nki = self.k.partner("tax.spouse_net_capital_income") or self.k.partner("tax.net_capital_income")
+            sp_aktie = self.k.partner("tax.spouse_share_income_ytd") or self.k.partner("tax.share_income_ytd")
+            if sp_nki or sp_aktie:
+                self._aegtefaelle(sp_nki, sp_aktie)
+                return
             self.card("OPT-04", kind="data_gap", facets=["SKAT", "AEGTEFAELLE"], scope=["household"],
                       headline="Ægtefællens skatteforhold mangler: flere fradrag kan deles",
                       need="Ægtepar kan udnytte hinandens uudnyttede grænser og fradrag.",
@@ -331,6 +385,50 @@ class _Builder:
                       evidence=[("information", self.k.iid("person.civil_status"))], amounts=[],
                       missing=[self.mangel("household.cohabitation_years", "Antal år med fælles bopæl.", "customer",
                                            ["Gaveafgift mellem samlevende"], False)], escalation="Familiejura")
+
+    def _aegtefaelle(self, sp_nki, sp_aktie):
+        s, k = self.s, self.k
+        ev = [("information", k.iid("person.civil_status"))]
+        amounts, dele, m = [], [], []
+        a1 = _dec(k.val("tax.share_income_ytd"))
+        a2 = _dec(sp_aktie["value"]) if sp_aktie and sp_aktie.get("status") != "missing" else None
+        if a1 is not None and a2 is not None and (a1 > 0 or a2 > 0):
+            r = skat.aktieskat_par(a1, a2, s)
+            cid = self.calc("aegtepar-aktie", r, "spouse_share_income", [k.iid("tax.share_income_ytd"),
+                                                                           sp_aktie["info_id"]], "VM-F §7.1")
+            amounts.append(cid)
+            ev += [("information", sp_aktie["info_id"]), ("calculation", cid)]
+            fri = 2 * s("aktie_graense") - max(a1, D0) - max(a2, D0)
+            gevinst = (f"sparer {skat.kr(r.details['besparelse'])} kr." if r.details["besparelse"] > 0
+                       else "giver ingen besparelse i år.")
+            dele.append(f"Parrets aktieindkomst i år er {skat.kr(a1)} og {skat.kr(a2)} kr.; overførsel af progressionsgrænsen "
+                        f"{gevinst} Der er {skat.kr(max(fri, D0))} kr. tilbage under "
+                        f"parrets samlede grænse på {skat.kr(2 * s('aktie_graense'))} kr.")
+        elif a1 is None or a2 is None:
+            m.append(self.mangel("tax.share_income_ytd", "Begge ægtefællers aktieindkomst i år.", "customer",
+                                 ["Aktieskat for parret"], False))
+        n1 = _dec(k.val("tax.net_capital_income"))
+        n2 = _dec(sp_nki["value"]) if sp_nki and sp_nki.get("status") != "missing" else None
+        if n1 is not None and n2 is not None:
+            ev.append(("information", sp_nki["info_id"]))
+            if (n1 < 0 < n2) or (n2 < 0 < n1):
+                dele.append(f"Kapitalindkomsten er {skat.kr(n1)} og {skat.kr(n2)} kr.: den negative modregnes i den positive "
+                            "ved bund- og mellemskat, og nedslaget på 8 % gælder for parret samlet op til "
+                            f"{skat.kr(s('neg_kap_graense_par'))} kr.")
+        if not dele:
+            return
+        if not (sp_nki or {}).get("access_basis") and not (sp_aktie or {}).get("access_basis"):
+            m.append(self.mangel("consent.partner_data", "Grundlag for at bruge ægtefællens oplysninger (R-D06).",
+                                 "co_owner_or_partner", ["Alle tal om ægtefællen"], True))
+        self.card("OPT-04", kind="finding", facets=["SKAT", "AEGTEFAELLE"], scope=["household"],
+                  headline="Ægtepar: grænser og fradrag kan deles mellem jer",
+                  need="Ægtepar kan udnytte hinandens uudnyttede grænser og fradrag.",
+                  finding=" ".join(dele),
+                  significance="Hvem der ejer depot og gæld, og hvem der realiserer gevinster, kan ændre parrets samlede "
+                               "skat. Topskat og mellemskat af løn kan ikke deles.",
+                  question="Står jeres depoter og lån i begges navne, eller hos den ene?",
+                  why="Overførslerne forudsætter, at I er gift og bor sammen ved årets udgang (PSL §§ 8 a, 11; JV C.A.8.2).",
+                  evidence=ev, amounts=amounts, missing=m)
 
     def r_boern(self):
         n = self.k.val("household.children_at_home")
@@ -448,13 +546,24 @@ def _r_naer_pension(b: "_Builder"):
     if alder < 50 and not re.search(r"pension|stoppe|stop|efterløn|seniorjob", b.request):
         return
     n7 = b.k.val("pension.within_7_years_of_state_pension_age")
+    fpa = b.k.val("pension.state_pension_age")
+    aar_til = b.k.val("pension.years_to_state_pension_age")
     s = b.s
     if n7 is None:
         loft_txt = (f"Er kunden inden for 7 år af folkepensionsalderen, er loftet for aldersopsparing "
                     f"{skat.kr(s('aldersopsparing_loft_sen'))} kr. i {s.kolonne}, ellers {skat.kr(s('aldersopsparing_loft'))} kr.")
     else:
         loft_txt = (f"Loftet for aldersopsparing er {skat.kr(s('aldersopsparing_loft_sen') if n7 else s('aldersopsparing_loft'))}"
-                    f" kr. i {s.kolonne}.")
+                    f" kr. i {s.kolonne}" + (f" (folkepensionsalder {fpa}, {aar_til} år til)." if fpa and aar_til is not None
+                                             else "."))
+    m = []
+    if n7 is None or fpa is None:
+        m.append(b.mangel("pension.state_pension_age", "Kundens folkepensionsalder (fødselsdato og lov om social "
+                          "pension).", "bank", ["Loft for aldersopsparing", "Ekstra pensionsfradrag"], n7 is None))
+    elif aar_til is not None and int(aar_til) == 7:
+        m.append(b.mangel("pension.state_pension_age", "Kunden er præcis 7 år fra folkepensionsalderen: kontrollér "
+                          "fødselsdatoen, før det højere loft bruges.", "bank", ["Loft for aldersopsparing"], False))
+    ref = b.k.iid("pension.state_pension_age") or b.k.iid("pension.within_7_years_of_state_pension_age")
     b.card("OPT-09", kind="finding", facets=["SKAT", "PENSION"],
            relation="direct" if re.search(r"pension|stoppe|stop", b.request) else "indirect",
            headline="Tæt på folkepensionsalder: højere lofter og større ekstra pensionsfradrag",
@@ -466,9 +575,8 @@ def _r_naer_pension(b: "_Builder"):
                         "Udbetalingsskat og modregning hører til pensionsagenten.",
            question="Hvornår når du folkepensionsalderen, og hvor meget er der indbetalt på aldersopsparing i år?",
            why=f"Kunden er født i {fy}; lofterne skifter 7 og 15 år før folkepensionsalderen.",
-           evidence=[("information", b.k.iid("person.birth_year"))], amounts=[],
-           missing=[b.mangel("pension.state_pension_age", "Kundens folkepensionsalder (fødselsdato og lov om social "
-                             "pension).", "bank", ["Loft for aldersopsparing", "Ekstra pensionsfradrag"], True)],
+           evidence=[("information", b.k.iid("person.birth_year")), ("information", ref)], amounts=[],
+           missing=m,
            escalation="Pension")
 
 

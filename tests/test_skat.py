@@ -294,7 +294,15 @@ TK_DIR = "/mnt/project-files/samba/testkunder"
 @pytest.mark.skipif(not os.path.isdir(TK_DIR), reason="Testkunderne ligger i projektmappen")
 def test_testkunder_forventede_skatteobservationer(validators):
     cv, iv = validators
-    forventet = {"TK-03": {"DQ-01": "conflict", "OPT-02": "data_gap"}, "TK-05": {"OPT-09": "finding"}}
+    forventet = {"TK-03": {"DQ-01": "conflict", "OPT-02": "data_gap", "OPT-04": "finding"},
+                 "TK-04": {"OPT-04": "risk_flag"},
+                 "TK-05": {"OPT-09": "finding"},
+                 "TK-06": {"OPT-06": "finding"},
+                 "TK-07": {"OPT-01": "finding", "OPT-02": "finding", "OPT-03": "finding"}}
+    facit = {("TK-06", "OPT-06"): ["afgiften 0 kr", "12.090"],          # (161.200 − 80.600) × 15 %
+             ("TK-07", "OPT-03"): ["232.740", "219.300", "13.440"],     # 35.000 + 570.000 aktieindkomst
+             ("TK-07", "OPT-01"): ["3.380 kr. over loftet"],            # 52.080 + 20.000 − 68.700
+             ("TK-07", "OPT-02"): ["66.200"]}                           # 174.200 − 98.000 − 10.000
     for f in sorted(glob.glob(os.path.join(TK_DIR, "TK-*.json"))):
         d = json.load(open(f, encoding="utf-8"))
         cards, calcs = skatteagent.analyser(d["information"], d["meeting"], d["testkunde_id"], NOW)
@@ -305,3 +313,7 @@ def test_testkunder_forventede_skatteobservationer(validators):
         kinds = {c["card_id"].split("/")[-1]: c["observation_kind"] for c in cards}
         for opt, kind in forventet.get(d["testkunde_id"], {}).items():
             assert kinds.get(opt) == kind, (d["testkunde_id"], opt, kinds)
+        tekst = {c["card_id"].split("/")[-1]: c["finding"] for c in cards}
+        for (tk, opt), dele in facit.items():
+            if tk == d["testkunde_id"]:
+                assert all(x in tekst[opt] for x in dele), (tk, opt, tekst[opt])
