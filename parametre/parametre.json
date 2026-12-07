@@ -230,5 +230,26 @@
         "open"
       ]
     }
+  },
+  "A-056": {
+    "title": "Aktualitet: højeste alder på dokumenterede oplysninger i forhold til mødedatoen",
+    "source": "[FORSLAG] Claude 7/12 2026. Belæg for kravet om ajourførte oplysninger: delegeret forordning (EU) 2017/565 art. 54, stk. 7–8 (RS-2017/565-54). Selve grænserne er ikke fastsat af LSB.",
+    "status": "foreløbig – afventer LSB [LSB leverer: aktualitetsgrænser pr. oplysningstype]",
+    "values": {
+      "max_age_days": {
+        "pension.terms": 365,
+        "pension.agreement": 365,
+        "tax.": 548,
+        "income.": 120
+      },
+      "exempt_suffixes": [
+        "prev_year_end",
+        "value_start_of_year"
+      ],
+      "exempt_prefixes": [
+        "investment."
+      ],
+      "exempt_note": "investment.* er undtaget: egnethedsvurderingens alder behandles af A-042 (ingen aldersgrænse) og INV-EGNET."
+    }
   }
 }
