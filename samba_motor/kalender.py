@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
-from .core import Parameters, Result, unknown
+from .core import Parameters, Result, unknown, sikker
 
 
 def easter_sunday(year: int) -> date:
@@ -57,6 +57,7 @@ def is_weekday(d: date, params: Parameters | None = None) -> bool:
     return d not in holidays(d.year, p)
 
 
+@sikker("date")
 def add_weekdays(start: date | None, n: int | None, params: Parameters | None = None) -> Result:
     """Sidste dag for en frist på n hverdage. Startdagen tælles ikke."""
     if start is None or n is None:

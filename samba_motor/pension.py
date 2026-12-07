@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from .core import Result, kr, unknown
+from .core import Result, kr, unknown, sikker
 
 Month = tuple[int, int]  # (år, måned)
 
@@ -29,6 +29,7 @@ class Stream:
     end: Month | None            # inklusiv; None = uden ophør inden for horisonten
 
 
+@sikker("DKK")
 def timeline(start_balance: Decimal | None, first: Month, last: Month, incomes: list[Stream],
              consumption: Decimal | None, reserve: Decimal | None) -> Result:
     miss = [n for n, v in [("frie midler", start_balance), ("forbrug", consumption), ("reserve", reserve)] if v is None]
@@ -36,6 +37,8 @@ def timeline(start_balance: Decimal | None, first: Month, last: Month, incomes: 
     miss += [f"starttidspunkt: {s.name}" for s in incomes if s.start is None]
     if miss:
         return unknown("DKK", miss)
+    if tuple(last) < tuple(first) or not (1 <= first[1] <= 12 and 1 <= last[1] <= 12):  # F-002: ellers uendelig løkke
+        return unknown("DKK", [f"gyldig periode (start {_fmt(first)} skal ligge før eller lig slut {_fmt(last)})"])
     bal, m, path = start_balance, first, {}
     lowest, lowest_m, first_below = None, None, None
     while True:
@@ -63,6 +66,7 @@ def timeline(start_balance: Decimal | None, first: Month, last: Month, incomes: 
                            "margin_over_reserve": lowest - reserve})
 
 
+@sikker("DKK/month")
 def monthly_saving_need(goal: Decimal | None, existing: Decimal | None, start: Month, target: Month,
                         real_return_pct: Decimal | None) -> Result:
     """Månedligt opsparingsbehov til et mål. Kun 0 % realafkast er understøttet i v0.1; andet afkast kræver godkendt metode."""
@@ -77,6 +81,7 @@ def monthly_saving_need(goal: Decimal | None, existing: Decimal | None, start: M
     return Result(v, "DKK/month", expression=f"({kr(goal)} − {kr(existing)}) / {months} måneder = {kr(v)} kr. pr. måned (0 % realafkast)")
 
 
+@sikker("years")
 def earliest_payout_age(agreement_id: str, documents: list[dict]) -> Result:
     """Tidligste udbetalingsalder for én aftale. Kun et dokument om netop denne aftale tæller; prognoser dokumenterer ikke retten (D-14, R-L05)."""
     docs = [d for d in documents if d.get("agreement_id") == agreement_id and d.get("kind") in ("agreement_terms", "provider_confirmation")]
@@ -87,6 +92,7 @@ def earliest_payout_age(agreement_id: str, documents: list[dict]) -> Result:
                   expression=f"{agreement_id}: {latest['earliest_age']} år ifølge {latest['document_id']} ({latest['date']})")
 
 
+@sikker("percent")
 def portfolio_return(equity_share_pct: Decimal | None, annual_costs_pct: Decimal | None, pal: bool,
                      params: "Parameters | None" = None) -> Result:
     """Forventet årligt afkast efter omkostninger (og PAL for pension), A-049/A-050. Kun to aktivklasser i v0.2."""
@@ -106,6 +112,7 @@ def portfolio_return(equity_share_pct: Decimal | None, annual_costs_pct: Decimal
                              + (" efter PAL" if pal else "") + f" = {net.quantize(Decimal('0.01'))}% p.a. (1-5 års forventning)")
 
 
+@sikker("DKK/month")
 def monthly_saving_need_with_return(goal: Decimal | None, existing: Decimal | None, start: Month, target: Month,
                                     annual_return: Result) -> Result:
     """Månedligt indskud ved månedlig rentetilskrivning; indskud ved månedens udgang."""

@@ -63,9 +63,11 @@ def test_interval_35_85_ved_manglende_fondsfordeling():
 
 
 def test_salgsscenarie_390000():
+    # AB-003/F-010: én skatteværdi fra skattemotoren i stedet for A-041's faste reserve på 10.000
+    from samba_motor.skat import Satser
     r = investering.sale_scenario([(D(140000), D(120000)), (D(200000), D(180000)), (D(60000), D(60000))],
-                                  D(0), ("A-041", "TEST-A"))
-    assert r.value == D(390000) and r.details["gain"] == D(40000) and r.details["tax_reserve"] == D(10000)
+                                  D(0), Satser("2026"), D(0))
+    assert r.value == D(389200) and r.details["gain"] == D(40000) and r.details["tax"] == D(10800)
 
 
 # --- Budget · Liv og Bo -------------------------------------------------------------

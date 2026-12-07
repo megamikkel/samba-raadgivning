@@ -1,4 +1,8 @@
-# Samba Rådgivning · beregningsmotorer (fase 2)
+# Samba Rådgivning · mødeforberedelse
+
+**Kør hele kæden:** `python -m samba_pipeline` → `output/TK-xx.json` (Cue Cards i tre sektioner). Se [PIPELINE.md](PIPELINE.md) for kæden, prioriteringen og outputformatet.
+
+## Beregningsmotorer (fase 2)
 
 Deterministiske motorer. Sprogmodellen må kun skrive forklaringen, aldrig tallene (R-B01). Kun fiktive data (A-001).
 
