@@ -339,24 +339,39 @@ class _Builder:
                                        gift=gift, anden_nki=anden)
         cid = self.calc("rentefradrag", res, "interest_deduction_value", [self.k.iid("tax.interest_expenses_yearly")],
                         "VM-F §1.4")
+        amounts, ev, scope, par_txt = [cid], [("information", self.k.iid("tax.interest_expenses_yearly")),
+                                             ("calculation", cid)], ["person:kunde"], ""
         m = [self.mangel(x, "Kommune- og kirkeskat fra forskudsopgørelsen.", "customer", ["Rentefradragets værdi"], False)
              for x in res.missing]
-        if gift:
+        if gift and not sp:
             m.append(self.mangel("tax.spouse_net_capital_income", "Ægtefællens kapitalindkomst: grænsen på "
                                  f"{skat.kr(self.s('neg_kap_graense_par'))} kr. for nedslaget gælder for parret samlet.",
                                  "co_owner_or_partner", ["Rentefradragets værdi"], False))
+        r2 = self.k.partner("tax.interest_expenses_yearly")
+        if gift and r2 and r2.get("value"):
+            rente2 = _dec(r2["value"])
+            n2 = _dec(sp["value"]) if sp and sp.get("value") is not None else -rente2
+            sub = r2["subject"]
+            anden2 = (n2 + rente2) + (nki if nki is not None else -rente)
+            res2 = skat.rentefradrag_vaerdi(rente2, _dec(self.k.val("tax.municipality_rate", sub)),
+                                            _dec(self.k.val("tax.church_rate", sub)), self.s, gift=True, anden_nki=anden2)
+            c2 = self.calc("rentefradrag-partner", res2, "interest_deduction_value", [r2["info_id"]], "VM-F §1.4")
+            amounts.append(c2)
+            ev += [("information", r2["info_id"]), ("calculation", c2)]
+            scope = ["household"]
+            par_txt = (f" Ægtefællens renter på {skat.kr(rente2)} kr. giver ca. {skat.kr(res2.value)} kr.; parret samlet ca. "
+                       f"{skat.kr(res.value + res2.value)} kr.")
         self.card("OPT-05", kind="finding", facets=["SKAT", "BOLIG"],
                   headline="Rentefradraget er mindre værd end mange tror",
                   need="Kunden overvejer lån eller rentevilkår, hvor nettorenten afhænger af fradraget.",
                   finding=f"Renteudgifter på {skat.kr(rente)} kr. giver et fradrag værd ca. {skat.kr(res.value)} kr. "
                           f"({skat.pct(res.details['effektiv_pct'])}). Nedslaget på {skat.pct(self.s('neg_kap_nedslag_pct'))} "
                           f"gælder kun op til {skat.kr(self.s('neg_kap_graense_enlig'))} kr. negativ kapitalindkomst "
-                          f"({skat.kr(self.s('neg_kap_graense_par'))} kr. for ægtepar).",
+                          f"({skat.kr(self.s('neg_kap_graense_par'))} kr. for ægtepar)." + par_txt,
                   significance="Brug nettorenten efter fradrag i sammenligninger af lån, men ikke som en fast procent.",
                   question="Hvilken kommune bor du i, og er du medlem af folkekirken?",
                   why="Fradragsværdien består af kommune-/kirkeskat plus et nedslag, der er loftbelagt.",
-                  evidence=[("information", self.k.iid("tax.interest_expenses_yearly")), ("calculation", cid)],
-                  amounts=[cid], missing=m)
+                  evidence=ev, amounts=amounts, missing=m, scope=scope)
 
     def r_civil(self):
         cs = self.k.val("person.civil_status")
