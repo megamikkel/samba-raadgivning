@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-07T15:10+00:00",
+  "built_at": "2026-12-07T15:11+00:00",
   "motor_commit": "281e518",
   "fictional": true,
   "note": "Kun fiktive testkunder (P-23). Ingen kreditafgørelse eller anbefaling. Prioriteringsmotoren er ikke bygget; sektionerne er en demo-regel."
@@ -2370,9 +2370,9 @@
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
      "verification": {
       "status": "uncertain",
-      "note": "10.623 = 25,55 % × 31.664 + 8 % × 31.664 genberegnet. Usikkert: (1) S-15 kunne ikke læses 7/12; (2) om nedslaget regnes af renteudgiften eller af negativ nettokapitalindkomst (−31.264); (3) ægtefællens positive kapitalindkomst (+14.000) kan mindske nedslaget. S-11 nævner kun overførsel af uudnyttet nedslag.",
+      "note": "Genberegnet: 8.090,1 + 1.381,1 = 9.471. 8 % af negativ nettokapitalindkomst bekræftet i S-02. At nedslaget for ægtepar regnes af den samlede nettokapitalindkomst, er ikke bekræftet i primærkilde (S-11 nævner kun overførsel af uudnyttet nedslag; S-15 kunne ikke læses). Rettet fra 10.623.",
       "checked": "2026-12-07",
-      "facit": "Rentefradragets værdi ca. 10.623 kr."
+      "facit": "Rentefradragets værdi ca. 9.471 kr. (25,55 % × 31.664 + 8 % × 17.264, hvor nedslaget regnes af parrets samlede negative nettokapitalindkomst −31.264 + 14.000)."
      },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
@@ -3382,10 +3382,10 @@
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
      "verification": {
-      "status": "uncertain",
-      "note": "13.052 = 26,5 % × 37.832 + 8 % × 37.832 genberegnet. Regnes nedslaget af negativ nettokapitalindkomst (36.332), bliver det 12.932 kr. S-15 kunne ikke læses.",
+      "status": "verified",
+      "note": "Genberegnet: 10.025,5 + 2.906,6 = 12.932. S-02 (PSL § 11): kompensation 8 % af negativ nettokapitalindkomst, grænse 50.000 kr. Rettet fra 13.052.",
       "checked": "2026-12-07",
-      "facit": "Rentefradragets værdi ca. 13.052 kr."
+      "facit": "Rentefradragets værdi ca. 12.932 kr. (26,5 % × 37.832 + 8 % × 36.332 negativ nettokapitalindkomst)."
      },
      "section": "ranked",
      "section_reason": "Tilstrækkeligt dokumenteret.",
@@ -5188,9 +5188,9 @@
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
      "verification": {
       "status": "uncertain",
-      "note": "Samme usikkerhed om nedslagets grundlag som TK-03 OPT-05; intet tal i facit.",
+      "note": "Genberegnet. Agentens 8.606 kr. gælder kun person a; person b (24,4 % × 22.000 = 5.368) er ikke med. Hvis nedslaget for ægtepar regnes samlet, bliver det 8 % × 48.000 = 3.840 (under 100.000). Ægtepar-reglen er ikke bekræftet i primærkilde.",
       "checked": "2026-12-07",
-      "facit": "Rentefradragets værdi for parret."
+      "facit": "Rentefradragets værdi: person a ca. 8.606 kr. (25,1 % × 26.000 + 8 % × 26.000). For parret samlet ca. 15.734 kr. (a 6.526 + b 5.368 i kommune- og kirkeskat + 8 % × 48.000)."
      },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
@@ -5748,10 +5748,10 @@
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
      "verification": {
-      "status": "uncertain",
-      "note": "2026: 27 %/42 % (S-08) og 79.400 kr. (S-01) bekræftet; alt i 2026: 27 % × 79.400 + 42 % × 525.600 − 27 % × 35.000 = 232.740 genberegnet. 2027-grænsen 89.600 kr. kunne ikke læses entydigt i S-01 (rækken var forvansket), så 219.300 og forskellen 13.440 er usikre.",
+      "status": "verified",
+      "note": "Genberegnet: 27 % × 79.400 + 42 % × 525.600 − 27 % × 35.000 = 232.740; 27 % × 44.400 + 27 % × 89.600 + 42 % × 436.000 = 219.300. Satser 27/42 % (S-08), grænser 79.400 (2026) og 89.600 (2027) bekræftet i S-02.",
       "checked": "2026-12-07",
-      "facit": "Realisering af gevinsten: 232.740 kr. mod 219.300 kr. i skat afhængigt af fordeling, forskel 13.440 kr. Ingen anbefaling."
+      "facit": "Realisering af gevinsten 570.000 kr.: alt i 2026 giver 232.740 kr. i skat; 44.400 kr. i 2026 og resten i 2027 giver 219.300 kr.; forskel 13.440 kr. Ingen anbefaling. 2027-grænsen 95.000 kr. fra den ikke-vedtagne aftale må ikke bruges."
      },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
@@ -6152,10 +6152,10 @@
       "status": "known"
      },
      "verification": {
-      "status": "corrected",
-      "note": "Rettet. Ifølge S-24 gælder 68.700 kr. for arbejdsgiverbidraget efter AM-bidrag: 52.080 × 0,92 = 47.914, så hele den private indbetaling på 20.000 kr. kan fradrages (rum 20.786). Personlig indkomst = 744.000 × 0,92 − 20.000 = 664.480 kr., 23.280 kr. over mellemskattegrænsen 641.200 kr. (S-01). Forudsætter, at 52.080 er før AM-bidrag.",
+      "status": "verified",
+      "note": "Genberegnet: 68.700 − 47.913,6 − 20.000 = 786. S-24: loftet tæller arbejdsgiverbidraget efter AM-bidrag. Mellemskattegrænse 641.200 (S-01). Rettet; agent rettet i commit a28571f.",
       "checked": "2026-12-07",
-      "facit": "Personlig indkomst ca. 664.480 kr. (744.000 × 0,92 − 20.000), 23.280 kr. over mellemskattegrænsen 641.200 kr. Ratepensionen er inden for loftet 68.700 kr., fordi arbejdsgiverbidraget tælles efter AM-bidrag (47.914 kr.); hele den private indbetaling på 20.000 kr. kan fradrages. Livrente kan nævnes som mulighed."
+      "facit": "Personlig indkomst ca. 664.480 kr. (744.000 × 0,92 − 20.000), 23.280 kr. over mellemskattegrænsen 641.200 kr. Ingen overskridelse af ratepensionsloftet: arbejdsgiverbidraget tælles efter AM (47.914), så der er 786 kr. rum tilbage. Livsvarig livrente kan nævnes som mulighed for yderligere indbetaling."
      },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser. Har en årsfrist, men er en mulighed, ikke en tvingende frist.",
