@@ -309,7 +309,8 @@ def rentefradrag_vaerdi(renteudgift: Decimal | None, kommune_pct: Decimal | None
     """Skatteværdi af renteudgifterne: kommune- og kirkeskat af hele beløbet + den del af nedslaget på 8 %,
     renterne udløser. Nedslaget beregnes af den NEGATIVE NETTOKAPITALINDKOMST op til 50.000 kr. (100.000 kr.
     for ægtepar samlet) (PSL § 11). anden_nki = øvrig kapitalindkomst (for ægtepar inkl. ægtefællens), positiv
-    eller negativ. Bundskat påvirkes ikke for en enlig."""
+    eller negativ. Er kapitalindkomsten positiv før renterne, sparer renterne også bundskat af den positive del
+    (PSL § 6), F-007. Mellemskat af positiv kapitalindkomst over bundfradraget medregnes ikke her (se details)."""
     if renteudgift is None:
         return unknown("DKK", ["tax.interest_expenses_yearly"])
     missing, quality = [], None
@@ -325,10 +326,14 @@ def rentefradrag_vaerdi(renteudgift: Decimal | None, kommune_pct: Decimal | None
     ned_grundlag = min(neg_med, graense) - min(neg_uden, graense)
     v_kom = renteudgift * (kommune_pct + kirke_pct) / H
     v_ned = ned_grundlag * s("neg_kap_nedslag_pct") / H
-    v = rund(v_kom + v_ned)
+    bund_grundlag = max(D0, anden_nki) - max(D0, anden_nki - renteudgift)   # F-007: positiv NKI før renter
+    v_bund = bund_grundlag * s("bundskat_pct") / H
+    v = rund(v_kom + v_ned + v_bund)
+    bund_txt = f" + {kr(bund_grundlag)} × {pct(s('bundskat_pct'))} (bundskat af positiv kapitalindkomst)" if bund_grundlag else ""
     return _res(v, f"{kr(renteudgift)} × {pct(kommune_pct + kirke_pct)} + {kr(ned_grundlag)} × "
-                f"{pct(s('neg_kap_nedslag_pct'))} = {kr(v)}", s, missing=missing, quality=quality,
-                details={"nedslagsgrundlag": ned_grundlag,
+                f"{pct(s('neg_kap_nedslag_pct'))}{bund_txt} = {kr(v)}", s, missing=missing, quality=quality,
+                details={"nedslagsgrundlag": ned_grundlag, "bundskat_grundlag": bund_grundlag,
+                         "mellemskat_af_kapitalindkomst_medregnet": False,
                          "effektiv_pct": (v / renteudgift * H).quantize(Decimal("0.1"), ROUND_HALF_UP) if renteudgift else None})
 
 

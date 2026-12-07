@@ -68,7 +68,7 @@
   "A-041": {
     "title": "Illustrativ skattereserve",
     "source": "Fiktiv testværdi, INV (Anne)",
-    "status": "afventer bankgodkendelse",
+    "status": "udfaset 7/12 2026 (AB-003, F-010): skat ved salg beregnes af skattemotoren",
     "values": {
       "TEST-A": {
         "tax_reserve_dkk": "10000"
@@ -166,6 +166,25 @@
     "values": {
       "owner_home_pct": "80",
       "holiday_home_pct": "75"
+    }
+  },
+  "A-052": {
+    "title": "Fiktive profilrammer fra datasættet P-23 (demorammer)",
+    "source": "Fiktive_kundedata_P-23.xlsx, ark Profilkontrol; testkunder/README §3 nr. 11; Q-53",
+    "status": "fiktiv testværdi – Q-53 ikke besluttet af projektejer [LSB leverer: faktiske profiler]",
+    "values": {
+      "Lav": {
+        "equity_min_pct": "0",
+        "equity_max_pct": "30"
+      },
+      "Middel": {
+        "equity_min_pct": "30",
+        "equity_max_pct": "70"
+      },
+      "Høj": {
+        "equity_min_pct": "70",
+        "equity_max_pct": "100"
+      }
     }
   }
 }

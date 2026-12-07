@@ -20,7 +20,7 @@ def test_bidrag_trinvist_0_til_6667_pct():
 
 def test_standardydelse_10640():
     r = rk.standard_payment(D(2000000), D(3000000))
-    assert r.value == D(10640) and r.parameters == ["A-048"]
+    assert r.value == D(10640) and r.parameters == ["A-048", "A-051"]  # A-051: lånegrænsen kontrolleres (F-001)
 
 
 def test_tillaegslaan_rum_500000_og_intet_negativt_rum():

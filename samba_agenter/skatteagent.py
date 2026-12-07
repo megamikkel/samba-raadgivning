@@ -20,6 +20,8 @@ from decimal import Decimal
 from samba_motor import skat
 from samba_motor.core import Result
 
+from .opslag import Kundedata
+
 AGENT_VERSION = "0.1.0"
 D0 = Decimal(0)
 
@@ -28,40 +30,8 @@ def _dec(v):
     return None if v is None else Decimal(str(v))
 
 
-PARTNER = ("person:partner", "person:b")
-PRIMAER = ("person:kunde", "person:a", "household")
-
-
-@dataclass
-class Kunde:
-    """Oplysninger for én sag. Uden subject foretrækkes kunden (person:kunde/person:a), derefter husstand og
-    konti; ægtefællens/partnerens oplysninger (person:partner/person:b) bruges kun, når de efterspørges."""
-    info: list[dict]
-    case_id: str
-
-    def rec(self, concept: str, subject: str | None = None) -> dict | None:
-        kand = [r for r in self.info if r.get("concept") == concept]
-        if subject is not None:
-            return next((r for r in kand if r.get("subject") == subject), None)
-        for s in PRIMAER:
-            r = next((r for r in kand if r.get("subject") == s), None)
-            if r:
-                return r
-        return next((r for r in kand if r.get("subject") not in PARTNER), None)
-
-    def partner(self, concept: str) -> dict | None:
-        return next((r for r in self.info if r.get("concept") == concept and r.get("subject") in PARTNER), None)
-
-    def val(self, concept: str, subject: str | None = None):
-        r = self.rec(concept, subject)
-        return None if r is None or r.get("status") == "missing" else r.get("value")
-
-    def iid(self, concept: str) -> str | None:
-        r = self.rec(concept)
-        return r["info_id"] if r else None
-
-    def alle(self, concept: str) -> list[dict]:
-        return [r for r in self.info if r.get("concept") == concept and r.get("status") != "missing"]
+# Fælles opslag (AB-020): adgangskontrol for partnerdata (F-014), konflikter (F-013) og ukendt ≠ 0 (F-011).
+Kunde = Kundedata
 
 
 class _Builder:
@@ -143,8 +113,6 @@ class _Builder:
         rente = _dec(k.val("tax.interest_expenses_yearly"))
         nki = _dec(k.val("tax.net_capital_income"))
         ids.append(k.iid("tax.net_capital_income") or k.iid("tax.interest_expenses_yearly"))
-        if nki is None:
-            nki = -(rente or D0)
         ag = _dec(k.val("pension.employer_contribution_yearly"))
         rate = k.val("pension.rate_contribution_yearly") or {}
         privat = _dec(rate.get("private"))
@@ -155,6 +123,11 @@ class _Builder:
         if loen is None:
             mangler.append(self.mangel("income.gross_monthly", "Lønindkomst (lønseddel) eller forskudsopgørelse.",
                                        "customer", ["Marginalskat og skatteværdi af fradrag"], True))
+            return None, ids, mangler
+        if nki is None:  # F-011: ukendt nettokapitalindkomst er en afgørende mangel, ikke 0
+            mangler.append(self.mangel("tax.net_capital_income", "Nettokapitalindkomst (forskudsopgørelse eller "
+                                       "årsopgørelse). Uden den kan skatten ikke beregnes; renteudgifter alene er ikke nok.",
+                                       "customer", ["Marginalskat", "Skatteværdi af fradrag"], True))
             return None, ids, mangler
         if kommune is None:
             mangler.append(self.mangel("tax.municipality_rate", "Kundens kommune- og kirkeskatteprocent "
@@ -177,7 +150,8 @@ class _Builder:
 
     # --- regler ---------------------------------------------------------------------------------
     def r_hjemsted(self):
-        r = self.k.rec("kyc.tax_residence")
+        alle = [x for x in self.k.info if x.get("concept") == "kyc.tax_residence" and x.get("subject") not in ("person:partner", "person:b")]
+        r = next((x for x in alle if x.get("status") == "conflicting"), None) or self.k.rec("kyc.tax_residence")
         if r is None:
             return False
         if r.get("status") == "conflicting" or (r.get("value") and r["value"] != "Danmark"):
@@ -198,6 +172,16 @@ class _Builder:
 
     def r_pension_mellemskat(self, p, ids, mangler):
         if p is None:
+            if any(m["field"] == "tax.net_capital_income" for m in mangler):
+                self.card("SKAT-GRUNDLAG", kind="data_gap", facets=["SKAT"],
+                          headline="Skatten kan ikke beregnes: nettokapitalindkomst mangler",
+                          need="Skattemæssige muligheder forudsætter et kendt skattegrundlag.",
+                          finding="Nettokapitalindkomsten mangler. Agenten sætter den ikke til 0 og beregner derfor "
+                                  "hverken marginalskat eller værdien af pensionsfradrag.",
+                          significance="Skattekort, der bygger på marginalskatten, vises først, når grundlaget er kendt.",
+                          question="Må vi se din forskudsopgørelse for i år?",
+                          why="Uden nettokapitalindkomst kendes hverken skattepligtig indkomst eller nedslag.",
+                          evidence=[("information", i) for i in ids], amounts=[], missing=mangler)
             return
         res = skat.personskat(p, self.s)
         pi = res.details["personlig_indkomst"]
@@ -331,7 +315,20 @@ class _Builder:
             return
         gift = self.k.val("person.civil_status") == "Gift"
         nki = _dec(self.k.val("tax.net_capital_income"))
-        anden = (nki + rente) if nki is not None else D0
+        if nki is None:  # F-011: uden nettokapitalindkomst kan nedslaget ikke opgøres
+            self.card("OPT-05", kind="data_gap", facets=["SKAT", "BOLIG"],
+                      headline="Rentefradragets værdi kan ikke opgøres: nettokapitalindkomst mangler",
+                      need="Kunden overvejer lån eller rentevilkår, hvor nettorenten afhænger af fradraget.",
+                      finding=f"Renteudgifter {skat.kr(rente)} kr. er kendt, men nettokapitalindkomsten mangler. "
+                              "Nedslaget på 8 % afhænger af den samlede kapitalindkomst.",
+                      significance="Brug ikke en skønnet fradragsværdi i sammenligninger af lån.",
+                      question="Må vi se din forskudsopgørelse for i år?",
+                      why="Fradragets værdi afhænger af nettokapitalindkomsten, som ikke er oplyst.",
+                      evidence=[("information", self.k.iid("tax.interest_expenses_yearly"))], amounts=[],
+                      missing=[self.mangel("tax.net_capital_income", "Nettokapitalindkomst fra forskudsopgørelsen.",
+                                           "customer", ["Rentefradragets værdi"], True)])
+            return
+        anden = nki + rente
         sp = self.k.partner("tax.spouse_net_capital_income") or self.k.partner("tax.net_capital_income")
         if gift and sp and sp.get("value") is not None:
             anden += _dec(sp["value"])

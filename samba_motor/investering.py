@@ -7,7 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from .core import Parameters, Result, kr, pct, unknown
+from .core import Parameters, Result, kr, pct, unknown, sikker
 
 HUNDRED = Decimal(100)
 
@@ -19,6 +19,7 @@ class Position:
     equity_pct: Decimal | None  # None = fondsfordeling mangler
 
 
+@sikker("percent")
 def look_through(positions: list[Position]) -> Result:
     if any(p.market_value is None for p in positions):
         return unknown("percent", [f"markedsværdi: {p.name}" for p in positions if p.market_value is None])
@@ -45,6 +46,7 @@ def look_through(positions: list[Position]) -> Result:
                   details={"total": total})
 
 
+@sikker("percentage_points")
 def profile_gap(share: Result, profile: str, params: Parameters | None = None) -> Result:
     """Afstand i procentpoint til profilens interval. Lig med en grænse er inden for (INV §6 ANDEL).
     Interval helt under/over måles mod den overskredne grænse; helt inden for = ingen afvigelse;
@@ -85,19 +87,43 @@ def profile_gap(share: Result, profile: str, params: Parameters | None = None) -
     return unknown("percentage_points", share.missing)
 
 
-def sale_scenario(holdings: list[tuple[Decimal | None, Decimal | None]], fees: Decimal | None,
-                  tax_reserve_param: tuple[str, str] | None, params: Parameters | None = None) -> Result:
-    """Fiktivt salg af alt til opgjorte kurser: (markedsværdi, anskaffelse). Skattereserven er illustrativ (A-041)."""
-    p = params or Parameters()
-    if any(mv is None or cost is None for mv, cost in holdings) or fees is None or tax_reserve_param is None:
-        return unknown("DKK", ["markedsværdi/anskaffelse/gebyr/skattereserve"])
-    mv = sum((m for m, _ in holdings), Decimal(0))
-    cost = sum((c for _, c in holdings), Decimal(0))
-    gain = mv - cost
-    # FUND-B05: ingen skattereserve ved samlet tab eller nul-gevinst (illustrativ reserve, A-041)
-    reserve = p.dec(*tax_reserve_param, "tax_reserve_dkk") if gain > 0 else Decimal(0)
-    net = mv - reserve - fees
-    return Result(value=net, unit="DKK", parameters=[tax_reserve_param[0]],
-                  expression=f"Salg {kr(mv)} − anskaffelse {kr(cost)} = gevinst {kr(mv - cost)}; "
-                             f"{kr(mv)} − illustrativ skattereserve {kr(reserve)} − gebyrer {kr(fees)} = {kr(net)} DKK",
-                  details={"gain": mv - cost, "tax_reserve": reserve})
+@sikker("DKK")
+def sale_scenario(holdings: list[tuple], fees: Decimal | None, satser=None,
+                  other_share_income: Decimal | None = None) -> Result:
+    """Fiktivt salg af alt til opgjorte kurser. holdings: (markedsværdi, anskaffelse[, 'realisation'|'lager']).
+
+    AB-003/F-010: skatten kommer fra skattemotoren (samba_motor.skat), ikke fra en fast reserve. A-041 er udfaset.
+    Skat = aktieskat(anden aktieindkomst + gevinst) − aktieskat(anden aktieindkomst) for realisationsbeskattede
+    positioner. Lagerbeskattede positioner er beskattet løbende; årets skat af dem kræver værdien primo året.
+    Et samlet tab giver ingen skat ved salget; tabets skatteværdi vises separat (modregnes efter PSL § 8 a).
+    Uden skattesatser eller anden aktieindkomst bliver skatten ukendt (R-D03), og nettoprovenu vises ikke."""
+    from . import skat as _skat
+    rows = [(h[0], h[1], h[2] if len(h) > 2 else "realisation") for h in holdings]
+    if any(mv is None or cost is None for mv, cost, _ in rows) or fees is None:
+        return unknown("DKK", ["markedsværdi/anskaffelsessum/gebyr"])
+    mv = sum((m for m, _, _ in rows), Decimal(0))
+    gain_real = sum((m - c for m, c, t in rows if t != "lager"), Decimal(0))
+    gain_total = sum((m - c for m, c, _ in rows), Decimal(0))
+    lager = [1 for _, _, t in rows if t == "lager"]
+    details = {"gain": gain_total, "gain_realisation": gain_real, "lager_positions": len(lager)}
+    if satser is None or other_share_income is None:
+        r = unknown("DKK", (["skattesatser"] if satser is None else []) +
+                    (["årets øvrige aktieindkomst (tax.share_income_ytd)"] if other_share_income is None else []),
+                    f"Salg {kr(mv)} kr., gevinst brutto {kr(gain_total)} kr. Skatten kan ikke beregnes uden "
+                    "årets øvrige aktieindkomst; nettoprovenu vises ikke.")
+        r.details = details
+        return r
+    base = _skat.aktieskat(other_share_income, satser)
+    med = _skat.aktieskat(other_share_income + gain_real, satser)
+    tax = med.value - base.value
+    tax_paid = max(Decimal(0), tax)
+    net = mv - tax_paid - fees
+    details.update({"tax": tax_paid, "tax_value_of_loss": min(Decimal(0), tax), "tax_source": "samba_motor.skat.aktieskat",
+                    "skattekolonne": satser.kolonne})
+    missing = ["værdi primo året for lagerbeskattede positioner"] if lager else []
+    expr = (f"Salg {kr(mv)} − anskaffelse = gevinst {kr(gain_real)} kr. (realisation)"
+            + (f"; {len(lager)} lagerbeskattet position(er) er beskattet løbende" if lager else "")
+            + f"; aktieskat af gevinsten {kr(tax_paid)} kr. (skattemotoren, {satser.kolonne}, med anden aktieindkomst {kr(other_share_income)} kr.)"
+            + f"; {kr(mv)} − skat {kr(tax_paid)} − gebyrer {kr(fees)} = {kr(net)} kr."
+            + (f" Tabets skatteværdi {kr(-tax)} kr. modregnes i anden skat." if tax < 0 else ""))
+    return Result(value=net, unit="DKK", expression=expr, missing=missing, details=details)

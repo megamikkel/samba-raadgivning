@@ -144,9 +144,9 @@ def test_rentefradrag_enlig_og_gift():
 
 def test_nedslag_beregnes_af_negativ_nettokapitalindkomst():
     # TK-04-lignende: renter 37.832, anden kapitalindkomst +1.500 -> negativ NKI 36.332
-    # 37.832 × 26,5 % = 10.025,48 + 36.332 × 8 % = 2.906,56 -> 12.932
+    # 37.832 × 26,5 % = 10.025,48 + 36.332 × 8 % = 2.906,56 + 1.500 × 12,01 % bundskat = 180,15 -> 13.112 (F-007)
     s = skat.Satser("2026")
-    assert skat.rentefradrag_vaerdi(D(37832), D("25.6"), D("0.9"), s, anden_nki=D(1500)).value == D(12932)
+    assert skat.rentefradrag_vaerdi(D(37832), D("25.6"), D("0.9"), s, anden_nki=D(1500)).value == D(13112)
     # Ægtepar: ægtefællens positive kapitalindkomst 14.000 mindsker nedslaget
     r = skat.rentefradrag_vaerdi(D(31664), D("24.9"), D("0.65"), s, gift=True, anden_nki=D(400 + 14000))
     assert r.details["nedslagsgrundlag"] == D(17264)
@@ -227,6 +227,7 @@ def kunde_hoej_indkomst(case="TST-SKAT-01"):
         info(case, "children", "household.children_at_home", 2, "count", subject="household"),
         info(case, "gross", "income.gross_monthly", 75000, "DKK/month", "documented"),
         info(case, "interest", "tax.interest_expenses_yearly", 60000, "DKK/year", "documented"),
+        info(case, "nki", "tax.net_capital_income", -60000, "DKK/year", "documented"),  # F-011: skal oplyses
         info(case, "kommune", "tax.municipality_rate", 25, "percent", "documented"),
         info(case, "kirke", "tax.church_rate", 0.7, "percent", "documented"),
         info(case, "tax_res", "kyc.tax_residence", "Danmark", "text", "documented"),
@@ -306,7 +307,7 @@ def test_agent_ukendt_loen_giver_ingen_pensionsberegning():
     assert not any(c["card_id"].endswith("OPT-01") for c in cards) and not calcs
 
 
-TK_DIR = "/mnt/project-files/samba/testkunder"
+TK_DIR = os.path.join(os.path.dirname(__file__), "..", "testdata", "testkunder")
 
 
 @pytest.mark.skipif(not os.path.isdir(TK_DIR), reason="Testkunderne ligger i projektmappen")
@@ -319,8 +320,8 @@ def test_testkunder_forventede_skatteobservationer(validators):
                  "TK-07": {"OPT-01": "finding", "OPT-02": "finding", "OPT-03": "finding"}}
     facit = {("TK-06", "OPT-06"): ["afgiften 0 kr", "12.090"],
              ("TK-06", "OPT-05"): ["8.606", "7.128", "15.734"],         # a: 26.000 × (25,1 % + 8 %); b: 22.000 × (24,4 % + 8 %)
-             ("TK-04", "OPT-05"): ["12.932"],
-             ("TK-03", "OPT-05"): ["9.471"],          # (161.200 − 80.600) × 15 %
+             ("TK-04", "OPT-05"): ["13.112"],
+             ("TK-03", "OPT-05"): ["11.201"],          # (161.200 − 80.600) × 15 %
              ("TK-07", "OPT-03"): ["232.740", "219.300", "13.440"],     # 35.000 + 570.000 aktieindkomst
              ("TK-07", "OPT-01"): ["664.480", "23.280", "rum på ratepension: 786"],  # 744.000 × 0,92 − 20.000
              ("TK-07", "OPT-02"): ["66.200"]}                           # 174.200 − 98.000 − 10.000

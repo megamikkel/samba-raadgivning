@@ -1,0 +1,1493 @@
+{
+  "testkunde_id": "TK-05",
+  "title": "61-årig på nedsat tid overvejer pension",
+  "status": "UDKAST – ikke godkendt",
+  "fictional": true,
+  "dataset": {
+    "source_id": "P-23",
+    "file": "kilder/Fiktive_kundedata_P-23.xlsx",
+    "row": "K017",
+    "as_of": "2026-12-02"
+  },
+  "meeting": {
+    "meeting_id": "TK-05/M1",
+    "date": "2026-12-14",
+    "request_text": "[OPFUNDET] Jeg er gået ned i tid og overvejer at stoppe helt om et par år. Kan jeg det, og hvordan skal mine penge stå?",
+    "invented": true
+  },
+  "purpose": "Tester pension tæt på pensionsalder, aktieandel langt over profilen, manglende lønseddel og aldersopsparingens 7-årsgrænse (T-F01).",
+  "agents_tested": [
+    "pension",
+    "investment",
+    "budget",
+    "tax"
+  ],
+  "invented_fields": [
+    {
+      "info_id": "TK-05/OPF/meeting_request",
+      "why": "Datasættet har intet mødeønske (D-01)."
+    },
+    {
+      "info_id": "TK-05/OPF/planned_retirement_age",
+      "why": "Ønsket tilbagetrækningsalder er ikke i datasættet. Bruges til pensionsagentens tidslinje."
+    },
+    {
+      "info_id": "TK-05/OPF/tax_municipality_rate",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-05/OPF/tax_church_rate",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-05/OPF/tax_church_member",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-05/OPF/pension_employer",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-05/OPF/pension_rate",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-05/OPF/aldersopsparing_ytd",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-05/OPF/within_7y",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-05/OPF/net_capital_income",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-05/OPF/share_income_ytd",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-05/OPF/share_income_next_year",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-05/OPF/state_pension_age",
+      "why": "Kundeoplyst 68 år. 68 − 61 = 7 år: grænsetilfælde for aldersopsparingens loft. Skal verificeres."
+    },
+    {
+      "info_id": "TK-05/OPF/years_to_state_pension_age",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    }
+  ],
+  "information": [
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/birth_year",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "person.birth_year",
+      "subject": "person:kunde",
+      "value": 1965,
+      "unit": "year",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/civil_status",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "person.civil_status",
+      "subject": "person:kunde",
+      "value": "Fraskilt",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/children_home",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "household.children_at_home",
+      "subject": "household",
+      "value": 0,
+      "unit": "count",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/employment",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "income.employment_type",
+      "subject": "person:kunde",
+      "value": "Lønmodtager",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/hours",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "income.hours_per_week",
+      "subject": "person:kunde",
+      "value": 25,
+      "unit": "hours/week",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/housing_form",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "housing.tenure",
+      "subject": "person:kunde",
+      "value": "Lejebolig",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/rent",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "budget.rent_monthly",
+      "subject": "household",
+      "value": 6100,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/su_loan",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "debt.su_loan.exists",
+      "subject": "person:kunde",
+      "value": false,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/gross_salary",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "income.gross_monthly",
+      "subject": "person:kunde",
+      "value": 32000,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "P-23:K017:LOEN-2026-11",
+        "document_type": "Lønseddel",
+        "issuer": "Arbejdsgiver (fiktiv)",
+        "document_date": "2026-11-30",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!K18 (Bruttoløn (kr./md.))"
+      },
+      "received_at": "2026-11-30T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/payslip_2026-09",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "income.payslip_received",
+      "subject": "person:kunde",
+      "value": true,
+      "unit": "boolean",
+      "valid": {
+        "period_from": "2026-09-01",
+        "period_to": "2026-09-30"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "P-23:K017:LOEN-2026-09",
+        "document_type": "Lønseddel",
+        "issuer": "Arbejdsgiver (fiktiv)",
+        "document_date": "2026-09-30",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AI18 (Septemberløn 2026 modtaget)"
+      },
+      "received_at": "2026-09-30T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/payslip_2026-10",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "income.payslip_received",
+      "subject": "person:kunde",
+      "value": null,
+      "unit": "boolean",
+      "valid": {
+        "period_from": "2026-10-01",
+        "period_to": "2026-10-28"
+      },
+      "source": {
+        "source_type": "none"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "missing"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/payslip_2026-11",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "income.payslip_received",
+      "subject": "person:kunde",
+      "value": true,
+      "unit": "boolean",
+      "valid": {
+        "period_from": "2026-11-01",
+        "period_to": "2026-11-30"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "P-23:K017:LOEN-2026-11",
+        "document_type": "Lønseddel",
+        "issuer": "Arbejdsgiver (fiktiv)",
+        "document_date": "2026-11-30",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AK18 (Novemberløn 2026 modtaget)"
+      },
+      "received_at": "2026-11-30T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/ext_banks",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "external.bank_count",
+      "subject": "person:kunde",
+      "value": 2,
+      "unit": "count",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/ext_deposits",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "external.deposits",
+      "subject": "person:kunde",
+      "value": 74520,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/ext_custody",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "external.custody_value",
+      "subject": "person:kunde",
+      "value": 407360,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/ext_other_debt",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "debt.external_other",
+      "subject": "person:kunde",
+      "value": 0,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/id_document",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "kyc.id_document",
+      "subject": "person:kunde",
+      "value": {
+        "type": "Pas",
+        "expires": "2032-06-04"
+      },
+      "unit": "object",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "P-23:K017:LEGITIMATION",
+        "document_type": "Pas",
+        "issuer": "Udstedende myndighed (fiktiv)",
+        "document_date": "2026-11-24",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!Y18 (Dokumenttype)"
+      },
+      "received_at": "2026-11-24T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/tax_residence",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "kyc.tax_residence",
+      "subject": "person:kunde",
+      "value": "Danmark",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "P-23:K017:SKATTEERKLAERING",
+        "document_type": "Skatteerklæring (CRS/FATCA)",
+        "issuer": "Kunden",
+        "document_date": "2026-11-24",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AD18 (Skattemæssigt hjemsted)"
+      },
+      "received_at": "2026-11-24T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/exp_deposits_count",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "kyc.expected_deposits_count",
+      "subject": "person:kunde",
+      "value": 2,
+      "unit": "count/month",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kendskab til kunden (spørgeskema)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AE18 (Forventede indbetalinger (antal/md.))"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/exp_cash",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "kyc.expected_cash_deposits",
+      "subject": "person:kunde",
+      "value": 0,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kendskab til kunden (spørgeskema)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AF18 (Forventede kontantindbetalinger (kr./md.))"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/exp_foreign_out",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "kyc.expected_foreign_transfers_out",
+      "subject": "person:kunde",
+      "value": 16000,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kendskab til kunden (spørgeskema)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AG18 (Forventede udgående udlandsoverførsler (kr./år))"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/personal_income_2025",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "tax.personal_income_yearly",
+      "subject": "person:kunde",
+      "value": 353200,
+      "unit": "DKK/year",
+      "valid": {
+        "period_from": "2025-01-01",
+        "period_to": "2025-12-31"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "P-23:K017:SKAT-2025",
+        "document_type": "Oplysninger fra SKAT (eSkatData)",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-11-24",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AN18 (Personlig indkomst (kr./år))"
+      },
+      "received_at": "2026-11-24T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/interest_expenses_2025",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "tax.interest_expenses_yearly",
+      "subject": "person:kunde",
+      "value": 2400,
+      "unit": "DKK/year",
+      "valid": {
+        "period_from": "2025-01-01",
+        "period_to": "2025-12-31"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "P-23:K017:SKAT-2025",
+        "document_type": "Oplysninger fra SKAT (eSkatData)",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-11-24",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AN18 (Personlig indkomst (kr./år))"
+      },
+      "received_at": "2026-11-24T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/net_income_hh",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "income.net_monthly",
+      "subject": "household",
+      "value": 22800,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundens budget",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AQ18 (Husstandens nettoindkomst (kr./md.))"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated",
+      "amount_details": {
+        "gross_net": "net"
+      }
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/fixed_costs_hh",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "budget.fixed_costs_monthly",
+      "subject": "household",
+      "value": 9748,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundens budget",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AR18 (Husstandens faste udgifter (kr./md.))"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/deposits_own",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "savings.balance_own_bank",
+      "subject": "person:kunde",
+      "value": 61000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "P-23:K017:KONTI",
+        "document_type": "Kontooversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-02",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AS18 (Kundens indestående i egen bank (kr.))"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/savings_accounts_own",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "savings.savings_accounts_own_bank",
+      "subject": "person:kunde",
+      "value": 30500,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "P-23:K017:KONTI",
+        "document_type": "Kontooversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-02",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!BC18 (Opsparingskonti i egen bank, del af indestående (kr.))"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/savings_accounts_ext",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "savings.savings_accounts_external",
+      "subject": "person:kunde",
+      "value": 14900,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/pension_count",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "pension.agreement_count",
+      "subject": "person:kunde",
+      "value": 1,
+      "unit": "count",
+      "valid": {
+        "as_of": "2026-11-24"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundens pensionsoversigt (type ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AU18 (Pensionsordninger (antal))"
+      },
+      "received_at": "2026-11-24T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/pension_value",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "pension.total_value",
+      "subject": "person:kunde",
+      "value": 2016300,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-11-24"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundens pensionsoversigt (type ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AV18 (Samlet pensionsdepot (kr.))"
+      },
+      "received_at": "2026-11-24T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/pension_contrib",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "pension.contribution_yearly",
+      "subject": "person:kunde",
+      "value": 43200,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-11-24"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundens pensionsoversigt (type ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AW18 (Pensionsindbetaling (kr./år))"
+      },
+      "received_at": "2026-11-24T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/letpension_form",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "pension.letpension.form_status",
+      "subject": "person:kunde",
+      "value": "Afventer",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "P-23:K017:LETPENSION",
+        "document_type": "Sagsstatus Letpension",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-02",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!AY18 (Letpension – skemastatus)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/marketing_consent",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "consent.marketing",
+      "subject": "person:kunde",
+      "value": true,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "P-23:K017:SAMTYKKE",
+        "document_type": "Samtykkeregistrering",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-11-24",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!BA18 (Markedsføringssamtykke)"
+      },
+      "received_at": "2026-11-24T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/custody_own",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "investment.custody_value_own_bank",
+      "subject": "account:K017-E",
+      "value": 29000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "P-23:K017:DEPOT-E",
+        "document_type": "Depotoversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-02",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!BF18 (Depot i egen bank ekskl. pension (kr.))"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/profile",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "investment.profile.name",
+      "subject": "person:kunde",
+      "value": "Middel",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "P-23:K017:PROFIL",
+        "document_type": "Registreret investeringsprofil (fiktiv)",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-02",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Profilkontrol!B18"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/pos_K017-E_IE00B4L5Y983",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "investment.position.market_value",
+      "subject": "account:K017-E/IE00B4L5Y983",
+      "value": {
+        "isin": "IE00B4L5Y983",
+        "name": "iShares Core MSCI World UCITS ETF USD (Acc)",
+        "asset_class": "Aktier",
+        "instrument_type": "Aktie-ETF",
+        "market_value": 29000
+      },
+      "unit": "object",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "P-23:K017:K017-E",
+        "document_type": "Depotoversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-02",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Depoter!I50"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/pos_K017-X_IE00B4L5Y983",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "investment.position.market_value",
+      "subject": "account:K017-X/IE00B4L5Y983",
+      "value": {
+        "isin": "IE00B4L5Y983",
+        "name": "iShares Core MSCI World UCITS ETF USD (Acc)",
+        "asset_class": "Aktier",
+        "instrument_type": "Aktie-ETF",
+        "market_value": 328815
+      },
+      "unit": "object",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundens oplysning om eksternt depot",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Depoter!I51"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/pos_K017-X_DK0062498333",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "investment.position.market_value",
+      "subject": "account:K017-X/DK0062498333",
+      "value": {
+        "isin": "DK0062498333",
+        "name": "Novo Nordisk B",
+        "asset_class": "Aktier",
+        "instrument_type": "Enkeltaktie",
+        "market_value": 78545
+      },
+      "unit": "object",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundens oplysning om eksternt depot",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Depoter!I52"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/car_value",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "assets.car_value",
+      "subject": "person:kunde",
+      "value": 68000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/car_loan_own",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "debt.car_loan.balance_own_bank",
+      "subject": "agreement:billaan-egen",
+      "value": 23000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "P-23:K017:BILLAAN",
+        "document_type": "Lånoversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-02",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!BS18 (Billån i egen bank, restgæld (kr.))"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/car_loan_payment",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "debt.car_loan.payment_monthly",
+      "subject": "person:kunde",
+      "value": 450,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "Kundeoplysning i fiktivt datasæt (kilde ikke angivet)",
+        "location": "kilder/Fiktive_kundedata_P-23.xlsx, Kundedata!C18 (Fødselsår)"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/meeting_request",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "meeting.request_text",
+      "subject": "person:kunde",
+      "value": "Jeg er gået ned i tid og overvejer at stoppe helt om et par år. Kan jeg det, og hvordan skal mine penge stå?",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "samba_meeting_request",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/planned_retirement_age",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "pension.planned_retirement_age",
+      "subject": "person:kunde",
+      "value": 64,
+      "unit": "years",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/tax_municipality_rate",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "tax.municipality_rate",
+      "subject": "person:kunde",
+      "value": 26.1,
+      "unit": "percent",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-05:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/tax_church_rate",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "tax.church_rate",
+      "subject": "person:kunde",
+      "value": 1.0,
+      "unit": "percent",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-05:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/tax_church_member",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "tax.church_member",
+      "subject": "person:kunde",
+      "value": true,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-05:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/pension_employer",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "pension.employer_contribution_yearly",
+      "subject": "person:kunde",
+      "value": 28800,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-05:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/pension_rate",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "pension.rate_contribution_yearly",
+      "subject": "person:kunde",
+      "value": {
+        "employer": 28800,
+        "private": 0
+      },
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-05:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/aldersopsparing_ytd",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "pension.aldersopsparing_contribution_ytd",
+      "subject": "person:kunde",
+      "value": 30000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens oplysning om indbetalinger i 2026"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/within_7y",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "pension.within_7_years_of_state_pension_age",
+      "subject": "person:kunde",
+      "value": true,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens PensionsInfo-udskrift"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/net_capital_income",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "tax.net_capital_income",
+      "subject": "person:kunde",
+      "value": -1600,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-05:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/share_income_ytd",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "tax.share_income_ytd",
+      "subject": "person:kunde",
+      "value": 0,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-05:AKTIEINDKOMST-2026",
+        "document_type": "[OPFUNDET] Oversigt over aktieindkomst i egen bank 2026",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/share_income_next_year",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "tax.share_income_next_year",
+      "subject": "person:kunde",
+      "value": 0,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens forventning til 2027"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/state_pension_age",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "pension.state_pension_age",
+      "subject": "person:kunde",
+      "value": 68,
+      "unit": "years",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens PensionsInfo-udskrift"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-05/OPF/years_to_state_pension_age",
+      "customer_case_id": "TK-05",
+      "fictional": true,
+      "concept": "pension.years_to_state_pension_age",
+      "subject": "person:kunde",
+      "value": 7,
+      "unit": "years",
+      "valid": {
+        "as_of": "2026-12-02"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens PensionsInfo-udskrift"
+      },
+      "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "customer_stated"
+    }
+  ],
+  "known_gaps": [
+    {
+      "field": "income.payslip_received",
+      "description": "Lønseddel for oktober 2026 mangler (status 'Delvist modtaget').",
+      "who_can_supply": "customer",
+      "affects": [
+        "Dokumenteret indkomst efter nedsat tid"
+      ],
+      "decisive": false
+    },
+    {
+      "field": "pension.agreement_terms",
+      "description": "Én ordning på 2.016.300 kr. Type (rate, livrente, kapital, alder), udbetalingsalder, prognose og dækninger mangler.",
+      "who_can_supply": "customer",
+      "supplier_detail": "PensionsInfo-udskrift",
+      "affects": [
+        "Om kunden kan stoppe som 64-årig",
+        "Skat ved udbetaling"
+      ],
+      "decisive": true
+    },
+    {
+      "field": "pension.state_pension_age",
+      "description": "Kunden oplyser folkepensionsalder 68 (opfundet), dvs. præcis 7 år til. Det er et grænsetilfælde for loftet og skal verificeres i PensionsInfo.",
+      "who_can_supply": "bank",
+      "affects": [
+        "Loft for aldersopsparing",
+        "Tidslinje"
+      ],
+      "decisive": true
+    },
+    {
+      "field": "income.hours_change_date",
+      "description": "Hvornår kunden gik ned i tid. Personlig indkomst for 2025 svarer til den nuværende løn på 25 timer, så ændringen kan være sket før 2025, eller tallene er usikre.",
+      "who_can_supply": "customer",
+      "affects": [
+        "Indkomsthistorik",
+        "Pensionsindbetaling"
+      ],
+      "decisive": false
+    },
+    {
+      "field": "investment.horizon_and_goal",
+      "description": "Investeringshorisont og formål for de frie midler (436.360 kr.) mangler.",
+      "who_can_supply": "customer",
+      "affects": [
+        "Egnethed",
+        "Profilafvigelsens betydning"
+      ],
+      "decisive": true
+    }
+  ],
+  "expected_observations": [
+    {
+      "agent": "investment",
+      "kind": "finding",
+      "expected": "Profil Middel (demoramme 30–70 %). Aktieandelen er 100 %, altså 30 procentpoint over, og horisonten kan være kort. Agenten anbefaler ikke salg (D-11).",
+      "basis": [
+        "Profilkontrol",
+        "foreslået A-052",
+        "D-11"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "uncertain",
+        "note": "100 % mod 70 % → 30 point genberegnet. Demorammen har intet A-nummer (Q-53).",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "pension",
+      "kind": "data_gap",
+      "expected": "Om kunden kan stoppe som 64-årig kan ikke vurderes uden ordningens type, udbetalingsregler og prognose.",
+      "basis": [
+        "VM-E01",
+        "VM-E07"
+      ],
+      "confidence": "unresolved",
+      "verification": {
+        "status": "verified",
+        "note": "Datamangel; ingen regel.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "budget",
+      "kind": "finding",
+      "expected": "Faktisk rådighedsbeløb 13.052 kr./md. (22.800 − 9.748), kundeoplyst. Indkomstfald ved pension skal med som kendt fremtidig ændring.",
+      "basis": [
+        "VM-C 1.2"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "verified",
+        "note": "22.800 − 9.748 = 13.052 genberegnet.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "tax",
+      "card": "OPT-09",
+      "kind": "finding",
+      "expected": "Loft for aldersopsparing 64.200 kr. (inden for 7 år). Grænsetilfælde på præcis 7 år: kontrollér fødselsdato. Indbetalt 30.000 kr. er under loftet, så ingen OPT-08.",
+      "basis": [
+        "Skatteagent v0.1, PR #1 commit 643152a; VM-F v0.2"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "uncertain",
+        "note": "64.200 kr. og betingelsen 'fra og med det 7. år før folkepensionsalderen' bekræftet i S-03. Usikkert: folkepensionsalder 68 er opfundet/kundeoplyst og ikke kontrolleret mod lovgivningen for årgang 1965.",
+        "checked": "2026-12-07"
+      }
+    }
+  ],
+  "not_mapped_columns": [
+    {
+      "column": "Samlet opsparing på opsparingskonti (kr.)",
+      "value_in_dataset": 45400,
+      "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
+    },
+    {
+      "column": "Investeringer ekskl. pension i alt (kr.)",
+      "value_in_dataset": 436360,
+      "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
+    },
+    {
+      "column": "Aktier inkl. aktieandel i fonde (kr.)",
+      "value_in_dataset": 436360,
+      "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
+    },
+    {
+      "column": "Obligationer inkl. obligationsandel i fonde (kr.)",
+      "value_in_dataset": 0,
+      "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
+    },
+    {
+      "column": "Andre investeringer (kr.)",
+      "value_in_dataset": 0,
+      "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
+    },
+    {
+      "column": "Type af anden investering",
+      "value_in_dataset": "Ingen",
+      "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
+    },
+    {
+      "column": "Aktieandel (%)",
+      "value_in_dataset": 1,
+      "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
+    },
+    {
+      "column": "Obligationsandel (%)",
+      "value_in_dataset": 0,
+      "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
+    },
+    {
+      "column": "Andre investeringers andel (%)",
+      "value_in_dataset": 0,
+      "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
+    },
+    {
+      "column": "Antal ejede biler",
+      "value_in_dataset": 1,
+      "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
+    },
+    {
+      "column": "Samlet restgæld på billån (kr.)",
+      "value_in_dataset": 23000,
+      "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
+    }
+  ]
+}

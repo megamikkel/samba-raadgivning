@@ -10,6 +10,7 @@ from decimal import Decimal as D
 import pytest
 
 from samba_motor import investering as I
+from samba_motor.skat import Satser
 
 P = I.Position
 
@@ -112,13 +113,14 @@ def test_B15_ukendt_profil_giver_ukendt_resultat():
 # --- Salgsscenarie --------------------------------------------------------------
 
 def test_B16_anne_salgsscenarie_390000():
+    # AB-003: skatten kommer fra skattemotoren: 40.000 × 27 % = 10.800 (ingen anden aktieindkomst)
     r = I.sale_scenario([(D(140000), D(120000)), (D(200000), D(180000)), (D(60000), D(60000))],
-                        D(0), ("A-041", "TEST-A"))
-    assert r.value == D(390000) and r.details["gain"] == D(40000)
+                        D(0), Satser("2026"), D(0))
+    assert r.value == D(389200) and r.details["gain"] == D(40000) and r.details["tax"] == D(10800)
 
 
 def test_B17_manglende_anskaffelsessum_giver_ukendt():
-    r = I.sale_scenario([(D(100000), None)], D(0), ("A-041", "TEST-A"))
+    r = I.sale_scenario([(D(100000), None)], D(0), Satser("2026"), D(0))
     assert r.status == "unknown"
 
 
@@ -126,5 +128,5 @@ def test_B17_manglende_anskaffelsessum_giver_ukendt():
 def test_B18_ingen_skattereserve_ved_tab():
     # Markedsværdi 100.000, anskaffelse 130.000: tab 30.000. En positiv skattereserve
     # på et tab er fagligt forkert; netto kan ikke være lavere end brutto minus gebyrer.
-    r = I.sale_scenario([(D(100000), D(130000))], D(0), ("A-041", "TEST-A"))
+    r = I.sale_scenario([(D(100000), D(130000))], D(0), Satser("2026"), D(0))
     assert r.value == D(100000)
