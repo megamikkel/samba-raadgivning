@@ -138,7 +138,24 @@ export interface AdvisorCard {
   critical: boolean;
   /** Domæner, som kortets belæg rører ud over kortets eget (tværfaglige sammenhænge). */
   linkedDomains: Domain[];
+  /** Placering i sektionen fra prioriteringsmotoren (agentkæden). Score vises ikke (A-053 foreløbig). */
+  rank?: number;
+  /** Agentkædens forslag til «Med på mødet». Rådgiveren vælger selv. */
+  defaultSelected?: boolean;
+  /** Kortets grundlag fra agentkæden (data_basis). Mangler for demo-data; så tælles fra felterne. */
+  basis?: Basis;
+  /** Kundeværdiklasse K1–K3 fra prioriteringsmotoren. */
+  valueClass?: string;
   raw?: unknown;
+}
+
+export interface Basis {
+  calculated: number;
+  documented: number;
+  stated: number;
+  assumed: number;
+  missing: number;
+  conflicting: number;
 }
 
 export type TaskStatus = 'leveret' | 'mangler' | 'ikke_relevant';
@@ -240,6 +257,10 @@ export interface DatasetMeta {
   builtAt: string;
   motorCommit: string;
   note: string;
+  /** 'pipeline' = agentkædens output (samba.cue_cards); 'demo' = PR #3's demo-datalag. */
+  source: 'pipeline' | 'demo';
+  /** Prioriteringsmotorens version, når kortene kommer fra agentkæden. */
+  prioritization?: string;
   referenceDate: string;
 }
 

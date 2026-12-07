@@ -4,6 +4,8 @@ Version 0.1 · 7. december 2026
 
 **Vigtigt:** Der er ikke gennemført tests med rådgivere eller andre mennesker. Alt nedenfor er enten automatiserede tests eller **simulerede opgavetests**, hvor en browser måler klik, rul og synlighed. Resultaterne er designhypoteser, ikke dokumenteret brugeradfærd. Tidsmålene på 10 sekunder, 30 sekunder og 2 minutter kan kun efterprøves med mennesker (se afsnit 5).
 
+> **7/12, senere:** Frontenden er koblet på agentkædens output (PR 6). Opgavetestene er kørt igen; resultaterne ligger i `app/reports/opgavetest.json`. Tabellerne nedenfor er fra den første kørsel på demo-data og er ikke opdateret.
+
 ## 1. Automatiserede tests
 
 | Suite | Antal | Resultat 7/12 | Hvad den viser |

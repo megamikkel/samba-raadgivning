@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { repository } from '../data/repository';
 import type { CaseFile, CaseSummary } from '../data/types';
 
@@ -37,8 +37,10 @@ export function useCaseList(): CaseSummary[] {
  */
 
 export type Choice = 'med' | 'fra';
+/** Lagret valg. 'ingen' = rådgiveren har fjernet agentens forvalg uden at fravælge. */
+type Stored = Choice | 'ingen';
 const KEY = 'samba.valg.v1';
-type Store = Record<string, Record<string, Choice>>;
+type Store = Record<string, Record<string, Stored>>;
 
 function readAll(): Store {
   try {
@@ -56,7 +58,7 @@ function writeAll(s: Store) {
 }
 const listeners = new Set<() => void>();
 
-export function useChoices(caseId: string) {
+export function useChoices(caseId: string, proposed: ReadonlySet<string> = new Set()) {
   const [all, setAll] = useState<Store>(readAll);
   useEffect(() => {
     const fn = () => setAll(readAll());
@@ -65,20 +67,36 @@ export function useChoices(caseId: string) {
       listeners.delete(fn);
     };
   }, []);
-  const choices: Record<string, Choice> = all[caseId] ?? {};
-  /** Sæt et valg. Samme valg igen (eller undefined) fjerner det. */
+  const stored: Record<string, Stored> = all[caseId] ?? {};
+  /** Det gældende valg: rådgiverens eget, ellers agentkædens forvalg (default_selected). */
+  const effective = (id: string): Choice | undefined => {
+    const s = stored[id];
+    if (s === 'ingen') return undefined;
+    return s ?? (proposed.has(id) ? 'med' : undefined);
+  };
+  const choices: Record<string, Choice> = {};
+  for (const id of new Set([...Object.keys(stored), ...proposed])) {
+    const e = effective(id);
+    if (e) choices[id] = e;
+  }
+  /** Sæt et valg. Samme valg igen fortryder (også et forvalg). */
   const choose = useCallback(
     (cardId: string, value?: Choice) => {
       const cur = readAll();
       const c = { ...(cur[caseId] ?? {}) };
-      if (!value || c[cardId] === value) delete c[cardId];
-      else c[cardId] = value;
+      const s = c[cardId];
+      const eff = s === 'ingen' ? undefined : (s ?? (proposed.has(cardId) ? 'med' : undefined));
+      if (!value || eff === value) {
+        if (proposed.has(cardId) && eff === 'med') c[cardId] = 'ingen';
+        else delete c[cardId];
+      } else c[cardId] = value;
       cur[caseId] = c;
       writeAll(cur);
       setAll({ ...cur });
       listeners.forEach((l) => l());
     },
-    [caseId],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [caseId, [...proposed].join()],
   );
   const reset = useCallback(() => {
     const cur = readAll();
@@ -87,9 +105,17 @@ export function useChoices(caseId: string) {
     setAll({ ...cur });
     listeners.forEach((l) => l());
   }, [caseId]);
-  /** Kort rådgiveren har taget stilling til (med eller fra). */
-  const decided = new Set(Object.keys(choices));
-  return { choices, decided, choose, reset };
+  /** Kort rådgiveren selv har taget stilling til. Et uberørt forvalg tæller ikke. */
+  const decided = new Set(Object.keys(stored));
+  /** Kort der står som «med» alene fordi agentkæden foreslog det. */
+  const byProposal = new Set([...proposed].filter((id) => stored[id] === undefined));
+  return { choices, decided, byProposal, choose, reset };
+}
+
+/** useChoices med agentkædens forvalg (default_selected) for sagen. */
+export function useCaseChoices(caseFile: CaseFile) {
+  const proposed = useMemo(() => new Set(caseFile.cards.filter((c) => c.defaultSelected).map((c) => c.id)), [caseFile]);
+  return useChoices(caseFile.id, proposed);
 }
 
 export function useHotkeys(map: Record<string, (e: KeyboardEvent) => void>, deps: unknown[] = []) {

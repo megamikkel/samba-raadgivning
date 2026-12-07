@@ -125,8 +125,8 @@ function SubtractionBar({ terms, result, unit, tail }: { terms: Term[]; result: 
           <span className="cv__sw" aria-hidden />
           <span className="cv__lv num">= {fmt(result)}</span>
           <span className="cv__ll">Forskel{tail && !tail.startsWith('(') ? ` ${tail}` : ''}</span>
-          {tail.startsWith('(') && <span className="cv__ls cv__note">{tail}</span>}
         </span>
+        {tail.startsWith('(') && <span className="cv__ls cv__note">{tail}</span>}
       </figcaption>
     </figure>
   );

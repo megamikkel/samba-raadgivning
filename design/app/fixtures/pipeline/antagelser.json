@@ -1,0 +1,66 @@
+{
+ "A-020": {
+  "title": "Stresstest ved køb før salg",
+  "status": "afventer bankgodkendelse"
+ },
+ "A-021": {
+  "title": "Køb før salg: varighed og soliditet",
+  "status": "afventer bankgodkendelse"
+ },
+ "A-022": {
+  "title": "Intern byggebuffer",
+  "status": "afventer bankgodkendelse"
+ },
+ "A-023": {
+  "title": "Grænse for byggesagkyndig",
+  "status": "afventer bankgodkendelse"
+ },
+ "A-040": {
+  "title": "Fiktiv risikoprofil Moderat",
+  "status": "afventer bankgodkendelse"
+ },
+ "A-041": {
+  "title": "Illustrativ skattereserve",
+  "status": "udfaset 7/12 2026 (AB-003, F-010): skat ved salg beregnes af skattemotoren"
+ },
+ "A-045": {
+  "title": "Fristkalender",
+  "status": "afventer bankgodkendelse"
+ },
+ "A-026": {
+  "title": "Kreditmæssigt rådighedsbeløb, gældsfaktor og formue (LSB 2.2)",
+  "status": "afventer bankgodkendelse"
+ },
+ "A-028": {
+  "title": "Kreditkort som kreditfacilitet",
+  "status": "afventer bankgodkendelse"
+ },
+ "A-048": {
+  "title": "Standardfinansiering i kreditberegning: 30-årigt fastforrentet annuitetslån med afdrag",
+  "status": "afventer bankgodkendelse"
+ },
+ "A-049": {
+  "title": "Afkastforventninger 1-5 år (Rådet for Afkastforventninger, 1. halvår 2027)",
+  "status": "afventer bankgodkendelse"
+ },
+ "A-050": {
+  "title": "PAL-skat på pensionsafkast",
+  "status": "afventer bankgodkendelse"
+ },
+ "A-051": {
+  "title": "Lånegrænse for realkredit i helårsbolig",
+  "status": "afventer bankgodkendelse"
+ },
+ "A-052": {
+  "title": "Fiktive profilrammer fra datasættet P-23 (demorammer)",
+  "status": "fiktiv testværdi – Q-53 ikke besluttet af projektejer [LSB leverer: faktiske profiler]"
+ },
+ "A-054": {
+  "title": "Koncentration: enkeltaktie som andel af et depot",
+  "status": "fiktiv testværdi – afventer LSB [LSB leverer: koncentrationsregel]"
+ },
+ "A-053": {
+  "title": "Prioriteringsmotor: porte, kundeværdiklasser og foreløbige vægte",
+  "status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget"
+ }
+}

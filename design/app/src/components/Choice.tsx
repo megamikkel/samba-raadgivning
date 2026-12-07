@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Calculator, Check, CircleDashed, ClipboardCopy, FileCheck2, Minus, MessageCircle, Split, Lightbulb, RotateCcw } from 'lucide-react';
-import type { AdvisorCard } from '../data/types';
+import type { AdvisorCard, Basis } from '../data/types';
 import type { Choice } from '../state/hooks';
 import { cx, KindTag } from '../design-system/primitives';
 import './choice.css';
@@ -9,14 +9,7 @@ import './choice.css';
 /* Grundlag: hvad bygger kortet på?                                    */
 /* ------------------------------------------------------------------ */
 
-export interface Basis {
-  calculated: number;
-  documented: number;
-  stated: number;
-  assumed: number;
-  missing: number;
-  conflicting: number;
-}
+export type { Basis } from '../data/types';
 
 /**
  * Tæller kortets grundlag direkte fra kontraktfelterne. Ingen vægtning,
@@ -25,6 +18,8 @@ export interface Basis {
  * antagelser + antagne oplysninger, mangler = kortets manglende oplysninger.
  */
 export function basisOf(card: AdvisorCard): Basis {
+  // Agentkæden leverer selv grundlaget (data_basis); modstrid ses stadig på oplysningerne.
+  if (card.basis) return { ...card.basis, conflicting: card.evidence.filter((e) => e.status === 'conflicting').length };
   const n = (s: string) => card.evidence.filter((e) => e.status === s).length;
   return {
     calculated: card.calcs.length + n('calculated'),
@@ -127,6 +122,15 @@ export function ChoiceToggle({
   );
 }
 
+ /** Markerer at «med» er agentkædens forvalg, ikke rådgiverens eget valg. */
+export function ProposalNote() {
+  return (
+    <span className="choice__proposal" title="Agentkæden har foreslået kortet til mødet (default_selected). Du bekræfter eller fravælger.">
+      Foreslået af agenten
+    </span>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Med på mødet                                                        */
 /* ------------------------------------------------------------------ */
@@ -138,12 +142,14 @@ export function ChoiceToggle({
 export function MeetingAgenda({
   cards,
   choices,
+  byProposal = new Set(),
   onReset,
   onSelect,
   compact = false,
 }: {
   cards: AdvisorCard[];
   choices: Record<string, Choice>;
+  byProposal?: ReadonlySet<string>;
   onReset?: () => void;
   onSelect?: (id: string) => void;
   compact?: boolean;
@@ -151,7 +157,8 @@ export function MeetingAgenda({
   const [copied, setCopied] = useState(false);
   const med = cards.filter((c) => choices[c.id] === 'med');
   const fra = cards.filter((c) => choices[c.id] === 'fra').length;
-  const open = cards.length - med.length - fra;
+  const proposedOnly = med.filter((c) => byProposal.has(c.id)).length;
+  const open = cards.length - med.length - fra + proposedOnly;
   const title = (c: AdvisorCard) => c.product?.name ?? c.headline;
   const copy = async () => {
     const text = ['Med på mødet', ...med.map((c, i) => `${i + 1}. ${title(c)}${c.firstQuestion ? `\n   Spørg: ${c.firstQuestion}` : ''}`)].join('\n');
@@ -170,13 +177,14 @@ export function MeetingAgenda({
           Med på mødet <span className="num agenda__n">{med.length}</span>
         </h3>
         <span className="agenda__status" aria-live="polite">
-          {open > 0 ? `${open} ikke taget stilling til` : 'Alle kort taget stilling til'}
+          {open > 0 ? `${open} venter på dit valg` : 'Alle kort taget stilling til'}
+          {proposedOnly > 0 && ` (heraf ${proposedOnly} foreslået af agenten)`}
           {fra > 0 && ` · ${fra} fravalgt`}
         </span>
       </div>
       {med.length === 0 ? (
         <p className="agenda__empty">
-          Agenterne foreslår {cards.length} kort. Du vælger: <strong>Tag med</strong> eller <strong>Fravælg</strong>.
+          Agenterne har fundet {cards.length} kort. Du vælger: <strong>Tag med</strong> eller <strong>Fravælg</strong>.
         </p>
       ) : (
         <ol className="agenda__list">
@@ -190,6 +198,7 @@ export function MeetingAgenda({
               ) : (
                 <span>{title(c)}</span>
               )}
+              {byProposal.has(c.id) && <span className="agenda__prop">forslag</span>}
             </li>
           ))}
         </ol>

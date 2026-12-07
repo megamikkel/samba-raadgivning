@@ -51,3 +51,6 @@
 .agenda--compact .agenda__list li { display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 8px; row-gap: 2px; align-items: start; }
 .agenda--compact .agenda__list li::before { grid-row: 1 / span 2; }
 .agenda--compact .agenda__list .ds-kind { justify-self: start; }
+.choice__proposal { font-size: var(--fs-xs); color: var(--accent-strong); font-style: italic; }
+.agenda__prop { flex: none; font-size: 10.5px; color: var(--accent-strong); border: 1px dashed var(--accent); border-radius: var(--radius-sm); padding: 0 4px; font-style: italic; }
+.agenda--compact .agenda__prop { justify-self: start; grid-column: 2; }

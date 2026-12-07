@@ -61,7 +61,7 @@ for (const d of ['a', 'b', 'c'] as Dir[]) {
     test('1 · 30 sekunder: kundens ønske og første prioritet (TK-04)', async ({ page }) => {
       await open(page, `${d}-tk-04`);
       const req = await measure(page.locator('.mr__quote'));
-      const first = await measure(page.locator(d === 'a' ? '.a__group--first .a__row' : d === 'b' ? '#b-foer article.card' : '.c__obslist article.card'));
+      const first = await measure(page.locator(itemSel[d]));
       results.push({ opgave: '1 Vigtigste behov på 30 s', kunde: 'TK-04', retning: d, klik: 0, navigationer: 0, synligUdenRul: req.visible && first.visible, rulPx: Math.max(req.scrollPx, first.scrollPx) });
       expect(req.visible).toBe(true);
     });

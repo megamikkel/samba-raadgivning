@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-const demo = JSON.parse(readFileSync(new URL('../fixtures/demo_data.json', import.meta.url), 'utf8')) as { kunder: { id: string; meeting: { request_text: string }; cards: unknown[] }[] };
+type Out = { meeting: { request_text: string }; sections: Record<string, unknown[]> };
+const pipe = (id: string) => JSON.parse(readFileSync(new URL(`../fixtures/pipeline/${id}.json`, import.meta.url), 'utf8')) as Out;
 import { CASES, DIRS, open } from './helpers';
 
 for (const dir of DIRS) {
@@ -10,10 +11,11 @@ for (const dir of DIRS) {
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
       await open(page, `${dir}-${id.toLowerCase()}`);
-      const raw = demo.kunder.find((k) => k.id === id)!;
+      const raw = pipe(id);
+      const n = Object.values(raw.sections).reduce((a, v) => a + v.length, 0);
       await expect(page.locator('.mr__quote').first()).toContainText(raw.meeting.request_text.slice(0, 30));
-      if (dir === 'a') await expect(page.locator('.a__row')).toHaveCount(raw.cards.length);
-      else await expect(page.locator('article.card')).toHaveCount(raw.cards.length);
+      if (dir === 'a') await expect(page.locator('.a__row')).toHaveCount(n);
+      else await expect(page.locator('article.card')).toHaveCount(n);
       expect(errors).toEqual([]);
     });
   }

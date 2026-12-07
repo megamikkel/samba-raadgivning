@@ -5,7 +5,7 @@ import { DOMAIN_LABEL } from '../data/labels';
 import { dateDayMonth, kr, relDays, weekday } from '../data/format';
 import { Button, ConfidenceMark, KindTag, ProvenanceTag, cx } from '../design-system/primitives';
 import { AllocationGauge } from './charts';
-import { BasisLine, ChoiceToggle } from './Choice';
+import { BasisLine, ChoiceToggle, ProposalNote } from './Choice';
 import { CardVisual } from './CardVisual';
 import type { Choice } from '../state/hooks';
 import './card.css';
@@ -15,6 +15,8 @@ export interface CardProps {
   onWhy: (card: Card) => void;
   /** Rådgiverens valg: med på mødet, fravalgt eller (undefined) ikke taget stilling til. */
   choice?: Choice;
+  /** Står som «med» alene fordi agentkæden foreslog det. */
+  byProposal?: boolean;
   onChoose?: (id: string, c: Choice) => void;
   density?: 'full' | 'compact';
   /** Kun kort i "Håndtér først" får visuel fremhævning. */
@@ -31,7 +33,7 @@ export interface CardProps {
  * mangler får en leverandørliste, produktforslag får betingelser og separat
  * forretningsværdi, profilafvigelse får en lille måler.
  */
-export function AdvisorCard({ card, onWhy, choice, onChoose, density: requested = 'full', emphasis = false, allocation, headingLevel = 3, variant = 'text' }: CardProps) {
+export function AdvisorCard({ card, onWhy, choice, byProposal = false, onChoose, density: requested = 'full', emphasis = false, allocation, headingLevel = 3, variant = 'text' }: CardProps) {
   const [textOpen, setTextOpen] = useState(false);
   const visual = variant === 'visual';
   const H = `h${headingLevel}` as 'h3' | 'h4';
@@ -130,6 +132,7 @@ export function AdvisorCard({ card, onWhy, choice, onChoose, density: requested 
             <span className="card__gapnote">{card.missing.filter((m) => m.decisive).length} afgørende mangel</span>
           )}
           <span className="card__spacer" />
+          {onChoose && byProposal && <ProposalNote />}
           {onChoose && <ChoiceToggle choice={choice} title={card.product?.name ?? card.headline} onChoose={(c) => onChoose(card.id, c)} />}
           <Button variant="secondary" size="sm" onClick={() => onWhy(card)} aria-label={`Se hvorfor: ${card.headline}`}>
             Se hvorfor

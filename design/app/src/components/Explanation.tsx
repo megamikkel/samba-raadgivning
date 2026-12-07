@@ -166,10 +166,19 @@ export function Explanation({ card }: { card: AdvisorCard }) {
 
       <section className="xp__sec">
         <h3>Hvorfor står det i «{SECTION_LABEL[card.section]}»</h3>
-        <p className="xp__p">{card.sectionReason}</p>
+        {card.rank !== undefined && card.reasons.length > 0 ? (
+          <ul className="xp__list">
+            {card.reasons.map((r, i) => (
+              <li key={i}>{r}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="xp__p">{card.sectionReason}</p>
+        )}
         <p className="xp__note">
-          Sektionen er sat af demo-reglen i datalaget. Prioriteringsmotoren er ikke bygget, så der er ingen rådgivningsscore og ingen
-          forretningsværdi.
+          {card.rank !== undefined
+            ? `Placeret af prioriteringsmotoren (nr. ${card.rank} i sektionen${card.valueClass ? `, kundeværdiklasse ${card.valueClass}` : ''}). Vægtene (A-053) er foreløbige, så scoren vises ikke. Forretningsværdi er ukendt.`
+            : 'Sektionen er sat af demo-reglen i datalaget. Der er ingen rådgivningsscore og ingen forretningsværdi.'}
         </p>
       </section>
 

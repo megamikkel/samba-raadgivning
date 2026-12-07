@@ -10,8 +10,8 @@ import { AdvisorCard } from '../../components/AdvisorCard';
 import { Explanation, ExplanationSubtitle } from '../../components/Explanation';
 import { AllocationGauge, DeadlineTimeline } from '../../components/charts';
 import { DataQualityPanel, MeetingRequest, QuestionList, TaskChecklist, taskSummary } from '../../components/CaseParts';
-import { REFERENCE_DATE } from '../../data/repository';
-import { useChoices, useHotkeys } from '../../state/hooks';
+import { REFERENCE_DATE, SOURCE_NOTE } from '../../data/repository';
+import { useCaseChoices, useHotkeys } from '../../state/hooks';
 import { MeetingAgenda } from '../../components/Choice';
 import './b.css';
 
@@ -22,7 +22,7 @@ import './b.css';
  * Én læseretning, ingen faner. Højre spalte holder kundens nøgletal synlige.
  */
 export function Briefing({ caseFile }: { caseFile: CaseFile }) {
-  const { choices, decided: reviewed, choose, reset } = useChoices(caseFile.id);
+  const { choices, decided: reviewed, byProposal, choose, reset } = useCaseChoices(caseFile);
   const [why, setWhy] = useState<Card | null>(null);
   const [dqOpen, setDqOpen] = useState(false);
   const [doneGaps, setDoneGaps] = useState<Set<string>>(new Set());
@@ -86,6 +86,7 @@ export function Briefing({ caseFile }: { caseFile: CaseFile }) {
     card: c,
     onWhy: setWhy,
     choice: choices[c.id],
+    byProposal: byProposal.has(c.id),
     onChoose: choose,
     emphasis,
     allocation: caseFile.financials.allocation,
@@ -226,12 +227,12 @@ export function Briefing({ caseFile }: { caseFile: CaseFile }) {
             </section>
           )}
 
-          <p className="b__end">Slut på briefingen. Sektioner fra demo-reglen i datalaget; prioriteringsmotoren er ikke bygget.</p>
+          <p className="b__end">Slut på briefingen. {SOURCE_NOTE}</p>
         </article>
 
         <aside className="b__aside" aria-label="Kunden kort">
           <div className="b__asidein">
-            <MeetingAgenda compact cards={caseFile.cards} choices={choices} onReset={reset} onSelect={(id) => document.querySelector(`[data-card-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center' })} />
+            <MeetingAgenda byProposal={byProposal} compact cards={caseFile.cards} choices={choices} onReset={reset} onSelect={(id) => document.querySelector(`[data-card-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center' })} />
             <section className="b__box">
               <h2 className="b__boxh">Kunden</h2>
               <ul className="b__people">

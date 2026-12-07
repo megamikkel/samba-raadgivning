@@ -1,5 +1,5 @@
 import type { CaseSummary } from '../data/types';
-import { repository, REFERENCE_DATE } from '../data/repository';
+import { repository, REFERENCE_DATE, SOURCE_NOTE } from '../data/repository';
 import { dateShort } from '../data/format';
 import { cx } from '../design-system/primitives';
 import './chooser.css';
@@ -168,11 +168,11 @@ export function Overview({ cases, onNavigate }: { cases: CaseSummary[]; onNaviga
         </section>
         <footer className="ov__foot">
           <p>
-            Kun fiktive testkunder (P-23 og to opfundne). Ingen kreditafgørelse eller anbefaling. Prioriteringsmotoren er ikke bygget: sektionerne er en
-            demo-regel, og der vises ingen score eller forretningsværdi. Designvalg og farver er foreløbige; bankens brandmanual er ikke tilgængelig.
+            Kun fiktive testkunder (P-23 og to opfundne). Ingen kreditafgørelse eller anbefaling. {SOURCE_NOTE} Designvalg og farver er foreløbige; bankens
+            brandmanual er ikke tilgængelig.
           </p>
           <p>
-            Datalag bygget {meta.builtAt.replace('T', ' ').slice(0, 16)} fra motor-commit {meta.motorCommit}. Referencedato for frister: {dateShort(REFERENCE_DATE)}.
+            {meta.source === 'pipeline' ? 'Agentkædens output' : 'Demo-datalag'} bygget {meta.builtAt.replace('T', ' ').slice(0, 16)} fra commit {meta.motorCommit}. Referencedato for frister: {dateShort(REFERENCE_DATE)}.
           </p>
         </footer>
       </div>

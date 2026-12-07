@@ -62,3 +62,7 @@ Brugeren foretrækker **C · Kundearbejdsflade** og ønsker infografik, hvor det
 - **C:** kortene bruger infografik-varianten (fratrækningsbjælke, beregnet resultat, profilmåler, datoblok for alle frister), og brødteksten ligger bag «Læs teksten». Se `screenshots/c-tk-06_valg-og-infografik.png`.
 
 Næste skridt i C: bring flere af B's styrker ind (summary-sætning og spørgsmålsliste), og test infografikken med rådgivere.
+
+## 6. Koblet på agentkæden (7/12)
+
+Kortene kommer nu fra agentkædens output (`samba.cue_cards` v1.0, PR 6) i stedet for demo-datalaget fra PR #3. Det giver flere kort pr. kunde (fx TK-04: 14 mod 11) og motorens egen rækkefølge. Hvert kort viser kædens eget grundlag (`data_basis`), og kædens forslag til «Med på mødet» står som forvalg markeret «Foreslået af agenten». Rådgiveren kan bekræfte, fjerne eller fravælge det. Ingen score vises. Opgavetestene er kørt igen på de nye data (`app/reports/opgavetest.json`); tallene i UX-TEST-REPORT §3 er fra kørslen på demo-data.

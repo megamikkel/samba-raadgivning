@@ -3,15 +3,15 @@ import { Search } from 'lucide-react';
 import type { AdvisorCard, AttentionKind, CaseFile, CaseSummary, Section } from '../../data/types';
 import { DOMAIN_LABEL, KIND_LABEL, KIND_ORDER, SECTION_HINT, SECTION_LABEL } from '../../data/labels';
 import { dateDayMonth, relDays, weekday } from '../../data/format';
-import { REFERENCE_DATE } from '../../data/repository';
+import { REFERENCE_DATE, SOURCE_NOTE } from '../../data/repository';
 import { KIND_ICON } from '../../design-system/icons';
 import { ConfidenceMark, EmptyState, Kbd, KindTag, ProvenanceTag, Segmented, cx } from '../../design-system/primitives';
 import { SidePanel } from '../../design-system/SidePanel';
 import { Explanation, ExplanationSubtitle } from '../../components/Explanation';
 import { AllocationGauge, BalanceBars, CashflowBars, DeadlineTimeline } from '../../components/charts';
 import { DataQualityPanel, MeetingRequest, QuestionList, TaskChecklist, taskSummary } from '../../components/CaseParts';
-import { useChoices, useHotkeys } from '../../state/hooks';
-import { BasisLine, ChoiceToggle, MeetingAgenda } from '../../components/Choice';
+import { useCaseChoices, useHotkeys } from '../../state/hooks';
+import { BasisLine, ChoiceToggle, MeetingAgenda, ProposalNote } from '../../components/Choice';
 import type { Choice } from '../../state/hooks';
 import './a.css';
 
@@ -30,7 +30,7 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
   const [onlyRequest, setOnlyRequest] = useState(false);
   const [hideExcluded, setHideExcluded] = useState(false);
   const [query, setQuery] = useState('');
-  const { choices, decided, choose, reset } = useChoices(caseFile.id);
+  const { choices, decided, byProposal, choose, reset } = useCaseChoices(caseFile);
   const [selectedId, setSelectedId] = useState<string>(caseFile.cards[0]?.id ?? '');
   const [sheetCard, setSheetCard] = useState<AdvisorCard | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -235,7 +235,7 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
           )}
           {view === 'med' && (
             <div className="a__pad a__narrow">
-              <MeetingAgenda cards={caseFile.cards} choices={choices} onReset={reset} onSelect={(id) => { setSelectedId(id); setView('opm'); }} />
+              <MeetingAgenda byProposal={byProposal} cards={caseFile.cards} choices={choices} onReset={reset} onSelect={(id) => { setSelectedId(id); setView('opm'); }} />
             </div>
           )}
           {view === 'sp' && (
@@ -248,7 +248,7 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
 
       <aside className="a__detail" aria-label="Valgt punkt">
         {selected ? (
-          <DetailPane card={selected} choice={choices[selected.id]} onChoose={(c) => choose(selected.id, c)} allocation={caseFile.financials.allocation} />
+          <DetailPane card={selected} byProposal={byProposal.has(selected.id)} choice={choices[selected.id]} onChoose={(c) => choose(selected.id, c)} allocation={caseFile.financials.allocation} />
         ) : (
           <EmptyState title="Intet valgt">Vælg et punkt i listen.</EmptyState>
         )}
@@ -364,13 +364,13 @@ function AttentionTable({
         );
       })}
       <p className="a__foot">
-        Sektioner fra demo-reglen i datalaget. Inden for en sektion sorteres efter type, mødeønske og frist (visningsregel). Ingen score: prioriteringsmotoren er ikke bygget.
+        {SOURCE_NOTE}
       </p>
     </div>
   );
 }
 
-function DetailPane({ card, choice, onChoose, allocation }: { card: AdvisorCard; choice?: Choice; onChoose: (c: Choice) => void; allocation: CaseFile['financials']['allocation'] }) {
+function DetailPane({ card, choice, byProposal, onChoose, allocation }: { card: AdvisorCard; choice?: Choice; byProposal?: boolean; onChoose: (c: Choice) => void; allocation: CaseFile['financials']['allocation'] }) {
   return (
     <div className="a__dp" key={card.id}>
       <div className="a__dphead">
@@ -396,6 +396,7 @@ function DetailPane({ card, choice, onChoose, allocation }: { card: AdvisorCard;
       <BasisLine card={card} />
       <div className="a__dpactions">
         <ChoiceToggle choice={choice} title={card.product?.name ?? card.headline} onChoose={onChoose} />
+        {byProposal && <ProposalNote />}
       </div>
       <div className="a__dpwhy">
         <h3 className="a__h3">Se hvorfor</h3>

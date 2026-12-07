@@ -61,7 +61,7 @@ export const PROVENANCE_LABEL: Record<Provenance, string> = {
 };
 
 export const PROVENANCE_DESCRIPTION: Record<Provenance, string> = {
-  agent: 'Skrevet af en agent (skatteagent v0.1 eller bankproduktagenten). Agenterne er ikke merget til main endnu.',
+  agent: 'Skrevet af agentkæden (fagagent, lovkontrol eller produktagent) og placeret af prioriteringsmotoren. Kæden ligger på en gren, der ikke er merget til main endnu.',
   motor: 'Tallene er beregnet af samba_motor. Teksten er en skabelon fra demo-datalaget.',
   forhaandsskrevet: 'Testkundens forventede observation (facit-udkast, blindt kontrolleret, ikke godkendt). Ingen beregning.',
 };

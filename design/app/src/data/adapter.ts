@@ -16,6 +16,7 @@ import {
 } from './labels';
 import { dateShort, daysBetween, kr, pct } from './format';
 import type {
+  Basis,
   AdvisorCard,
   Allocation,
   AttentionKind,
@@ -72,6 +73,12 @@ export interface RawCard {
   notes?: string | null;
   critical?: boolean;
   raw?: unknown;
+  /** Felter fra agentkædens output (samba.cue_cards), se pipeline.ts. */
+  domain_hint?: Domain;
+  rank?: number;
+  default_selected?: boolean;
+  basis_counts?: Basis;
+  value_class?: string;
 }
 
 export interface RawDemoCustomer {
@@ -184,7 +191,7 @@ export function classify(c: RawCard): AttentionKind {
 }
 
 function toCard(c: RawCard, infoById: Map<string, InfoRecord>, referenceDate: string): AdvisorCard {
-  const domain = AGENT_DOMAIN[c.source_agent] ?? 'kunde';
+  const domain = c.domain_hint ?? AGENT_DOMAIN[c.source_agent] ?? 'kunde';
   const evidence: InfoRecord[] = [];
   const unresolved: string[] = [];
   for (const id of c.evidence ?? []) {
@@ -260,15 +267,21 @@ function toCard(c: RawCard, infoById: Map<string, InfoRecord>, referenceDate: st
     notes: c.notes ?? undefined,
     critical: Boolean(c.critical),
     linkedDomains: [...linked],
+    rank: c.rank,
+    defaultSelected: c.default_selected,
+    basis: c.basis_counts,
+    valueClass: c.value_class,
     raw: c.raw,
   };
 }
 
 /**
- * Visningsrækkefølge inden for en sektion: korttype, derefter tilknytning til
- * mødeønsket, derefter frist. Ingen score (prioriteringsmotoren er ikke bygget).
+ * Rækkefølge inden for en sektion. Kommer kortene fra agentkæden, bruges
+ * prioriteringsmotorens placering (rank) – scoren vises ikke. For demo-data:
+ * korttype, derefter tilknytning til mødeønsket, derefter frist.
  */
 export function displayOrder(a: AdvisorCard, b: AdvisorCard): number {
+  if (a.rank !== undefined && b.rank !== undefined) return a.rank - b.rank;
   const k = KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind);
   if (k !== 0) return k;
   if (a.relatesToRequest !== b.relatesToRequest) return a.relatesToRequest ? -1 : 1;
@@ -335,10 +348,12 @@ function parseKr(text: string): number | null {
 }
 
 function allocationFromCards(cards: AdvisorCard[]): Allocation | undefined {
-  // Motorens investeringskort: "Aktieandel 85 % mod profil Middel (30–70 %)".
-  const c = cards.find((x) => x.provenance === 'motor' && x.id.endsWith('/motor/inv-profil'));
+  // Investeringskortet. Demo: "Aktieandel 85 % mod profil Middel (30–70 %)" i overskriften.
+  // Agentkæden (INV-ANDEL): "Aktieandel 85,0 % i det frie depot (…) mod profil Middel (30–70 %, …)" i fundet.
+  const c = cards.find((x) => x.id.endsWith('/motor/inv-profil') || x.id.endsWith('/inv/INV-ANDEL'));
   if (!c) return undefined;
-  const m = c.headline.match(/Aktieandel\s+([\d,]+)\s*%\s+mod profil\s+(\S+)\s+\((\d+)[–-](\d+)\s*%\)/);
+  const re = /Aktieandel\s+([\d,]+)\s*%.*?mod profil\s+(\S+)\s+\((\d+)[–-](\d+)\s*%/;
+  const m = c.headline.match(re) ?? c.finding?.match(re);
   if (!m) return undefined;
   const precise = c.finding?.match(/Look-through-aktieandelen er ([\d,]+) %/);
   return {
@@ -353,7 +368,8 @@ function allocationFromCards(cards: AdvisorCard[]): Allocation | undefined {
 function financials(info: InfoRecord[], cards: AdvisorCard[], tenure?: string): Financials {
   const netIncome = figureFrom(info, ['income.net_monthly'], 'netto', 'Nettoindkomst', 'kr/md');
   const fixedCosts = figureFrom(info, ['budget.fixed_costs_monthly'], 'faste', 'Faste udgifter', 'kr/md');
-  const budgetCard = cards.find((c) => c.provenance === 'motor' && c.id.endsWith('/motor/budget-raadighed'));
+  // Budgetkortet med motorens faktiske rådighedsbeløb (demo: motor/budget-raadighed; agentkæden: budget/BUD-RAAD).
+  const budgetCard = cards.find((c) => c.id.endsWith('/motor/budget-raadighed') || c.id.endsWith('/budget/BUD-RAAD'));
   const disposableValue = budgetCard ? parseKr(budgetCard.headline) : null;
   const disposable: Figure = {
     key: 'raadighed',

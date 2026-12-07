@@ -1626,14 +1626,14 @@
       "agent": "tax",
       "card": "OPT-05",
       "kind": "finding",
-      "expected": "Rentefradragets værdi ca. 9.471 kr. (25,55 % × 31.664 + 8 % × 17.264, hvor nedslaget regnes af parrets samlede negative nettokapitalindkomst −31.264 + 14.000).",
+      "expected": "Rentefradragets værdi ca. 11.201 kr. (25,55 % × 31.664 + 8 % × 17.264 + 12,01 % × 14.400, hvor nedslaget regnes af parrets samlede negative nettokapitalindkomst −31.264 + 14.000).",
       "basis": [
         "Skatteagent v0.1, PR #1 commit a28571f; VM-F v0.2"
       ],
       "confidence": "conditional",
       "verification": {
-        "status": "uncertain",
-        "note": "Genberegnet: 8.090,1 + 1.381,1 = 9.471. 8 % af negativ nettokapitalindkomst bekræftet i S-02. At nedslaget for ægtepar regnes af den samlede nettokapitalindkomst, er ikke bekræftet i primærkilde (S-11 nævner kun overførsel af uudnyttet nedslag; S-15 kunne ikke læses). Rettet fra 10.623.",
+        "status": "verified",
+        "note": "Rettet 7/12 (F-007): for ægtefæller modregnes den negative kapitalindkomst i den anden ægtefælles positive ved bundskatten (JV C.E.4.2.3.3, version 2026-2, hentet 7/12 2026). Renterne fjerner 14.400 kr. positiv kapitalindkomst (kundens +400 og ægtefællens +14.000): 8.090,1 + 1.381,1 + 14.400 × 12,01 % (1.729,4) = 11.200,6 ≈ 11.201.",
         "checked": "2026-12-07"
       }
     },

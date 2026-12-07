@@ -25,8 +25,8 @@ describe('infografik bruger kun kortets egne tal', () => {
   });
 });
 
-test('grundlag tælles fra kontraktfelterne', async () => {
+test('grundlag kommer fra agentkædens data_basis', async () => {
   const c = await repository.get('TK-06');
-  const prov = c.cards.find((k) => k.id === 'TK-06/motor/provenu')!;
-  expect(basisOf(prov)).toEqual({ calculated: 4, documented: 3, stated: 1, assumed: 2, missing: 2, conflicting: 0 });
+  const fr = c.cards.find((k) => k.id === 'TK-06/lov/L-001')!;
+  expect(basisOf(fr)).toEqual({ calculated: 1, documented: 1, stated: 0, assumed: 0, missing: 0, conflicting: 0 });
 });
