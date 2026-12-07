@@ -20,6 +20,7 @@
 | DD-13 | 7/12 | Fiktive visningsnavne og sagsemner til TK-01–07 (fx "Hanne Testrup"), mærket "fiktiv" i kundenummeret. | Samba viser navn og nummer; ingen rigtige data må bruges. |
 | DD-15 | 7/12 | **Variant B (samlet observationsliste) er standard.** A og C bevares kun i prototypevisningen til sammenligning; ny funktionalitet bygges til B. | Projektejerens valg 7/12 kl. 21.35. Skal stadig bekræftes ved brugertest (FRONTEND_ACCEPTANCE). |
 | DD-16 | 7/12 | **Mødehistorik:** påmindelse om seneste møde som én nedtonet linje under mødeønsket; nedtonede/løftede punkter får én nedtonet linje; historikken åbnes i stedet for listen. Ingen ny farve, boks eller badge. Rækkefølgen kommer fortsat uændret fra motoren (A-055). | Brugerens ønske 7/12 om at blive mindet om møder inden for 3 måneder og om uløste opgaver; UX P2, P5, P6. |
+| DD-17 | 7/12 | **Dispositionens udfald og hybrid intelligens:** listen grupperes efter motorens udfald (Prioritér til mødet · Medtag, hvis … · Udeladt fra overblikket, foldet sammen). Hvert punkt har en lille udfaldsvælger og ↑/↓. Rådgiverens ændringer markeres "Ændret af dig (motoren: …)" og logges; "Godkend mødeplan" over listen. En ændring efter godkendelse kræver ny godkendelse. Mødematerialet viser godkendelsen og loggen. | Dispositionens pkt. 3: motoren foreslår, rådgiveren godkender eller ændrer, før planen bruges (Sherson 2026). |
 | DD-14 | 7/12 | Hjælpetekst bruger #6f6f6f i assistenten; Sambas #777 bevares i Sambas egen opgaveliste. | #777 giver 4,47:1 (under AA). |
 
 ## Åbne (kræver projektejer, LSB eller brugertest)

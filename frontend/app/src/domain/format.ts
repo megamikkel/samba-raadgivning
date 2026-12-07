@@ -39,6 +39,13 @@ export function formatValue(value: unknown, unit?: string): string {
   if (typeof value === 'string') return /^\d{4}-\d{2}-\d{2}/.test(value) ? sambaDate(value) : value
   if (typeof value === 'object') {
     const o = value as Record<string, unknown>
+    // Pensionsordning/-vilkår (TK-08): ordning, type, oprettelse og evt. aldersgrænse på dokumentet
+    if ('agreement_id' in o) {
+      const dele = [`Ordning ${o.agreement_id}`, o.type, o.provider, o.created ? `oprettet ${sambaDate(String(o.created))}` : null,
+        typeof o.earliest_payout_age === 'number' ? `udbetaling fra ${o.earliest_payout_age} år ifølge dokumentet` : null,
+        typeof o.value === 'number' ? `${kr(o.value)} kr.` : null]
+      return dele.filter(Boolean).join(', ')
+    }
     if ('amount' in o && typeof o.amount === 'number') return `${kr(o.amount)} kr.`
     if ('value' in o && typeof o.value === 'number') return `${kr(o.value)} kr.`
     if ('market_value' in o && typeof o.market_value === 'number') return `${o.name ?? ''} ${kr(o.market_value)} kr.`.trim()

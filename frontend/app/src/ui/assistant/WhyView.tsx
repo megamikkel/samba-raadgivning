@@ -3,7 +3,7 @@
 
 import type { ReactNode } from 'react'
 import { calcsForItem, infoForItem, type CaseModel, type ObsItem } from '../../domain/adapter'
-import { CONFIDENCE_DA, STATUS_DA, WHO_DA, conceptLabel } from '../../domain/labels'
+import { CONFIDENCE_DA, OUTCOME_DA, STATUS_DA, WHO_DA, conceptLabel } from '../../domain/labels'
 import { formatValue, sambaDate } from '../../domain/format'
 import type { PipelineItem } from '../../domain/types'
 import { MarkerText, SelectBox } from './parts'
@@ -39,6 +39,19 @@ export function WhyView({ model, item, checked, onToggle, onBack }: { model: Cas
         <SelectBox item={item} checked={checked} onToggle={onToggle} labelled />
       </div>
 
+      {model.byOutcome && (
+        <Block title="Hvorfor denne placering" testid="why-placement">
+          <p><b>{OUTCOME_DA[item.outcome].replace(' …', '')}</b>{p.outcome_rank ? ` (nr. ${p.outcome_rank} i motorens forslag)` : ''}. {p.priority_reasons.join(' ')}</p>
+          {item.condition && <p>Medtag, hvis: {item.condition.charAt(0).toLowerCase() + item.condition.slice(1)}</p>}
+          {item.prepare && <p>{item.prepare}</p>}
+          {item.omitReason && <p className="ra-muted">{item.omitReason}</p>}
+          <p className="ra-muted">Kundens mødeønske: "{model.meeting.request}" · {c.meeting_request_link.relation === 'direct' ? 'direkte svar på mødeønsket' : 'ikke nævnt i mødeønsket'}.</p>
+          {item.dependsOn.length > 0 && <p className="ra-muted">Afhænger af: {item.dependsOn.map((d) => model.cardIndex[d]?.title ?? d).join('; ')}.</p>}
+          {item.prerequisiteFor.length > 0 && <p className="ra-muted">Skal afklares før: {item.prerequisiteFor.map((d) => model.cardIndex[d]?.title ?? d).join('; ')}.</p>}
+          <p className="ra-muted">Kilderne står under "Kundeoplysninger" og "Kilder og lovgrundlag". Motoren foreslår; du godkender eller ændrer placeringen i listen.</p>
+        </Block>
+      )}
+
       <Block title="Faglig begrundelse" testid="why-reason">
         {its.length > 1 ? (
           <ul className="ra-products">
@@ -57,7 +70,7 @@ export function WhyView({ model, item, checked, onToggle, onBack }: { model: Cas
             {c.conditions?.map((x) => <p key={x} className="ra-muted">Betingelse: {x}</p>)}
           </>
         )}
-        {p.priority_reasons.length > 0 && (
+        {!model.byOutcome && p.priority_reasons.length > 0 && (
           <p className="ra-muted">Placeret under "{model.sections.find((s) => s.key === item.section)?.label}": {p.priority_reasons.join(' ')}</p>
         )}
         {item.origin === 'assistant' && <p className="ra-muted">Tilføjet af rådgiveren fra rådgivningsassistenten. Dannet af fagagent og kvalitetsport som de øvrige punkter.</p>}
@@ -69,7 +82,7 @@ export function WhyView({ model, item, checked, onToggle, onBack }: { model: Cas
             {docs.map(({ id, rec }) => (
               <div key={id}>
                 <dt>{conceptLabel(rec.concept)}</dt>
-                <dd>{formatValue(rec.value, rec.unit)} <span className={`ra-status st-${rec.status}`}>{STATUS_DA[rec.status] ?? rec.status}{rec.document_type && rec.status === 'documented' && !rec.document_type.startsWith('[') ? `, ${rec.document_type}` : ''}</span></dd>
+                <dd>{formatValue(rec.value, rec.unit)} <span className={`ra-status st-${rec.status}`}>{STATUS_DA[rec.status] ?? rec.status}{rec.status === 'outdated' ? ` (${rec.document_type?.replace('[OPFUNDET] ', '') ?? 'dokument'})` : ''}{rec.document_type && rec.status === 'documented' && !rec.document_type.startsWith('[') ? `, ${rec.document_type}` : ''}</span></dd>
               </div>
             ))}
           </dl>

@@ -1,6 +1,8 @@
-// Datakontrakter fra backend (samba.cue_cards v1.1 og samba.assistent.svar v0.1). Kun de felter, frontenden bruger.
+// Datakontrakter fra backend (samba.cue_cards v1.2 og samba.assistent.svar v0.1). Kun de felter, frontenden bruger.
 
 export type SectionKey = 'handle_first' | 'prioritized' | 'needs_clarification'
+/** Dispositionens tre udfald (format 1.2, A-057): prioritér · medtag, hvis · udelad fra overblikket. */
+export type PlanOutcome = 'prioritize' | 'include_if' | 'omit'
 export type Confidence = 'sufficient' | 'conditional' | 'unresolved'
 
 export interface MissingField {
@@ -94,6 +96,15 @@ export interface PipelineItem {
   calculations?: Calculation[]
   /** Mødehistorikkens virkning på punktet (A-055). Mangler, når historikken ikke berører punktet. */
   history?: ItemHistory
+  /** Fra v1.2 (A-057): udfald, betingelse og afhængigheder fra prioriteringsmotoren. */
+  outcome?: PlanOutcome
+  outcome_da?: string
+  outcome_rank?: number
+  condition_da?: string
+  omit_reason_da?: string
+  prepare_da?: string
+  depends_on?: string[]
+  prerequisite_for?: string[]
 }
 
 export interface ItemHistory {
@@ -160,6 +171,10 @@ export interface Pipeline {
   meeting_history?: MeetingHistory
   section_order: SectionKey[]
   section_labels: Record<SectionKey, string>
+  /** Fra v1.2. Ældre output har kun sektioner. */
+  outcome_order?: PlanOutcome[]
+  outcome_labels?: Record<PlanOutcome, string>
+  outdated_information?: { info_id: string; concept: string; document_date: string; age_days: number; max_days: number; rule: string; document_type?: string }[]
   sections: Record<SectionKey, PipelineItem[]>
   document_checklist: { field: string; description: string; who_can_supply: string; card_ids: string[] }[]
   calculations: Calculation[]

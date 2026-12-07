@@ -1,8 +1,11 @@
 // Adapter: backendens format → frontendens visningsmodel. Ingen faglige regler her; kun gruppering og udvælgelse
-// af felter til visning. Rækkefølge og sektioner kommer uændret fra prioriteringsmotoren.
+// af felter til visning. Rækkefølge, udfald og sektioner kommer uændret fra prioriteringsmotoren. Fra format 1.2
+// grupperes listen efter dispositionens tre udfald (prioritér · medtag, hvis · udelad); ældre output efter sektion.
 
-import type { Calculation, CaseFixture, InfoRecord, LegalInstance, MeetingHistory, PipelineItem, SectionKey } from './types'
-import { SECTION_DA } from './labels'
+export type GroupKey = SectionKey | PlanOutcome
+
+import type { Calculation, CaseFixture, InfoRecord, LegalInstance, MeetingHistory, PipelineItem, PlanOutcome, SectionKey } from './types'
+import { OUTCOME_DA, SECTION_DA } from './labels'
 import { shortDate, stripInvented } from './format'
 
 export type Marker = { kind: 'lovkrav' | 'frist' | 'kritisk'; text: string } | null
@@ -10,6 +13,16 @@ export type Marker = { kind: 'lovkrav' | 'frist' | 'kritisk'; text: string } | n
 export interface ObsItem {
   id: string
   section: SectionKey
+  /** Motorens udfald (A-057). Rådgiveren kan ændre det; ændringen ligger i arbejdstilstanden, ikke her. */
+  outcome: PlanOutcome
+  /** "Medtag, hvis": betingelsen. */
+  condition: string | null
+  /** "Prioritér" med afgørende mangel: hvad der skal indhentes før mødet. */
+  prepare: string | null
+  omitReason: string | null
+  /** card_id'er, punktet afhænger af / som afhænger af punktet. */
+  dependsOn: string[]
+  prerequisiteFor: string[]
   rank: number
   title: string
   observation: string
@@ -30,7 +43,9 @@ export interface CaseModel {
   fixture: CaseFixture
   meeting: { date: string; request: string; topics: string[]; derived: string[] }
   history: MeetingHistory | null
-  sections: { key: SectionKey; label: string; items: ObsItem[] }[]
+  sections: { key: GroupKey; label: string; items: ObsItem[] }[]
+  /** true, når listen er grupperet efter udfald (format 1.2). */
+  byOutcome: boolean
   byId: Record<string, ObsItem>
   cardIndex: Record<string, ObsItem>
   info: Record<string, InfoRecord>
@@ -68,6 +83,12 @@ export function toObsItem(it: PipelineItem, origin: 'agent' | 'assistant' = it.o
   return {
     id: c.card_id,
     section: it.section,
+    outcome: it.outcome ?? (it.section === 'handle_first' ? 'prioritize' : it.default_selected ? 'prioritize' : 'include_if'),
+    condition: it.condition_da ?? (it.outcome ? null : it.section === 'needs_clarification' ? 'Når de afgørende mangler er indhentet' : null),
+    prepare: it.prepare_da ?? null,
+    omitReason: it.omit_reason_da ?? null,
+    dependsOn: it.depends_on ?? [],
+    prerequisiteFor: it.prerequisite_for ?? [],
     rank: it.rank,
     title: isProduct ? productTitle(c.headline) : c.headline,
     observation: isProduct ? (c.why ?? '') : (c.finding ?? c.why),
@@ -110,14 +131,29 @@ function groupProducts(items: PipelineItem[]): ObsItem[] {
 
 export function buildCase(fx: CaseFixture, added: PipelineItem[] = []): CaseModel {
   const p = fx.pipeline
-  const sections = p.section_order.map((key) => {
-    const base = groupProducts(p.sections[key])
-    for (const a of added.filter((x) => x.section === key)) {
-      const o = toObsItem(a, 'assistant')
-      base.splice(Math.min(Math.max(a.rank - 1, 0), base.length), 0, o)
-    }
-    return { key, label: SECTION_DA[key] ?? p.section_labels[key], items: base }
-  })
+  const byOutcome = !!p.outcome_order
+  let sections: CaseModel['sections']
+  if (byOutcome) {
+    const all = p.section_order.flatMap((k) => p.sections[k])
+    sections = p.outcome_order!.map((key) => {
+      const its = all.filter((it) => it.outcome === key).sort((a, b) => (a.outcome_rank ?? 0) - (b.outcome_rank ?? 0))
+      const base = groupProducts(its)
+      for (const a of added) {
+        const o = toObsItem(a, 'assistant')
+        if (o.outcome === key) base.push(o)
+      }
+      return { key, label: OUTCOME_DA[key] ?? p.outcome_labels?.[key] ?? key, items: base }
+    })
+  } else {
+    sections = p.section_order.map((key) => {
+      const base = groupProducts(p.sections[key])
+      for (const a of added.filter((x) => x.section === key)) {
+        const o = toObsItem(a, 'assistant')
+        base.splice(Math.min(Math.max(a.rank - 1, 0), base.length), 0, o)
+      }
+      return { key, label: SECTION_DA[key] ?? p.section_labels[key], items: base }
+    })
+  }
   const byId: Record<string, ObsItem> = {}
   const cardIndex: Record<string, ObsItem> = {}
   for (const s of sections) for (const o of s.items) {
@@ -140,6 +176,7 @@ export function buildCase(fx: CaseFixture, added: PipelineItem[] = []): CaseMode
     },
     history: p.meeting_history ?? null,
     sections,
+    byOutcome,
     byId,
     cardIndex,
     info: fx.information,

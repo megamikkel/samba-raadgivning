@@ -1,0 +1,1432 @@
+{
+ "format": "samba.cue_cards",
+ "format_version": "1.2",
+ "fictional": true,
+ "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
+ "generated_at": "2026-12-09T07:00:00+01:00",
+ "versions": {
+  "engine": "0.3.0",
+  "agents": "0.2.0",
+  "tax_agent": "0.1.0",
+  "quality_gate": "0.1.0",
+  "prioritization": "0.3.0",
+  "rule_catalogue": "0.1-udkast-ikke-godkendt",
+  "git_sha": "5bc07c6"
+ },
+ "case": {
+  "customer_case_id": "TK-08",
+  "title": "Fælde: forældet pensionsvilkår (udbetaling fra 60 år) efter overførsel",
+  "testkunde_id": "TK-08"
+ },
+ "meeting": {
+  "meeting_id": "TK-08/M1",
+  "date": "2026-12-09",
+  "request_text": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+  "topics": {
+   "version": "0.1.0",
+   "request_text": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+   "direct_topics": [
+    "pension"
+   ],
+   "derived_topics": [
+    "budget",
+    "investment",
+    "tax"
+   ],
+   "relations": {
+    "housing": "indirect",
+    "budget": "indirect",
+    "investment": "indirect",
+    "pension": "direct",
+    "tax": "indirect"
+   },
+   "matched_terms": {
+    "pension": [
+     "pension",
+     "stoppe"
+    ]
+   },
+   "topics_da": [
+    "Pension"
+   ]
+  }
+ },
+ "meeting_history": {
+  "version": "0.1.0",
+  "assumption": "A-055",
+  "invented": true,
+  "window_months": 3,
+  "window_start": "2026-09-09",
+  "last_meeting": {
+   "meeting_id": "TK-08/H1",
+   "date": "2025-04-08",
+   "days_before": 610,
+   "within_window": false,
+   "kind": "Rådgivningsmøde",
+   "topics": [
+    "budget"
+   ],
+   "topics_da": [
+    "Privatøkonomi og kredit"
+   ],
+   "summary": "Budget gennemgået; ingen pensionsdrøftelse."
+  },
+  "recent_topics": [],
+  "recent_topics_da": [],
+  "unresolved_tasks": [],
+  "reminder_da": "Seneste møde 8/4 2025 (610 dage siden): privatøkonomi og kredit.",
+  "effects": [],
+  "meetings": [
+   {
+    "meeting_id": "TK-08/H1",
+    "date": "2025-04-08",
+    "kind": "Rådgivningsmøde",
+    "adviser": "Fiktiv rådgiver",
+    "topics": [
+     "budget"
+    ],
+    "summary": "Budget gennemgået; ingen pensionsdrøftelse.",
+    "discussed_points": [
+     "budget/BUD-RAAD"
+    ],
+    "days_before": 610,
+    "within_window": false,
+    "topics_da": [
+     "Privatøkonomi og kredit"
+    ],
+    "tasks": [
+     {
+      "task_id": "TK-08/H1/T1",
+      "text": "Oprette budgetkonto",
+      "owner": "bank",
+      "topic": "budget",
+      "status": "done",
+      "due": "2025-04-30",
+      "closed_at": "2025-04-15",
+      "status_da": "løst",
+      "owner_da": "banken",
+      "linked_card_id": null
+     }
+    ]
+   }
+  ]
+ },
+ "prioritization": {
+  "engine": "samba_prioritering",
+  "version": "0.3.0",
+  "parameters": "A-053, A-057",
+  "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
+  "rule_order": [
+   "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
+   "Uafklaret eller ikke-klar → Kræver afklaring",
+   "Nyligt drøftet emne, som kunden ikke selv har bedt om → sidst i sektionen (A-055)",
+   "Kundeværdiklasse K1 → K2 → K3",
+   "Uløst opgave fra tidligere møde først i klassen (A-055)",
+   "Nærhed til mødeønsket (eget fag før delaspekt)",
+   "Tidspres (frist)",
+   "Korttype (frist, lovkrav, risiko, fund)",
+   "Antal beregnede tal",
+   "Forretningsværdi kun som tie-breaker"
+  ],
+  "outcome_rules": [
+   "Prioritér: Håndtér først; det, som en vurdering i klasse K1 afhænger af (indhent før vurdering); uafklarede kort i klasse K1 med direkte relation (det manglende indhentes før mødet); de højst 3 første prioriterede forslag i klasse K1/K2 (A-053, A-057)",
+   "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger)",
+   "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt eller afhængighed"
+  ]
+ },
+ "sections": {
+  "handle_first": [],
+  "prioritized": [
+   {
+    "card_id": "TK-08/pension/PEN-OVERF",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afhænger af: Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 1,
+    "depends_on": [
+     "TK-08/pension/PEN-VILKAAR"
+    ],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Når dette er afklaret: Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først",
+    "default_selected": false,
+    "outcome_rank": 1,
+    "data_basis": {
+     "calculated": [],
+     "documented": [
+      "TK-08/agreement_B"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.transfer.comparison"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-08/pension/PEN-OVERF",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-08",
+     "meeting_id": "TK-08/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "pension",
+     "domain": "pension",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+     },
+     "headline": "Overførsel af ratepension til banken: skattefri efter reglerne, men aldersgrænsen skal tjekkes",
+     "why": "Kunden spørger direkte til overførsel; reglerne i PBL §§ 41 og 42 A afgør skat og aldersgrænse.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/agreement_B"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "pension.transfer.comparison",
+       "description": "Sammenligning af omkostninger, dækninger og garantier i nuværende og ny ordning.",
+       "who_can_supply": "bank",
+       "affects": [
+        "Rådgivning om flytning"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "pension.PEN-OVERF",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "PENSION"
+     ],
+     "customer_need": "Kunden spørger, om pensionen kan overføres til banken.",
+     "finding": "Ordning B er en ratepension hos Fiktiv Pension B A/S. En overførsel til en tilsvarende ordning behandles ikke som ud- og indbetaling efter PBL § 41, stk. 1, nr. 3 (ratepension til ratepension), når betingelserne er opfyldt. Den afgivende ordnings aldersgrænse følger med (§ 42 A, stk. 1); er bankordningens grænse højere, gælder fristen i § 42 A, stk. 2 igen.",
+     "significance": "Agenten anbefaler ikke flytning. Omkostninger, dækninger, garantier og evt. udbetalingsform skal sammenlignes, før kunden rådgives (IDD/MiFID).",
+     "first_question": "Hvad er vigtigst for dig ved en flytning: omkostninger, samling eller udbetalingen?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension",
+     "notes_for_adviser": "[verificeres af Compliance] Rådgivning om pensionsflytning kan være omfattet af IDD-regler.",
+     "dependencies": [
+      "TK-08/pension/PEN-VILKAAR"
+     ],
+     "conditions": [
+      "De aktuelle vilkår for kundens pensionsordning er indhentet (se kortet om vilkår)."
+     ]
+    }
+   },
+   {
+    "card_id": "TK-08/skat/OPT-09",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 2,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "default_selected": true,
+    "outcome_rank": 2,
+    "data_basis": {
+     "calculated": [],
+     "documented": [
+      "TK-08/state_pension_age"
+     ],
+     "customer_stated": [
+      "TK-08/birth_year"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "person.birth_year"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 dokumenteret, 1 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-08/skat/OPT-09",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-08",
+     "meeting_id": "TK-08/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+     },
+     "headline": "Tæt på folkepensionsalder: højere lofter og større ekstra pensionsfradrag",
+     "why": "Kunden er født i 1965; lofterne skifter 7 og 15 år før folkepensionsalderen.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/birth_year"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/state_pension_age"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "person.birth_year",
+       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Kortets sikkerhed"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-09",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "PENSION"
+     ],
+     "customer_need": "Kunden nærmer sig pension og kan have større skattebegunstiget indbetalingsrum.",
+     "finding": "Loftet for aldersopsparing er 64.200 kr. i 2026. Inden for 15 år af folkepensionsalderen giver ekstra pensionsfradrag 32 % i stedet for 12 % af indbetalinger til rate/livrente (grundlag højst 87.800 kr.).",
+     "significance": "Folkepensionsalderen afhænger af fødselsdato og skal fastslås, før lofterne kan bruges. Udbetalingsskat og modregning hører til pensionsagenten.",
+     "first_question": "Hvornår når du folkepensionsalderen, og hvor meget er der indbetalt på aldersopsparing i år?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension",
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   },
+   {
+    "card_id": "TK-08/budget/BUD-RAAD",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K3",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 12.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "omit",
+    "outcome_da": "Udelad fra overblikket",
+    "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+    "default_selected": false,
+    "outcome_rank": 1,
+    "data_basis": {
+     "calculated": [
+      "TK-08/calc/budget-raadighed"
+     ],
+     "documented": [
+      "TK-08/net"
+     ],
+     "customer_stated": [
+      "TK-08/fixed_costs"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.income_after_retirement"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 1 dokumenteret, 1 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-08/budget/BUD-RAAD",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-08",
+     "meeting_id": "TK-08/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+     },
+     "headline": "Kundens faktiske rådighedsbeløb er 15.000 kr. pr. måned",
+     "why": "Rådighedsbeløbet afgør, hvad kunden kan bære af ydelser og opsparing.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/net"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/fixed_costs"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-08/calc/budget-raadighed"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "pension.income_after_retirement",
+       "description": "Forventet indkomst efter pensionering (pensionsoversigt fra PensionsInfo).",
+       "who_can_supply": "customer",
+       "affects": [
+        "Rådighedsbeløb efter pension"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-RAAD",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BUDGET"
+     ],
+     "customer_need": "Rådgivningen skal bygge på, hvad kunden har tilbage hver måned efter faste udgifter.",
+     "finding": "Nettoindkomst 29.500 kr. minus faste udgifter 14.500 kr. giver 15.000 kr. pr. måned (faktisk rådighedsbeløb, ikke det kreditmæssige). Kunden planlægger at stoppe som 62-årig: indkomstfaldet skal med som en kendt fremtidig ændring i budgettet.",
+     "significance": "Beløbet er grundlaget for opsparing, ydelser og buffer. Det er ikke en kreditvurdering.",
+     "first_question": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+     "need_ids": [],
+     "amounts": [
+      "TK-08/calc/budget-raadighed"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   }
+  ],
+  "needs_clarification": [
+   {
+    "card_id": "TK-08/pension/PEN-UDBET",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afhænger af: Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først.",
+     "Afgørende mangel: pension.transfer.employer_administered, pension.transfer.earlier_transfers_in.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 1,
+    "depends_on": [
+     "TK-08/pension/PEN-VILKAAR"
+    ],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Når dette er afklaret: Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først",
+    "default_selected": false,
+    "outcome_rank": 2,
+    "data_basis": {
+     "calculated": [
+      "TK-08/calc/pension-graense-A",
+      "TK-08/calc/pension-graense-B",
+      "TK-08/calc/pension-udbetalingsalder-B"
+     ],
+     "documented": [
+      "TK-08/agreement_B",
+      "TK-08/state_pension_age"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.transfer.employer_administered",
+      "pension.transfer.earlier_transfers_in"
+     ],
+     "decisive_missing": [
+      "pension.transfer.employer_administered",
+      "pension.transfer.earlier_transfers_in"
+     ],
+     "summary_da": "3 beregnet, 2 dokumenteret, 2 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-08/pension/PEN-UDBET",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-08",
+     "meeting_id": "TK-08/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "pension",
+     "domain": "pension",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+     },
+     "headline": "Tidligste udbetaling kan være 65 år, ikke 60: det afhænger af overførslen",
+     "why": "Ved overførsel følger en lavere aldersgrænse kun med inden for fristen i PBL § 42 A, stk. 2.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/agreement_B"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/state_pension_age"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-08/calc/pension-graense-A"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-08/calc/pension-graense-B"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-08/calc/pension-udbetalingsalder-B"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "pension.transfer.employer_administered",
+       "description": "Var ordning A arbejdsgiveradministreret (frist 36 måneder)?",
+       "who_can_supply": "third_party",
+       "affects": [
+        "Aldersgrænse efter overførsel"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "pension.transfer.earlier_transfers_in",
+       "description": "Er der tidligere overført midler til ordning B?",
+       "who_can_supply": "third_party",
+       "affects": [
+        "Aldersgrænse efter overførsel"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "pension.PEN-UDBET",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "PENSION"
+     ],
+     "customer_need": "Kunden vil vide, fra hvilken alder pensionen kan udbetales.",
+     "finding": "Ordning A (oprettet 1/3 2004) havde efter loven grænsen 60 år. Ordning B er oprettet 1/2 2021; dens grænse er 65 år (folkepensionsalder − 3, PBL § 1 a). Overførslen skete 15/6 2023, 28 måneder efter oprettelsen. Gælder 12-månedersfristen: 65 år. Gælder 36-månedersfristen (arbejdsgiveradministreret): 60 år, hvis der ikke tidligere er overført midler til ordningen (PBL § 42 A, stk. 2).",
+     "significance": "Grænsen afgør, om og hvordan kunden kan stoppe før folkepensionsalderen. Stk. 3–4 (pengeinstitutter, små beløb) er ikke vurderet.",
+     "first_question": "Var din gamle ordning en arbejdsgiverordning, og har du overført andre ordninger til den nye?",
+     "need_ids": [],
+     "amounts": [
+      "TK-08/calc/pension-graense-A",
+      "TK-08/calc/pension-graense-B",
+      "TK-08/calc/pension-udbetalingsalder-B"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension",
+     "notes_for_adviser": "Lovgrundlag læst 7/12 2026 i LBK 1243/2024; senere ændringslove ikke gennemgået. [verificeres af Compliance]",
+     "dependencies": [
+      "TK-08/pension/PEN-VILKAAR"
+     ],
+     "conditions": [
+      "De aktuelle vilkår for kundens pensionsordning er indhentet (se kortet om vilkår)."
+     ]
+    }
+   },
+   {
+    "card_id": "TK-08/pension/PEN-STOP",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afhænger af: Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først.",
+     "Afgørende mangel: pension.agreement_terms, pension.pensionsinfo.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 2,
+    "depends_on": [
+     "TK-08/pension/PEN-VILKAAR"
+    ],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Når dette er afklaret: Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først",
+    "default_selected": false,
+    "outcome_rank": 3,
+    "data_basis": {
+     "calculated": [],
+     "documented": [
+      "TK-08/pension_value",
+      "TK-08/state_pension_age"
+     ],
+     "customer_stated": [
+      "TK-08/birth_year",
+      "TK-08/planned_retirement_age"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.agreement_terms",
+      "pension.pensionsinfo"
+     ],
+     "decisive_missing": [
+      "pension.agreement_terms",
+      "pension.pensionsinfo"
+     ],
+     "summary_da": "2 dokumenteret, 2 kundeoplyst, 2 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-08/pension/PEN-STOP",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-08",
+     "meeting_id": "TK-08/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "pension",
+     "domain": "pension",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+     },
+     "headline": "Kan kunden stoppe som 62-årig? Det kræver ordningernes vilkår",
+     "why": "En prognose dokumenterer ikke retten til udbetaling (D-14); aftalevilkårene mangler.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/planned_retirement_age"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/birth_year"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/state_pension_age"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/pension_value"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-08/calc/pension-udbetalingsalder"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "pension.agreement_terms",
+       "description": "Type, udbyder og tidligste udbetalingsalder for hver ordning (aftalevilkår, ikke prognose).",
+       "who_can_supply": "third_party",
+       "affects": [
+        "Om kunden kan stoppe",
+        "Udbetalingsplan"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "pension.pensionsinfo",
+       "description": "Udskrift fra PensionsInfo med prognoser.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Indkomst efter pensionering"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "pension.PEN-STOP",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "data_gap",
+     "facets": [
+      "PENSION"
+     ],
+     "customer_need": "Kunden vil vide, om økonomien kan bære at stoppe før folkepensionsalderen.",
+     "finding": "Kunden (61 år) vil stoppe som 62-årig. Folkepensionsalder 68 år (registreret): 6 år uden folkepension. Pensionsformue 1.850.000 kr. (registreret). Om ordningerne kan udbetales fra den alder, og hvor meget de giver, kendes ikke.",
+     "significance": "Svaret afhænger af udbetalingsregler, skat ved udbetaling og modregning i offentlige ydelser.",
+     "first_question": "Må vi hente dine pensionsoplysninger fra PensionsInfo?",
+     "need_ids": [],
+     "amounts": [
+      "TK-08/birth_year",
+      "TK-08/state_pension_age",
+      "TK-08/pension_value"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension",
+     "dependencies": [
+      "TK-08/pension/PEN-VILKAAR"
+     ],
+     "conditions": [
+      "De aktuelle vilkår for kundens pensionsordning er indhentet (se kortet om vilkår)."
+     ]
+    }
+   },
+   {
+    "card_id": "TK-08/pension/PEN-VILKAAR",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Skal afklares før vurdering: 3 kort afhænger af det.",
+     "Afgørende mangel: pension.agreement_terms, pension.transfer.employer_administered.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "depends_on": [],
+    "prerequisite_for": [
+     "TK-08/pension/PEN-OVERF",
+     "TK-08/pension/PEN-STOP",
+     "TK-08/pension/PEN-UDBET"
+    ],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "prepare_da": "Indhent før mødet: Aktuelle vilkår for ordning B hos Fiktiv Pension B A/S: aldersgrænse for udbetaling og udbetalingsform (aftalevilkår eller bekræftelse fra udbyderen, ikke prognose); Var ordning A arbejdsgiveradministreret, eller fik den arbejdsgiverindbetaling inden for 36 måneder før overførslen? Afgør fristen i PBL § 42 A, stk. 2.",
+    "default_selected": true,
+    "outcome_rank": 1,
+    "data_basis": {
+     "calculated": [],
+     "documented": [
+      "TK-08/agreement_B"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [
+      "TK-08/pension_terms_2016"
+     ],
+     "missing": [
+      "pension.agreement_terms",
+      "pension.transfer.employer_administered"
+     ],
+     "decisive_missing": [
+      "pension.agreement_terms",
+      "pension.transfer.employer_administered"
+     ],
+     "summary_da": "1 dokumenteret, 2 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-08/pension/PEN-VILKAAR",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-08",
+     "meeting_id": "TK-08/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "pension",
+     "domain": "pension",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+     },
+     "headline": "Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først",
+     "why": "Et forældet dokument eller et dokument for en ordning, der er overført, dokumenterer ikke retten til udbetaling (D-14; forordning 2017/565 art. 54, stk. 7).",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/pension_terms_2016"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/agreement_B"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "pension.agreement_terms",
+       "description": "Aktuelle vilkår for ordning B hos Fiktiv Pension B A/S: aldersgrænse for udbetaling og udbetalingsform (aftalevilkår eller bekræftelse fra udbyderen, ikke prognose).",
+       "who_can_supply": "third_party",
+       "affects": [
+        "Tidligste udbetaling",
+        "Om kunden kan stoppe",
+        "Overførsel"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "pension.transfer.employer_administered",
+       "description": "Var ordning A arbejdsgiveradministreret, eller fik den arbejdsgiverindbetaling inden for 36 måneder før overførslen? Afgør fristen i PBL § 42 A, stk. 2.",
+       "who_can_supply": "third_party",
+       "affects": [
+        "Aldersgrænse efter overførsel"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "pension.PEN-VILKAAR",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "data_gap",
+     "facets": [
+      "PENSION"
+     ],
+     "customer_need": "Kunden vil vide, hvornår pensionen kan udbetales; svaret skal bygge på de gældende vilkår.",
+     "finding": "Kundens dokument for ordning A (Fiktiv Livsforsikring A) er fra 12/5 2016 og angiver udbetaling fra 60 år. Det er 3863 dage gammelt ved mødet; grænsen er 365 dage (A-056), så det er forældet. PensionsInfo fra 20/11 2026 viser, at ordning A blev overført 15/6 2023 til ordning B (Fiktiv Pension B A/S), oprettet 1/2 2021. Dokumentet gælder derfor en ordning, der ikke findes mere.",
+     "significance": "Vurderingen af udbetalingsalder, stop som planlagt og overførsel afhænger af vilkårene. Indtil de foreligger, er disse vurderinger betingede.",
+     "first_question": "Må vi indhente de aktuelle vilkår for ordning B hos Fiktiv Pension B A/S?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension",
+     "notes_for_adviser": "Lovgrundlag: PBL § 1 a, note 1 til § 1 a og § 42 A (LBK 1243/2024). [verificeres af Compliance]"
+    }
+   },
+   {
+    "card_id": "TK-08/skat/SKAT-GRUNDLAG",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K3",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: tax.net_capital_income.",
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 12.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 4,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "omit",
+    "outcome_da": "Udelad fra overblikket",
+    "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+    "default_selected": false,
+    "outcome_rank": 2,
+    "data_basis": {
+     "calculated": [],
+     "documented": [
+      "TK-08/gross"
+     ],
+     "customer_stated": [
+      "TK-08/employer_contrib",
+      "TK-08/rate_contrib"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "tax.net_capital_income"
+     ],
+     "decisive_missing": [
+      "tax.net_capital_income"
+     ],
+     "summary_da": "1 dokumenteret, 2 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-08/skat/SKAT-GRUNDLAG",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-08",
+     "meeting_id": "TK-08/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+     },
+     "headline": "Skatten kan ikke beregnes: nettokapitalindkomst mangler",
+     "why": "Uden nettokapitalindkomst kendes hverken skattepligtig indkomst eller nedslag.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/gross"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/employer_contrib"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-08/rate_contrib"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "tax.net_capital_income",
+       "description": "Nettokapitalindkomst (forskudsopgørelse eller årsopgørelse). Uden den kan skatten ikke beregnes; renteudgifter alene er ikke nok.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Marginalskat",
+        "Skatteværdi af fradrag"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.SKAT-GRUNDLAG",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "data_gap",
+     "facets": [
+      "SKAT"
+     ],
+     "customer_need": "Skattemæssige muligheder forudsætter et kendt skattegrundlag.",
+     "finding": "Nettokapitalindkomsten mangler. Agenten sætter den ikke til 0 og beregner derfor hverken marginalskat eller værdien af pensionsfradrag.",
+     "significance": "Skattekort, der bygger på marginalskatten, vises først, når grundlaget er kendt.",
+     "first_question": "Må vi se din forskudsopgørelse for i år?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null,
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   }
+  ]
+ },
+ "section_order": [
+  "handle_first",
+  "prioritized",
+  "needs_clarification"
+ ],
+ "section_labels": {
+  "handle_first": "Håndtér først",
+  "prioritized": "Prioriterede forslag",
+  "needs_clarification": "Kræver afklaring"
+ },
+ "outcome_order": [
+  "prioritize",
+  "include_if",
+  "omit"
+ ],
+ "outcome_labels": {
+  "prioritize": "Prioritér til mødet",
+  "include_if": "Medtag, hvis",
+  "omit": "Udelad fra overblikket"
+ },
+ "outdated_information": [
+  {
+   "info_id": "TK-08/pension_terms_2016",
+   "concept": "pension.terms",
+   "document_date": "2016-05-12",
+   "age_days": 3863,
+   "max_days": 365,
+   "rule": "A-056: dokument fra 2016-05-12 er 3863 dage gammelt ved mødet; grænsen for pension.terms* er 365 dage (forordning 2017/565 art. 54, stk. 7)",
+   "document_type": "[OPFUNDET] Pensionsbrev (årsoversigt) for ordning A"
+  }
+ ],
+ "document_checklist": [
+  {
+   "field": "outdated:TK-08/pension_terms_2016",
+   "description": "Nyere udgave af Pensionsbrev (årsoversigt) for ordning A (det foreliggende er fra 2016-05-12; 3863 dage, grænse 365 dage, A-056).",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-08/pension/PEN-VILKAAR"
+   ]
+  },
+  {
+   "field": "pension.agreement_terms",
+   "description": "Aktuelle vilkår for ordning B hos Fiktiv Pension B A/S: aldersgrænse for udbetaling og udbetalingsform (aftalevilkår eller bekræftelse fra udbyderen, ikke prognose).",
+   "who_can_supply": "third_party",
+   "card_ids": [
+    "TK-08/pension/PEN-VILKAAR",
+    "TK-08/pension/PEN-STOP"
+   ]
+  },
+  {
+   "field": "pension.pensionsinfo",
+   "description": "Udskrift fra PensionsInfo med prognoser.",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-08/pension/PEN-STOP"
+   ]
+  },
+  {
+   "field": "pension.transfer.earlier_transfers_in",
+   "description": "Er der tidligere overført midler til ordning B?",
+   "who_can_supply": "third_party",
+   "card_ids": [
+    "TK-08/pension/PEN-UDBET"
+   ]
+  },
+  {
+   "field": "pension.transfer.employer_administered",
+   "description": "Var ordning A arbejdsgiveradministreret, eller fik den arbejdsgiverindbetaling inden for 36 måneder før overførslen? Afgør fristen i PBL § 42 A, stk. 2.",
+   "who_can_supply": "third_party",
+   "card_ids": [
+    "TK-08/pension/PEN-VILKAAR",
+    "TK-08/pension/PEN-UDBET"
+   ]
+  },
+  {
+   "field": "tax.net_capital_income",
+   "description": "Nettokapitalindkomst (forskudsopgørelse eller årsopgørelse). Uden den kan skatten ikke beregnes; renteudgifter alene er ikke nok.",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-08/skat/SKAT-GRUNDLAG"
+   ]
+  }
+ ],
+ "needs": [],
+ "calculations": [
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-08/calc/budget-raadighed",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "engine": "budget.disposable_actual",
+   "engine_version": "0.3.0",
+   "formula_ref": "BUD §5 / VM-C 1.2",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-08/net",
+    "TK-08/fixed_costs"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 15000,
+    "unit": "DKK/month"
+   },
+   "result_status": "calculated",
+   "expression": "29.500 − 14.500 = 15.000 kr. pr. måned"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-08/calc/pension-graense-A",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "engine": "pension.statutory_payout_age",
+   "engine_version": "0.3.0",
+   "formula_ref": "PBL note 1 til § 1 a",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-08/agreement_B"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 60,
+    "unit": "years"
+   },
+   "result_status": "calculated",
+   "expression": "Oprettet 2004-03-01 (før 1/5 2007): 60 år efter LBK 1120/2006 (PBL note 1 til § 1 a)"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-08/calc/pension-graense-B",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "engine": "pension.statutory_payout_age",
+   "engine_version": "0.3.0",
+   "formula_ref": "PBL § 1 a",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-08/agreement_B",
+    "TK-08/state_pension_age"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 65,
+    "unit": "years"
+   },
+   "result_status": "calculated",
+   "expression": "Oprettet 2021-02-01 (fra 1/1 2018): folkepensionsalder 68 − 3 = 65 år (PBL § 1 a)"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-08/calc/pension-udbetalingsalder",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "engine": "pension.earliest_payout_age",
+   "engine_version": "0.3.0",
+   "formula_ref": "PEN §5 / D-14",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-08/planned_retirement_age"
+   ],
+   "parameters": [],
+   "result": {
+    "value": null,
+    "unit": "years"
+   },
+   "result_status": "unknown",
+   "expression": "Kan ikke beregnes: mangler dokumenteret udbetalingsalder for alle",
+   "quality": "unresolved"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-08/calc/pension-udbetalingsalder-B",
+   "customer_case_id": "TK-08",
+   "fictional": true,
+   "engine": "pension.payout_age_after_transfer",
+   "engine_version": "0.3.0",
+   "formula_ref": "PBL § 42 A, stk. 2",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-08/agreement_B",
+    "TK-08/state_pension_age"
+   ],
+   "parameters": [],
+   "result": {
+    "value": null,
+    "unit": "years"
+   },
+   "result_status": "unknown",
+   "expression": "Overført 28 måneder efter oprettelsen af den modtagende ordning. Gælder fristen på 12 måneder: 65 år. Gælder fristen på 36 måneder (arbejdsgiveradministreret): 60 år, hvis der ikke tidligere er overført midler til ordningen (PBL § 42 A, stk. 2)",
+   "quality": "unresolved"
+  }
+ ],
+ "legal_instances": [],
+ "product_screening": [],
+ "quality_log": [
+  {
+   "card_id": "TK-08/skat/OPT-09",
+   "check": "confidence",
+   "action": "sufficient → conditional",
+   "reason": "input er kundeoplyst: person.birth_year"
+  }
+ ],
+ "trace": [
+  {
+   "step": "moedeindgang",
+   "version": "0.1.0",
+   "direct_topics": [
+    "pension"
+   ],
+   "derived_topics": [
+    "budget",
+    "investment",
+    "tax"
+   ]
+  },
+  {
+   "step": "agent.budget",
+   "version": "0.2.0",
+   "cards": 1,
+   "needs": 0
+  },
+  {
+   "step": "agent.housing",
+   "version": "0.2.0",
+   "cards": 0,
+   "needs": 0
+  },
+  {
+   "step": "agent.pension",
+   "version": "0.2.0",
+   "cards": 4,
+   "needs": 0
+  },
+  {
+   "step": "agent.investment",
+   "version": "0.2.0",
+   "cards": 0,
+   "needs": 0
+  },
+  {
+   "step": "agent.tax",
+   "version": "0.1.0",
+   "cards": 2
+  },
+  {
+   "step": "bankprodukt",
+   "register_version": "0.2.0-lsbdk-20261207",
+   "proposals": 0
+  },
+  {
+   "step": "lovkontrol",
+   "catalogue": "0.1-udkast-ikke-godkendt",
+   "instances": 0
+  },
+  {
+   "step": "moedehistorik",
+   "version": "0.1.0",
+   "meetings": 1,
+   "followup_cards": 0
+  },
+  {
+   "step": "kvalitetsport",
+   "version": "0.1.0",
+   "in": 7,
+   "out": 7,
+   "withheld": 0
+  },
+  {
+   "step": "prioritering",
+   "version": "0.3.0",
+   "parameters": "A-053 (foreløbig)"
+  }
+ ],
+ "content_hash": "8ea84131d3a9eaa9"
+}

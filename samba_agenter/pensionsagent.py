@@ -24,6 +24,14 @@ from .kort import Builder, andel, dk
 from .opslag import Kundedata
 
 
+def _d(iso: str | None) -> str:
+    """ISO-dato som dansk dato (12/5 2016)."""
+    if not iso:
+        return "ukendt dato"
+    y, m, d = str(iso)[:10].split("-")
+    return f"{int(d)}/{int(m)} {y}"
+
+
 class PensionsAgent(Builder):
     domain, prefix = "pension", "pension"
 
@@ -98,7 +106,7 @@ class PensionsAgent(Builder):
             if not (gammel or erstattet):
                 continue
             dd = (r.get("source") or {}).get("document_date", "")[:10]
-            dele = [f"Kundens dokument for ordning {aid} ({v.get('provider', 'ukendt udbyder')}) er fra {dd} og angiver "
+            dele = [f"Kundens dokument for ordning {aid} ({v.get('provider', 'ukendt udbyder')}) er fra {_d(dd)} og angiver "
                     f"udbetaling fra {v.get('earliest_payout_age')} år."]
             if gammel:
                 f = k.foraeldet[r["info_id"]]
@@ -108,8 +116,8 @@ class PensionsAgent(Builder):
                 a, t = overfoert[aid]
                 av = a["value"]
                 adoc = (a.get("source") or {}).get("document_date", "")[:10]
-                dele.append(f"PensionsInfo fra {adoc} viser, at ordning {aid} blev overført {t['transfer_date']} til ordning "
-                            f"{av['agreement_id']} ({av.get('provider')}), oprettet {av.get('created')}. Dokumentet gælder "
+                dele.append(f"PensionsInfo fra {_d(adoc)} viser, at ordning {aid} blev overført {_d(t['transfer_date'])} til ordning "
+                            f"{av['agreement_id']} ({av.get('provider')}), oprettet {_d(av.get('created'))}. Dokumentet gælder "
                             "derfor en ordning, der ikke findes mere.")
                 ev.append(("information", a["info_id"]))
                 ny = f"ordning {av['agreement_id']} hos {av.get('provider')}"
@@ -162,10 +170,10 @@ class PensionsAgent(Builder):
                 else:
                     headline = (f"Tidligste udbetaling kan være {d.get('receiving_age')} år, ikke {d.get('from_age')}: "
                                 "det afhænger af overførslen")
-                    kern = (f"Ordning {t['from_agreement_id']} (oprettet {t['from_created']}) havde efter loven grænsen "
-                            f"{d.get('from_age')} år. Ordning {av['agreement_id']} er oprettet {av['created']}; dens grænse er "
+                    kern = (f"Ordning {t['from_agreement_id']} (oprettet {_d(t['from_created'])}) havde efter loven grænsen "
+                            f"{d.get('from_age')} år. Ordning {av['agreement_id']} er oprettet {_d(av['created'])}; dens grænse er "
                             f"{d.get('receiving_age')} år (folkepensionsalder − 3, PBL § 1 a). Overførslen skete "
-                            f"{t['transfer_date']}, {d.get('months_after_creation')} måneder efter oprettelsen. "
+                            f"{_d(t['transfer_date'])}, {d.get('months_after_creation')} måneder efter oprettelsen. "
                             f"Gælder 12-månedersfristen: {d.get('if_12_months_da')}. Gælder 36-månedersfristen "
                             f"(arbejdsgiveradministreret): {d.get('if_36_months_da')} (PBL § 42 A, stk. 2).")
                 miss = [self.mangel("pension.transfer.employer_administered",

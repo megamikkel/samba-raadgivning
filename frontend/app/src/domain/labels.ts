@@ -50,6 +50,8 @@ export const CONCEPT_DA: Record<string, string> = {
   'investment.sustainability_preferences': 'Bæredygtighedspræferencer',
   'kyc.id_document': 'Legitimation',
   'kyc.tax_residence': 'Skattemæssigt hjemsted',
+  'pension.agreement': 'Pensionsordning (PensionsInfo)',
+  'pension.terms': 'Pensionsvilkår (dokument)',
   'pension.agreement_count': 'Antal pensionsordninger',
   'pension.contribution_yearly': 'Pensionsindbetaling pr. år',
   'pension.employer_contribution_yearly': 'Arbejdsgiverbidrag pr. år',
@@ -94,6 +96,12 @@ export const WHO_DA: Record<string, string> = {
   third_party: 'Tredjepart',
   co_owner_or_partner: 'Partner eller medejer',
   adviser: 'Rådgiveren',
+}
+
+export const OUTCOME_DA: Record<string, string> = {
+  prioritize: 'Prioritér til mødet',
+  include_if: 'Medtag, hvis …',
+  omit: 'Udeladt fra overblikket',
 }
 
 export const SECTION_DA: Record<string, string> = {

@@ -7,6 +7,7 @@ import { selectedItems, type Action, type WorkState } from '../../domain/state'
 import { WHO_DA } from '../../domain/labels'
 import { sambaDate } from '../../domain/format'
 import { MarkerText } from '../assistant/parts'
+import { PlanLog } from '../assistant/AssistantPanel'
 
 export function MaterialView({ model, state, dispatch, onBack }: { model: CaseModel; state: WorkState; dispatch: (a: Action) => void; onBack: () => void }) {
   const items = selectedItems(model, state)
@@ -29,6 +30,14 @@ export function MaterialView({ model, state, dispatch, onBack }: { model: CaseMo
       <div className="mm-note">
         Rådgiverens arbejdsmateriale. Afkrydsning er ikke en faglig godkendelse, og interne vurderinger vises ikke for kunden.
       </div>
+      {model.byOutcome && (
+        <div className={`mm-plan${state.planApproved ? ' is-approved' : ''}`} data-testid="material-plan">
+          {state.planApproved
+            ? `Mødeplanen er godkendt af rådgiveren (${state.planApproved.changes} ${state.planApproved.changes === 1 ? 'ændring' : 'ændringer'} af motorens forslag).`
+            : 'Mødeplanen er ikke godkendt endnu. Godkend den i rådgivningsassistenten, før den bruges.'}
+          {state.log.length > 0 && <PlanLog state={state} />}
+        </div>
+      )}
 
       <div className="mm-grid">
         <section className="mm-list">

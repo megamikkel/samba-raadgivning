@@ -1,14 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import { CASES } from './data'
 import { buildCase } from './adapter'
-import { initialState, reducer, selectedItems } from './state'
+import { arrange, effectiveOutcome, initialState, reducer, selectedItems } from './state'
 
 describe('adapter', () => {
-  it('bevarer prioriteringsmotorens rækkefølge og sektioner', () => {
-    const m = buildCase(CASES['TK-07'])
-    const p = CASES['TK-07'].pipeline
-    expect(m.sections.map((s) => s.key)).toEqual(p.section_order)
-    expect(m.sections[1].items.map((o) => o.id)).toEqual(p.sections.prioritized.map((i) => i.card.card_id))
+  it('grupperer efter motorens udfald og bevarer dens rækkefølge (format 1.2)', () => {
+    const m = buildCase(CASES['TK-08'])
+    const p = CASES['TK-08'].pipeline
+    expect(m.byOutcome).toBe(true)
+    expect(m.sections.map((s) => s.key)).toEqual(p.outcome_order)
+    const all = p.section_order.flatMap((k) => p.sections[k])
+    for (const sec of m.sections) {
+      const forventet = all.filter((i) => i.outcome === sec.key).sort((a, b) => a.outcome_rank! - b.outcome_rank!).map((i) => i.card.card_id)
+      expect(sec.items.map((o) => o.id)).toEqual(forventet)
+    }
+    expect(m.sections[0].items[0].id).toBe('TK-08/pension/PEN-VILKAAR')
+    expect(m.byId['TK-08/pension/PEN-UDBET'].condition).toMatch(/^Når dette er afklaret/)
   })
   it('markerer lovkrav og afgørende mangler', () => {
     const m = buildCase(CASES['TK-07'])
@@ -71,8 +78,8 @@ describe('mødehistorik (A-055)', () => {
     expect(o.historyNote).toBe('Drøftet 8/10 2026: tag kun op, hvis kunden spørger')
     expect(o.defaultSelected).toBe(false)
     expect(o.marker).toBeNull()
-    const pri = m.sections.find((s) => s.key === 'prioritized')!.items.map((x) => x.id)
-    expect(pri.slice(-3)).toEqual(['TK-04/inv/INV-KONC-DK0062498333', 'TK-04/inv/INV-ANDEL', 'TK-04/skat/OPT-02'])
+    expect(o.outcome).toBe('include_if')
+    expect(o.condition).toMatch(/kunden selv spørger/)
   })
   it('opfølgningskort gentager ikke historikken under titlen', () => {
     const m = buildCase(CASES['TK-05'])
@@ -85,5 +92,39 @@ describe('mødehistorik (A-055)', () => {
     const m = buildCase(CASES['TK-06'])
     expect(m.history?.reminder_da).toBe('Seneste møde 14/4 2026 (239 dage siden): bolig, privatøkonomi og kredit.')
     expect(m.history?.meetings).toHaveLength(1)
+  })
+})
+
+describe('hybrid intelligens: rådgiveren ændrer og godkender mødeplanen', () => {
+  const m = buildCase(CASES['TK-08'])
+  const at = '2026-12-09T08:00:00+01:00'
+  it('skift af udfald flytter punktet, vælger det og logges', () => {
+    let s = initialState(m)
+    const o = m.byId['TK-08/pension/PEN-UDBET']
+    s = reducer(s, { type: 'setOutcome', id: o.id, title: o.title, from: o.outcome, to: 'prioritize', at })
+    expect(effectiveOutcome(s, o)).toBe('prioritize')
+    expect(arrange(m, s)[0].items.map((x) => x.id)).toContain(o.id)
+    expect(s.selection[o.id]).toEqual({ selected: true, by: 'rådgiver' })
+    expect(s.log).toHaveLength(1)
+    expect(s.log[0]).toMatchObject({ kind: 'udfald', from: 'Medtag, hvis …', to: 'Prioritér til mødet' })
+  })
+  it('flyt ændrer rækkefølgen og nulstiller en godkendelse', () => {
+    let s = initialState(m)
+    s = reducer(s, { type: 'approvePlan', at })
+    expect(s.planApproved).toEqual({ at, changes: 0 })
+    const ids = arrange(m, s)[0].items.map((x) => x.id)
+    const ny = [ids[1], ids[0], ...ids.slice(2)]
+    s = reducer(s, { type: 'reorder', group: 'prioritize', ids: ny, id: ids[1], title: 'x', from: 2, to: 1, at })
+    expect(arrange(m, s)[0].items.map((x) => x.id)).toEqual(ny)
+    expect(s.planApproved).toBeNull()
+    s = reducer(s, { type: 'approvePlan', at })
+    expect(s.planApproved?.changes).toBe(1)
+  })
+  it('udelad fjerner punktet fra mødematerialet', () => {
+    let s = initialState(m)
+    const o = m.byId['TK-08/pension/PEN-VILKAAR']
+    expect(selectedItems(m, s).map((x) => x.id)).toContain(o.id)
+    s = reducer(s, { type: 'setOutcome', id: o.id, title: o.title, from: 'prioritize', to: 'omit', at })
+    expect(selectedItems(m, s).map((x) => x.id)).not.toContain(o.id)
   })
 })

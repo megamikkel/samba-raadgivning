@@ -299,7 +299,7 @@ def _udfald(cards: list[dict], sections: dict) -> None:
         it.pop("_top", None)
         it["outcome"], it["outcome_da"] = udf, UDFALD[udf]
         if udf == "prioritize" and dm:
-            it["prepare_da"] = "Indhent før mødet: " + "; ".join(dm[:2])
+            it["prepare_da"] = "Indhent før mødet: " + "; ".join(x.rstrip(". ") for x in dm[:2]) + "."
         if betingelse:
             it["condition_da"] = betingelse[0].upper() + betingelse[1:]
         if grund:

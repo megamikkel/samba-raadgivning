@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { CaseModel } from '../../domain/adapter'
-import { isSelected, selectedItems, type Action, type WorkState } from '../../domain/state'
+import { effectiveOutcome, isSelected, selectedItems, type Action, type WorkState } from '../../domain/state'
 import type { AssistantProvider } from '../../assistant/provider'
 import { shortDate } from '../../domain/format'
 import { ObservationList, type Variant } from './ObservationList'
@@ -101,7 +101,10 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
                 </p>
               )}
             </section>
-            <ObservationList model={model} state={state} variant={variant} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight} />
+            {model.byOutcome && <PlanBar state={state} onApprove={() => dispatch({ type: 'approvePlan', at: new Date().toISOString() })} />}
+            <ObservationList model={model} state={state} variant={variant} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight}
+              onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.title, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })}
+              onMove={(group, ids, o, from, to) => dispatch({ type: 'reorder', group, ids, id: o.id, title: o.title, from, to, at: new Date().toISOString() })} />
           </>
         )}
       </div>
@@ -116,4 +119,38 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
       </footer>
     </aside>
   )
+}
+
+/** Hybrid intelligens: motoren foreslår rækkefølge og udfald; rådgiveren ændrer og godkender, før planen bruges. */
+function PlanBar({ state, onApprove }: { state: WorkState; onApprove: () => void }) {
+  const [open, setOpen] = useState(false)
+  const n = state.log.length
+  const ok = state.planApproved
+  return (
+    <section className={`ra-planbar${ok ? ' is-approved' : ''}`} aria-label="Mødeplan" data-testid="planbar">
+      <p className="ra-planbar-text" data-testid="plan-status">
+        {ok
+          ? <>Mødeplan godkendt {timeDa(ok.at)}{ok.changes ? ` med ${ok.changes} ${ok.changes === 1 ? 'ændring' : 'ændringer'}` : ' uden ændringer'} af motorens forslag.</>
+          : <>Motorens forslag til mødeplan{n ? ` · ${n} ${n === 1 ? 'ændring' : 'ændringer'} af dig` : ''}. Se grundlaget, ret udfald eller rækkefølge, og godkend.</>}
+        {n > 0 && <button type="button" className="ra-why" onClick={() => setOpen(!open)} data-testid="plan-log-toggle">{open ? 'Skjul log' : 'Vis log'}</button>}
+      </p>
+      {!ok && <button type="button" className="ra-btn-primary" onClick={onApprove} data-testid="approve-plan">Godkend mødeplan</button>}
+      {open && n > 0 && <PlanLog state={state} />}
+    </section>
+  )
+}
+
+export function PlanLog({ state }: { state: WorkState }) {
+  return (
+    <ol className="ra-planlog" data-testid="plan-log">
+      {state.log.map((l, i) => (
+        <li key={i}>{timeDa(l.at)} · {l.title}: {l.kind === 'udfald' ? 'udfald' : 'flyttet'} {l.from} → {l.to}</li>
+      ))}
+    </ol>
+  )
+}
+
+function timeDa(iso: string): string {
+  const d = new Date(iso)
+  return `${d.getDate()}/${d.getMonth() + 1} kl. ${String(d.getHours()).padStart(2, '0')}.${String(d.getMinutes()).padStart(2, '0')}`
 }
