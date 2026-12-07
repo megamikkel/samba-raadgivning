@@ -18,13 +18,13 @@
 | DD-11 | 7/12 | Nye punkter fra assistenten tilføjes listen efter rådgiverens godkendelse, men afkrydses ikke automatisk. | Afkrydsning er rådgiverens eget valg (AK-08). |
 | DD-12 | 7/12 | Assistentens svar dannes i backend (Python) med de eksisterende agenter; frontendens simulering slår forudberegnede svar op. Samme hensigtskatalog i begge, paritetstestet. | Kravet om at genbruge agenter og validerede beregninger; robust demo uden netværk. |
 | DD-13 | 7/12 | Fiktive visningsnavne og sagsemner til TK-01–07 (fx "Hanne Testrup"), mærket "fiktiv" i kundenummeret. | Samba viser navn og nummer; ingen rigtige data må bruges. |
+| DD-15 | 7/12 | **Variant B (samlet observationsliste) er standard.** A og C bevares kun i prototypevisningen til sammenligning; ny funktionalitet bygges til B. | Projektejerens valg 7/12 kl. 21.35. Skal stadig bekræftes ved brugertest (FRONTEND_ACCEPTANCE). |
 | DD-14 | 7/12 | Hjælpetekst bruger #6f6f6f i assistenten; Sambas #777 bevares i Sambas egen opgaveliste. | #777 giver 4,47:1 (under AA). |
 
 ## Åbne (kræver projektejer, LSB eller brugertest)
 | ID | Spørgsmål | Anbefaling |
 |---|---|---|
 | DD-O1 | Bekræft Sambas farver og skrift mod Sambas stylesheet. | Hent CSS-variabler fra Samba-teamet. |
-| DD-O2 | Hvilken variant: A, B eller C? | B som standard (roligst, færrest bokse, alt synligt); C som kompakt tilstand for erfarne. Afgøres ved brugertest. |
 | DD-O3 | Skal forvalg være afkrydset (DD-07) eller kun foreslået? | Behold afkrydset, men test om rådgivere forstår forskellen på forvalg og eget valg. |
 | DD-O4 | Hvor gemmes valg, vurdering og færdigbehandling i Samba (sag, aktivitet, audit-log)? | På sagen med tidsstempel og bruger (dokumentationspligt). |
 | DD-O5 | Skal "Fagligt vurderet" kræve kommentar eller fire-øjne? | Afklar med compliance. |
