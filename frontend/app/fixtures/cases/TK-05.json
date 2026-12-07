@@ -111,7 +111,7 @@
  },
  "pipeline": {
   "format": "samba.cue_cards",
-  "format_version": "1.0",
+  "format_version": "1.1",
   "fictional": true,
   "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
   "generated_at": "2026-12-14T07:00:00+01:00",
@@ -120,7 +120,7 @@
    "agents": "0.2.0",
    "tax_agent": "0.1.0",
    "quality_gate": "0.1.0",
-   "prioritization": "0.1.0",
+   "prioritization": "0.2.0",
    "rule_catalogue": "0.1-udkast-ikke-godkendt",
    "git_sha": null
   },
@@ -166,15 +166,167 @@
     ]
    }
   },
+  "meeting_history": {
+   "version": "0.1.0",
+   "assumption": "A-055",
+   "invented": true,
+   "window_months": 3,
+   "window_start": "2026-09-14",
+   "last_meeting": {
+    "meeting_id": "TK-05/H2",
+    "date": "2026-11-20",
+    "days_before": 24,
+    "within_window": true,
+    "kind": "Telefonmøde",
+    "topics": [
+     "budget"
+    ],
+    "topics_da": [
+     "Privatøkonomi og kredit"
+    ],
+    "summary": "Budget ved nedsat tid gennemgået."
+   },
+   "recent_topics": [
+    "budget"
+   ],
+   "recent_topics_da": [
+    "Privatøkonomi og kredit"
+   ],
+   "unresolved_tasks": [
+    {
+     "task_id": "TK-05/H1/T1",
+     "meeting_id": "TK-05/H1",
+     "meeting_date": "2026-06-18",
+     "text": "Sende oversigt fra PensionsInfo med alle ordninger",
+     "owner": "customer",
+     "status": "incomplete",
+     "status_da": "mangelfuld",
+     "linked_card_id": "TK-05/pension/PEN-STOP"
+    },
+    {
+     "task_id": "TK-05/H1/T2",
+     "meeting_id": "TK-05/H1",
+     "meeting_date": "2026-06-18",
+     "text": "Booke møde med pensionsspecialist",
+     "owner": "bank",
+     "status": "open",
+     "status_da": "ikke løst",
+     "linked_card_id": "TK-05/historik/OPF-H1-T2"
+    }
+   ],
+   "reminder_da": "Seneste møde 20/11 2026 (24 dage siden): privatøkonomi og kredit. 1 punkt er nedtonet, fordi det blev drøftet for nylig. 2 opgaver fra tidligere møder er ikke løst.",
+   "effects": [
+    {
+     "card_id": "TK-05/historik/OPF-H1-T2",
+     "section": "prioritized",
+     "effect": "lifted",
+     "reason": "Uløst opgave fra mødet 18/6 2026: booke møde med pensionsspecialist (ikke løst)."
+    },
+    {
+     "card_id": "TK-05/budget/BUD-RAAD",
+     "section": "prioritized",
+     "effect": "demoted",
+     "reason": "Drøftet på mødet 20/11 2026 (24 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+    },
+    {
+     "card_id": "TK-05/pension/PEN-STOP",
+     "section": "needs_clarification",
+     "effect": "lifted",
+     "reason": "Uløst opgave fra mødet 18/6 2026: sende oversigt fra PensionsInfo med alle ordninger (mangelfuld)."
+    }
+   ],
+   "meetings": [
+    {
+     "meeting_id": "TK-05/H2",
+     "date": "2026-11-20",
+     "kind": "Telefonmøde",
+     "adviser": "Fiktiv rådgiver",
+     "topics": [
+      "budget"
+     ],
+     "summary": "Budget ved nedsat tid gennemgået.",
+     "discussed_points": [
+      "budget/BUD-RAAD"
+     ],
+     "days_before": 24,
+     "within_window": true,
+     "topics_da": [
+      "Privatøkonomi og kredit"
+     ],
+     "tasks": [
+      {
+       "task_id": "TK-05/H2/T1",
+       "text": "Sende opdateret budget",
+       "owner": "bank",
+       "topic": "budget",
+       "status": "done",
+       "due": "2026-11-27",
+       "closed_at": "2026-11-21",
+       "status_da": "løst",
+       "owner_da": "banken",
+       "linked_card_id": null
+      }
+     ]
+    },
+    {
+     "meeting_id": "TK-05/H1",
+     "date": "2026-06-18",
+     "kind": "Rådgivningsmøde",
+     "adviser": "Fiktiv rådgiver",
+     "topics": [
+      "pension"
+     ],
+     "summary": "Første snak om nedsat tid og tidlig tilbagetrækning.",
+     "discussed_points": [
+      "pension/PEN-STOP"
+     ],
+     "days_before": 179,
+     "within_window": false,
+     "topics_da": [
+      "Pension"
+     ],
+     "tasks": [
+      {
+       "task_id": "TK-05/H1/T1",
+       "text": "Sende oversigt fra PensionsInfo med alle ordninger",
+       "owner": "customer",
+       "topic": "pension",
+       "status": "incomplete",
+       "due": "2026-07-02",
+       "closed_at": "2026-07-10",
+       "note": "Kun én af ordningerne er sendt; vilkår for udbetaling mangler.",
+       "related_point": "pension/PEN-STOP",
+       "status_da": "mangelfuld",
+       "owner_da": "kunden",
+       "linked_card_id": "TK-05/pension/PEN-STOP"
+      },
+      {
+       "task_id": "TK-05/H1/T2",
+       "text": "Booke møde med pensionsspecialist",
+       "owner": "bank",
+       "topic": "pension",
+       "status": "open",
+       "due": "2026-08-01",
+       "closed_at": null,
+       "status_da": "ikke løst",
+       "owner_da": "banken",
+       "linked_card_id": "TK-05/historik/OPF-H1-T2"
+      }
+     ]
+    }
+   ]
+  },
   "prioritization": {
    "engine": "samba_prioritering",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "parameters": "A-053",
    "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
    "rule_order": [
     "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
     "Uafklaret eller ikke-klar → Kræver afklaring",
+    "Nyligt drøftet emne, som kunden ikke selv har bedt om → sidst i sektionen (A-055)",
     "Kundeværdiklasse K1 → K2 → K3",
+    "Uløst opgave fra tidligere møde først i klassen (A-055)",
     "Nærhed til mødeønsket (eget fag før delaspekt)",
     "Tidspres (frist)",
     "Korttype (frist, lovkrav, risiko, fund)",
@@ -185,6 +337,133 @@
   "sections": {
    "handle_first": [],
    "prioritized": [
+    {
+     "card_id": "TK-05/historik/OPF-H1-T2",
+     "section": "prioritized",
+     "section_da": "Prioriterede forslag",
+     "customer_value_class": "K1",
+     "deadline": null,
+     "priority_reasons": [
+      "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+      "Grundlag: betinget.",
+      "Uløst opgave fra mødet 18/6 2026: booke møde med pensionsspecialist (ikke løst)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 100
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 30.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "history": {
+      "effect": "lifted",
+      "reason": "Uløst opgave fra mødet 18/6 2026: booke møde med pensionsspecialist (ikke løst).",
+      "task_ids": [
+       "TK-05/H1/T2"
+      ],
+      "meeting_id": "TK-05/H1",
+      "date": "2026-06-18",
+      "note_da": "Opgave fra 18/6 2026 ikke løst"
+     },
+     "rank": 1,
+     "default_selected": true,
+     "data_basis": {
+      "calculated": [],
+      "documented": [],
+      "customer_stated": [],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "history.task_status"
+      ],
+      "decisive_missing": [],
+      "summary_da": "ingen tal"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-05/historik/OPF-H1-T2",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-05",
+      "meeting_id": "TK-05/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "pension",
+      "domain": "pension",
+      "created_at": "2026-12-14T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "direct",
+       "text": "[OPFUNDET] Jeg er gået ned i tid og overvejer at stoppe helt om et par år. Kan jeg det, og hvordan skal mine penge stå?"
+      },
+      "headline": "Uløst opgave fra mødet 18/6 2026: Booke møde med pensionsspecialist",
+      "why": "Opgaven står som ikke løst i mødehistorikken (A-055).",
+      "evidence_refs": [
+       {
+        "ref_type": "document",
+        "ref_id": "TK-05/H1",
+        "source_label": "Mødehistorik [OPFUNDET]",
+        "date": "2026-06-18",
+        "summary": "Første snak om nedsat tid og tidlig tilbagetrækning."
+       }
+      ],
+      "confidence": "conditional",
+      "missing_fields": [
+       {
+        "field": "history.task_status",
+        "description": "Om opgaven er løst siden mødet.",
+        "who_can_supply": "bank",
+        "affects": [
+         "Opfølgning"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [
+       "A-055"
+      ],
+      "rule_versions": [
+       {
+        "rule_set": "pension.OPF-H1-T2",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "finding",
+      "facets": [
+       "OPFOELGNING",
+       "PENSION"
+      ],
+      "customer_need": "Aftaler fra tidligere møder skal følges op.",
+      "finding": "På mødet 18/6 2026 blev det aftalt, at banken skulle: booke møde med pensionsspecialist. Status: ikke løst. Fristen var 1/8 2026.",
+      "significance": "Kunden forventer, at aftalen er fulgt op, og opgaven kan påvirke dagens rådgivning.",
+      "first_question": "Vi nåede ikke det, vi lovede sidst. Hvornår passer det, at vi gør det færdigt?",
+      "need_ids": [],
+      "amounts": [],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null
+     }
+    },
     {
      "card_id": "TK-05/inv/INV-ANDEL",
      "section": "prioritized",
@@ -215,7 +494,7 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
-     "rank": 1,
+     "rank": 2,
      "default_selected": true,
      "data_basis": {
       "calculated": [
@@ -386,7 +665,7 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
-     "rank": 2,
+     "rank": 3,
      "default_selected": true,
      "data_basis": {
       "calculated": [
@@ -542,8 +821,8 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
-     "rank": 3,
-     "default_selected": true,
+     "rank": 4,
+     "default_selected": false,
      "data_basis": {
       "calculated": [],
       "documented": [],
@@ -647,7 +926,8 @@
      "deadline": null,
      "priority_reasons": [
       "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
-      "Grundlag: betinget."
+      "Grundlag: betinget.",
+      "Drøftet på mødet 20/11 2026 (24 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
      ],
      "advisory_priority_score": {
       "score_status": "provisional",
@@ -669,7 +949,15 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
-     "rank": 4,
+     "history": {
+      "effect": "demoted",
+      "meeting_id": "TK-05/H2",
+      "date": "2026-11-20",
+      "days_before": 24,
+      "reason": "Drøftet på mødet 20/11 2026 (24 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
+      "note_da": "Drøftet 20/11 2026: tag kun op, hvis kunden spørger"
+     },
+     "rank": 5,
      "default_selected": false,
      "data_basis": {
       "calculated": [
@@ -774,7 +1062,8 @@
      "deadline": null,
      "priority_reasons": [
       "Afgørende mangel: pension.agreement_terms, pension.pensionsinfo.",
-      "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+      "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+      "Uløst opgave fra mødet 18/6 2026: sende oversigt fra PensionsInfo med alle ordninger (mangelfuld)."
      ],
      "advisory_priority_score": {
       "score_status": "provisional",
@@ -795,6 +1084,16 @@
       "score": null,
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "history": {
+      "effect": "lifted",
+      "reason": "Uløst opgave fra mødet 18/6 2026: sende oversigt fra PensionsInfo med alle ordninger (mangelfuld).",
+      "task_ids": [
+       "TK-05/H1/T1"
+      ],
+      "meeting_id": "TK-05/H1",
+      "date": "2026-06-18",
+      "note_da": "Opgave fra 18/6 2026 mangelfuld"
      },
      "rank": 1,
      "default_selected": false,
@@ -1079,6 +1378,11 @@
     "card_id": "TK-05/skat/OPT-02",
     "check": "relation",
     "action": "indirect → direct"
+   },
+   {
+    "card_id": "TK-05/historik/OPF-H1-T2",
+    "check": "relation",
+    "action": "indirect → direct"
    }
   ],
   "trace": [
@@ -1134,19 +1438,25 @@
     "instances": 0
    },
    {
+    "step": "moedehistorik",
+    "version": "0.1.0",
+    "meetings": 2,
+    "followup_cards": 1
+   },
+   {
     "step": "kvalitetsport",
     "version": "0.1.0",
-    "in": 5,
-    "out": 5,
+    "in": 6,
+    "out": 6,
     "withheld": 0
    },
    {
     "step": "prioritering",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "cdbe8fd14b5673e9"
+  "content_hash": "cf5367ca75eccb32"
  },
  "information": {
   "TK-05/birth_year": {
@@ -1950,7 +2260,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -2007,7 +2317,8 @@
     "outcome": "allerede_identificeret",
     "outcome_da": "Allerede identificeret",
     "points": [
-     "Skatteagenten har 2 punkter på listen."
+     "Skatteagenten har 2 punkter på listen.",
+     "1 af dem er ikke foreslået til mødematerialet."
     ],
     "existing_card_ids": [
      "TK-05/skat/OPT-02",
@@ -2060,7 +2371,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -2176,7 +2487,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -2247,7 +2558,7 @@
     "outcome": "allerede_identificeret",
     "outcome_da": "Allerede identificeret",
     "points": [
-     "3 afgørende mangler og 6 øvrige."
+     "3 afgørende mangler og 7 øvrige."
     ],
     "existing_card_ids": [
      "TK-05/pension/PEN-STOP",
@@ -2272,6 +2583,12 @@
       "description": "Udskrift fra PensionsInfo med prognoser.",
       "who_can_supply": "customer",
       "decisive": true
+     },
+     {
+      "field": "history.task_status",
+      "description": "Om opgaven er løst siden mødet.",
+      "who_can_supply": "bank",
+      "decisive": false
      },
      {
       "field": "investment.profile.horizon",
@@ -2359,7 +2676,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -2430,18 +2747,19 @@
     "outcome": "allerede_identificeret",
     "outcome_da": "Allerede identificeret",
     "points": [
-     "1 punkt med risiko, lovkrav eller direkte relation er ikke foreslået til mødematerialet.",
+     "2 punkter med risiko, lovkrav eller direkte relation er ikke foreslået til mødematerialet.",
      "Ingen fund inden for: Bolig.",
      "Alle fagagenter er kørt på sagen. Assistenten finder ingen nye punkter ud over listen."
     ],
     "existing_card_ids": [
+     "TK-05/skat/OPT-09",
      "TK-05/pension/PEN-STOP"
     ],
     "proposed_item": null,
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 1 opmærksomhedspunkt på listen.",
+    "summary": "Det er allerede belyst i 2 opmærksomhedspunkter på listen.",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -2488,7 +2806,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -2500,7 +2818,7 @@
      },
      {
       "step": "7 dublettjek",
-      "existing": 1
+      "existing": 2
      },
      {
       "step": "8 svar",
@@ -2596,7 +2914,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -2688,7 +3006,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -2992,7 +3310,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -3293,7 +3611,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -3594,7 +3912,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -3895,7 +4213,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -4196,7 +4514,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -4497,7 +4815,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -4798,7 +5116,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -5099,7 +5417,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -5400,7 +5718,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -5701,7 +6019,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -6002,7 +6320,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -6110,7 +6428,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -6214,7 +6532,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -6319,7 +6637,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -6371,9 +6689,10 @@
     "outcome": "allerede_identificeret",
     "outcome_da": "Allerede identificeret",
     "points": [
-     "2 punkter inden for Pension er på listen."
+     "3 punkter inden for Pension er på listen."
     ],
     "existing_card_ids": [
+     "TK-05/historik/OPF-H1-T2",
      "TK-05/skat/OPT-09",
      "TK-05/pension/PEN-STOP"
     ],
@@ -6381,7 +6700,7 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 2 opmærksomhedspunkter på listen.",
+    "summary": "Det er allerede belyst i 3 opmærksomhedspunkter på listen.",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -6424,7 +6743,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",
@@ -6436,7 +6755,7 @@
      },
      {
       "step": "7 dublettjek",
-      "existing": 2
+      "existing": 3
      },
      {
       "step": "8 svar",
@@ -6476,7 +6795,8 @@
     "outcome": "allerede_identificeret",
     "outcome_da": "Allerede identificeret",
     "points": [
-     "Skatteagenten har 2 punkter på listen."
+     "Skatteagenten har 2 punkter på listen.",
+     "1 af dem er ikke foreslået til mødematerialet."
     ],
     "existing_card_ids": [
      "TK-05/skat/OPT-02",
@@ -6529,7 +6849,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "cdbe8fd14b5673e9"
+      "pipeline_hash": "cf5367ca75eccb32"
      },
      {
       "step": "5 dokumentation",

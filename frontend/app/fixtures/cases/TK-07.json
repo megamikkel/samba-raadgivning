@@ -117,7 +117,7 @@
  },
  "pipeline": {
   "format": "samba.cue_cards",
-  "format_version": "1.0",
+  "format_version": "1.1",
   "fictional": true,
   "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
   "generated_at": "2026-12-10T07:00:00+01:00",
@@ -126,7 +126,7 @@
    "agents": "0.2.0",
    "tax_agent": "0.1.0",
    "quality_gate": "0.1.0",
-   "prioritization": "0.1.0",
+   "prioritization": "0.2.0",
    "rule_catalogue": "0.1-udkast-ikke-godkendt",
    "git_sha": null
   },
@@ -174,15 +174,151 @@
     ]
    }
   },
+  "meeting_history": {
+   "version": "0.1.0",
+   "assumption": "A-055",
+   "invented": true,
+   "window_months": 3,
+   "window_start": "2026-09-10",
+   "last_meeting": {
+    "meeting_id": "TK-07/H2",
+    "date": "2026-11-12",
+    "days_before": 28,
+    "within_window": true,
+    "kind": "Rådgivningsmøde",
+    "topics": [
+     "pension",
+     "tax"
+    ],
+    "topics_da": [
+     "Pension",
+     "Skat"
+    ],
+    "summary": "Udbetaling af pension fra 64 år og fradrag for pensionsindbetalinger drøftet."
+   },
+   "recent_topics": [
+    "pension",
+    "tax"
+   ],
+   "recent_topics_da": [
+    "Pension",
+    "Skat"
+   ],
+   "unresolved_tasks": [
+    {
+     "task_id": "TK-07/H2/T1",
+     "meeting_id": "TK-07/H2",
+     "meeting_date": "2026-11-12",
+     "text": "Sende udbetalingsplan for ratepensionen",
+     "owner": "customer",
+     "status": "open",
+     "status_da": "ikke løst",
+     "linked_card_id": "TK-07/pension/PEN-STOP"
+    }
+   ],
+   "reminder_da": "Seneste møde 12/11 2026 (28 dage siden): pension, skat. 1 opgave fra tidligere møder er ikke løst.",
+   "effects": [
+    {
+     "card_id": "TK-07/skat/OPT-01",
+     "section": "prioritized",
+     "effect": "requested_again",
+     "reason": "Drøftet på mødet 12/11 2026; kunden har selv bedt om emnet igen."
+    },
+    {
+     "card_id": "TK-07/skat/OPT-09",
+     "section": "prioritized",
+     "effect": "requested_again",
+     "reason": "Drøftet på mødet 12/11 2026; kunden har selv bedt om emnet igen."
+    },
+    {
+     "card_id": "TK-07/pension/PEN-STOP",
+     "section": "needs_clarification",
+     "effect": "lifted",
+     "reason": "Uløst opgave fra mødet 12/11 2026: sende udbetalingsplan for ratepensionen (ikke løst)."
+    }
+   ],
+   "meetings": [
+    {
+     "meeting_id": "TK-07/H2",
+     "date": "2026-11-12",
+     "kind": "Rådgivningsmøde",
+     "adviser": "Fiktiv rådgiver",
+     "topics": [
+      "pension",
+      "tax"
+     ],
+     "summary": "Udbetaling af pension fra 64 år og fradrag for pensionsindbetalinger drøftet.",
+     "discussed_points": [
+      "skat/OPT-01",
+      "skat/OPT-09"
+     ],
+     "days_before": 28,
+     "within_window": true,
+     "topics_da": [
+      "Pension",
+      "Skat"
+     ],
+     "tasks": [
+      {
+       "task_id": "TK-07/H2/T1",
+       "text": "Sende udbetalingsplan for ratepensionen",
+       "owner": "customer",
+       "topic": "pension",
+       "status": "open",
+       "due": "2026-11-26",
+       "closed_at": null,
+       "related_point": "pension/PEN-STOP",
+       "status_da": "ikke løst",
+       "owner_da": "kunden",
+       "linked_card_id": "TK-07/pension/PEN-STOP"
+      }
+     ]
+    },
+    {
+     "meeting_id": "TK-07/H1",
+     "date": "2023-05-10",
+     "kind": "Rådgivningsmøde",
+     "adviser": "Fiktiv rådgiver",
+     "topics": [
+      "investment"
+     ],
+     "summary": "Egnethedstest udfyldt; profil Moderat.",
+     "discussed_points": [
+      "inv/INV-EGNET"
+     ],
+     "days_before": 1310,
+     "within_window": false,
+     "topics_da": [
+      "Investering"
+     ],
+     "tasks": [
+      {
+       "task_id": "TK-07/H1/T1",
+       "text": "Udfylde egnethedstest",
+       "owner": "customer",
+       "topic": "investment",
+       "status": "done",
+       "due": "2023-05-10",
+       "closed_at": "2023-05-10",
+       "status_da": "løst",
+       "owner_da": "kunden",
+       "linked_card_id": null
+      }
+     ]
+    }
+   ]
+  },
   "prioritization": {
    "engine": "samba_prioritering",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "parameters": "A-053",
    "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
    "rule_order": [
     "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
     "Uafklaret eller ikke-klar → Kræver afklaring",
+    "Nyligt drøftet emne, som kunden ikke selv har bedt om → sidst i sektionen (A-055)",
     "Kundeværdiklasse K1 → K2 → K3",
+    "Uløst opgave fra tidligere møde først i klassen (A-055)",
     "Nærhed til mødeønsket (eget fag før delaspekt)",
     "Tidspres (frist)",
     "Korttype (frist, lovkrav, risiko, fund)",
@@ -740,7 +876,7 @@
      "priority_reasons": [
       "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
       "Tidspres: frist 2026-12-31.",
-      "Grundlag: betinget."
+      "Drøftet på mødet 12/11 2026; kunden har selv bedt om emnet igen."
      ],
      "advisory_priority_score": {
       "score_status": "provisional",
@@ -761,6 +897,13 @@
       "score": null,
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "history": {
+      "effect": "requested_again",
+      "meeting_id": "TK-07/H2",
+      "date": "2026-11-12",
+      "reason": "Drøftet på mødet 12/11 2026; kunden har selv bedt om emnet igen.",
+      "note_da": "Drøftet 12/11 2026, kunden spørger igen"
      },
      "rank": 4,
      "default_selected": false,
@@ -1192,7 +1335,8 @@
      "deadline": null,
      "priority_reasons": [
       "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
-      "Grundlag: betinget."
+      "Grundlag: betinget.",
+      "Drøftet på mødet 12/11 2026; kunden har selv bedt om emnet igen."
      ],
      "advisory_priority_score": {
       "score_status": "provisional",
@@ -1213,6 +1357,13 @@
       "score": null,
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "history": {
+      "effect": "requested_again",
+      "meeting_id": "TK-07/H2",
+      "date": "2026-11-12",
+      "reason": "Drøftet på mødet 12/11 2026; kunden har selv bedt om emnet igen.",
+      "note_da": "Drøftet 12/11 2026, kunden spørger igen"
      },
      "rank": 7,
      "default_selected": false,
@@ -1569,7 +1720,8 @@
      "deadline": null,
      "priority_reasons": [
       "Afgørende mangel: pension.agreement_terms, pension.pensionsinfo, pension.state_pension_age.",
-      "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+      "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+      "Uløst opgave fra mødet 12/11 2026: sende udbetalingsplan for ratepensionen (ikke løst)."
      ],
      "advisory_priority_score": {
       "score_status": "provisional",
@@ -1590,6 +1742,16 @@
       "score": null,
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "history": {
+      "effect": "lifted",
+      "reason": "Uløst opgave fra mødet 12/11 2026: sende udbetalingsplan for ratepensionen (ikke løst).",
+      "task_ids": [
+       "TK-07/H2/T1"
+      ],
+      "meeting_id": "TK-07/H2",
+      "date": "2026-11-12",
+      "note_da": "Opgave fra 12/11 2026 ikke løst"
      },
      "rank": 1,
      "default_selected": false,
@@ -2307,6 +2469,12 @@
     "instances": 1
    },
    {
+    "step": "moedehistorik",
+    "version": "0.1.0",
+    "meetings": 2,
+    "followup_cards": 0
+   },
+   {
     "step": "kvalitetsport",
     "version": "0.1.0",
     "in": 12,
@@ -2315,11 +2483,11 @@
    },
    {
     "step": "prioritering",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "90bc2c140de00139"
+  "content_hash": "dc8ae1a55b62c803"
  },
  "information": {
   "TK-07/OPF/meeting_request": {
@@ -2817,7 +2985,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -2926,7 +3094,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -3042,7 +3210,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -3244,7 +3412,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -3378,7 +3546,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -3491,7 +3659,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -3583,7 +3751,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -3883,7 +4051,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -4181,7 +4349,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -4479,7 +4647,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -4777,7 +4945,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -5075,7 +5243,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -5373,7 +5541,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -5671,7 +5839,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -5969,7 +6137,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -6267,7 +6435,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -6565,7 +6733,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -6863,7 +7031,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -6972,7 +7140,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -7077,7 +7245,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -7187,7 +7355,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -7293,7 +7461,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",
@@ -7402,7 +7570,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "90bc2c140de00139"
+      "pipeline_hash": "dc8ae1a55b62c803"
      },
      {
       "step": "5 dokumentation",

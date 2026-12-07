@@ -7,6 +7,7 @@ import type { AssistantProvider } from '../../assistant/provider'
 import { shortDate } from '../../domain/format'
 import { ObservationList, type Variant } from './ObservationList'
 import { WhyView } from './WhyView'
+import { HistoryView } from './HistoryView'
 import { AnswerDock, AskBox } from './Ask'
 
 interface Props {
@@ -20,6 +21,7 @@ interface Props {
 
 export function AssistantPanel({ model, state, dispatch, variant, provider, onOpenMaterial }: Props) {
   const [why, setWhy] = useState<string | null>(null)
+  const [hist, setHist] = useState(false)
   const [busy, setBusy] = useState<string | null>(null)
   const [highlight, setHighlight] = useState<string | null>(null)
   const scroller = useRef<HTMLDivElement>(null)
@@ -27,15 +29,21 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
   const n = selectedItems(model, state).length
   const whyItem = why ? model.byId[why] : null
 
-  useEffect(() => { setWhy(null) }, [model.id])
+  useEffect(() => { setWhy(null); setHist(false) }, [model.id])
 
   const openWhy = (id: string) => {
     listScroll.current = scroller.current?.scrollTop ?? 0
     setWhy(id)
     requestAnimationFrame(() => scroller.current?.scrollTo({ top: 0 }))
   }
+  const openHist = () => {
+    listScroll.current = scroller.current?.scrollTop ?? 0
+    setHist(true)
+    requestAnimationFrame(() => scroller.current?.scrollTo({ top: 0 }))
+  }
   const back = () => {
     setWhy(null)
+    setHist(false)
     requestAnimationFrame(() => scroller.current?.scrollTo({ top: listScroll.current }))
   }
   const show = (cardOrItemId: string) => {
@@ -43,6 +51,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
     if (!o) return
     dispatch({ type: 'closeAll' })
     setWhy(null)
+    setHist(false)
     setHighlight(o.id)
     requestAnimationFrame(() => document.querySelector(`[data-testid="item-${CSS.escape(o.id)}"]`)?.scrollIntoView({ block: 'center' }))
     setTimeout(() => setHighlight(null), 2200)
@@ -72,6 +81,8 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
       <div className="ra-scroll" ref={scroller}>
         {whyItem ? (
           <WhyView model={model} item={whyItem} checked={isSelected(state, whyItem.id)} onToggle={() => dispatch({ type: 'toggle', id: whyItem.id })} onBack={back} />
+        ) : hist ? (
+          <HistoryView model={model} onBack={back} onShow={show} />
         ) : (
           <>
             <section className="ra-request" aria-label="Kundens mødeønske">
@@ -81,6 +92,14 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
                 {model.meeting.topics.join(' · ')}
                 {model.meeting.derived.length > 0 && <span className="ra-muted">{model.meeting.topics.length ? ' · ' : ''}Også relevant: {model.meeting.derived.join(', ').toLowerCase()}</span>}
               </p>
+              {model.history && (
+                <p className="ra-history" data-testid="history-reminder">
+                  {model.history.reminder_da}{' '}
+                  {model.history.meetings.length > 0 && (
+                    <button type="button" className="ra-why" onClick={openHist} data-testid="open-history">Mødehistorik</button>
+                  )}
+                </p>
+              )}
             </section>
             <ObservationList model={model} state={state} variant={variant} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight} />
           </>

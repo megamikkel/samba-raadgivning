@@ -1378,5 +1378,69 @@
       "value_in_dataset": 0,
       "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
     }
-  ]
+  ],
+  "meeting_history": {
+    "invented": true,
+    "note": "[OPFUNDET] Fiktiv mødehistorik til test af mødehistorikken (A-055). Findes ikke i datasættet P-23. Emner: housing, budget, investment, pension, tax. Drøftede punkter er kortnøgler fra en tidligere mødeforberedelse (card_id uden kundepræfiks).",
+    "meetings": [
+      {
+        "meeting_id": "TK-01/H1",
+        "date": "2026-03-12",
+        "kind": "Rådgivningsmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "budget"
+        ],
+        "summary": "Velkomstmøde. Budget og faste udgifter gennemgået; lønkonto og budgetkonto oprettet.",
+        "discussed_points": [
+          "budget/BUD-RAAD"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-01/H1/T1",
+            "text": "Sende lønsedler for de seneste tre måneder",
+            "owner": "customer",
+            "topic": "budget",
+            "status": "done",
+            "due": "2026-03-26",
+            "closed_at": "2026-03-20"
+          },
+          {
+            "task_id": "TK-01/H1/T2",
+            "text": "Oprette budgetkonto med fast overførsel",
+            "owner": "bank",
+            "topic": "budget",
+            "status": "done",
+            "due": "2026-03-19",
+            "closed_at": "2026-03-13"
+          }
+        ]
+      },
+      {
+        "meeting_id": "TK-01/H2",
+        "date": "2026-10-21",
+        "kind": "Telefonmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "investment",
+          "tax"
+        ],
+        "summary": "Kunden spurgte til at spare op i aktier. Aktiesparekonto og skat af aktieafkast forklaret. Kunden ville vente, til der er en buffer på plads.",
+        "discussed_points": [
+          "skat/OPT-02"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-01/H2/T1",
+            "text": "Sende produktark om aktiesparekonto",
+            "owner": "bank",
+            "topic": "investment",
+            "status": "done",
+            "due": "2026-10-23",
+            "closed_at": "2026-10-21"
+          }
+        ]
+      }
+    ]
+  }
 }

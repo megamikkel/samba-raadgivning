@@ -1472,5 +1472,82 @@
       "value_in_dataset": 24500,
       "reason": "Afledt/samlet kolonne. Beregnes af motor (R-B01); bruges kun som kontroltal."
     }
-  ]
+  ],
+  "meeting_history": {
+    "invented": true,
+    "note": "[OPFUNDET] Fiktiv mødehistorik til test af mødehistorikken (A-055). Findes ikke i datasættet P-23. Emner: housing, budget, investment, pension, tax. Drøftede punkter er kortnøgler fra en tidligere mødeforberedelse (card_id uden kundepræfiks).",
+    "meetings": [
+      {
+        "meeting_id": "TK-02/H1",
+        "date": "2025-11-03",
+        "kind": "Rådgivningsmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "pension"
+        ],
+        "summary": "Gennemgang af kundens pensionsordninger efter jobskifte.",
+        "discussed_points": [
+          "pension/PEN-FLERE"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-02/H1/T1",
+            "text": "Sende oversigt fra PensionsInfo",
+            "owner": "customer",
+            "topic": "pension",
+            "status": "open",
+            "due": "2025-11-17",
+            "closed_at": null,
+            "related_point": "pension/PEN-FLERE"
+          }
+        ]
+      },
+      {
+        "meeting_id": "TK-02/H2",
+        "date": "2026-09-15",
+        "kind": "Rådgivningsmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "budget"
+        ],
+        "summary": "Skilsmisse: fælles gæld gennemgået. Billånet står i begge navne; kunden ønsker at overtage det alene.",
+        "discussed_points": [
+          "budget/BUD-GAELD",
+          "budget/BUD-MEDL"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-02/H2/T1",
+            "text": "Sende skilsmisseaftale med fordeling af billånet",
+            "owner": "customer",
+            "topic": "budget",
+            "status": "incomplete",
+            "due": "2026-09-29",
+            "closed_at": "2026-10-02",
+            "note": "Skilsmisseaftalen er modtaget, men fordelingen af billånet står ikke i den.",
+            "related_point": "budget/BUD-MEDL"
+          },
+          {
+            "task_id": "TK-02/H2/T2",
+            "text": "Sende kopi af gyldigt pas eller kørekort",
+            "owner": "customer",
+            "topic": "budget",
+            "status": "open",
+            "due": "2026-09-29",
+            "closed_at": null,
+            "related_point": "lov/L-003"
+          },
+          {
+            "task_id": "TK-02/H2/T3",
+            "text": "Indhente saldo på gæld i andre banker",
+            "owner": "bank",
+            "topic": "budget",
+            "status": "done",
+            "due": "2026-09-22",
+            "closed_at": "2026-09-18"
+          }
+        ]
+      }
+    ]
+  }
 }

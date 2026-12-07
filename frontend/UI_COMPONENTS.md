@@ -18,10 +18,12 @@ Arkitektur: præsentation (`src/ui/**`) er adskilt fra forretningslogik (`src/do
 | Sidefod | Annullér (pille) + Gem sag og luk (rød pille) |
 
 ## 2 Assistentpanel – `src/ui/assistant/AssistantPanel.tsx`
-Rækkefølge: Hoved (Mødeforberedelse, mødedato, MØDEMATERIALE n) → Mødeønske → Observationsliste *eller* Se hvorfor → Svar (lukkeligt) → Tekstfelt.
+Rækkefølge: Hoved (Mødeforberedelse, mødedato, MØDEMATERIALE n) → Mødeønske (+ påmindelse om seneste møde) → Observationsliste *eller* Se hvorfor *eller* Mødehistorik → Svar (lukkeligt) → Tekstfelt.
+
+Påmindelse (`ra-history`, DD-16): én nedtonet tekstlinje under mødeønskets emner med backendens `meeting_history.reminder_da` og tekstlinket "Mødehistorik". Ingen boks, farve eller badge.
 
 ## 3 Observationsliste – `ObservationList.tsx` + `parts.tsx`
-Fælles dele (alle varianter): `Title` (markør + titel + nedtonet tidspunkt), `Observation` (maks. 2 linjer), `DecisiveLine` (én brun linje), `WhyLink` ("Se hvorfor"), `SelectBox` (afkrydsning til mødemateriale), `AddedNote` ("Tilføjet fra assistenten").
+Fælles dele (alle varianter): `Title` (markør + titel + nedtonet tidspunkt), `Observation` (maks. 2 linjer), `DecisiveLine` (én brun linje), `HistoryLine` (én nedtonet linje fra mødehistorikken, fx "Drøftet 8/10 2026: tag kun op, hvis kunden spørger"; udelades på opfølgningskort, hvis titel allerede siger det), `WhyLink` ("Se hvorfor"), `SelectBox` (afkrydsning til mødemateriale), `AddedNote` ("Tilføjet fra assistenten").
 
 | Variant | Lukket punkt | Adskillelse |
 |---|---|---|
@@ -33,6 +35,9 @@ Sektioner: Håndtér først / Vigtigste observationer / Kræver afklaring (fra p
 
 ## 4 Se hvorfor – `WhyView.tsx`
 Tilbage-link, titel, observation, afkrydsning (med label). Afsnit (kun hvis indhold): Faglig begrundelse · Kundeoplysninger (værdi + status) · Manglende oplysninger (afgørende først) · Beregninger (udtryk + motor + formel) · Datakvalitet · Kilder og lovgrundlag · Forslag til spørgsmål.
+
+## 4b Mødehistorik – `HistoryView.tsx`
+Åbnes fra påmindelsen i stedet for listen (som Se hvorfor). Tilbage-link, kort forklaring af reglen (A-055), ét afsnit pr. tidligere møde (nyeste først): dato · mødetype, emner · dage før mødet (evt. "uden for vinduet"), resumé, opgaver med ejer og status (løst dato / mangelfuld / ikke løst), note om det mangelfulde og "Vis punktet" for uløste opgaver med et kort.
 
 ## 5 Tekstfelt og svar – `Ask.tsx`
 - `AskBox`: ét felt "Mangler du et opmærksomhedspunkt?", knap "Spørg", eksempelspørgsmål ved fokus, mærkning "Simuleret sprogmodel".
