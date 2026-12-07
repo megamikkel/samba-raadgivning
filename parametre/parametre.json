@@ -4,47 +4,168 @@
     "title": "Stresstest ved køb før salg",
     "source": "LSB-referat I-04 (2.7), BOL-TB3",
     "status": "afventer bankgodkendelse",
-    "values": {"haircut_pct_owner_home": "20", "haircut_pct_cooperative": "10"}
+    "values": {
+      "haircut_pct_owner_home": "20",
+      "haircut_pct_cooperative": "10"
+    }
   },
   "A-021": {
     "title": "Køb før salg: varighed og soliditet",
     "source": "LSB-referat I-02 (2.3), I-04 (2.7)",
     "status": "afventer bankgodkendelse",
-    "values": {"min_months_double_housing": "6", "min_equity_pct_after": "20"}
+    "values": {
+      "min_months_double_housing": "6",
+      "min_equity_pct_after": "20"
+    }
   },
   "A-022": {
     "title": "Intern byggebuffer",
     "source": "LSB-referat I-06 (2.10), BOL tekstbilag",
     "status": "afventer bankgodkendelse",
     "values": {
-      "new_build": {"pct": "10", "basis": "entreprisesum ekskl. grund og tilvalg", "minimum": false},
-      "turnkey_house": {"pct": "5", "basis": "entreprisesum ekskl. grund og tilvalg", "minimum": false},
-      "renovation_extension": {"pct": "10", "basis": "entreprisesum ekskl. grund og tilvalg", "minimum": false},
-      "project_purchase_over_6m": {"pct": "5", "basis": "købesum eller entreprisesum ekskl. grund og tilvalg", "minimum": true}
+      "new_build": {
+        "pct": "10",
+        "basis": "entreprisesum ekskl. grund og tilvalg",
+        "minimum": false
+      },
+      "turnkey_house": {
+        "pct": "5",
+        "basis": "entreprisesum ekskl. grund og tilvalg",
+        "minimum": false
+      },
+      "renovation_extension": {
+        "pct": "10",
+        "basis": "entreprisesum ekskl. grund og tilvalg",
+        "minimum": false
+      },
+      "project_purchase_over_6m": {
+        "pct": "5",
+        "basis": "købesum eller entreprisesum ekskl. grund og tilvalg",
+        "minimum": true
+      }
     }
   },
   "A-023": {
     "title": "Grænse for byggesagkyndig",
     "source": "LSB-referat I-06 (2.10)",
     "status": "afventer bankgodkendelse",
-    "values": {"expert_threshold_dkk": "500000"}
+    "values": {
+      "expert_threshold_dkk": "500000"
+    }
   },
   "A-040": {
     "title": "Fiktiv risikoprofil Moderat",
     "source": "Fiktiv testværdi, INV (Anne)",
     "status": "afventer bankgodkendelse",
-    "values": {"Moderat": {"equity_min_pct": "40", "equity_max_pct": "60", "horizon_years": "8"}}
+    "values": {
+      "Moderat": {
+        "equity_min_pct": "40",
+        "equity_max_pct": "60",
+        "horizon_years": "8"
+      }
+    }
   },
   "A-041": {
     "title": "Illustrativ skattereserve",
     "source": "Fiktiv testværdi, INV (Anne)",
     "status": "afventer bankgodkendelse",
-    "values": {"TEST-A": {"tax_reserve_dkk": "10000"}}
+    "values": {
+      "TEST-A": {
+        "tax_reserve_dkk": "10000"
+      }
+    }
   },
   "A-045": {
     "title": "Fristkalender",
     "source": "Metode, BOL §5/§9, R-B08",
     "status": "afventer bankgodkendelse",
-    "values": {"exclude_saturday": true, "exclude_constitution_day": true, "great_prayer_day_abolished_from_year": 2024}
+    "values": {
+      "exclude_saturday": true,
+      "exclude_constitution_day": true,
+      "great_prayer_day_abolished_from_year": 2024
+    }
+  },
+  "A-026": {
+    "title": "Kreditmæssigt rådighedsbeløb, gældsfaktor og formue (LSB 2.2)",
+    "source": "LSB-referat I-01 (2.2, 11/11 2026) i BOL",
+    "status": "afventer bankgodkendelse",
+    "values": {
+      "negative_wealth_limit_dkk": "-150000",
+      "drop_threshold_pct": "10",
+      "max_term_years": "30",
+      "fixed_expense_categories": [
+        "skat",
+        "boligudgifter",
+        "laaneydelser",
+        "forsikring_pension",
+        "kontingenter_akasse",
+        "transport_bil",
+        "multimedier",
+        "boernepasning",
+        "vedligehold_braendstof"
+      ],
+      "minimum_amounts": null
+    }
+  },
+  "A-028": {
+    "title": "Kreditkort som kreditfacilitet",
+    "source": "LSB-referat I-15 (2.13), I-01 (2.2)",
+    "status": "afventer bankgodkendelse",
+    "values": {
+      "card_limit_excluded_if_full_revolving": true
+    }
+  },
+  "A-048": {
+    "title": "Standardfinansiering i kreditberegning: 30-årigt fastforrentet annuitetslån med afdrag",
+    "source": "Totalkredit, Kurser og renter ved udbetaling, 7/12 2026 kl. 15.13: 4 % 2059 med afdrag, DK0009552994, tilbudskurs 95,56, effektiv rente 4,45 %. Bidrag: Totalkredit prisblad gældende pr. 1/7 2026, fast rente, ejerbolig: 0-40 % 0,45; 40-60 % 0,85; over 60 % 1,20 % p.a.",
+    "status": "afventer bankgodkendelse",
+    "retrieved": "2026-12-07",
+    "values": {
+      "coupon_pct": "4",
+      "offer_price": "95.56",
+      "term_years": "30",
+      "terms_per_year": "4",
+      "contribution_tiers": [
+        {
+          "to_ltv_pct": "40",
+          "rate_pct": "0.45"
+        },
+        {
+          "to_ltv_pct": "60",
+          "rate_pct": "0.85"
+        },
+        {
+          "to_ltv_pct": "80",
+          "rate_pct": "1.20"
+        }
+      ]
+    }
+  },
+  "A-049": {
+    "title": "Afkastforventninger 1-5 år (Rådet for Afkastforventninger, 1. halvår 2027)",
+    "source": "Gengivet af Nordnet (sekundær kilde); originalen på afkastforventninger.dk kunne ikke hentes. Nominel/før omkostninger ikke angivet [USIKKER].",
+    "status": "afventer bankgodkendelse",
+    "retrieved": "2026-12-07",
+    "values": {
+      "bonds_dk_gov_mortgage_pct": "3.4",
+      "global_equities_pct": "6.6"
+    }
+  },
+  "A-050": {
+    "title": "PAL-skat på pensionsafkast",
+    "source": "Pensionsafkastbeskatningsloven, 15,3 % [verificeres af compliance]",
+    "status": "afventer bankgodkendelse",
+    "values": {
+      "pal_pct": "15.3"
+    }
+  },
+  "A-051": {
+    "title": "Lånegrænse for realkredit i helårsbolig",
+    "source": "Realkreditlovgivningen via Finans Danmark: 80 % for helårsbolig, 75 % fritidshus [verificeres af compliance]",
+    "status": "afventer bankgodkendelse",
+    "values": {
+      "owner_home_pct": "80",
+      "holiday_home_pct": "75"
+    }
   }
 }
