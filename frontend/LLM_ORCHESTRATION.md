@@ -73,7 +73,7 @@ Brugerens valg 7/12 2026: Claude Sonnet 5.5 (`claude-sonnet-5-5`) kører én gan
 
 Modellen vælger aldrig udfald, rækkefølge eller kort. Afvises et output, eller mangler det i cachen, bruges skabelonen, og svaret siger det (`summary_source`, `language_model_calls`). `sikr_fiktiv` afviser alt, der ikke er markeret fiktivt. Klienten bruger altid `https://api.anthropic.com` og ignorerer en eventuel `ANTHROPIC_BASE_URL`.
 
-Kør: nøglen som `ANTHROPIC_API_KEY` i miljøet (eller som netværkshemmelighed og `--proxy`), derefter `python -m samba_assistent.forudberegn`. Kun det, der mangler i cachen, sendes. Almindelig bygning (`python -m samba_assistent.byg_frontend`) læser kun cachen.
+Kør på en maskine med adgang: `ant auth login` (eller `ANTHROPIC_API_KEY` i egen terminal), derefter `python -m samba_assistent.forudberegn`. Kun det, der mangler i cachen, sendes. Almindelig bygning (`python -m samba_assistent.byg_frontend`) læser kun cachen.
 
 Det er en demo på fiktive data. Brug på rigtige kunder kræver stadig forudsætningerne i §7.
 

@@ -88,9 +88,8 @@ class Klient:
         import anthropic   # først her: demoen og testene kræver ikke pakken
         self.anthropic = anthropic
         # Altid den offentlige API: miljøets ANTHROPIC_BASE_URL kan pege på noget andet og må ikke bruges.
-        # Uden ANTHROPIC_API_KEY sendes en pladsholder; en netværkshemmelighed (proxy) indsætter så den rigtige nøgle.
-        self.c = anthropic.Anthropic(base_url="https://api.anthropic.com",
-                                     api_key=os.environ.get("ANTHROPIC_API_KEY") or "indsaettes-af-proxy")
+        # Uden nøgle i miljøet finder SDK'en selv legitimationen (fx en profil fra `ant auth login`).
+        self.c = anthropic.Anthropic(base_url="https://api.anthropic.com")
         self.kald = 0
         self.tokens = {"input": 0, "output": 0}
 
