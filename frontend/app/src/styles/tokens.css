@@ -1,0 +1,52 @@
+/* Samba-tokens (DESIGN_SYSTEM.md §2). Aflæst fra skærmbillede af Samba 7/12 2026; skal bekræftes mod Sambas
+   egen stylesheet (åben beslutning DD-O1). Semantiske farver bruges kun, når de bærer faglig betydning. */
+:root {
+  /* flader */
+  --s-page: #f8f8f8;
+  --s-surface: #ffffff;
+  --s-panel: #e2e8e7;          /* Advisor/Sag II-bokse, fanebjælke */
+  --s-panel-bar: #c6d1cf;      /* knapbjælke i Advisor/Sag II */
+  --s-line: #dfe4e3;           /* diskrete skillelinjer */
+  --s-line-strong: #c6d1cf;
+
+  /* tekst */
+  --s-text-strong: #000000;    /* sidetitel */
+  --s-text: #4a4a4a;           /* værdier og brødtekst */
+  --s-text-muted: #6f6f6f;     /* hjælpetekst (AA-kontrast; Sambas #777 giver 4,47:1) */
+  --s-text-task: #777777;      /* Sambas opgavelinjer, uændret */
+  --s-text-panel: #585c5c;     /* tekst i grå bokse */
+  --s-label: #005462;          /* feltlabels (Tidsfrist, Emne …) */
+
+  /* handling */
+  --s-teal: #39645d;           /* sekundær handling (Tilføj aktivitet), afkrydsning */
+  --s-teal-hover: #2c4f49;
+  --s-red: #e12325;            /* primær handling (Gem sag og luk), aktiv fane */
+  --s-red-hover: #c51d1f;
+
+  /* faglig betydning (kun her) */
+  --s-legal: #b3191b;          /* lovkrav, frister, skal håndteres */
+  --s-gap: #8a5300;            /* afgørende mangel / utilstrækkeligt datagrundlag */
+  --s-gap-bg: #fbf3e6;
+  --s-sim: #5b4a8a;            /* simuleret sprogmodel (prototype-mærkning) */
+  --s-sim-bg: #f1eef8;
+
+  /* typografi */
+  --s-font: 'Lato', 'Segoe UI', Arial, sans-serif;
+  --s-fs-title: 22px;
+  --s-fs-h2: 18px;
+  --s-fs-body: 13px;
+  --s-fs-small: 12px;
+  --s-fs-micro: 10px;
+
+  /* mål */
+  --s-radius-pill: 999px;
+  --s-radius: 3px;
+  --s-gap-1: 4px;
+  --s-gap-2: 8px;
+  --s-gap-3: 12px;
+  --s-gap-4: 16px;
+  --s-gap-5: 22px;
+  --s-gap-6: 32px;
+  --s-panel-w: clamp(380px, 30vw, 460px);
+  --s-focus: 0 0 0 2px #fff, 0 0 0 4px #0072ae;
+}
