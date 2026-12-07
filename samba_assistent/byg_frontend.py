@@ -20,6 +20,7 @@ from samba_agenter import moedeindgang
 from samba_pipeline.orkestrator import koer
 
 from .orkestrator import Kontekst, spoerg
+from .claude_sprogmodel import ClaudeSprogmodel
 from .sprogmodel import SimuleretSprogmodel, katalog
 
 # Fiktive visningsnavne og sagsemner (demo). Ingen relation til virkelige personer.
@@ -87,20 +88,25 @@ def opgaver(sag: dict) -> list[dict]:
     ]
 
 
-def byg(sag: dict) -> dict:
+def byg(sag: dict, model=None) -> dict:
     tk = sag["testkunde_id"]
     po = koer(sag, include_git_sha=False)
     kx = Kontekst(sag, po)
     navn, emne = SAMBA[tk]
-    svar = {i: spoerg(sag, q, kx=kx) for i, q in SPOERGSMAAL.items()}
-    svar["bilkoeb"] = spoerg(sag, "Hvad betyder et bilkøb for kundens investeringsmuligheder?", kx=kx)
+    svar = {i: spoerg(sag, q, kx=kx, model=model) for i, q in SPOERGSMAAL.items()}
+    svar["bilkoeb"] = spoerg(sag, "Hvad betyder et bilkøb for kundens investeringsmuligheder?", kx=kx, model=model)
     for h in range(1, 11):
         svar[f"bilkoeb:h={h}"] = spoerg(sag, f"Hvad betyder et bilkøb om {TAL[h]} år for kundens investeringsmuligheder?",
-                                        kx=kx)
+                                        kx=kx, model=model)
     for e in moedeindgang.EMNER:
-        svar[f"emne:{e}"] = spoerg(sag, {"housing": "Hvad med boligen?", "budget": "Hvad med budgettet?",
+        svar[f"emne:{e}"] = spoerg(sag, model=model, spoergsmaal={"housing": "Hvad med boligen?", "budget": "Hvad med budgettet?",
                                          "investment": "Hvad med investeringerne?", "pension": "Hvad med pensionen?",
                                          "tax": "Hvad med skatten?"}[e], kx=kx)
+    sprog = None
+    if model is not None and hasattr(model, "laes_moedeoenske"):   # rigtig sprogmodel (forudberegnet)
+        sprog = {"model": model.navn,
+                 "meeting_request": model.laes_moedeoenske(po["meeting"] | {"fictional": po.get("fictional")}),
+                 "plan_brief": model.sammenfat_plan(po)}
     info = {r["info_id"]: {k: r.get(k) for k in ("concept", "subject", "value", "unit", "status", "received_at")}
             | {"source_type": (r.get("source") or {}).get("source_type"),
                "document_type": (r.get("source") or {}).get("document_type")}
@@ -120,15 +126,21 @@ def byg(sag: dict) -> dict:
         "pipeline": po,
         "information": info,
         "assistant": {"examples": EKSEMPLER, "answers": svar},
+        "language_model": sprog,
     }
 
 
-def main(ud: str = "frontend/app/fixtures/cases") -> None:
+def main(ud: str = "frontend/app/fixtures/cases", online: bool = False, simuleret: bool = False) -> None:
+    """online=True: kald Claude for alt, der mangler i cachen (kræver ANTHROPIC_API_KEY). Ellers læses cachen alene,
+    og manglende svar dannes af den simulerede model (kilden står i hvert svar)."""
     os.makedirs(ud, exist_ok=True)
     index = []
+    cm = None if simuleret else ClaudeSprogmodel(online=online)
     for f in sorted(glob.glob("testdata/testkunder/TK-*.json")):
         sag = json.load(open(f, encoding="utf-8"))
-        d = byg(sag)
+        d = byg(sag, model=cm)
+        if cm is not None:
+            cm.cache.skriv()   # gem løbende, så et afbrudt kald ikke koster de foregående
         tk = sag["testkunde_id"]
         with open(os.path.join(ud, f"{tk}.json"), "w", encoding="utf-8") as fh:
             json.dump(d, fh, ensure_ascii=False, indent=1, default=str)
@@ -146,8 +158,13 @@ def main(ud: str = "frontend/app/fixtures/cases") -> None:
               "built": date.today().isoformat()}
     with open(os.path.join(ud, "index.json"), "w", encoding="utf-8") as fh:
         json.dump(shared, fh, ensure_ascii=False, indent=1)
+    if cm is not None:
+        n = sum(1 for x in cm.cache.d["entries"].values())
+        print(f"Sprogmodel: {cm.navn}; {n} svar i cachen"
+              + (f"; {cm.klient.kald} nye kald, {cm.klient.tokens}" if cm.klient else ""))
     print(f"{len(index)} sager → {ud}")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    main(*a, online="--forudberegn" in sys.argv, simuleret="--simuleret" in sys.argv)

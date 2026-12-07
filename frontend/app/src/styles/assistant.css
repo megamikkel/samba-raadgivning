@@ -194,3 +194,8 @@
 .ra-duties { margin: 4px 0 0; padding: 0; list-style: none; font-size: 11.5px; color: var(--s-text, #333); }
 .ra-duties li { margin: 1px 0 0; }
 .ra-duties b { font-weight: 700; }
+
+.ra-llm { margin: 6px 0 0; font-size: 12px; }
+.ra-llm p { margin: 2px 0 0; }
+.ra-llm-tag { display: inline-block; margin-right: 4px; padding: 0 4px; border: 1px solid var(--s-border, #ccc); border-radius: 2px; font-size: 10.5px; color: var(--s-text-muted); }
+.ra-plan-brief { margin: 0 0 6px; font-size: 12px; }

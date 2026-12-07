@@ -220,6 +220,8 @@ export interface AssistantAnswer {
   guardrails: { check: string; ok: boolean }[]
   trace: Record<string, unknown>[]
   simulation_note?: string
+  /** Hvem skrev sammenfatningen: 'claude' (forudberegnet, vagt-kontrolleret) eller 'simuleret' (skabelon). */
+  summary_source?: string
 }
 
 export interface SambaTask {
@@ -246,6 +248,14 @@ export interface CaseFixture {
   pipeline: Pipeline
   information: Record<string, InfoRecord>
   assistant: { examples: string[]; answers: Record<string, AssistantAnswer> }
+  /** Rigtig sprogmodel, forudberegnet på fiktive data (null: kun simulering). */
+  language_model?: LanguageModelPart | null
+}
+
+export interface LanguageModelPart {
+  model: string
+  meeting_request: { source: string; topics: string[]; reading_da: string | null; differs_da?: string[] }
+  plan_brief: { source: string; brief_da: string | null }
 }
 
 export interface SharedIndex {

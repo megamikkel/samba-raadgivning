@@ -2514,6 +2514,19 @@
     "calc_ids": [],
     "quality_log": [],
     "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -2629,6 +2642,19 @@
     "calc_ids": [],
     "quality_log": [],
     "summary": "Det er allerede belyst i 2 opmærksomhedspunkter på listen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -2742,6 +2768,19 @@
     "calc_ids": [],
     "quality_log": [],
     "summary": "Det er allerede belyst i 1 opmærksomhedspunkt på listen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -2942,6 +2981,19 @@
     "calc_ids": [],
     "quality_log": [],
     "summary": "Det er allerede belyst i 2 opmærksomhedspunkter på listen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -3072,6 +3124,19 @@
     "calc_ids": [],
     "quality_log": [],
     "summary": "Det er allerede belyst i 2 opmærksomhedspunkter på listen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -3184,6 +3249,19 @@
     "calc_ids": [],
     "quality_log": [],
     "summary": "Spørgsmålet ligger uden for det, rådgivningsassistenten kan belyse.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -3281,6 +3359,19 @@
     "calc_ids": [],
     "quality_log": [],
     "summary": "Spørgsmålet ligger uden for det, rådgivningsassistenten kan belyse.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -3585,6 +3676,19 @@
     ],
     "quality_log": [],
     "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -3892,6 +3996,19 @@
     ],
     "quality_log": [],
     "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -4199,6 +4316,19 @@
     ],
     "quality_log": [],
     "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -4506,6 +4636,19 @@
     ],
     "quality_log": [],
     "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -4813,6 +4956,19 @@
     ],
     "quality_log": [],
     "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -5120,6 +5276,19 @@
     ],
     "quality_log": [],
     "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -5427,6 +5596,19 @@
     ],
     "quality_log": [],
     "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -5734,6 +5916,19 @@
     ],
     "quality_log": [],
     "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -6041,6 +6236,19 @@
     ],
     "quality_log": [],
     "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -6348,6 +6556,19 @@
     ],
     "quality_log": [],
     "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -6655,6 +6876,19 @@
     ],
     "quality_log": [],
     "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -6765,6 +6999,19 @@
     "calc_ids": [],
     "quality_log": [],
     "summary": "Fagagenterne finder ikke noget, der bør på listen til dette møde.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -6869,6 +7116,19 @@
     "calc_ids": [],
     "quality_log": [],
     "summary": "Det er allerede belyst i 1 opmærksomhedspunkt på listen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -6975,6 +7235,19 @@
     "calc_ids": [],
     "quality_log": [],
     "summary": "Det er allerede belyst i 3 opmærksomhedspunkter på listen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7082,6 +7355,19 @@
     "calc_ids": [],
     "quality_log": [],
     "summary": "Det er allerede belyst i 4 opmærksomhedspunkter på listen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7188,6 +7474,19 @@
     "calc_ids": [],
     "quality_log": [],
     "summary": "Det er allerede belyst i 2 opmærksomhedspunkter på listen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7250,6 +7549,24 @@
      }
     ]
    }
+  }
+ },
+ "language_model": {
+  "model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
+  "meeting_request": {
+   "source": "simuleret",
+   "topics": [
+    "investment",
+    "pension"
+   ],
+   "reading_da": null,
+   "differs": [],
+   "rejected": []
+  },
+  "plan_brief": {
+   "source": "simuleret",
+   "brief_da": null,
+   "rejected": []
   }
  }
 }

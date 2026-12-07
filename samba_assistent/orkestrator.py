@@ -354,12 +354,16 @@ def spoerg(sag: dict, spoergsmaal: str, po: dict | None = None, model: Sprogmode
     vagt = Vagt(kat)
     kx = kx or Kontekst(sag, po)
     trace = []
+    if hasattr(model, "spor"):
+        model.spor = []
 
     # 1. hensigt
     f = model.fortolk(spoergsmaal, {"meeting": kx.po["meeting"], "case": kx.po["case"]})
     fejl = vagt.tjek_fortolkning(f)
     if fejl:   # afvist fortolkning → simuleret model som sikker reserve
         trace.append({"step": "vagt.fortolkning", "status": "afvist", "reasons": fejl})
+        if getattr(model, "spor", None):
+            model.spor[0] = model.spor[0] | {"source": "simuleret", "reason": "vagt: " + "; ".join(fejl)}
         f = SimuleretSprogmodel(kat).fortolk(spoergsmaal, {})
     intent = next((i for i in kat["intents"] if i["id"] == f["intent"]), kat["fallback"])
     trace.append({"step": "1 hensigt", "intent": f["intent"], "matched_terms": f.get("matched_terms", [])})
@@ -416,6 +420,15 @@ def spoerg(sag: dict, spoergsmaal: str, po: dict | None = None, model: Sprogmode
         trace.append({"step": "vagt.tekst", "status": "afvist", "reasons": tfejl})
         tekst = SimuleretSprogmodel(kat).formuler(out)
     out["summary"] = tekst
+    kald = list(getattr(model, "spor", []))
+    if tfejl and kald:
+        kald[-1] = kald[-1] | {"source": "simuleret", "reason": "vagt: " + "; ".join(tfejl)}
+    if kald:   # hvilken model skrev hvad (rigtig model, cache-mangel eller vagtens reserve)
+        out["language_model_calls"] = kald
+        out["summary_source"] = kald[-1]["source"]
+        if kald[-1]["source"] != "claude":   # sammenfatningen kom fra skabelonen: sig det ærligt
+            out["simulated"] = True
+            out["language_model"] = SimuleretSprogmodel.navn
     trace.append({"step": "8 svar", "outcome": r["outcome"]})
     out["guardrails"] = [
         {"check": "Kundeoplysninger uændrede", "ok": uaendret},
