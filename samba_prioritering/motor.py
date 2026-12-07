@@ -29,11 +29,12 @@ import os
 from datetime import date
 from decimal import Decimal
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 _PARAM = os.path.join(os.path.dirname(__file__), "..", "parametre", "parametre.json")
 
 SEKTIONER = {"handle_first": "Håndtér først", "prioritized": "Prioriterede forslag",
              "needs_clarification": "Kræver afklaring"}
+UDFALD = {"prioritize": "Prioritér til mødet", "include_if": "Medtag, hvis", "omit": "Udelad fra overblikket"}
 KLASSE_DA = {"K1": "direkte svar på mødeønsket", "K2": "risiko for kunden eller uløst opgave",
              "K3": "mulighed eller øvrigt fund"}
 
@@ -205,10 +206,10 @@ def prioriter(cards: list[dict], meeting_date: date, business_value: dict | None
     for s, lst in sections.items():
         for i, it in enumerate(lst, 1):
             it["rank"] = i
-            it["default_selected"] = s == "handle_first" or (s == "prioritized" and i <= 3
-                                                             and it["customer_value_class"] in ("K1", "K2")
-                                                             and (it.get("history") or {}).get("effect") != "demoted")
-    return {"engine": "samba_prioritering", "version": VERSION, "parameters": "A-053",
+            it["_top"] = s == "prioritized" and i <= 3 and it["customer_value_class"] in ("K1", "K2") \
+                and (it.get("history") or {}).get("effect") != "demoted"
+    _udfald(cards, sections)
+    return {"engine": "samba_prioritering", "version": VERSION, "parameters": "A-053, A-057",
             "parameter_status": a053["status"],
             "rule_order": ["Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
                            "Uafklaret eller ikke-klar → Kræver afklaring",
@@ -217,4 +218,102 @@ def prioriter(cards: list[dict], meeting_date: date, business_value: dict | None
                            "Nærhed til mødeønsket (eget fag før delaspekt)",
                            "Tidspres (frist)", "Korttype (frist, lovkrav, risiko, fund)", "Antal beregnede tal",
                            "Forretningsværdi kun som tie-breaker"],
+            "outcome_rules": OUTCOME_RULES,
             "sections": sections}
+
+
+OUTCOME_RULES = [
+    "Prioritér: Håndtér først; det, som en vurdering i klasse K1 afhænger af (indhent før vurdering); uafklarede kort "
+    "i klasse K1 med direkte relation (det manglende indhentes før mødet); de højst 3 første prioriterede forslag i "
+    "klasse K1/K2 (A-053, A-057)",
+    "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er "
+    "den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger)",
+    "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt eller afhængighed",
+]
+SEKTION_ORDEN = {"handle_first": 0, "prioritized": 2, "needs_clarification": 3}
+
+
+def _udfald(cards: list[dict], sections: dict) -> None:
+    """Dispositionens tre udfald (A-057, foreløbig) og afhængigheder ('indhent før vurdering').
+
+    Sætter på hvert item: outcome, outcome_da, condition_da/omit_reason_da, depends_on, prerequisite_for,
+    default_selected (= outcome 'prioritize') og outcome_rank (samlet rækkefølge inden for udfaldet)."""
+    by_id = {c["card_id"]: c for c in cards}
+    alle = [it for s in SEKTIONER for it in sections[s]]
+    item = {it["card_id"]: it for it in alle}
+    deps = {cid: [d for d in (by_id[cid].get("dependencies") or []) if d in item and d != cid] for cid in item}
+    forud = {}
+    for cid, ds in deps.items():
+        for d in ds:
+            forud.setdefault(d, []).append(cid)
+
+    def overskrift(cid):
+        return by_id[cid]["headline"]
+
+    for it in alle:
+        cid, c = it["card_id"], by_id[it["card_id"]]
+        it["depends_on"] = deps[cid]
+        it["prerequisite_for"] = sorted(forud.get(cid, []))
+        k1_afh = any(item[x]["customer_value_class"] == "K1" for x in it["prerequisite_for"])
+        dm = [m["description"] for m in c.get("missing_fields", []) if m["decisive"]]
+        kind = c.get("observation_kind")
+        eff = (it.get("history") or {}).get("effect")
+        betingelse = grund = None
+        if it["section"] == "handle_first":
+            udf = "prioritize"
+        elif it["prerequisite_for"] and (k1_afh or it["customer_value_class"] == "K1"):
+            udf = "prioritize"
+            it["priority_reasons"] = (["Skal afklares før vurdering: " + str(len(it["prerequisite_for"]))
+                                       + " kort afhænger af det."] + it["priority_reasons"])[:3]
+        elif deps[cid]:
+            udf = "include_if"
+            betingelse = "når dette er afklaret: " + "; ".join(overskrift(d) for d in deps[cid])
+            it["priority_reasons"] = (["Afhænger af: " + overskrift(deps[cid][0]) + "."] + it["priority_reasons"])[:3]
+        elif it["customer_value_class"] == "K3" and c["meeting_request_link"]["relation"] != "direct" \
+                and not it.get("deadline") and kind not in ("legal_requirement", "deadline", "conflict") \
+                and c.get("source_agent") != "legal_check":
+            udf = "omit"
+            grund = ("Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. "
+                     "Rådgiveren kan tage det med.")
+        elif it["section"] == "needs_clarification" and it["customer_value_class"] == "K1" \
+                and c["meeting_request_link"]["relation"] == "direct" and kind != "conflict" \
+                and c["card_type"] == "observation":
+            udf = "prioritize"   # kernen i mødeønsket: det manglende indhentes før mødet (forordning 2017/565 art. 54, stk. 7–8)
+        elif it["section"] == "needs_clarification":
+            udf = "include_if"
+            if kind == "conflict":
+                betingelse = "når de modstridende oplysninger er afklaret"
+            elif c["card_type"] == "product_proposal":
+                betingelse = "når forslagets betingelser er opfyldt: " + "; ".join((c.get("conditions") or [])[:2] or dm[:2] or
+                                                                                  [f"status '{c.get('recommendation_status')}'"])
+            else:
+                betingelse = "når dette foreligger: " + "; ".join(dm[:2] or ["rådgiverens bekræftelse af grundlaget"])
+        elif it.pop("_top", False):
+            udf = "prioritize"
+        elif eff == "demoted":
+            udf = "include_if"
+            betingelse = "hvis kunden selv spørger (drøftet for nylig, A-055)"
+        else:
+            udf = "include_if"
+            betingelse = "hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)"
+        it.pop("_top", None)
+        it["outcome"], it["outcome_da"] = udf, UDFALD[udf]
+        if udf == "prioritize" and dm:
+            it["prepare_da"] = "Indhent før mødet: " + "; ".join(dm[:2])
+        if betingelse:
+            it["condition_da"] = betingelse[0].upper() + betingelse[1:]
+        if grund:
+            it["omit_reason_da"] = grund
+        it["default_selected"] = udf == "prioritize"
+
+    def orden(it):
+        sek = SEKTION_ORDEN[it["section"]]
+        if it["outcome"] == "prioritize" and it["prerequisite_for"] and it["section"] != "handle_first":
+            sek = 1   # indhent før vurdering: lige efter Håndtér først
+        return (sek, it["rank"])
+
+    for udf in UDFALD:
+        lst = sorted((it for it in alle if it["outcome"] == udf), key=orden)
+        # et kort, der afhænger af et andet, står aldrig før det, det afhænger af
+        for i, it in enumerate(lst, 1):
+            it["outcome_rank"] = i

@@ -501,7 +501,7 @@
    "fictional": true,
    "concept": "pension.within_7_years_of_state_pension_age",
    "subject": "person:kunde",
-   "value": false,
+   "value": true,
    "unit": "bool",
    "valid": {
     "as_of": "2026-12-07"

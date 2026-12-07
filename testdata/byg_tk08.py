@@ -72,7 +72,7 @@ rec("pension_terms_2016", "pension.terms", {"agreement_id": "A", "provider": "Fi
 rec("employer_contrib", "pension.employer_contribution_yearly", 0, "DKK/year", "customer_stated", stated())
 rec("rate_contrib", "pension.rate_contribution_yearly", {"employer": 0, "private": 30000}, "DKK/year", "customer_stated", stated())
 rec("aldersopsparing_ytd", "pension.aldersopsparing_contribution_ytd", 0, "DKK", "customer_stated", stated())
-rec("within_7", "pension.within_7_years_of_state_pension_age", False, "bool", "customer_stated", stated())
+rec("within_7", "pension.within_7_years_of_state_pension_age", True, "bool", "customer_stated", stated())
 
 sag = {
     "testkunde_id": CASE,
