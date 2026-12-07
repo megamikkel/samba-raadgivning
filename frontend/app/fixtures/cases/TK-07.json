@@ -1951,7 +1951,7 @@
      "unit": "percent"
     },
     "result_status": "calculated",
-    "expression": "620.000 × 100 % + 540.000 × 100 % + 290.000 × 100 % + 400.000 × 0 % = 1.450.000 DKK. Ud af 1.850.000 DKK er det 78,37837837837837837837837838 %."
+    "expression": "620.000 × 100 % + 540.000 × 100 % + 290.000 × 100 % + 400.000 × 0 % = 1.450.000 DKK. Ud af 1.850.000 DKK er det 78,4 %."
    },
    {
     "record_type": "calculation",
@@ -1976,7 +1976,7 @@
      "unit": "percent"
     },
     "result_status": "calculated",
-    "expression": "620.000 × 100 % + 540.000 × 100 % + 290.000 × 100 % + 400.000 × 0 % + 112.000 × 100 % = 1.562.000 DKK. Ud af 1.962.000 DKK er det 79,61264016309887869520897044 %."
+    "expression": "620.000 × 100 % + 540.000 × 100 % + 290.000 × 100 % + 400.000 × 0 % + 112.000 × 100 % = 1.562.000 DKK. Ud af 1.962.000 DKK er det 79,6 %."
    },
    {
     "record_type": "calculation",
@@ -2003,7 +2003,7 @@
      "unit": "percentage_points"
     },
     "result_status": "calculated",
-    "expression": "78,37837837837837837837837838 % mod Moderat 40–60 %: 18,37837837837837837837837838 procentpoint over rammen."
+    "expression": "78,4 % mod Moderat 40–60 %: 18,4 procentpoint over rammen."
    },
    {
     "record_type": "calculation",
@@ -2319,7 +2319,7 @@
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "1821864a7f2cf5a4"
+  "content_hash": "90bc2c140de00139"
  },
  "information": {
   "TK-07/OPF/meeting_request": {
@@ -2817,7 +2817,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -2926,7 +2926,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -3042,7 +3042,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -3244,7 +3244,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -3378,7 +3378,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -3491,7 +3491,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -3583,7 +3583,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -3883,7 +3883,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -4181,7 +4181,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -4479,7 +4479,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -4777,7 +4777,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -5075,7 +5075,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -5373,7 +5373,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -5671,7 +5671,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -5969,7 +5969,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -6267,7 +6267,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -6565,7 +6565,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -6863,7 +6863,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -6972,7 +6972,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -7077,7 +7077,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -7187,7 +7187,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -7293,7 +7293,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",
@@ -7402,7 +7402,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "1821864a7f2cf5a4"
+      "pipeline_hash": "90bc2c140de00139"
      },
      {
       "step": "5 dokumentation",

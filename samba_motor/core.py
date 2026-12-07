@@ -95,6 +95,10 @@ def kr(v: Decimal | int | None) -> str:
 
 
 def pct(v: Decimal) -> str:
+    """Dansk procentformat til udtryk, lange beregnede decimaler afrundes til én (værdien i Result er uafrundet): 78,378… -> '78,4 %'; 25,55 forbliver."""
+    v = Decimal(v)
+    if v.as_tuple().exponent < -2:   # beregnede andele; satser med op til 2 decimaler vises uændret
+        v = v.quantize(Decimal("0.1"))
     s = f"{v.normalize():f}".replace(".", ",")
     return s + " %"
 

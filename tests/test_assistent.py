@@ -141,3 +141,15 @@ def test_deterministisk(kx):
     a = spoerg(SAGER["TK-06"], EKSEMPLER[3], kx=kx["TK-06"])
     b = spoerg(SAGER["TK-06"], EKSEMPLER[3], kx=kx["TK-06"])
     assert json.dumps(a, sort_keys=True, default=str) == json.dumps(b, sort_keys=True, default=str)
+
+
+def test_procent_i_tekst_har_ingen_lange_decimaler():
+    """Brugerens fund 7/12: 78,378378… % i 'Se hvorfor'. Beregnede andele vises med én decimal; satser uændret."""
+    from decimal import Decimal
+    from samba_motor.core import pct
+    assert pct(Decimal(1450000) / Decimal(1850000) * 100) == "78,4 %"
+    assert pct(Decimal("25.55")) == "25,55 %" and pct(Decimal("40")) == "40 %"
+    from samba_pipeline.orkestrator import koer
+    for sag in SAGER.values():
+        tekst = json.dumps(koer(sag, include_git_sha=False), ensure_ascii=False)
+        assert not re.search(r"\d,\d{3,}\s*%", tekst), sag["testkunde_id"]
