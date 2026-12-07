@@ -9,7 +9,7 @@ import type { Variant } from '../ui/assistant/ObservationList'
 
 const VARIANTS: { id: Variant; name: string }[] = [
   { id: 'A', name: 'Kompakte Cue Cards' },
-  { id: 'B', name: 'Samlet observationsliste' },
+  { id: 'B', name: 'Samlet observationsliste (valgt)' },
   { id: 'C', name: 'Kompakt fold-ud-liste' },
 ]
 

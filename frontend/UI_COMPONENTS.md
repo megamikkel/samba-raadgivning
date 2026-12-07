@@ -26,7 +26,7 @@ Fælles dele (alle varianter): `Title` (markør + titel + nedtonet tidspunkt), `
 | Variant | Lukket punkt | Adskillelse |
 |---|---|---|
 | A Kompakte Cue Cards | titel, observation, mangel, Se hvorfor, afkrydsning | let boks pr. punkt; rød venstrekant ved markør |
-| B Samlet observationsliste | som A | én liste, 1 px skillelinjer, kolonnehoved "Til møde" |
+| **B Samlet observationsliste (standard, DD-15)** | som A | én liste, 1 px skillelinjer, kolonnehoved "Til møde" |
 | C Kompakt fold-ud-liste | afkrydsning + titel (fold ud for resten) | 1 px skillelinjer; punkter med markør/mangel er foldet ud fra start |
 
 Sektioner: Håndtér først / Vigtigste observationer / Kræver afklaring (fra prioriteringsmotoren). Hver viser de første 5 + alle obligatoriske; "Vis n mere".

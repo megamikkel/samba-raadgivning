@@ -2,7 +2,7 @@
 
 **Kun fiktive testkunder (TK-01–07). Simuleret sprogmodel. Regler, vægte og hensigter er ikke godkendt af banken.**
 
-Samba-tro udvidelse: venstre side er det eksisterende Samba-sagsbillede, højre side er rådgivningsassistenten med prioriterede opmærksomhedspunkter, "Se hvorfor", afkrydsning til mødemateriale og et diskret tekstfelt til faglig sparring. Tre varianter af listen (A kompakte Cue Cards, B samlet observationsliste, C kompakt fold-ud-liste) kan sammenlignes i prototypevisningen. Tidligere prototyper (PR #3 `demo/`, PR #5 `design/app`) er ikke ændret.
+Samba-tro udvidelse: venstre side er det eksisterende Samba-sagsbillede, højre side er rådgivningsassistenten med prioriterede opmærksomhedspunkter, "Se hvorfor", afkrydsning til mødemateriale og et diskret tekstfelt til faglig sparring. Tre varianter af listen (A kompakte Cue Cards, B samlet observationsliste, C kompakt fold-ud-liste) kan sammenlignes i prototypevisningen. **B er valgt som standard (DD-15, 7/12)**; A og C bevares kun til sammenligning. Tidligere prototyper (PR #3 `demo/`, PR #5 `design/app`) er ikke ændret.
 
 ## Styrende dokumenter (framework)
 | Dokument | Indhold |
