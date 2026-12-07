@@ -20,7 +20,7 @@ from samba_prioritering import motor
 from samba_produkt.agent import propose
 from samba_produkt.register import ProductRegister
 
-FORMAT_VERSION = "1.1"   # 1.1: meeting_history og items[].history (additivt, A-055)
+FORMAT_VERSION = "1.2"   # 1.1: meeting_history og items[].history (A-055); 1.2: udfald, afhængigheder, aktualitet (A-056, A-057)
 
 
 def _git_sha() -> str | None:
@@ -43,7 +43,7 @@ def koer(sag: dict, created_at: str | None = None, include_git_sha: bool = True)
     created = created_at or f"{meeting['date']}T07:00:00+01:00"
     aar = mdate.year if mdate.month > 1 else mdate.year - 1
     aar = 2026 if aar < 2026 else aar
-    k = Kundedata(sag["information"], case_id)
+    k = Kundedata(sag["information"], case_id, meeting_date=meeting["date"])
     moede = moedeindgang.fortolk(meeting.get("request_text", "").replace("[OPFUNDET] ", ""))
     trace = [{"step": "moedeindgang", "version": moedeindgang.VERSION, "direct_topics": moede["direct_topics"],
               "derived_topics": moede["derived_topics"]}]
@@ -129,6 +129,13 @@ def koer(sag: dict, created_at: str | None = None, include_git_sha: bool = True)
     effekter = [{"card_id": it["card_id"], "section": s, "effect": it["history"]["effect"],
                  "reason": it["history"]["reason"]}
                 for s, lst in pr["sections"].items() for it in lst if it.get("history")]
+    for iid, f in sorted(k.foraeldet.items()):   # A-056: forældede dokumenter skal indhentes på ny før mødet
+        brugere = [c["card_id"] for c in ok if any(e["ref_id"] == iid for e in c["evidence_refs"])]
+        docs.setdefault(f"outdated:{iid}", {"field": f"outdated:{iid}",
+                                            "description": f"Nyere udgave af {(f.get('document_type') or f['concept']).replace('[OPFUNDET] ', '')} "
+                                                           f"(det foreliggende er fra {f['document_date']}; {f['age_days']} dage, "
+                                                           f"grænse {f['max_days']} dage, A-056).",
+                                            "who_can_supply": "customer", "card_ids": brugere})
     out_needs = [{k_: v for k_, v in n.items() if k_ != "_need_type"} for n in needs]
     out = {
         "format": "samba.cue_cards", "format_version": FORMAT_VERSION, "fictional": True,
@@ -145,6 +152,9 @@ def koer(sag: dict, created_at: str | None = None, include_git_sha: bool = True)
         "sections": sections,
         "section_order": list(motor.SEKTIONER),
         "section_labels": motor.SEKTIONER,
+        "outcome_order": list(motor.UDFALD),
+        "outcome_labels": motor.UDFALD,
+        "outdated_information": [{"info_id": i, **v} for i, v in sorted(k.foraeldet.items())],
         "document_checklist": sorted(docs.values(), key=lambda d: d["field"]),
         "needs": out_needs,
         "calculations": sorted(calcs, key=lambda c: c["calc_id"]),

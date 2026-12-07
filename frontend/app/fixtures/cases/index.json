@@ -41,6 +41,12 @@
    "customer_name": "Hanne Testrup",
    "subject": "Mere ro på investeringerne",
    "meeting_date": "2026-12-10"
+  },
+  {
+   "id": "TK-08",
+   "customer_name": "Poul Prøvegaard",
+   "subject": "Stop som 62-årig og flyt pension",
+   "meeting_date": "2026-12-09"
   }
  ],
  "parity": [

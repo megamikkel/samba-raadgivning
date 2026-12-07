@@ -31,6 +31,7 @@ SAMBA = {
     "TK-05": ("Bente Demosen", "Nedsat tid og pension"),
     "TK-06": ("Mette Prøvesen", "Køb af hus før salg"),
     "TK-07": ("Hanne Testrup", "Mere ro på investeringerne"),
+    "TK-08": ("Poul Prøvegaard", "Stop som 62-årig og flyt pension"),
 }
 SPOERGSMAAL = {   # kanonisk spørgsmål pr. hensigt (eksemplerne fra opgaven 7/12)
     "gaeld_foer_investering": "Bør kunden afvikle gæld før investering?",
@@ -104,6 +105,9 @@ def byg(sag: dict) -> dict:
             | {"source_type": (r.get("source") or {}).get("source_type"),
                "document_type": (r.get("source") or {}).get("document_type")}
             for r in sag["information"] if r.get("record_type", "information") == "information"}
+    for f in po.get("outdated_information", []):   # A-056: vis status, som agentkæden brugte den
+        if f["info_id"] in info:
+            info[f["info_id"]]["status"] = "outdated"
     return {
         "format": "samba.arbejdsflade.fixture", "version": "0.1.0", "fictional": True,
         "note": "Fiktiv testkunde. Navn, sagsemne og Samba-opgaver er en demo-kortlægning, ikke Samba-data.",

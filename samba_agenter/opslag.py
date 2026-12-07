@@ -19,6 +19,19 @@ UBRUGELIG = ("missing", "conflicting")
 SVAG = ("customer_stated", "forecast", "assumed", "outdated")
 
 
+_A056 = None
+
+
+def _a056() -> dict:
+    global _A056
+    if _A056 is None:
+        import json
+        import os
+        f = os.path.join(os.path.dirname(__file__), "..", "parametre", "parametre.json")
+        _A056 = json.load(open(f, encoding="utf-8"))["A-056"]["values"]
+    return _A056
+
+
 def dec(v):
     if v is None or isinstance(v, bool):
         return None
@@ -42,9 +55,14 @@ class Kundedata:
     konflikter: dict = field(default_factory=dict)      # (concept, subject) -> Konflikt
     afvist_adgang: dict = field(default_factory=dict)   # info_id -> concept
     brugt: dict = field(default_factory=dict)           # info_id -> post
+    meeting_date: str | None = None                     # ISO-dato; slår aktualitetsreglen (A-056) til
+    foraeldet: dict = field(default_factory=dict)       # info_id -> {concept, document_date, age_days, max_days, rule}
 
     def __post_init__(self):
         self.info = [r for r in self.info if r.get("record_type", "information") == "information"]
+        self.kilde = self.info          # oplysningerne som modtaget (ændres aldrig)
+        if self.meeting_date:
+            self.info = [self._aktualitet(r) for r in self.info]
         self.by_id = {r["info_id"]: r for r in self.info}
         grupper: dict[tuple, list[dict]] = {}
         for r in self.info:
@@ -56,6 +74,34 @@ class Kundedata:
             # er en liste (fx positioner har hvert sit subjekt) eller posterne er flueben pr. dokument.
             if konfl or (len(vaerdier) > 1 and not c.startswith("income.payslip")):
                 self.konflikter[(c, s)] = Konflikt(c, s, rs)
+
+    # --- aktualitet (A-056, delegeret forordning 2017/565 art. 54, stk. 7) ---------------------------
+    def _aktualitet(self, r: dict) -> dict:
+        """En dokumenteret oplysning, hvis dokument er ældre end A-056's grænse for begrebet, får status 'outdated'
+        (en kopi; den oprindelige post ændres ikke). Forældet input kan højst give 'conditional' (F-012)."""
+        if r.get("status") != "documented":
+            return r
+        dd = (r.get("source") or {}).get("document_date")
+        c = r.get("concept") or ""
+        if not dd:
+            return r
+        p = _a056()
+        if any(c.startswith(x) for x in p["exempt_prefixes"]) or any(c.endswith(x) for x in p["exempt_suffixes"]):
+            return r
+        graense = max(((k, v) for k, v in p["max_age_days"].items() if c.startswith(k)), key=lambda kv: len(kv[0]),
+                      default=None)
+        if graense is None:
+            return r
+        from datetime import date
+        alder = (date.fromisoformat(self.meeting_date[:10]) - date.fromisoformat(str(dd)[:10])).days
+        if alder <= graense[1]:
+            return r
+        regel = (f"A-056: dokument fra {str(dd)[:10]} er {alder} dage gammelt ved mødet; grænsen for {graense[0]}* er "
+                 f"{graense[1]} dage (forordning 2017/565 art. 54, stk. 7)")
+        self.foraeldet[r["info_id"]] = {"concept": c, "document_date": str(dd)[:10], "age_days": alder,
+                                        "max_days": graense[1], "rule": regel,
+                                        "document_type": (r.get("source") or {}).get("document_type")}
+        return {**r, "status": "outdated", "staleness_rule": regel}
 
     # --- adgang ----------------------------------------------------------------------------------
     def _adgang(self, r: dict) -> bool:

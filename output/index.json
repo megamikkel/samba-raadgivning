@@ -56,6 +56,14 @@
    "handle_first": 1,
    "prioritized": 9,
    "needs_clarification": 2
+  },
+  {
+   "testkunde_id": "TK-08",
+   "title": "Fælde: forældet pensionsvilkår (udbetaling fra 60 år) efter overførsel",
+   "file": "TK-08.json",
+   "handle_first": 0,
+   "prioritized": 3,
+   "needs_clarification": 4
   }
  ]
 }

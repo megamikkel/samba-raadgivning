@@ -33,7 +33,26 @@ Ingen sprogmodel indgår i tal, fund eller rangering. Samme input giver byte-ide
 
 P-22-scoren vises kun som delscorer (K og T). Ø, S, F og I kræver LSB-data, så scoren er altid `provisional`.
 
-## Outputformat `samba.cue_cards` v1.1 (til frontenden)
+## Udfald og afhængigheder (format 1.2, A-057, foreløbig)
+
+Dispositionens tre udfald lægges oven på sektionerne (som bevares):
+
+| Udfald | Regel |
+|---|---|
+| `prioritize` – Prioritér til mødet | Håndtér først; et kort, som en K1-vurdering afhænger af (indhent før vurdering); uafklarede K1-kort med direkte relation (det manglende står i `prepare_da`); højst 3 forvalgte K1/K2-forslag |
+| `include_if` – Medtag, hvis | Kort med `dependencies` (betingelse: det, de afhænger af, er afklaret); øvrige uafklarede kort og ikke-klare produktforslag; øvrige K1/K2 (hvis der er tid); nyligt drøftet (hvis kunden spørger) |
+| `omit` – Udelad fra overblikket | K3 uden relation til mødeønsket og uden frist, lovkrav, konflikt eller afhængighed |
+
+`default_selected` = udfald `prioritize`. Et kort med `dependencies` står altid efter det, det afhænger af. Agenterne sætter `dependencies` (fx pensionsagentens PEN-UDBET, PEN-STOP og PEN-OVERF → PEN-VILKAAR).
+
+**Aktualitet (A-056):** `Kundedata(meeting_date=…)` giver dokumenterede oplysninger, der er ældre end grænsen, status `outdated` (en kopi med `staleness_rule`). De står i `outdated_information` og på `document_checklist` som `outdated:<info_id>`.
+
+**Pensionsregler (PBL §§ 1 a, 41, 41 A, 42 A; LBK 1243/2024, læst 7/12 2026, [verificeres af Compliance]):** `samba_motor.pension.statutory_payout_age` og `payout_age_after_transfer`. Stk. 3–4 i § 42 A er ikke implementeret.
+
+## Outputformat `samba.cue_cards` v1.2 (til frontenden)
+
+Nyt i 1.2: `outcome_order`, `outcome_labels`, `outdated_information`; pr. item `outcome`, `outcome_da`, `outcome_rank`, `condition_da`, `prepare_da`, `omit_reason_da`, `depends_on`, `prerequisite_for`.
+
 
 v1.1 (7/12 2026) er additiv i forhold til v1.0: `meeting_history` og `items[].history` er nye; intet eksisterende felt er ændret.
 

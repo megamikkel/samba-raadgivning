@@ -2,14 +2,32 @@
 //   valgt til mødemateriale  ≠  fagligt vurderet  ≠  færdigbehandlet
 // Ingen af dem betyder, at noget vises for kunden.
 
-import type { AssistantAnswer, PipelineItem } from './types'
-import type { CaseModel, ObsItem } from './adapter'
+import type { AssistantAnswer, PipelineItem, PlanOutcome } from './types'
+import type { CaseModel, GroupKey, ObsItem } from './adapter'
+import { OUTCOME_DA } from './labels'
 
 export interface Selection { selected: boolean; by: 'forvalg' | 'rådgiver' }
 
 export interface Conversation { id: number; answer: AssistantAnswer; open: boolean }
 
+/** Rådgiverens ændring af motorens forslag (hybrid intelligens: motoren foreslår, rådgiveren godkender eller ændrer). */
+export interface PlanChange {
+  at: string
+  id: string
+  title: string
+  kind: 'udfald' | 'flyttet'
+  from: string
+  to: string
+}
+
 export interface WorkState {
+  /** Rådgiverens udfald pr. punkt, når det afviger fra motorens. */
+  outcome: Record<string, PlanOutcome>
+  /** Rådgiverens rækkefølge pr. gruppe (id'er), når den afviger fra motorens. */
+  order: Record<string, string[]>
+  log: PlanChange[]
+  /** Godkendt mødeplan. Nulstilles, når planen ændres bagefter. */
+  planApproved: { at: string; changes: number } | null
   selection: Record<string, Selection>
   approved: Record<string, boolean>
   done: Record<string, boolean>
@@ -28,11 +46,14 @@ export type Action =
   | { type: 'openAnswer'; id: number; open: boolean }
   | { type: 'closeAll' }
   | { type: 'reset'; state: WorkState }
+  | { type: 'setOutcome'; id: string; title: string; from: PlanOutcome; to: PlanOutcome; at: string }
+  | { type: 'reorder'; group: string; ids: string[]; id: string; title: string; from: number; to: number; at: string }
+  | { type: 'approvePlan'; at: string }
 
 export function initialState(m: CaseModel): WorkState {
   const selection: Record<string, Selection> = {}
   for (const s of m.sections) for (const o of s.items) selection[o.id] = { selected: o.defaultSelected, by: 'forvalg' }
-  return { selection, approved: {}, done: {}, added: [], dismissed: [], conversation: [] }
+  return { outcome: {}, order: {}, log: [], planApproved: null, selection, approved: {}, done: {}, added: [], dismissed: [], conversation: [] }
 }
 
 export function reducer(s: WorkState, a: Action): WorkState {
@@ -61,6 +82,23 @@ export function reducer(s: WorkState, a: Action): WorkState {
       return { ...s, conversation: s.conversation.map((c) => ({ ...c, open: false })) }
     case 'reset':
       return a.state
+    case 'setOutcome': {
+      if (a.from === a.to) return s
+      const outcome = { ...s.outcome, [a.id]: a.to }
+      const sel = a.to === 'prioritize' ? true : a.to === 'omit' ? false : (s.selection[a.id]?.selected ?? false)
+      return {
+        ...s, outcome, planApproved: null,
+        selection: { ...s.selection, [a.id]: { selected: sel, by: 'rådgiver' } },
+        log: [...s.log, { at: a.at, id: a.id, title: a.title, kind: 'udfald', from: OUTCOME_DA[a.from], to: OUTCOME_DA[a.to] }],
+      }
+    }
+    case 'reorder':
+      return {
+        ...s, order: { ...s.order, [a.group]: a.ids }, planApproved: null,
+        log: [...s.log, { at: a.at, id: a.id, title: a.title, kind: 'flyttet', from: `nr. ${a.from}`, to: `nr. ${a.to}` }],
+      }
+    case 'approvePlan':
+      return { ...s, planApproved: { at: a.at, changes: s.log.length } }
   }
 }
 
@@ -68,8 +106,31 @@ export function isSelected(s: WorkState, id: string): boolean {
   return s.selection[id]?.selected ?? false
 }
 
+export function effectiveOutcome(s: WorkState, o: ObsItem): PlanOutcome {
+  return s.outcome[o.id] ?? o.outcome
+}
+
+/** Listen som rådgiveren ser den: motorens forslag med rådgiverens udfald og rækkefølge lagt ovenpå. */
+export function arrange(m: CaseModel, s: WorkState): { key: GroupKey; label: string; items: ObsItem[] }[] {
+  if (!m.byOutcome) return m.sections
+  const all = m.sections.flatMap((sec) => sec.items)
+  return m.sections.map((sec) => {
+    const its = all.filter((o) => effectiveOutcome(s, o) === sec.key)
+    const ord = s.order[sec.key]
+    if (ord) {
+      const idx = (id: string) => { const i = ord.indexOf(id); return i < 0 ? Number.MAX_SAFE_INTEGER : i }
+      its.sort((a, b) => idx(a.id) - idx(b.id))
+    }
+    return { ...sec, items: its }
+  })
+}
+
 export function selectedItems(m: CaseModel, s: WorkState): ObsItem[] {
-  return m.sections.flatMap((sec) => sec.items).filter((o) => isSelected(s, o.id))
+  return arrange(m, s).flatMap((sec) => sec.items).filter((o) => isSelected(s, o.id))
+}
+
+export function planChanged(o: ObsItem, s: WorkState): boolean {
+  return !!s.outcome[o.id] && s.outcome[o.id] !== o.outcome
 }
 
 export function proposalState(s: WorkState, cardId: string): 'ny' | 'tilføjet' | 'afvist' {
@@ -78,7 +139,7 @@ export function proposalState(s: WorkState, cardId: string): 'ny' | 'tilføjet' 
   return 'ny'
 }
 
-const KEY = 'samba.arbejdsflade.v1.'
+const KEY = 'samba.arbejdsflade.v2.'
 
 export function load(caseId: string, fallback: WorkState): WorkState {
   try {

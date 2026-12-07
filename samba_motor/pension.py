@@ -132,3 +132,86 @@ def monthly_saving_need_with_return(goal: Decimal | None, existing: Decimal | No
     v = v.quantize(Decimal(1))
     return Result(v, "DKK/month", parameters=annual_return.parameters,
                   expression=f"Mål {kr(goal)} kr. om {n} måneder, eksisterende {kr(existing)} kr., afkast {annual_return.value.quantize(Decimal('0.01'))} % p.a.: {kr(v)} kr. pr. måned")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Tidligste udbetalingsalder efter lovgrundlaget (PBL § 1 a, note 1 til § 1 a og § 42 A). Kilde: LBK nr. 1243 af
+# 26/11/2024, læst 7/12 2026 (disposition/PRIMAERKILDER_2026-12-07.md). Senere ændringslove er ikke gennemgået for
+# disse paragraffer: [verificeres af Compliance].
+# ---------------------------------------------------------------------------------------------------------------
+from datetime import date as _date  # noqa: E402
+
+_OLD_RULES_BEFORE = _date(2007, 5, 1)    # note 1: oprettet før 1/5 2007 → LBK 1120/2006 (60 år)
+_NEW_RULES_FROM = _date(2018, 1, 1)      # note 1: oprettet fra 1/1 2018 → § 1 a (folkepensionsalder − 3 år)
+
+
+@sikker("years")
+def statutory_payout_age(created: str | None, state_pension_age: Decimal | None) -> Result:
+    """Lovens tidligste udbetalingsalder for en ordning ud fra oprettelsesdatoen (ikke ordningens egne vilkår)."""
+    if not created:
+        return unknown("years", ["ordningens oprettelsesdato"])
+    c = _date.fromisoformat(created[:10])
+    if c < _OLD_RULES_BEFORE:
+        return Result(Decimal(60), "years", expression=f"Oprettet {created[:10]} (før 1/5 2007): 60 år efter LBK 1120/2006 "
+                      "(PBL note 1 til § 1 a)")
+    if c < _NEW_RULES_FROM:
+        return unknown("years", ["regel for ordninger oprettet 1/5 2007–31/12 2017 (LBK 1088/2015) er ikke implementeret"])
+    if state_pension_age is None:
+        return unknown("years", ["folkepensionsalder"])
+    v = state_pension_age - 3
+    return Result(v, "years", expression=f"Oprettet {created[:10]} (fra 1/1 2018): folkepensionsalder {state_pension_age} − 3 = "
+                  f"{v} år (PBL § 1 a)")
+
+
+def _months(a: _date, b: _date) -> int:
+    """Hele måneder fra a til b (b ≥ a)."""
+    m = (b.year - a.year) * 12 + (b.month - a.month)
+    return m - 1 if b.day < a.day else m
+
+
+@sikker("years")
+def payout_age_after_transfer(from_age: Decimal | None, receiving_age: Decimal | None, receiving_created: str | None,
+                              transfer_date: str | None, employer_administered: bool | None,
+                              earlier_transfers_in: bool | None) -> Result:
+    """Aldersgrænse for overførte midler (PBL § 42 A, stk. 1–2). Stk. 3–4 (pengeinstitut-særregel, små beløb) er
+    ikke implementeret og står som forbehold. Ukendt arbejdsgiverforhold giver begge udfald i `details`."""
+    miss = [n for n, v in [("afgivende ordnings aldersgrænse", from_age), ("modtagende ordnings aldersgrænse", receiving_age),
+                           ("modtagende ordnings oprettelsesdato", receiving_created), ("overførselsdato", transfer_date)]
+            if v is None]
+    if miss:
+        return unknown("years", miss)
+    if from_age >= receiving_age:
+        return Result(from_age, "years", expression=f"Den afgivende ordnings grænse {from_age} år opretholdes (§ 42 A, stk. 1)",
+                      details={"rule": "stk1"})
+    mdr = _months(_date.fromisoformat(receiving_created[:10]), _date.fromisoformat(transfer_date[:10]))
+
+    def udfald(frist: int) -> tuple[Decimal | None, str]:
+        if mdr > frist:
+            return receiving_age, f"{receiving_age} år"
+        if earlier_transfers_in is False:
+            return from_age, f"{from_age} år"
+        if earlier_transfers_in is True:
+            return None, "afhænger af de tidligere overførsler (§ 42 A, stk. 2, 4.–5. pkt.)"
+        return None, f"{from_age} år, hvis der ikke tidligere er overført midler til ordningen"
+
+    u12, u36 = udfald(12), udfald(36)
+    d = {"months_after_creation": mdr, "if_12_months": u12[0], "if_36_months": u36[0], "from_age": from_age,
+         "receiving_age": receiving_age, "if_12_months_da": u12[1], "if_36_months_da": u36[1]}
+    if employer_administered is None and u12[0] is not None and u12[0] == u36[0]:
+        employer_administered = False   # samme udfald uanset fristen
+    if employer_administered is None:
+        m = ["om den afgivende ordning var arbejdsgiveradministreret (eller fik arbejdsgiverindbetaling inden for "
+             "36 måneder før overførslen)"]
+        if earlier_transfers_in is None and mdr <= 36:
+            m.append("om der tidligere er overført midler til den modtagende ordning")
+        expr = (f"Overført {mdr} måneder efter oprettelsen af den modtagende ordning. Gælder fristen på 12 måneder: "
+                f"{u12[1]}. Gælder fristen på 36 måneder (arbejdsgiveradministreret): {u36[1]} (PBL § 42 A, stk. 2)")
+        return Result(None, "years", status="unknown", missing=m, expression=expr, details=d)
+    frist = 36 if employer_administered else 12
+    v, tekst = (u36 if employer_administered else u12)
+    if v is None:
+        return Result(None, "years", status="unknown", missing=["om der tidligere er overført midler til den modtagende ordning"],
+                      expression=f"Overført {mdr} måneder efter oprettelsen; frist {frist} måneder: {tekst}", details=d)
+    return Result(v, "years", expression=f"Overført {mdr} måneder efter oprettelsen; frist {frist} måneder: "
+                  + (f"lavere grænse {from_age} år følger med" if v == from_age else f"modtagende ordnings grænse {receiving_age} år gælder")
+                  + " (PBL § 42 A, stk. 2)", details=d)

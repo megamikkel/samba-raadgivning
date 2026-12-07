@@ -117,7 +117,7 @@
  },
  "pipeline": {
   "format": "samba.cue_cards",
-  "format_version": "1.1",
+  "format_version": "1.2",
   "fictional": true,
   "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
   "generated_at": "2026-12-10T07:00:00+01:00",
@@ -126,7 +126,7 @@
    "agents": "0.2.0",
    "tax_agent": "0.1.0",
    "quality_gate": "0.1.0",
-   "prioritization": "0.2.0",
+   "prioritization": "0.3.0",
    "rule_catalogue": "0.1-udkast-ikke-godkendt",
    "git_sha": null
   },
@@ -310,8 +310,8 @@
   },
   "prioritization": {
    "engine": "samba_prioritering",
-   "version": "0.2.0",
-   "parameters": "A-053",
+   "version": "0.3.0",
+   "parameters": "A-053, A-057",
    "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
    "rule_order": [
     "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
@@ -324,6 +324,11 @@
     "Korttype (frist, lovkrav, risiko, fund)",
     "Antal beregnede tal",
     "Forretningsværdi kun som tie-breaker"
+   ],
+   "outcome_rules": [
+    "Prioritér: Håndtér først; det, som en vurdering i klasse K1 afhænger af (indhent før vurdering); uafklarede kort i klasse K1 med direkte relation (det manglende indhentes før mødet); de højst 3 første prioriterede forslag i klasse K1/K2 (A-053, A-057)",
+    "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger)",
+    "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt eller afhængighed"
    ]
   },
   "sections": {
@@ -359,7 +364,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 1,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Opdateret egnethedsvurdering (mål, horisont, risiko, tabsevne); Kundens bæredygtighedspræferencer.",
      "default_selected": true,
+     "outcome_rank": 1,
      "data_basis": {
       "calculated": [],
       "documented": [],
@@ -496,7 +507,12 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 1,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
      "default_selected": true,
+     "outcome_rank": 2,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -600,7 +616,12 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 2,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
      "default_selected": true,
+     "outcome_rank": 3,
      "data_basis": {
       "calculated": [
        "TK-07/calc/inv-aktieandel",
@@ -751,7 +772,12 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
      "default_selected": true,
+     "outcome_rank": 4,
      "data_basis": {
       "calculated": [
        "TK-07/calc/inv-salg"
@@ -906,7 +932,13 @@
       "note_da": "Drøftet 12/11 2026, kunden spørger igen"
      },
      "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "include_if",
+     "outcome_da": "Medtag, hvis",
+     "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
      "default_selected": false,
+     "outcome_rank": 1,
      "data_basis": {
       "calculated": [
        "TK-07/calc/skat-marginal",
@@ -1077,7 +1109,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 5,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "include_if",
+     "outcome_da": "Medtag, hvis",
+     "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
      "default_selected": false,
+     "outcome_rank": 2,
      "data_basis": {
       "calculated": [
        "TK-07/calc/skat-ask-diff",
@@ -1226,7 +1264,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 6,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "include_if",
+     "outcome_da": "Medtag, hvis",
+     "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
      "default_selected": false,
+     "outcome_rank": 3,
      "data_basis": {
       "calculated": [
        "TK-07/calc/skat-realisering"
@@ -1366,7 +1410,13 @@
       "note_da": "Drøftet 12/11 2026, kunden spørger igen"
      },
      "rank": 7,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "include_if",
+     "outcome_da": "Medtag, hvis",
+     "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
      "default_selected": false,
+     "outcome_rank": 4,
      "data_basis": {
       "calculated": [],
       "documented": [],
@@ -1494,7 +1544,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 8,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
      "default_selected": false,
+     "outcome_rank": 1,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -1615,7 +1671,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 9,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
      "default_selected": false,
+     "outcome_rank": 2,
      "data_basis": {
       "calculated": [
        "TK-07/calc/budget-raadighed"
@@ -1754,7 +1816,13 @@
       "note_da": "Opgave fra 12/11 2026 ikke løst"
      },
      "rank": 1,
-     "default_selected": false,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Type, udbyder og tidligste udbetalingsalder for hver ordning (aftalevilkår, ikke prognose); Udskrift fra PensionsInfo med prognoser.",
+     "default_selected": true,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [],
@@ -1908,7 +1976,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 2,
-     "default_selected": false,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Opdateret egnethedsvurdering (mål, horisont, risiko, tabsevne); Kundens bæredygtighedspræferencer.",
+     "default_selected": true,
+     "outcome_rank": 6,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -2023,6 +2097,17 @@
    "prioritized": "Prioriterede forslag",
    "needs_clarification": "Kræver afklaring"
   },
+  "outcome_order": [
+   "prioritize",
+   "include_if",
+   "omit"
+  ],
+  "outcome_labels": {
+   "prioritize": "Prioritér til mødet",
+   "include_if": "Medtag, hvis",
+   "omit": "Udelad fra overblikket"
+  },
+  "outdated_information": [],
   "document_checklist": [
    {
     "field": "investment.suitability.update",
@@ -2483,11 +2568,11 @@
    },
    {
     "step": "prioritering",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "dc8ae1a55b62c803"
+  "content_hash": "3eb8962ce4b6ad2d"
  },
  "information": {
   "TK-07/OPF/meeting_request": {
@@ -2985,7 +3070,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -3094,7 +3179,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -3210,7 +3295,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -3412,7 +3497,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -3483,7 +3568,7 @@
     "outcome": "allerede_identificeret",
     "outcome_da": "Allerede identificeret",
     "points": [
-     "6 punkter med risiko, lovkrav eller direkte relation er ikke foreslået til mødematerialet.",
+     "4 punkter med risiko, lovkrav eller direkte relation er ikke foreslået til mødematerialet.",
      "Ingen fund inden for: Bolig.",
      "Alle fagagenter er kørt på sagen. Assistenten finder ingen nye punkter ud over listen."
     ],
@@ -3491,15 +3576,13 @@
      "TK-07/skat/OPT-01",
      "TK-07/skat/OPT-02",
      "TK-07/skat/OPT-03",
-     "TK-07/skat/OPT-09",
-     "TK-07/pension/PEN-STOP",
-     "TK-07/inv/INV-EGNET"
+     "TK-07/skat/OPT-09"
     ],
     "proposed_item": null,
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 6 opmærksomhedspunkter på listen.",
+    "summary": "Det er allerede belyst i 4 opmærksomhedspunkter på listen.",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -3546,7 +3629,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -3558,7 +3641,7 @@
      },
      {
       "step": "7 dublettjek",
-      "existing": 6
+      "existing": 4
      },
      {
       "step": "8 svar",
@@ -3659,7 +3742,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -3751,7 +3834,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -3843,7 +3926,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Hvornår bilen skal købes.",
      "default_selected": false,
+     "outcome_rank": 7,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -4051,7 +4140,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -4152,7 +4241,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
+     "outcome_rank": 7,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -4349,7 +4444,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -4450,7 +4545,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
+     "outcome_rank": 7,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -4647,7 +4748,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -4748,7 +4849,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
+     "outcome_rank": 7,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -4945,7 +5052,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -5046,7 +5153,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
+     "outcome_rank": 7,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -5243,7 +5356,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -5344,7 +5457,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
+     "outcome_rank": 7,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -5541,7 +5660,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -5642,7 +5761,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
+     "outcome_rank": 7,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -5839,7 +5964,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -5940,7 +6065,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
+     "outcome_rank": 7,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -6137,7 +6268,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -6238,7 +6369,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
+     "outcome_rank": 7,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -6435,7 +6572,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -6536,7 +6673,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
+     "outcome_rank": 7,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -6733,7 +6876,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -6834,7 +6977,13 @@
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
      "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
+     "outcome_rank": 7,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -7031,7 +7180,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -7140,7 +7289,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -7245,7 +7394,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -7355,7 +7504,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -7461,7 +7610,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
@@ -7570,7 +7719,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "dc8ae1a55b62c803"
+      "pipeline_hash": "3eb8962ce4b6ad2d"
      },
      {
       "step": "5 dokumentation",
