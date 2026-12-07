@@ -46,11 +46,25 @@ Når kortene bygges igen, kopieres de to kilder ind igen. Datalaget har 8 enheds
 4. **Belæg, der peger på beregningsposter** (fx `TK-01/calc/skat-ask-diff`), findes ikke i testkundefilen og vises som «henvisning uden for testkundens fil». Orkestratoren bør levere beregningsposterne sammen med kortene.
 5. **Tekstfejl i demo-skabelonen:** TK-07's motorkort siger «Én enkeltaktie (Fiktiv Global Aktier Udl. (investeringsforening)) udgør 84 %», men det er en investeringsforening, og 84 % er samlet aktieandel inkl. ASK-koncentration. Skabelonen i `byg_demo.py` bør rettes (ikke rørt her).
 
-## 5. Integration i Samba (fase 7)
+## 5. Revisionsfund, der påvirker frontenden (audit 7/12)
+
+360°-revisionen (`samba/audit/`, risikoregister) har fund, som frontenden arver fra datalaget. Frontenden viser agent- og motoroutput uændret og retter dem ikke selv:
+
+| Fund | Betydning for visningen | Status i prototypen |
+|---|---|---|
+| F-031 | `demo_data.json` er bygget fra motor-commit 281e518, som ikke findes i repoet | Fixturen er arvet fra PR #3. Skal genbygges fra en navngiven commit på main, før den vises som «backend» |
+| F-010 | TK-07 viser to forskellige skatteværdier ved salg (investering A-041 og skattemotoren) | Vises uændret; rettes i backend (PR 1) |
+| F-012 | Kort er `sufficient`, selv om input er kundeoplyst | Kortet markerer «Bygger på kundeoplyste tal» |
+| F-016 | Mødeønsket fortolkes med nøgleord; «Vedrører mødeønsket» er derfor upålideligt | Mærket vises som data; rettes med én mødeindgang |
+| F-018 | Prioriteringsmotoren findes ikke | Sagt på skærmen; ingen score |
+| F-032 | TK-07's forældede egnethedstest står sidst i «Kræver afklaring», men er en forudsætning | Vises som data; bør flyttes til «Håndtér først» af prioriteringen |
+| F-033 / AB-070 | For mange fremhævede kort | Kun «Håndtér først» fremhæves; B viser øvrige emner kompakt. Rådgivertest mangler |
+
+## 6. Integration i Samba (fase 7)
 
 Fanen kan leveres som en selvstændig bundle (web component eller iframe), der får sags-ID fra Samba og henter `CaseFile` fra orkestratoren. `CaseShell` er kun en efterligning til demo og udgår ved integration. Forberedelsesstatus gemmes i dag i browserens localStorage; i produktion skal den gemmes på sagen.
 
-## 6. Kørsel
+## 7. Kørsel
 
 ```
 cd design/app

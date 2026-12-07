@@ -171,7 +171,7 @@ export function Briefing({ caseFile }: { caseFile: CaseFile }) {
               <h2 id="b-emner-h" className="b__h2">
                 Øvrige emner
               </h2>
-              <p className="b__lede">Forhold, kunden ikke har nævnt, men som rådgiveren bør kende. Grupperet efter område.</p>
+              <p className="b__lede">Forhold, kunden ikke har nævnt, men som rådgiveren bør kende. Vist kort; fund og spørgsmål ligger under «Se hvorfor» og i spørgsmålslisten.</p>
               {byDomain.map(([d, cards]) => {
                 const Icon = DOMAIN_ICON[d];
                 return (
@@ -181,7 +181,7 @@ export function Briefing({ caseFile }: { caseFile: CaseFile }) {
                     </h3>
                     <div className="b__stack">
                       {cards.map((c) => (
-                        <AdvisorCard key={c.id} {...cardProps(c)} headingLevel={4} />
+                        <AdvisorCard key={c.id} {...cardProps(c)} headingLevel={4} density="compact" />
                       ))}
                     </div>
                   </div>

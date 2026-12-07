@@ -38,7 +38,7 @@ Version 0.1 · 7. december 2026. Vurderingen er Claudes, baseret på de simulere
 
 **Forklarlighed.** A viser «Se hvorfor» direkte ved siden af listen; B og C bruger et sidepanel, hvor beregningen står øverst uden rul.
 
-**Skalerbarhed.** A tåler 30+ punkter med filtre og søgning. B bliver lang ved komplekse kunder (modstrid i TK-03 ligger 2.423 px nede). C skalerer i antal områder, men panelet er smalt.
+**Skalerbarhed.** A tåler 30+ punkter med filtre og søgning. B bliver lang ved komplekse kunder (modstrid i TK-03 ligger 2.001 px nede). C skalerer i antal områder, men panelet er smalt.
 
 **Tilgængelighed.** Alle tre har 0 axe-fund. A's liste er et ARIA-grid med egen tastaturstyring, som bør afprøves med skærmlæser; B er semantisk enklest.
 

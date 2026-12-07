@@ -31,7 +31,7 @@ Målt: klik og om svaret er synligt uden at rulle. «Rul» = pixel, der skal rul
 | 5 Flere samtidige muligheder | TK-07 | 4 af 4 synlige | 0 af 4 synlige | 1 af 4 synlige |
 | 6 Mange observationer | TK-04 | 5 af 11 synlige | 1 af 11 synlige | 2 af 11 synlige |
 | 7 Kritisk frist øverst | TK-06 | kritisk står først | kritisk står først | kritisk står først |
-| 8 Modstridende oplysninger | TK-03 | signal synligt; kort 51 px nede | signal synligt; kort 2.423 px nede | signal synligt; kort 976 px nede |
+| 8 Modstridende oplysninger | TK-03 | signal synligt; kort 51 px nede | signal synligt; kort 2.001 px nede | signal synligt; kort 976 px nede |
 | 9 Ingen væsentlige punkter | – | ikke testbar² | ikke testbar² | ikke testbar² |
 | 10 Forstå grundlaget for en observation | TK-07 | 1 klik; beregning 104 px nede i panelet | 1 klik, synligt | 1 klik, synligt |
 
@@ -50,6 +50,8 @@ Målt: klik og om svaret er synligt uden at rulle. «Rul» = pixel, der skal rul
 | Modstrid (TK-03) var ikke synlig i overblikket i nogen retning | Antal modstridende oplysninger vises nu i A's statuslinje, B's resumé og C's datagrundlagsfelt. |
 | Beregningen lå 283 px nede i A's detaljepanel | «Hvorfor står det i sektionen» flyttet efter datagrundlaget; nu 104 px. |
 | Sagshovedet tog for meget højde ved 1366 × 768 | Kompakt sagshoved ved skærmhøjde under 820 px. |
+| Revisionens F-033 (for mange kort, alarmtræthed) | B viser «Øvrige emner» kompakt (titel og belæg); fund og spørgsmål ligger under «Se hvorfor» og i spørgsmålslisten. Modstridskortet i TK-03 rykkede fra 2.423 til 2.001 px. |
+| Revisionens F-012 (kort kaldt tilstrækkelige, selv om input er kundeoplyst) | Kortet viser «Bygger på kundeoplyste tal», når belægget er tilstrækkeligt, men mindst én oplysning er kundeoplyst. |
 
 ## 4. Risiko for fejlfortolkning (ekspertgennemgang, ikke test)
 

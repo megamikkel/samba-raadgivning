@@ -101,6 +101,11 @@ export function AdvisorCard({ card, onWhy, reviewed = false, onToggleReviewed, d
 
         <footer className="card__foot">
           <ConfidenceMark confidence={card.confidence} />
+          {card.confidence === 'sufficient' && card.evidence.some((e) => e.status === 'customer_stated') && (
+            <span className="card__gapnote" title="Revisionsfund F-012: belægget bør ikke kaldes tilstrækkeligt, når det bygger på kundeoplyste tal.">
+              Bygger på kundeoplyste tal
+            </span>
+          )}
           {card.missing.some((m) => m.decisive) && card.kind !== 'missing' && (
             <span className="card__gapnote">{card.missing.filter((m) => m.decisive).length} afgørende mangel</span>
           )}
