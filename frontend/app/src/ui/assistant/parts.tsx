@@ -2,7 +2,7 @@
 
 import type { ObsItem } from '../../domain/adapter'
 import type { PlanOutcome } from '../../domain/types'
-import { DUTY_DA, OUTCOME_DA } from '../../domain/labels'
+import { DUTY_DA, DUTY_SHORT_DA, OUTCOME_DA } from '../../domain/labels'
 
 export function SelectBox({ item, checked, onToggle, labelled }: { item: ObsItem; checked: boolean; onToggle: () => void; labelled?: boolean }) {
   return (
@@ -43,9 +43,9 @@ export function HistoryLine({ item }: { item: ObsItem }) {
 export function DutyLine({ item }: { item: ObsItem }) {
   if (!item.duties.length) return null
   return (
-    <ul className="ra-duties" data-testid={`duties-${item.id}`}>
-      {item.duties.map((d) => <li key={d}><b>Oplysningspligt:</b> {DUTY_DA[d]}</li>)}
-    </ul>
+    <p className="ra-duties" data-testid={`duties-${item.id}`} title={item.duties.map((d) => DUTY_DA[d]).join('\n')}>
+      <b>Oplysningspligt (MiFID II):</b> {item.duties.map((d) => DUTY_SHORT_DA[d]).join(' · ')}
+    </p>
   )
 }
 

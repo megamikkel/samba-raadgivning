@@ -121,3 +121,9 @@ export const DUTY_DA: Record<string, string> = {
   'L-006': 'Før rådgivning: oplys om rådgivningens karakter, risici og alle omkostninger (MiFID II art. 24, stk. 4)',
   'L-007': 'Før handel: erklæring om egnethed på varigt medium (MiFID II art. 25, stk. 6)',
 }
+
+/** Kort form til rækken; den fulde tekst står i mødematerialet. */
+export const DUTY_SHORT_DA: Record<string, string> = {
+  'L-006': 'før rådgivning (art. 24, stk. 4)',
+  'L-007': 'erklæring om egnethed før handel (art. 25, stk. 6)',
+}
