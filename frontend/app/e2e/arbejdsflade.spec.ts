@@ -135,6 +135,17 @@ test('disposition sag 3 (TK-08): fælden fanges, rådgiveren retter og godkender
   expect(r.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => x.id)).toEqual([])
 })
 
+test('oplysningspligter står på kortet og samles i mødematerialet (TK-07)', async ({ page }) => {
+  await open(page, 'B', 'TK-07')
+  await expect(page.getByTestId('duties-TK-07/inv/INV-SALG')).toContainText('art. 25, stk. 6')
+  await expect(page.getByTestId('duties-TK-07/inv/INV-SALG')).toContainText('art. 24, stk. 4')
+  await expect(page.getByTestId('duties-TK-07/lov/L-004')).toHaveCount(0)
+  await expect(page.getByTestId('item-TK-07/inv/INV-SAMLET')).toContainText('Samlet billede')
+  await page.getByTestId('open-material').click()
+  await expect(page.getByTestId('material-duties')).toContainText('Før rådgivning')
+  await expect(page.getByTestId('material-duties')).toContainText('Før handel')
+})
+
 test('to områder og ingen vandret rulning i 1366×768', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 })
   await open(page)

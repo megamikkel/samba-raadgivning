@@ -115,3 +115,9 @@ export function conceptLabel(c: string): string {
   const last = c.split('.').slice(-1)[0].replace(/_/g, ' ')
   return last.charAt(0).toUpperCase() + last.slice(1)
 }
+
+/** Oplysningspligter i kortform (L-006/L-007, regelkatalog v0, læst i primærkilde, ikke godkendt af Compliance). */
+export const DUTY_DA: Record<string, string> = {
+  'L-006': 'Før rådgivning: oplys om rådgivningens karakter, risici og alle omkostninger (MiFID II art. 24, stk. 4)',
+  'L-007': 'Før handel: erklæring om egnethed på varigt medium (MiFID II art. 25, stk. 6)',
+}

@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "5bc07c6"
+  "git_sha": "7d86bce"
  },
  "case": {
   "customer_case_id": "TK-05",
@@ -465,6 +465,14 @@
       {
        "ref_type": "calculation",
        "ref_id": "TK-05/calc/inv-profilafvigelse"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-05/legal/L-006"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-05/legal/L-007"
       }
      ],
      "confidence": "conditional",
@@ -515,7 +523,10 @@
        "version": "0.2.0"
       }
      ],
-     "legal": [],
+     "legal": [
+      "TK-05/legal/L-006",
+      "TK-05/legal/L-007"
+     ],
      "observation_kind": "finding",
      "facets": [
       "INVESTERING"
@@ -536,6 +547,165 @@
       "basis": null
      },
      "escalation": "Investering"
+    }
+   },
+   {
+    "card_id": "TK-05/inv/INV-SAMLET",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "default_selected": true,
+    "outcome_rank": 3,
+    "data_basis": {
+     "calculated": [
+      "TK-05/calc/inv-aktieandel-samlet"
+     ],
+     "documented": [
+      "TK-05/pos_K017-E_IE00B4L5Y983"
+     ],
+     "customer_stated": [
+      "TK-05/pension_value",
+      "TK-05/pos_K017-X_DK0062498333",
+      "TK-05/pos_K017-X_IE00B4L5Y983"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.investment_profile",
+      "investment.loss_capacity"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 1 dokumenteret, 3 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-05/inv/INV-SAMLET",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-05",
+     "meeting_id": "TK-05/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "investment",
+     "domain": "investment",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg er gået ned i tid og overvejer at stoppe helt om et par år. Kan jeg det, og hvordan skal mine penge stå?"
+     },
+     "headline": "Samlet billede: det frie depot er 17,8 % af formuen på 2.452.660 kr.",
+     "why": "BEK 760 § 9 kræver oplysninger om kundens finansielle situation, herunder evne til at bære tab, og risikovillighed, før der rådgives.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/pos_K017-E_IE00B4L5Y983"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/pos_K017-X_IE00B4L5Y983"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/pos_K017-X_DK0062498333"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/pension_value"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-05/calc/inv-aktieandel-samlet"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-05/legal/L-006"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "pension.investment_profile",
+       "description": "Investeringsprofil eller aktieandel i pensionsordningerne (PensionsInfo eller udbyder).",
+       "who_can_supply": "customer",
+       "affects": [
+        "Samlet risiko"
+       ],
+       "decisive": false
+      },
+      {
+       "field": "investment.loss_capacity",
+       "description": "Kundens evne til at bære tab set i forhold til hele formuen (BEK 760 § 9, stk. 1, nr. 2).",
+       "who_can_supply": "customer",
+       "affects": [
+        "Egnethed"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "investment.INV-SAMLET",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [
+      "TK-05/legal/L-006"
+     ],
+     "observation_kind": "finding",
+     "facets": [
+      "INVESTERING",
+      "PENSION"
+     ],
+     "customer_need": "Investeringerne skal passe til kundens samlede økonomi, tabsevne og risikovillighed.",
+     "finding": "Formuen består af frit depot 436.360 kr., pension 2.016.300 kr. (kundeoplyst). Samlet aktieandel mellem 17,8 % og 100,0 %, fordi fordelingen i pensionen ikke kendes. Profilen Middel er registreret for depotet; om den dækker pension og aktiesparekonto, fremgår ikke (Q-32).",
+     "significance": "Risikoen i depotet skal ses sammen med risikoen i pensionen. Agenten anbefaler ikke køb eller salg (D-11).",
+     "first_question": "Hvordan er din pension investeret, og hvor stort et fald i hele formuen kan du leve med?",
+     "need_ids": [],
+     "amounts": [
+      "TK-05/calc/inv-aktieandel-samlet"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering",
+     "notes_for_adviser": "Lovgrundlag: BEK nr. 760 af 14/06/2024 § 9 (læst 7/12 2026). [verificeres af Compliance]"
     }
    },
    {
@@ -569,14 +739,14 @@
      "status": "unknown",
      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
     },
-    "rank": 3,
+    "rank": 4,
     "depends_on": [],
     "prerequisite_for": [],
-    "outcome": "prioritize",
-    "outcome_da": "Prioritér til mødet",
-    "prepare_da": "Indhent før mødet: Om kunden har en aktiesparekonto, og værdien 31/12 sidste år samt årets nettoindskud.",
-    "default_selected": true,
-    "outcome_rank": 3,
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
+    "default_selected": false,
+    "outcome_rank": 1,
     "data_basis": {
      "calculated": [
       "TK-05/calc/skat-ask-diff"
@@ -731,14 +901,14 @@
      "status": "unknown",
      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
     },
-    "rank": 4,
+    "rank": 5,
     "depends_on": [],
     "prerequisite_for": [],
     "outcome": "include_if",
     "outcome_da": "Medtag, hvis",
     "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
     "default_selected": false,
-    "outcome_rank": 1,
+    "outcome_rank": 2,
     "data_basis": {
      "calculated": [],
      "documented": [],
@@ -873,7 +1043,7 @@
      "reason": "Drøftet på mødet 20/11 2026 (24 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
      "note_da": "Drøftet 20/11 2026: tag kun op, hvis kunden spørger"
     },
-    "rank": 5,
+    "rank": 6,
     "depends_on": [],
     "prerequisite_for": [],
     "outcome": "omit",
@@ -1241,6 +1411,35 @@
   {
    "record_type": "calculation",
    "contract_version": "2.0",
+   "calc_id": "TK-05/calc/inv-aktieandel-samlet",
+   "customer_case_id": "TK-05",
+   "fictional": true,
+   "engine": "investment.look_through",
+   "engine_version": "0.3.0",
+   "formula_ref": "INV §6 ANDEL / BEK 760 § 9",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-05/pos_K017-E_IE00B4L5Y983",
+    "TK-05/pos_K017-X_IE00B4L5Y983",
+    "TK-05/pos_K017-X_DK0062498333",
+    "TK-05/pension_value"
+   ],
+   "parameters": [],
+   "result": {
+    "value": null,
+    "unit": "percent",
+    "interval": {
+     "low": 17.791295980690354,
+     "high": 100
+    }
+   },
+   "result_status": "interval_only",
+   "expression": "29.000 × 100 % + 328.815 × 100 % + 78.545 × 100 % + 2.016.300 × ?: aktieandel mellem 17,8 % og 100 %.",
+   "quality": "unresolved"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
    "calc_id": "TK-05/calc/inv-profilafvigelse",
    "customer_case_id": "TK-05",
    "fictional": true,
@@ -1310,7 +1509,52 @@
    "expression": "Frit depot 2.700 − ASK 1.700 = 1.000 af afkast 10.000 · Kilder: S-02, S-04, S-13, S-16"
   }
  ],
- "legal_instances": [],
+ "legal_instances": [
+  {
+   "record_type": "legal_instance",
+   "contract_version": "2.0",
+   "legal_instance_id": "TK-05/legal/L-006",
+   "rule_id": "L-006",
+   "rule_version": "0.1",
+   "catalogue_version": "0.1-udkast-ikke-godkendt",
+   "customer_case_id": "TK-05",
+   "fictional": true,
+   "status": "current",
+   "trigger_evidence": [
+    {
+     "ref_type": "card",
+     "ref_id": "TK-05/inv/INV-ANDEL"
+    },
+    {
+     "ref_type": "card",
+     "ref_id": "TK-05/inv/INV-SAMLET"
+    }
+   ],
+   "deadline": null,
+   "action": "I god tid før rådgivning: oplys om rådgivningen er uafhængig, hvor bred analysen er, om der gives periodisk egnethedsvurdering, samt risici og alle omkostninger og gebyrer.",
+   "display": "show"
+  },
+  {
+   "record_type": "legal_instance",
+   "contract_version": "2.0",
+   "legal_instance_id": "TK-05/legal/L-007",
+   "rule_id": "L-007",
+   "rule_version": "0.1",
+   "catalogue_version": "0.1-udkast-ikke-godkendt",
+   "customer_case_id": "TK-05",
+   "fictional": true,
+   "status": "current",
+   "trigger_evidence": [
+    {
+     "ref_type": "card",
+     "ref_id": "TK-05/inv/INV-ANDEL"
+    }
+   ],
+   "deadline": null,
+   "action": "Før transaktionen: giv kunden en erklæring om egnethed på et varigt medium med den ydede rådgivning og hvordan den passer til kundens præferencer, mål og forhold.",
+   "display": "show"
+  }
+ ],
  "product_screening": [],
  "quality_log": [
   {
@@ -1358,7 +1602,7 @@
   {
    "step": "agent.investment",
    "version": "0.2.0",
-   "cards": 1,
+   "cards": 2,
    "needs": 0
   },
   {
@@ -1374,7 +1618,7 @@
   {
    "step": "lovkontrol",
    "catalogue": "0.1-udkast-ikke-godkendt",
-   "instances": 0
+   "instances": 2
   },
   {
    "step": "moedehistorik",
@@ -1385,8 +1629,8 @@
   {
    "step": "kvalitetsport",
    "version": "0.1.0",
-   "in": 6,
-   "out": 6,
+   "in": 7,
+   "out": 7,
    "withheld": 0
   },
   {
@@ -1395,5 +1639,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "a05124c7f77d0075"
+ "content_hash": "9e7a2d92774b468f"
 }

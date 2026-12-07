@@ -2,7 +2,7 @@
 
 import type { ObsItem } from '../../domain/adapter'
 import type { PlanOutcome } from '../../domain/types'
-import { OUTCOME_DA } from '../../domain/labels'
+import { DUTY_DA, OUTCOME_DA } from '../../domain/labels'
 
 export function SelectBox({ item, checked, onToggle, labelled }: { item: ObsItem; checked: boolean; onToggle: () => void; labelled?: boolean }) {
   return (
@@ -37,6 +37,16 @@ export function Observation({ item, clamp = true }: { item: ObsItem; clamp?: boo
 export function HistoryLine({ item }: { item: ObsItem }) {
   if (!item.historyNote) return null
   return <p className="ra-histline" data-testid={`history-${item.id}`}>{item.historyNote}</p>
+}
+
+/** Oplysningspligter på kortet. Neutral linje: pligten er en handling i mødet, ikke en mangel (UX P6). */
+export function DutyLine({ item }: { item: ObsItem }) {
+  if (!item.duties.length) return null
+  return (
+    <ul className="ra-duties" data-testid={`duties-${item.id}`}>
+      {item.duties.map((d) => <li key={d}><b>Oplysningspligt:</b> {DUTY_DA[d]}</li>)}
+    </ul>
+  )
 }
 
 /** Udfaldets betingelse eller forberedelse (A-057). Vises i stedet for "Afgørende mangel", så intet gentages. */

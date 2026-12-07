@@ -451,6 +451,14 @@
        {
         "ref_type": "calculation",
         "ref_id": "TK-03/calc/inv-profilafvigelse"
+       },
+       {
+        "ref_type": "legal_instance",
+        "ref_id": "TK-03/legal/L-006"
+       },
+       {
+        "ref_type": "legal_instance",
+        "ref_id": "TK-03/legal/L-007"
        }
       ],
       "confidence": "conditional",
@@ -492,7 +500,10 @@
         "version": "0.2.0"
        }
       ],
-      "legal": [],
+      "legal": [
+       "TK-03/legal/L-006",
+       "TK-03/legal/L-007"
+      ],
       "observation_kind": "finding",
       "facets": [
        "INVESTERING"
@@ -513,6 +524,165 @@
        "basis": null
       },
       "escalation": "Investering"
+     }
+    },
+    {
+     "card_id": "TK-03/inv/INV-SAMLET",
+     "section": "prioritized",
+     "section_da": "Prioriterede forslag",
+     "customer_value_class": "K1",
+     "deadline": null,
+     "priority_reasons": [
+      "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+      "Grundlag: betinget."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 100
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 30.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 2,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "default_selected": true,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [
+       "TK-03/calc/inv-aktieandel-samlet"
+      ],
+      "documented": [
+       "TK-03/pos_K009-E_IE00B4L5Y983"
+      ],
+      "customer_stated": [
+       "TK-03/pension_value",
+       "TK-03/pos_K009-X_DK0062498333",
+       "TK-03/pos_K009-X_IE00B4L5Y983"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "pension.investment_profile",
+       "investment.loss_capacity"
+      ],
+      "decisive_missing": [],
+      "summary_da": "1 beregnet, 1 dokumenteret, 3 kundeoplyst"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-03/inv/INV-SAMLET",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-03",
+      "meeting_id": "TK-03/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "investment",
+      "domain": "investment",
+      "created_at": "2026-12-14T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "direct",
+       "text": "[OPFUNDET] Vi vil gerne høre om aktiesparekonto, og om vi skal binde renten på huset."
+      },
+      "headline": "Samlet billede: det frie depot er 24,7 % af formuen på 675.940 kr.",
+      "why": "BEK 760 § 9 kræver oplysninger om kundens finansielle situation, herunder evne til at bære tab, og risikovillighed, før der rådgives.",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-03/pos_K009-E_IE00B4L5Y983"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-03/pos_K009-X_IE00B4L5Y983"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-03/pos_K009-X_DK0062498333"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-03/pension_value"
+       },
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-03/calc/inv-aktieandel-samlet"
+       },
+       {
+        "ref_type": "legal_instance",
+        "ref_id": "TK-03/legal/L-006"
+       }
+      ],
+      "confidence": "conditional",
+      "missing_fields": [
+       {
+        "field": "pension.investment_profile",
+        "description": "Investeringsprofil eller aktieandel i pensionsordningerne (PensionsInfo eller udbyder).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Samlet risiko"
+        ],
+        "decisive": false
+       },
+       {
+        "field": "investment.loss_capacity",
+        "description": "Kundens evne til at bære tab set i forhold til hele formuen (BEK 760 § 9, stk. 1, nr. 2).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Egnethed"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "investment.INV-SAMLET",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [
+       "TK-03/legal/L-006"
+      ],
+      "observation_kind": "finding",
+      "facets": [
+       "INVESTERING",
+       "PENSION"
+      ],
+      "customer_need": "Investeringerne skal passe til kundens samlede økonomi, tabsevne og risikovillighed.",
+      "finding": "Formuen består af frit depot 166.840 kr., pension 509.100 kr. (kundeoplyst). Samlet aktieandel mellem 24,7 % og 100,0 %, fordi fordelingen i pensionen ikke kendes. Profilen Høj er registreret for depotet; om den dækker pension og aktiesparekonto, fremgår ikke (Q-32).",
+      "significance": "Risikoen i depotet skal ses sammen med risikoen i pensionen. Agenten anbefaler ikke køb eller salg (D-11).",
+      "first_question": "Hvordan er din pension investeret, og hvor stort et fald i hele formuen kan du leve med?",
+      "need_ids": [],
+      "amounts": [
+       "TK-03/calc/inv-aktieandel-samlet"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": "Investering",
+      "notes_for_adviser": "Lovgrundlag: BEK nr. 760 af 14/06/2024 § 9 (læst 7/12 2026). [verificeres af Compliance]"
      }
     },
     {
@@ -545,13 +715,13 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
-     "rank": 2,
+     "rank": 3,
      "depends_on": [],
      "prerequisite_for": [],
      "outcome": "prioritize",
      "outcome_da": "Prioritér til mødet",
      "default_selected": true,
-     "outcome_rank": 2,
+     "outcome_rank": 3,
      "data_basis": {
       "calculated": [
        "TK-03/calc/skat-rentefradrag"
@@ -668,7 +838,7 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
-     "rank": 3,
+     "rank": 4,
      "depends_on": [],
      "prerequisite_for": [],
      "outcome": "omit",
@@ -818,7 +988,7 @@
       "reason": "Drøftet på mødet 5/11 2026 (39 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
       "note_da": "Drøftet 5/11 2026: tag kun op, hvis kunden spørger"
      },
-     "rank": 4,
+     "rank": 5,
      "depends_on": [],
      "prerequisite_for": [],
      "outcome": "include_if",
@@ -978,7 +1148,7 @@
       "reason": "Drøftet på mødet 5/11 2026 (39 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
       "note_da": "Drøftet 5/11 2026: tag kun op, hvis kunden spørger"
      },
-     "rank": 5,
+     "rank": 6,
      "depends_on": [],
      "prerequisite_for": [],
      "outcome": "omit",
@@ -1145,7 +1315,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Lånetype, restløbetid, næste rentetilpasning og kursværdi (låneoversigt).",
      "default_selected": true,
-     "outcome_rank": 3,
+     "outcome_rank": 4,
      "data_basis": {
       "calculated": [],
       "documented": [],
@@ -1297,7 +1467,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Dokumentation for fuld skattepligt.",
      "default_selected": true,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [],
@@ -1782,6 +1952,35 @@
    {
     "record_type": "calculation",
     "contract_version": "2.0",
+    "calc_id": "TK-03/calc/inv-aktieandel-samlet",
+    "customer_case_id": "TK-03",
+    "fictional": true,
+    "engine": "investment.look_through",
+    "engine_version": "0.3.0",
+    "formula_ref": "INV §6 ANDEL / BEK 760 § 9",
+    "scenario_id": "basis",
+    "inputs": [
+     "TK-03/pos_K009-E_IE00B4L5Y983",
+     "TK-03/pos_K009-X_IE00B4L5Y983",
+     "TK-03/pos_K009-X_DK0062498333",
+     "TK-03/pension_value"
+    ],
+    "parameters": [],
+    "result": {
+     "value": null,
+     "unit": "percent",
+     "interval": {
+      "low": 24.682664141787733,
+      "high": 100
+     }
+    },
+    "result_status": "interval_only",
+    "expression": "65.000 × 100 % + 88.493 × 100 % + 13.347 × 100 % + 509.100 × ?: aktieandel mellem 24,7 % og 100 %.",
+    "quality": "unresolved"
+   },
+   {
+    "record_type": "calculation",
+    "contract_version": "2.0",
     "calc_id": "TK-03/calc/inv-profilafvigelse",
     "customer_case_id": "TK-03",
     "fictional": true,
@@ -1871,7 +2070,52 @@
     "expression": "31.664 × 25,55 % + 17.264 × 8 % + 14.400 × 12,01 % (bundskat af positiv kapitalindkomst) = 11.201 · Kilder: S-02, S-04, S-13, S-15"
    }
   ],
-  "legal_instances": [],
+  "legal_instances": [
+   {
+    "record_type": "legal_instance",
+    "contract_version": "2.0",
+    "legal_instance_id": "TK-03/legal/L-006",
+    "rule_id": "L-006",
+    "rule_version": "0.1",
+    "catalogue_version": "0.1-udkast-ikke-godkendt",
+    "customer_case_id": "TK-03",
+    "fictional": true,
+    "status": "current",
+    "trigger_evidence": [
+     {
+      "ref_type": "card",
+      "ref_id": "TK-03/inv/INV-ANDEL"
+     },
+     {
+      "ref_type": "card",
+      "ref_id": "TK-03/inv/INV-SAMLET"
+     }
+    ],
+    "deadline": null,
+    "action": "I god tid før rådgivning: oplys om rådgivningen er uafhængig, hvor bred analysen er, om der gives periodisk egnethedsvurdering, samt risici og alle omkostninger og gebyrer.",
+    "display": "show"
+   },
+   {
+    "record_type": "legal_instance",
+    "contract_version": "2.0",
+    "legal_instance_id": "TK-03/legal/L-007",
+    "rule_id": "L-007",
+    "rule_version": "0.1",
+    "catalogue_version": "0.1-udkast-ikke-godkendt",
+    "customer_case_id": "TK-03",
+    "fictional": true,
+    "status": "current",
+    "trigger_evidence": [
+     {
+      "ref_type": "card",
+      "ref_id": "TK-03/inv/INV-ANDEL"
+     }
+    ],
+    "deadline": null,
+    "action": "Før transaktionen: giv kunden en erklæring om egnethed på et varigt medium med den ydede rådgivning og hvordan den passer til kundens præferencer, mål og forhold.",
+    "display": "show"
+   }
+  ],
   "product_screening": [],
   "quality_log": [
    {
@@ -1933,7 +2177,7 @@
    {
     "step": "agent.investment",
     "version": "0.2.0",
-    "cards": 1,
+    "cards": 2,
     "needs": 0
    },
    {
@@ -1949,7 +2193,7 @@
    {
     "step": "lovkontrol",
     "catalogue": "0.1-udkast-ikke-godkendt",
-    "instances": 0
+    "instances": 2
    },
    {
     "step": "moedehistorik",
@@ -1960,8 +2204,8 @@
    {
     "step": "kvalitetsport",
     "version": "0.1.0",
-    "in": 9,
-    "out": 9,
+    "in": 10,
+    "out": 10,
     "withheld": 0
    },
    {
@@ -1970,7 +2214,7 @@
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "5eb8074bf3e04f17"
+  "content_hash": "c02c8452b27ff291"
  },
  "information": {
   "TK-03/birth_year": {
@@ -2701,7 +2945,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Rente og ÅOP på billån i Lån & Spar.",
      "default_selected": false,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -2841,7 +3085,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -2957,7 +3201,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -3073,7 +3317,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -3144,7 +3388,7 @@
     "outcome": "allerede_identificeret",
     "outcome_da": "Allerede identificeret",
     "points": [
-     "4 afgørende mangler og 9 øvrige."
+     "4 afgørende mangler og 11 øvrige."
     ],
     "existing_card_ids": [
      "TK-03/bolig/BOL-RENTE",
@@ -3194,6 +3438,18 @@
       "field": "investment.profile.frame_approved",
       "description": "Profilrammen 70–100 % er en fiktiv antagelse (A-052) [LSB leverer].",
       "who_can_supply": "bank",
+      "decisive": false
+     },
+     {
+      "field": "pension.investment_profile",
+      "description": "Investeringsprofil eller aktieandel i pensionsordningerne (PensionsInfo eller udbyder).",
+      "who_can_supply": "customer",
+      "decisive": false
+     },
+     {
+      "field": "investment.loss_capacity",
+      "description": "Kundens evne til at bære tab set i forhold til hele formuen (BEK 760 § 9, stk. 1, nr. 2).",
+      "who_can_supply": "customer",
       "decisive": false
      },
      {
@@ -3282,7 +3538,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -3354,7 +3610,6 @@
     "outcome_da": "Allerede identificeret",
     "points": [
      "1 punkt med risiko, lovkrav eller direkte relation er ikke foreslået til mødematerialet.",
-     "Ingen fund inden for: Pension.",
      "Alle fagagenter er kørt på sagen. Assistenten finder ingen nye punkter ud over listen."
     ],
     "existing_card_ids": [
@@ -3411,7 +3666,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -3469,6 +3724,7 @@
     ],
     "existing_card_ids": [
      "TK-03/inv/INV-ANDEL",
+     "TK-03/inv/INV-SAMLET",
      "TK-03/skat/OPT-02"
     ],
     "proposed_item": null,
@@ -3519,7 +3775,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -3531,7 +3787,7 @@
      },
      {
       "step": "7 dublettjek",
-      "existing": 2
+      "existing": 3
      },
      {
       "step": "8 svar",
@@ -3611,7 +3867,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -3709,7 +3965,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Hvornår bilen skal købes.",
      "default_selected": false,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -3921,7 +4177,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -4027,7 +4283,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -4228,7 +4484,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -4334,7 +4590,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -4535,7 +4791,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -4641,7 +4897,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -4842,7 +5098,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -4948,7 +5204,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -5149,7 +5405,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -5255,7 +5511,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -5456,7 +5712,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -5562,7 +5818,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -5763,7 +6019,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -5869,7 +6125,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -6070,7 +6326,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -6176,7 +6432,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -6377,7 +6633,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -6483,7 +6739,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -6684,7 +6940,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -6790,7 +7046,7 @@
      "outcome_da": "Prioritér til mødet",
      "prepare_da": "Indhent før mødet: Forventet pris på bilen og hvor meget der skal betales kontant; Øvrigt forbrug pr. måned (budget).",
      "default_selected": false,
-     "outcome_rank": 4,
+     "outcome_rank": 5,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -6991,7 +7247,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -7102,7 +7358,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -7208,7 +7464,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -7260,17 +7516,18 @@
     "outcome": "allerede_identificeret",
     "outcome_da": "Allerede identificeret",
     "points": [
-     "2 punkter inden for Investering er på listen."
+     "3 punkter inden for Investering er på listen."
     ],
     "existing_card_ids": [
      "TK-03/inv/INV-ANDEL",
+     "TK-03/inv/INV-SAMLET",
      "TK-03/skat/OPT-02"
     ],
     "proposed_item": null,
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 2 opmærksomhedspunkter på listen.",
+    "summary": "Det er allerede belyst i 3 opmærksomhedspunkter på listen.",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7313,7 +7570,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -7325,7 +7582,7 @@
      },
      {
       "step": "7 dublettjek",
-      "existing": 2
+      "existing": 3
      },
      {
       "step": "8 svar",
@@ -7362,17 +7619,19 @@
       "label": "Pension"
      }
     ],
-    "outcome": "begraenset_relevans",
-    "outcome_da": "Begrænset relevans",
+    "outcome": "allerede_identificeret",
+    "outcome_da": "Allerede identificeret",
     "points": [
-     "Fagagenterne har ingen fund inden for Pension i sagen."
+     "1 punkt inden for Pension er på listen."
     ],
-    "existing_card_ids": [],
+    "existing_card_ids": [
+     "TK-03/inv/INV-SAMLET"
+    ],
     "proposed_item": null,
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Fagagenterne finder ikke noget, der bør på listen til dette møde.",
+    "summary": "Det er allerede belyst i 1 opmærksomhedspunkt på listen.",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7415,7 +7674,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",
@@ -7427,11 +7686,11 @@
      },
      {
       "step": "7 dublettjek",
-      "existing": 0
+      "existing": 1
      },
      {
       "step": "8 svar",
-      "outcome": "begraenset_relevans"
+      "outcome": "allerede_identificeret"
      }
     ]
    },
@@ -7524,7 +7783,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5eb8074bf3e04f17"
+      "pipeline_hash": "c02c8452b27ff291"
      },
      {
       "step": "5 dokumentation",

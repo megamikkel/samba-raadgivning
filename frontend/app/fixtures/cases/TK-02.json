@@ -1067,6 +1067,150 @@
       "escalation": null,
       "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
      }
+    },
+    {
+     "card_id": "TK-02/inv/INV-SAMLET",
+     "section": "prioritized",
+     "section_da": "Prioriterede forslag",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+      "Grundlag: betinget."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 5,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 1,
+     "data_basis": {
+      "calculated": [
+       "TK-02/calc/inv-aktieandel-samlet"
+      ],
+      "documented": [
+       "TK-02/pos_K007-E_IE00B4WXJJ64"
+      ],
+      "customer_stated": [
+       "TK-02/pension_value"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "pension.investment_profile",
+       "investment.loss_capacity"
+      ],
+      "decisive_missing": [],
+      "summary_da": "1 beregnet, 1 dokumenteret, 1 kundeoplyst"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-02/inv/INV-SAMLET",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-02",
+      "meeting_id": "TK-02/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "investment",
+      "domain": "investment",
+      "created_at": "2026-12-14T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne samle mit billån og min anden gæld hos jer. Billånet står stadig i både mit og min tidligere ægtefælles navn."
+      },
+      "headline": "Samlet billede: det frie depot er 4,8 % af formuen på 304.000 kr.",
+      "why": "BEK 760 § 9 kræver oplysninger om kundens finansielle situation, herunder evne til at bære tab, og risikovillighed, før der rådgives.",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-02/pos_K007-E_IE00B4WXJJ64"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-02/pension_value"
+       },
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-02/calc/inv-aktieandel-samlet"
+       }
+      ],
+      "confidence": "conditional",
+      "missing_fields": [
+       {
+        "field": "pension.investment_profile",
+        "description": "Investeringsprofil eller aktieandel i pensionsordningerne (PensionsInfo eller udbyder).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Samlet risiko"
+        ],
+        "decisive": false
+       },
+       {
+        "field": "investment.loss_capacity",
+        "description": "Kundens evne til at bære tab set i forhold til hele formuen (BEK 760 § 9, stk. 1, nr. 2).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Egnethed"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "investment.INV-SAMLET",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "finding",
+      "facets": [
+       "INVESTERING",
+       "PENSION"
+      ],
+      "customer_need": "Investeringerne skal passe til kundens samlede økonomi, tabsevne og risikovillighed.",
+      "finding": "Formuen består af frit depot 14.700 kr., pension 289.300 kr. (kundeoplyst). Samlet aktieandel mellem 0,0 % og 95,2 %, fordi fordelingen i pensionen ikke kendes. Profilen Lav er registreret for depotet; om den dækker pension og aktiesparekonto, fremgår ikke (Q-32).",
+      "significance": "Risikoen i depotet skal ses sammen med risikoen i pensionen. Agenten anbefaler ikke køb eller salg (D-11).",
+      "first_question": "Hvordan er din pension investeret, og hvor stort et fald i hele formuen kan du leve med?",
+      "need_ids": [],
+      "amounts": [
+       "TK-02/calc/inv-aktieandel-samlet"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": "Investering",
+      "notes_for_adviser": "Lovgrundlag: BEK nr. 760 af 14/06/2024 § 9 (læst 7/12 2026). [verificeres af Compliance]"
+     }
     }
    ],
    "needs_clarification": [
@@ -1687,7 +1831,7 @@
      "outcome_da": "Udelad fra overblikket",
      "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
      "default_selected": false,
-     "outcome_rank": 1,
+     "outcome_rank": 2,
      "data_basis": {
       "calculated": [],
       "documented": [],
@@ -1927,6 +2071,33 @@
    {
     "record_type": "calculation",
     "contract_version": "2.0",
+    "calc_id": "TK-02/calc/inv-aktieandel-samlet",
+    "customer_case_id": "TK-02",
+    "fictional": true,
+    "engine": "investment.look_through",
+    "engine_version": "0.3.0",
+    "formula_ref": "INV §6 ANDEL / BEK 760 § 9",
+    "scenario_id": "basis",
+    "inputs": [
+     "TK-02/pos_K007-E_IE00B4WXJJ64",
+     "TK-02/pension_value"
+    ],
+    "parameters": [],
+    "result": {
+     "value": null,
+     "unit": "percent",
+     "interval": {
+      "low": 0,
+      "high": 95.16447368421052
+     }
+    },
+    "result_status": "interval_only",
+    "expression": "14.700 × 0 % + 289.300 × ?: aktieandel mellem 0 % og 95,2 %.",
+    "quality": "unresolved"
+   },
+   {
+    "record_type": "calculation",
+    "contract_version": "2.0",
     "calc_id": "TK-02/calc/inv-profilafvigelse",
     "customer_case_id": "TK-02",
     "fictional": true,
@@ -2089,7 +2260,7 @@
    {
     "step": "agent.investment",
     "version": "0.2.0",
-    "cards": 0,
+    "cards": 1,
     "needs": 0
    },
    {
@@ -2116,8 +2287,8 @@
    {
     "step": "kvalitetsport",
     "version": "0.1.0",
-    "in": 10,
-    "out": 10,
+    "in": 11,
+    "out": 11,
     "withheld": 0
    },
    {
@@ -2126,7 +2297,7 @@
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "030c49215e3e30e8"
+  "content_hash": "fd713be011af2965"
  },
  "information": {
   "TK-02/birth_year": {
@@ -2818,7 +2989,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -2927,7 +3098,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -3043,7 +3214,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -3114,7 +3285,7 @@
     "outcome": "allerede_identificeret",
     "outcome_da": "Allerede identificeret",
     "points": [
-     "6 afgørende mangler og 3 øvrige."
+     "6 afgørende mangler og 5 øvrige."
     ],
     "existing_card_ids": [
      "TK-02/budget/BUD-DOK",
@@ -3180,6 +3351,18 @@
       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
       "who_can_supply": "customer",
       "decisive": false
+     },
+     {
+      "field": "pension.investment_profile",
+      "description": "Investeringsprofil eller aktieandel i pensionsordningerne (PensionsInfo eller udbyder).",
+      "who_can_supply": "customer",
+      "decisive": false
+     },
+     {
+      "field": "investment.loss_capacity",
+      "description": "Kundens evne til at bære tab set i forhold til hele formuen (BEK 760 § 9, stk. 1, nr. 2).",
+      "who_can_supply": "customer",
+      "decisive": false
      }
     ],
     "calc_ids": [],
@@ -3231,7 +3414,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -3303,7 +3486,7 @@
     "outcome_da": "Allerede identificeret",
     "points": [
      "2 punkter med risiko, lovkrav eller direkte relation er ikke foreslået til mødematerialet.",
-     "Ingen fund inden for: Bolig, Investering.",
+     "Ingen fund inden for: Bolig.",
      "Alle fagagenter er kørt på sagen. Assistenten finder ingen nye punkter ud over listen."
     ],
     "existing_card_ids": [
@@ -3361,7 +3544,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -3415,9 +3598,11 @@
     "outcome_da": "Uden for fagligt område",
     "points": [
      "Systemet giver ikke købs- eller salgsanbefalinger (D-11). Den faglige vurdering er rådgiverens.",
-     "Der er ingen investeringskort i sagen."
+     "Fagagenterne kan belyse grundlaget for samtalen: profil, koncentration, gevinst og skat ved salg."
     ],
-    "existing_card_ids": [],
+    "existing_card_ids": [
+     "TK-02/inv/INV-SAMLET"
+    ],
     "proposed_item": null,
     "missing": [],
     "calc_ids": [],
@@ -3466,7 +3651,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -3478,7 +3663,7 @@
      },
      {
       "step": "7 dublettjek",
-      "existing": 0
+      "existing": 1
      },
      {
       "step": "8 svar",
@@ -3558,7 +3743,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -3868,7 +4053,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -4175,7 +4360,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -4482,7 +4667,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -4789,7 +4974,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -5096,7 +5281,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -5403,7 +5588,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -5710,7 +5895,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -6017,7 +6202,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -6324,7 +6509,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -6631,7 +6816,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -6938,7 +7123,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -7046,7 +7231,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -7157,7 +7342,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -7206,17 +7391,19 @@
       "label": "Investering"
      }
     ],
-    "outcome": "begraenset_relevans",
-    "outcome_da": "Begrænset relevans",
+    "outcome": "allerede_identificeret",
+    "outcome_da": "Allerede identificeret",
     "points": [
-     "Fagagenterne har ingen fund inden for Investering i sagen."
+     "1 punkt inden for Investering er på listen."
     ],
-    "existing_card_ids": [],
+    "existing_card_ids": [
+     "TK-02/inv/INV-SAMLET"
+    ],
     "proposed_item": null,
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Fagagenterne finder ikke noget, der bør på listen til dette møde.",
+    "summary": "Det er allerede belyst i 1 opmærksomhedspunkt på listen.",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7259,7 +7446,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -7271,11 +7458,11 @@
      },
      {
       "step": "7 dublettjek",
-      "existing": 0
+      "existing": 1
      },
      {
       "step": "8 svar",
-      "outcome": "begraenset_relevans"
+      "outcome": "allerede_identificeret"
      }
     ]
    },
@@ -7311,16 +7498,17 @@
     "outcome": "allerede_identificeret",
     "outcome_da": "Allerede identificeret",
     "points": [
-     "1 punkt inden for Pension er på listen."
+     "2 punkter inden for Pension er på listen."
     ],
     "existing_card_ids": [
+     "TK-02/inv/INV-SAMLET",
      "TK-02/pension/PEN-FLERE"
     ],
     "proposed_item": null,
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 1 opmærksomhedspunkt på listen.",
+    "summary": "Det er allerede belyst i 2 opmærksomhedspunkter på listen.",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7363,7 +7551,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -7375,7 +7563,7 @@
      },
      {
       "step": "7 dublettjek",
-      "existing": 1
+      "existing": 2
      },
      {
       "step": "8 svar",
@@ -7468,7 +7656,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "030c49215e3e30e8"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",

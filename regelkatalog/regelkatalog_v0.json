@@ -220,6 +220,93 @@
         "A-001",
         "A-048"
       ]
+    },
+    {
+      "record_type": "legal_rule",
+      "contract_version": "2.0",
+      "rule_version": "0.1",
+      "catalogue_version": "0.1-udkast-ikke-godkendt",
+      "valid_from": null,
+      "valid_to": null,
+      "verification": {
+        "status": "read_in_primary_source",
+        "checked_at": "2026-12-07",
+        "checked_by": "Claude (ikke Compliance)"
+      },
+      "assumptions": [
+        "A-001"
+      ],
+      "rule_id": "L-006",
+      "title": "Oplysningspligt før investeringsrådgivning",
+      "norm_type": "eu_regulation",
+      "citation": "MiFID II (direktiv 2014/65/EU) art. 24, stk. 4 (lov om kapitalmarkeder)",
+      "source_ref": "EUR-Lex, direktiv 2014/65/EU (OJ-tekst), læst 7/12 2026: disposition/PRIMAERKILDER_2026-12-07.md (RS-MiFID-24)",
+      "applicability": "triggered",
+      "domains": [
+        "investment"
+      ],
+      "trigger": {
+        "description": "Mødet handler om investering, og der kan blive tale om personlig rådgivning.",
+        "condition_key": "investment.advice_possible",
+        "required_information": [
+          "meeting.request_text"
+        ]
+      },
+      "timing": {
+        "moment": "before_advice"
+      },
+      "required_action": "I god tid før rådgivning: oplys om rådgivningen er uafhængig, hvor bred analysen er, om der gives periodisk egnethedsvurdering, samt risici og alle omkostninger og gebyrer.",
+      "documentation_required": [
+        "Oplysning om rådgivningens karakter",
+        "Omkostningsoplysning"
+      ],
+      "forbidden_statements": [
+        "Du bør sælge",
+        "Du bør købe"
+      ]
+    },
+    {
+      "record_type": "legal_rule",
+      "contract_version": "2.0",
+      "rule_version": "0.1",
+      "catalogue_version": "0.1-udkast-ikke-godkendt",
+      "valid_from": null,
+      "valid_to": null,
+      "verification": {
+        "status": "read_in_primary_source",
+        "checked_at": "2026-12-07",
+        "checked_by": "Claude (ikke Compliance)"
+      },
+      "assumptions": [
+        "A-001"
+      ],
+      "rule_id": "L-007",
+      "title": "Erklæring om egnethed før transaktionen",
+      "norm_type": "eu_regulation",
+      "citation": "MiFID II (direktiv 2014/65/EU) art. 25, stk. 6, 2. afsnit (lov om kapitalmarkeder)",
+      "source_ref": "EUR-Lex, direktiv 2014/65/EU (OJ-tekst), læst 7/12 2026 (RS-MiFID-25)",
+      "applicability": "triggered",
+      "domains": [
+        "investment"
+      ],
+      "trigger": {
+        "description": "Mødet kan føre til køb eller salg af værdipapirer efter rådgivning.",
+        "condition_key": "investment.transaction_possible",
+        "required_information": [
+          "meeting.request_text"
+        ]
+      },
+      "timing": {
+        "moment": "before_transaction"
+      },
+      "required_action": "Før transaktionen: giv kunden en erklæring om egnethed på et varigt medium med den ydede rådgivning og hvordan den passer til kundens præferencer, mål og forhold.",
+      "documentation_required": [
+        "Erklæring om egnethed (varigt medium)"
+      ],
+      "forbidden_statements": [
+        "Du bør sælge",
+        "Du bør købe"
+      ]
     }
   ]
 }

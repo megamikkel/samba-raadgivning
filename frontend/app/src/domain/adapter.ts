@@ -5,7 +5,7 @@
 export type GroupKey = SectionKey | PlanOutcome
 
 import type { Calculation, CaseFixture, InfoRecord, LegalInstance, MeetingHistory, PipelineItem, PlanOutcome, SectionKey } from './types'
-import { OUTCOME_DA, SECTION_DA } from './labels'
+import { DUTY_DA, OUTCOME_DA, SECTION_DA } from './labels'
 import { shortDate, stripInvented } from './format'
 
 export type Marker = { kind: 'lovkrav' | 'frist' | 'kritisk'; text: string } | null
@@ -32,6 +32,8 @@ export interface ObsItem {
   decisiveMissing: string[]
   /** Neutral linje fra mødehistorikken (A-055), fx "Drøftet 8/10 2026: tag kun op, hvis kunden spørger". */
   historyNote: string | null
+  /** Oplysningspligter (MiFID II art. 24-25), placeret på de kort hvor de bliver relevante. */
+  duties: string[]
   defaultSelected: boolean
   origin: 'agent' | 'assistant'
   /** Ét kort, eller flere produktforslag til samme behov (alternativer) samlet i én linje. */
@@ -97,6 +99,7 @@ export function toObsItem(it: PipelineItem, origin: 'agent' | 'assistant' = it.o
     decisiveMissing: decisive(it),
     // Opfølgningskort siger det selv i titlen; ingen gentagelse (UX P5)
     historyNote: c.facets?.includes('OPFOELGNING') ? null : (it.history?.note_da ?? null),
+    duties: c.legal.map((l) => l.split('/').pop() ?? '').filter((r) => r in DUTY_DA),
     defaultSelected: it.default_selected,
     origin,
     items: [it],

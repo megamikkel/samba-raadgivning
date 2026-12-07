@@ -4,7 +4,7 @@
 
 import type { CaseModel } from '../../domain/adapter'
 import { selectedItems, type Action, type WorkState } from '../../domain/state'
-import { WHO_DA } from '../../domain/labels'
+import { DUTY_DA, WHO_DA } from '../../domain/labels'
 import { sambaDate } from '../../domain/format'
 import { MarkerText } from '../assistant/parts'
 import { PlanLog } from '../assistant/AssistantPanel'
@@ -20,6 +20,9 @@ export function MaterialView({ model, state, dispatch, onBack }: { model: CaseMo
     if (!d.titles.includes(o.title)) d.titles.push(o.title)
     docs.set(m.field, d)
   }
+  // Oplysningspligter for de valgte punkter, samlet én gang til mødet (MiFID II art. 24-25)
+  const duties = new Map<string, string[]>()
+  for (const o of items) for (const d of o.duties) duties.set(d, [...(duties.get(d) ?? []), o.title])
   const s = model.fixture.samba
   return (
     <main className="mm" aria-label="Mødemateriale" data-testid="material-view">
@@ -65,6 +68,16 @@ export function MaterialView({ model, state, dispatch, onBack }: { model: CaseMo
           </ol>
         </section>
         <aside className="mm-side">
+          {duties.size > 0 && (
+            <>
+              <h2 className="ra-label">Oplysningspligter i mødet</h2>
+              <ul className="ra-missing" data-testid="material-duties">
+                {[...duties.entries()].map(([d, t]) => (
+                  <li key={d}>{DUTY_DA[d]} <span className="ra-muted">({t.length} {t.length === 1 ? 'punkt' : 'punkter'})</span></li>
+                ))}
+              </ul>
+            </>
+          )}
           <h2 className="ra-label">Skal indhentes før mødet</h2>
           {docs.size === 0 ? <p className="ra-muted">Ingen afgørende mangler i de valgte punkter.</p> : (
             <ul className="ra-missing">
