@@ -1,0 +1,64 @@
+# Frontendarkitektur
+
+Version 0.1 · 7. december 2026
+
+## 1. Udgangspunkt og valg
+
+Repoet havde ingen frontend: motorerne er Python (`samba_motor/`), og den tidligere demo (PR #3) er én HTML-fil genereret af `demo/byg_demo.py`. Samba er bankens eget system, og dets frontendteknologi og feltkatalog kendes ikke [LSB leverer: Samba-feltkatalog og integrationsmulighed, Q-52].
+
+| Valg | Begrundelse | Fravalgt |
+|---|---|---|
+| React 19 + TypeScript (strict) | Komponentbaseret, typesikkert, udbredt i bankers frontendmiljøer, let at indlejre som fane/mikrofrontend. | Next.js: ingen server-rendering eller routing-behov; fanen lever inde i Samba. |
+| Vite 8 | Hurtig udvikling; kan bygge både almindelig app og én selvstændig HTML-fil (`--mode single`) til demo. | – |
+| Ren CSS med design tokens (custom properties), én fil pr. komponent | Ingen build-afhængighed af et CSS-framework, tokens kan overtages af bankens system. | Tailwind: ville sprede designbeslutninger ud i markup; shadcn/ui: ikke nødvendigt for så få primitiver. |
+| Radix UI (Dialog, Tabs, Tooltip) | Tilgængelige primitiver med fokusstyring. | Egen dialog. |
+| Lucide-ikoner | Neutralt, konsistent stregikonsæt. | – |
+| Egne SVG/HTML-grafer | Fire små grafer med præcis kontrol over etiketter og tilgængelighed; ingen 100 kB-bibliotek. | Recharts/D3: overdimensioneret nu; kan tilføjes ved flere grafer. |
+| Vitest + Playwright + axe-core | Enhedstest af datalaget, browsertests, WCAG-kontrol. | Storybook (se COMPONENT-REGISTRY). |
+
+## 2. Lag
+
+```
+fixtures/ (rå data)  →  data/adapter.ts  →  data/repository.ts (CaseRepository)  →  state/hooks.ts  →  komponenter
+demo_data.json            visningsmodel        list() / get(id)                       useCase, useReviewed
+TK-01…07.json             (types.ts)           (async, kan erstattes af API)
+```
+
+- **Præsentationslaget** (`design-system/`, `components/`, `directions/`, `shell/`) kender kun typerne i `data/types.ts`.
+- **Adapteren** oversætter kontrakter til visningsmodel: løser belæg (`evidence_refs`) til oplysninger, klassificerer opmærksomhedsklasse, udleder forbundne områder, samler spørgsmål og grupperer datakvalitet. Den regner **ikke** fagtal.
+- **Repository** er grænsefladen til backend. `FixtureRepository` læser fiktive filer; en `ApiRepository` mod orkestratoren kan sættes ind uden ændringer i UI.
+- **Ingen agent- eller motorlogik** i frontend. Sektionerne kommer fra demo-datalaget.
+
+## 3. Data, der bruges
+
+| Fil | Kilde | Bemærkning |
+|---|---|---|
+| `fixtures/demo_data.json` | PR #3, `byg_demo.py`, bygget 7/12 15:11 fra motor-commit 281e518 med skatteagent og bankproduktagent flettet lokalt | Kort, sektioner, mærker, mangler, Samba-opgaver |
+| `fixtures/testkunder/TK-0*.json` | Projektmappen `samba/testkunder/` v0.4 | Oplysninger (kontrakt v2) til datagrundlag og nøgletal |
+
+Når kortene bygges igen, kopieres de to kilder ind igen. Datalaget har 8 enhedstests, der sikrer, at alle kort, sektioner og mærker bevares, og at en manglende oplysning aldrig vises som 0.
+
+## 4. Krav til backend, som frontend har afdækket
+
+1. **Strukturerede resultatværdier i motorkort.** Rådighedsbeløb og aktieandel læses i dag ud af overskriften med et regulært udtryk (`adapter.ts`). Motoren bør aflevere `result.value`, `unit` og `range` pr. beregningspost.
+2. **Formue og nettoformue** fra `kredit.py` bør afleveres som beregningspost, så frontend ikke summerer.
+3. **Prioriteringsmotorens output** (P-22 §8: `rank`, `priority_reason`, `score_breakdown`, `business_value_score`) erstatter demo-sektionerne. Plads er reserveret i «Se hvorfor».
+4. **Belæg, der peger på beregningsposter** (fx `TK-01/calc/skat-ask-diff`), findes ikke i testkundefilen og vises som «henvisning uden for testkundens fil». Orkestratoren bør levere beregningsposterne sammen med kortene.
+5. **Tekstfejl i demo-skabelonen:** TK-07's motorkort siger «Én enkeltaktie (Fiktiv Global Aktier Udl. (investeringsforening)) udgør 84 %», men det er en investeringsforening, og 84 % er samlet aktieandel inkl. ASK-koncentration. Skabelonen i `byg_demo.py` bør rettes (ikke rørt her).
+
+## 5. Integration i Samba (fase 7)
+
+Fanen kan leveres som en selvstændig bundle (web component eller iframe), der får sags-ID fra Samba og henter `CaseFile` fra orkestratoren. `CaseShell` er kun en efterligning til demo og udgår ved integration. Forberedelsesstatus gemmes i dag i browserens localStorage; i produktion skal den gemmes på sagen.
+
+## 6. Kørsel
+
+```
+cd design/app
+npm ci
+npm run dev            # udvikling
+npm run build:single   # én HTML-fil i dist-single/
+npm run test:unit      # datalag (Vitest)
+npm run test:e2e       # Playwright inkl. axe og opgavetests
+```
+
+Responsivitet: optimeret til 1280–2560 px bredde. Under 1366 px skjules møde-/husstandsspalten; under 1180 px (A) og 1100 px (B) skjules sidekolonner; under 900 px stables alt. Ikke designet til mobil.
