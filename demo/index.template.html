@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue Cards demo</title>
+<meta name="claude:search" content="En demo af en sagsvisning til bankrådgivere med fanen Cue Cards: kort til mødeforberedelse delt i Håndtér først, Prioriterede forslag og Kræver afklaring. Rådgiveren vælger en fiktiv testkunde og ser begrundelser, beregninger, antagelser, manglende data og næste skridt. Ligner et internt sagssystem i en bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an internal case system a bank adviser uses between meetings
+   IDEA the case screen of the bank's own case tool, with a new tab of meeting cue cards
+   PICTURE the three card columns themselves, open on the chosen test customer
+   COLOUR white panels on a cool grey desk, ink navy, one sober blue; red, blue and amber mark the three sections
+   TYPE IBM Plex Sans throughout
+   LAYOUT case header across; then tabs; cards in sections with a slim side column for document gaps and business value; stacks under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#0f141a);--panel:light-dark(#ffffff,#18202a);--ink:light-dark(#14202e,#e6ebf1);--mute:light-dark(#566375,#9aa7b6);--line:light-dark(#d6dce3,#2a3542);--blue:light-dark(#1f5fbf,#6ea4ff);--first:light-dark(#c2361f,#ff7d66);--ranked:light-dark(#1f5fbf,#6ea4ff);--clarify:light-dark(#a86400,#f0b44c);--soft:light-dark(#f5f7fa,#121a23);--ok:light-dark(#1d7a46,#5cd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+.top{background:var(--panel);border-bottom:1px solid var(--line);padding:10px max(2vw,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{font-weight:700;font-size:17px}
+.brand small{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
+.fict{background:var(--clarify);color:#fff;font-size:13px;font-weight:600;border-radius:4px;padding:2px 8px}
+.pick{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px}
+.pick select{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);min-height:44px;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:16px max(2vw,16px) 48px}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 20px}
+.case h1{font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.01em;margin:4px 0 12px;text-wrap:balance}
+.lbl{color:var(--mute);font-size:13px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;border-top:1px solid var(--line);padding-top:12px}
+.fields div b{display:block;font-weight:500}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.pan{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:14px}
+.pan h3{margin:0 0 4px;font-size:14px}
+.tabs{display:flex;gap:2px;margin:18px 0 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 18px;min-height:44px;border-bottom:3px solid transparent;cursor:pointer;font-weight:500;color:var(--mute);white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--blue)}
+.tabs button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.n{display:inline-block;min-width:22px;padding:0 6px;border-radius:10px;background:var(--line);font-size:12px;margin-left:6px;text-align:center}
+.view{padding-top:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute);margin-bottom:14px;align-items:center}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.sec{margin-bottom:22px}
+.sec>h2{font-size:18px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.sec>h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.sec>p{margin:0 0 10px;color:var(--mute);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:14px 16px;margin-bottom:10px}
+.card h4{margin:6px 0 8px;font-size:16px;line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.tag{border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--mute);white-space:nowrap}
+.p-agent{background:var(--blue);border-color:var(--blue);color:#fff}
+.p-motor{border-color:var(--ok);color:var(--ok);font-weight:600}
+.p-forhaandsskrevet{border-style:dashed}
+.dl{border-color:var(--first);color:var(--first);font-weight:600}
+.card ul{margin:0 0 8px;padding-left:18px}
+.card li{margin:2px 0}
+.q{background:var(--soft);border-radius:4px;padding:6px 10px;font-size:14px;margin:6px 0}
+.next{font-size:14px;margin:4px 0}
+details{margin-top:6px;font-size:14px}
+summary{cursor:pointer;color:var(--blue);font-weight:500;min-height:32px;display:flex;align-items:center}
+.box{border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.box h5{margin:8px 0 2px;font-size:13px;color:var(--mute);font-weight:600}
+.calc{font-variant-numeric:tabular-nums;background:var(--soft);border-radius:4px;padding:6px 10px;margin:4px 0;overflow-wrap:anywhere}
+.calc small{display:block;color:var(--mute)}
+.ass{color:var(--clarify)}
+.empty{color:var(--mute);font-size:14px;border:1px dashed var(--line);border-radius:6px;padding:12px}
+.side .pan{background:var(--panel);margin-bottom:12px}
+.side ol,.side ul{margin:4px 0;padding-left:18px}
+.side li{margin:4px 0}
+.bv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13px;border-top:1px solid var(--line);padding:6px 0}
+.bv span:nth-child(2){white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.tasks{list-style:none;padding:0;margin:0}
+.tasks li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.ck{width:20px;height:20px;flex:none;border:2px solid var(--line);border-radius:4px;display:inline-grid;place-items:center;font-size:13px;font-weight:700;position:relative;top:4px}
+.ck.leveret{background:var(--ok);border-color:var(--ok);color:#fff}
+.ck.delvis{border-color:var(--clarify);color:var(--clarify)}
+.ck.ikke_relevant{opacity:.5}
+.msg{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin-bottom:10px}
+.foot{color:var(--mute);font-size:13px;margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.panels{grid-template-columns:minmax(0,1fr)}.pick{margin-left:0;width:100%}.pick select{flex:1}.case{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand">Sagsbillede <small>demo-efterligning, ikke bankens system</small></span>
+  <span class="fict">Fiktive testdata</span>
+  <label class="pick" for="kunde">Testkunde <select id="kunde"></select></label>
+</header>
+<main class="wrap">
+  <section class="case" id="case"></section>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="t-beskeder" data-v="beskeder" aria-selected="false">Beskeder</button>
+    <button role="tab" id="t-opgaver" data-v="opgaver" aria-selected="false">Opgaver</button>
+    <button role="tab" id="t-cue" data-v="cue" aria-selected="true">Cue Cards</button>
+  </nav>
+  <section class="view" id="view"></section>
+  <p class="foot" id="foot"></p>
+</main>
+<script>
+{
+const DATA = /*__DEMO_DATA__*/null;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fmtDate = s => { if (!s) return ''; const [y,m,d] = s.slice(0,10).split('-').map(Number); return `${d}/${m} ${y}`; };
+const kr = n => n == null ? 'ukendt' : Math.round(n).toLocaleString('da-DK') + ' kr.';
+const AGENT = {tax:'Skat',investment:'Investering',budget:'Budget',housing:'Bolig',pension:'Pension',legal_check:'Lovkrav','product.loans_credit':'Lån og kredit','product.insurance':'Forsikring','product.accounts_savings':'Konti og opsparing','product.payments_services':'Betaling'};
+const PROV = {agent:['p-agent','Agent-output'],motor:['p-motor','Beregnet af motor'],forhaandsskrevet:['p-forhaandsskrevet','Forhåndsskrevet facit-udkast']};
+const CONF = {sufficient:'Tilstrækkeligt belyst',conditional:'Betinget',unresolved:'Uafklaret'};
+const REC = {ready:'Klar',conditional:'Betinget',insufficient_data:'Utilstrækkelige data',rejected:'Afvist'};
+const TASK = {leveret:['✓','Leveret'],delvis:['!','Delvist leveret'],mangler:['','Mangler'],ikke_relevant:['–','Ikke relevant']};
+const SECS = [
+  ['first','Håndtér først','var(--first)','Frister inden for 12 måneder, lovkrav og kritiske forhold.'],
+  ['ranked','Prioriterede forslag','var(--ranked)','Tilstrækkeligt eller betinget dokumenteret. Rækkefølge: direkte relation til mødeønsket først.'],
+  ['clarify','Kræver afklaring','var(--clarify)','Uafklarede kort, modstrid og forslag, der ikke er klar.']];
+let state = {k: 0, v: 'cue'};
+try { const s = JSON.parse(localStorage.getItem('cue-demo') || '{}'); if (s.v) state.v = s.v; if (s.id) { const i = DATA.kunder.findIndex(k => k.id === s.id); if (i >= 0) state.k = i; } } catch (e) {}
+const hashId = location.hash.slice(1).toUpperCase();
+const hi = DATA.kunder.findIndex(k => k.id === hashId); if (hi >= 0) state.k = hi;
+const sel = document.getElementById('kunde');
+sel.innerHTML = DATA.kunder.map((k,i) => `<option value="${i}">${esc(k.id)} · ${esc(k.title)}</option>`).join('');
+
+function caseHtml(k) {
+  const f = k.facts;
+  const facts = [f.alder && `${f.alder} år`, f.civilstand, f.beskaeftigelse, f.bolig, f.boern ? `${f.boern} barn hjemme` : null].filter(Boolean).map(esc).join(', ');
+  return `<span class="lbl">Emne (kundens mødeønske${k.meeting.invented ? ', opfundet til testen' : ''})</span>
+  <h1>${esc(k.meeting.request_text)}</h1>
+  <div class="fields">
+    <div><span class="lbl">Kunde</span><b>Testkunde ${esc(k.id)} (fiktiv)</b></div>
+    <div><span class="lbl">Tidsfrist</span><b>Møde ${esc(fmtDate(k.meeting.date))}</b></div>
+    <div><span class="lbl">Rådgiver</span><b>Demo-rådgiver</b></div>
+    <div><span class="lbl">Oprettet af</span><b>System</b></div>
+    <div><span class="lbl">Investeringsprofil</span><b>${esc(f.profil || 'ukendt')}</b></div>
+  </div>
+  <div class="panels">
+    <div class="pan"><h3>Kunden</h3>${facts}</div>
+    <div class="pan"><h3>Testformål</h3>${esc(k.purpose)}</div>
+  </div>`;
+}
+
+function cardHtml(c, color) {
+  const [pc, pl] = PROV[c.provenance];
+  const tags = [`<span class="tag ${pc}">${pl}${c.agent_label ? ': ' + esc(c.agent_label) : ''}</span>`,
+    `<span class="tag">${esc(AGENT[c.source_agent] || c.source_agent)}</span>`,
+    c.recommendation_status ? `<span class="tag">${esc(REC[c.recommendation_status])}</span>` : `<span class="tag">${esc(CONF[c.confidence] || c.confidence)}</span>`,
+    c.deadline ? `<span class="tag dl">Frist ${esc(fmtDate(c.deadline.last_time))}</span>` : '',
+    c.relation === 'direct' ? `<span class="tag">Direkte mødeønske</span>` : ''].join('');
+  const reasons = (c.reasons || []).map(r => `<li>${esc(r)}</li>`).join('');
+  const calcs = (c.calcs || []).map(x => `<div class="calc">${esc(x.expression || 'Kan ikke beregnes')}<small>${esc(x.engine)}${x.formula_ref ? ' · ' + esc(x.formula_ref) : ''}${x.status !== 'calculated' ? ' · ' + esc({interval_only:'interval',unknown:'ukendt'}[x.status] || x.status) : ''}${x.parameters && x.parameters.length ? ' · parametre ' + esc(x.parameters.join(', ')) : ''}${x.missing && x.missing.length ? ' · mangler ' + esc(x.missing.join(', ')) : ''}</small></div>`).join('');
+  const ass = (c.assumptions || []).map(a => `<li class="ass">${esc(a.id)}: ${esc(a.text)} (${esc(a.status)})</li>`).join('');
+  const miss = (c.missing || []).map(m => `<li>${esc(m.description)} <span class="lbl">· ${esc(m.who)}${m.decisive ? ' · afgørende' : ''}</span></li>`).join('');
+  const conds = (c.conditions || []).map(m => `<li>${esc(m)}</li>`).join('');
+  const src = [...(c.evidence || []), ...(c.basis || []), ...(c.legal || [])].map(esc).join(', ');
+  const rules = (c.rule_versions || []).map(r => esc(r.rule_set + ' v' + r.version)).join(', ');
+  const prod = c.product_name ? `<p class="next"><b>Produkt:</b> ${esc(c.product_name)}. <b>Behov:</b> ${esc(c.need_description)} <span class="lbl">(behovet er forhåndsskrevet til demoen)</span></p>` : '';
+  const next = c.next_step ? `<p class="next"><b>Næste skridt:</b> ${esc(c.next_step)}</p>` : '';
+  return `<article class="card" style="--c:${color}">
+    <div class="tags">${tags}</div>
+    <h4>${esc(c.headline)}</h4>
+    ${prod}
+    ${reasons ? `<ul>${reasons}</ul>` : ''}
+    ${c.first_question ? `<div class="q"><b>Første spørgsmål:</b> ${esc(c.first_question)}</div>` : ''}
+    ${next}
+    <details><summary>Se hvorfor: beregning, kilder, antagelser og mangler</summary><div class="box">
+      ${calcs ? `<h5>Beregning</h5>${calcs}` : `<h5>Beregning</h5><div class="lbl">Ingen beregning på dette kort.</div>`}
+      ${conds ? `<h5>Betingelser</h5><ul>${conds}</ul>` : ''}
+      <h5>Antagelser</h5>${ass ? `<ul>${ass}</ul>` : '<div class="lbl">Ingen antagelser.</div>'}
+      <h5>Manglende data</h5>${miss ? `<ul>${miss}</ul>` : '<div class="lbl">Ingen registreret.</div>'}
+      <h5>Kilder</h5><div class="lbl" style="overflow-wrap:anywhere">${src || 'Testkundens facit-udkast'}${rules ? ' · regler ' + rules : ''}</div>
+      ${c.notes ? `<h5>Note til rådgiveren</h5><div>${esc(c.notes)}</div>` : ''}
+    </div></details>
+  </article>`;
+}
+
+function cueHtml(k) {
+  const secs = SECS.map(([id, name, color, desc]) => {
+    const cs = k.cards.filter(c => c.section === id);
+    return `<section class="sec" style="--c:${color}"><h2>${name}<span class="n">${cs.length}</span></h2><p>${desc}</p>
+      ${cs.length ? cs.map(c => cardHtml(c, color)).join('') : '<div class="empty">Ingen kort i denne sektion for kunden.</div>'}</section>`;
+  }).join('');
+  const props = k.cards.filter(c => c.card_type === 'product_proposal');
+  const bv = props.length ? props.map(p => `<div class="bv"><span>${esc(p.product_name)}</span><span>${p.volume != null ? esc(kr(p.volume)) : 'volumen ukendt'}</span><span class="lbl">Forretningsværdi: ukendt</span></div>`).join('')
+    : '<div class="lbl">Ingen produktforslag for kunden.</div>';
+  const gaps = k.gaps.map(g => `<li>${esc(g.description)} <span class="lbl">· ${esc(g.who)}${g.decisive ? ' · afgørende' : ''}</span></li>`).join('');
+  const openTasks = k.tasks.filter(t => t.status === 'mangler' || t.status === 'delvis').map(t => `<li>${esc(t.titel)} <span class="lbl">· ${esc(TASK[t.status][1].toLowerCase())}</span></li>`).join('');
+  return `<div class="legend"><span class="tag p-agent">Agent-output</span> skrevet af en agent
+    <span class="tag p-motor">Beregnet af motor</span> tal fra beregningsmotoren, tekst fra demo-skabelon
+    <span class="tag p-forhaandsskrevet">Forhåndsskrevet facit-udkast</span> ikke beregnet</div>
+  <div class="grid"><div>${secs}</div>
+  <aside class="side">
+    <div class="pan"><h3>Dokumentmangelliste</h3>${openTasks ? `<ul>${openTasks}</ul>` : '<div class="lbl">Alle opgaver i sagen er leveret.</div>'}${gaps ? `<h5 class="lbl" style="margin:10px 0 0">Kendte mangler</h5><ul>${gaps}</ul>` : ''}</div>
+    <div class="pan"><h3>Forretningsværdi</h3><div class="lbl" style="margin-bottom:6px">Vises separat og påvirker ikke rækkefølgen. Ukendt, indtil bankens økonomidata findes (P-22 §5).</div>${bv}</div>
+    <div class="pan"><h3>Sådan er kortene sorteret</h3><div class="lbl">Prioriteringsmotoren er ikke bygget endnu. Sektionerne sættes af en enkel demo-regel efter P-22 §6 og §8, og der er ingen score.</div></div>
+  </aside></div>`;
+}
+
+function tasksHtml(k) {
+  return `<div class="msg"><h3 style="margin:0 0 6px;font-size:16px">Opgaver til kunden</h3><ul class="tasks">${k.tasks.map(t => `<li><span class="ck ${t.status}" aria-hidden="true">${TASK[t.status][0]}</span><span>${esc(t.titel)}<br><span class="lbl">${TASK[t.status][1]}</span></span></li>`).join('')}</ul>
+  <p class="lbl">Flueben er udledt af testkundens oplysninger (demo-kortlægning).</p></div>`;
+}
+
+function msgHtml(k) {
+  return `<div class="msg"><b>System</b> <span class="lbl">· sagen er oprettet automatisk</span><p style="margin:4px 0 0">Kundens oplysninger er importeret fra testdatasættet (opgjort 2/12 2026).</p></div>
+  <div class="msg"><b>Kunden</b> <span class="lbl">· mødeønske</span><p style="margin:4px 0 0">${esc(k.meeting.request_text)}</p></div>`;
+}
+
+function render() {
+  const k = DATA.kunder[state.k];
+  sel.value = String(state.k);
+  document.getElementById('case').innerHTML = caseHtml(k);
+  for (const b of document.querySelectorAll('.tabs button')) {
+    b.setAttribute('aria-selected', String(b.dataset.v === state.v));
+    if (b.dataset.v === 'cue') b.innerHTML = `Cue Cards<span class="n">${k.cards.length}</span>`;
+    if (b.dataset.v === 'opgaver') b.innerHTML = `Opgaver<span class="n">${k.tasks.filter(t => t.status === 'leveret').length}/${k.tasks.filter(t => t.status !== 'ikke_relevant').length}</span>`;
+  }
+  document.getElementById('view').innerHTML = state.v === 'cue' ? cueHtml(k) : state.v === 'opgaver' ? tasksHtml(k) : msgHtml(k);
+  try { localStorage.setItem('cue-demo', JSON.stringify({id: k.id, v: state.v})); } catch (e) {}
+}
+sel.addEventListener('change', () => { state.k = Number(sel.value); history.replaceState(null, '', '#' + DATA.kunder[state.k].id.toLowerCase()); render(); });
+for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => { state.v = b.dataset.v; render(); });
+window.addEventListener('hashchange', () => { const i = DATA.kunder.findIndex(k => k.id === location.hash.slice(1).toUpperCase()); if (i >= 0) { state.k = i; render(); } });
+document.getElementById('foot').textContent = `${DATA.meta.note} Bygget ${DATA.meta.built_at} fra motor-commit ${DATA.meta.motor_commit}.`;
+render();
+}
+</script>
+</body>
+</html>
