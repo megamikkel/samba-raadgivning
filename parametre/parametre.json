@@ -186,5 +186,34 @@
         "equity_max_pct": "100"
       }
     }
+  },
+  "A-054": {
+    "title": "Koncentration: enkeltaktie som andel af et depot",
+    "source": "[FORSLAG] Claude 7/12 2026 til prototypen; ingen LSB-regel kendt",
+    "status": "fiktiv testværdi – afventer LSB [LSB leverer: koncentrationsregel]",
+    "values": {
+      "single_stock_flag_pct": "20"
+    }
+  },
+  "A-053": {
+    "title": "Prioriteringsmotor: porte, kundeværdiklasser og foreløbige vægte",
+    "source": "P-22 (Prioriteringsviden v0.1) korrigeret efter revisionens F-036/AB-037: lovkrav, frister og kundeværdi før bankkriterier",
+    "status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
+    "values": {
+      "advisory_weights": {
+        "K": "0.30",
+        "O": "0.25",
+        "S": "0.15",
+        "T": "0.15",
+        "F": "0.10",
+        "I": "0.05"
+      },
+      "business_weights": {
+        "economic": "0.75",
+        "strategic": "0.25"
+      },
+      "near_tie_points": "5",
+      "bank_criteria_role": "tie_breaker_within_class"
+    }
   }
 }

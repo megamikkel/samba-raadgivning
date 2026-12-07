@@ -52,10 +52,16 @@ def profile_gap(share: Result, profile: str, params: Parameters | None = None) -
     Interval helt under/over måles mod den overskredne grænse; helt inden for = ingen afvigelse;
     krydser intervallet en grænse, er afvigelsen uafklaret. Ukendt profil -> ukendt (R-D03)."""
     p = params or Parameters()
-    try:
-        lo = p.dec("A-040", profile, "equity_min_pct")
-        hi = p.dec("A-040", profile, "equity_max_pct")
-    except KeyError:  # FUND-B03
+    aid = None
+    for cand in ("A-040", "A-052"):   # A-052: datasættets demorammer (fiktiv testværdi, Q-53)
+        try:
+            lo = p.dec(cand, profile, "equity_min_pct")
+            hi = p.dec(cand, profile, "equity_max_pct")
+            aid = cand
+            break
+        except KeyError:
+            continue
+    if aid is None:  # FUND-B03
         r = unknown("percentage_points", [f"profilramme for '{profile}' [LSB leverer]"])
         r.parameters = ["A-040"]
         return r
@@ -63,13 +69,13 @@ def profile_gap(share: Result, profile: str, params: Parameters | None = None) -
         v = share.value
         gap = v - hi if v > hi else (v - lo if v < lo else Decimal(0))
         where = "over" if gap > 0 else "under" if gap < 0 else "inden for"
-        return Result(value=gap, unit="percentage_points", parameters=["A-040"],
+        return Result(value=gap, unit="percentage_points", parameters=[aid],
                       expression=f"{pct(v)} mod {profile} {lo}–{hi} %: {pct(abs(gap)).replace(' %', '')} procentpoint {where} rammen.",
                       details={"position": where})
     if share.status == "interval_only":
         a, b = share.interval
         if a >= lo and b <= hi:  # FUND-B02: helt inden for
-            return Result(value=Decimal(0), unit="percentage_points", parameters=["A-040"], missing=share.missing,
+            return Result(value=Decimal(0), unit="percentage_points", parameters=[aid], missing=share.missing,
                           expression=f"Intervallet {pct(a)}–{pct(b)} ligger helt inden for {profile} {lo}–{hi} %: ingen afvigelse.",
                           details={"position": "inden for", "crosses_limit": False})
         if b <= lo:  # FUND-B01: helt under -> mod nedre grænse
@@ -77,11 +83,11 @@ def profile_gap(share: Result, profile: str, params: Parameters | None = None) -
         elif a >= hi:
             iv, where, limit = (a - hi, b - hi), "over", hi
         else:
-            r = Result(value=None, unit="percentage_points", status="unknown", parameters=["A-040"], missing=share.missing,
+            r = Result(value=None, unit="percentage_points", status="unknown", parameters=[aid], missing=share.missing,
                        expression=f"Intervallet {pct(a)}–{pct(b)} krydser profilgrænsen {lo}–{hi} %: profilafvigelse uafklaret.")
             r.details = {"crosses_limit": True}
             return r
-        return Result(value=None, unit="percentage_points", status="interval_only", interval=iv, parameters=["A-040"],
+        return Result(value=None, unit="percentage_points", status="interval_only", interval=iv, parameters=[aid],
                       missing=share.missing, details={"position": where, "crosses_limit": False},
                       expression=f"Intervallet {pct(a)}–{pct(b)} ligger helt {where} rammen: {iv[0]} til {iv[1]} procentpoint fra grænsen {limit} %.")
     return unknown("percentage_points", share.missing)
