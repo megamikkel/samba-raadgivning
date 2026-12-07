@@ -37,7 +37,7 @@ Desuden er **datagrundlaget hævet fra niveau 4 til niveau 1** som signal (antal
 [Sagshoved + faner]
 [Møder]  [Statuslinje: ønske | møde | forberedelse | datagrundlag | håndtér først]   [Valgt punkt
          [Opmærksomhed | Økonomi | Datagrundlag | Spørgsmål] [søg]                   + Se hvorfor
-         [filtre pr. klasse, mødeønske, skjul gennemgåede]                            (niveau 4
+         [filtre pr. klasse, mødeønske, skjul fravalgte]                            (niveau 4
          [Håndtér først / Prioriterede forslag / Kræver afklaring som tabel]          inline)]
 ```
 Navigation: liste–detalje, tastatur (j/k, 1–4, x, /, Enter).

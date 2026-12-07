@@ -149,13 +149,13 @@ export function ComponentGallery() {
                   <p className="gal__lbl">
                     {k} · {owner.id}
                   </p>
-                  <AdvisorCard card={c} onWhy={setWhy} emphasis={c.section === 'first'} allocation={owner.financials.allocation} onToggleReviewed={() => undefined} />
+                  <AdvisorCard card={c} onWhy={setWhy} emphasis={c.section === 'first'} allocation={owner.financials.allocation} onChoose={() => undefined} />
                 </div>
               );
             })}
             <div>
               <p className="gal__lbl">kompakt · gennemgået</p>
-              <AdvisorCard card={tk4.cards[1]} onWhy={setWhy} density="compact" reviewed onToggleReviewed={() => undefined} />
+              <AdvisorCard card={tk4.cards[1]} onWhy={setWhy} density="compact" choice="fra" onChoose={() => undefined} />
             </div>
           </div>
         </section>

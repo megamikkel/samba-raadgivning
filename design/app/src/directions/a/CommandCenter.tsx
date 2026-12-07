@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import type { AdvisorCard, AttentionKind, CaseFile, CaseSummary, Section } from '../../data/types';
 import { DOMAIN_LABEL, KIND_LABEL, KIND_ORDER, SECTION_HINT, SECTION_LABEL } from '../../data/labels';
 import { dateDayMonth, relDays, weekday } from '../../data/format';
@@ -10,25 +10,27 @@ import { SidePanel } from '../../design-system/SidePanel';
 import { Explanation, ExplanationSubtitle } from '../../components/Explanation';
 import { AllocationGauge, BalanceBars, CashflowBars, DeadlineTimeline } from '../../components/charts';
 import { DataQualityPanel, MeetingRequest, QuestionList, TaskChecklist, taskSummary } from '../../components/CaseParts';
-import { useHotkeys, useReviewed } from '../../state/hooks';
+import { useChoices, useHotkeys } from '../../state/hooks';
+import { BasisLine, ChoiceToggle, MeetingAgenda } from '../../components/Choice';
+import type { Choice } from '../../state/hooks';
 import './a.css';
 
-type View = 'opm' | 'oko' | 'data' | 'sp';
+type View = 'opm' | 'oko' | 'data' | 'sp' | 'med';
 const SECTIONS: Section[] = ['first', 'ranked', 'clarify'];
 
 /**
  * Retning A · Advisor Command Center. Tæt tre-kolonne-arbejdsflade:
  * dagens møder til venstre, alle opmærksomhedspunkter som scanbar liste i
  * midten, og den valgte post med fuld forklaring til højre. Tastaturet er
- * førsteklasses: j/k flytter, 1–4 skifter visning, x markerer gennemgået.
+ * førsteklasses: j/k flytter, 1–5 skifter visning, m tager med, f fravælger.
  */
 export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseFile; cases: CaseSummary[]; onOpenCase: (id: string) => void }) {
   const [view, setView] = useState<View>('opm');
   const [kinds, setKinds] = useState<Set<AttentionKind>>(new Set());
   const [onlyRequest, setOnlyRequest] = useState(false);
-  const [hideReviewed, setHideReviewed] = useState(false);
+  const [hideExcluded, setHideExcluded] = useState(false);
   const [query, setQuery] = useState('');
-  const { reviewed, toggle } = useReviewed(caseFile.id);
+  const { choices, decided, choose, reset } = useChoices(caseFile.id);
   const [selectedId, setSelectedId] = useState<string>(caseFile.cards[0]?.id ?? '');
   const [sheetCard, setSheetCard] = useState<AdvisorCard | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -45,10 +47,10 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
       (c) =>
         (kinds.size === 0 || kinds.has(c.kind)) &&
         (!onlyRequest || c.relatesToRequest) &&
-        (!hideReviewed || !reviewed.has(c.id)) &&
+        (!hideExcluded || choices[c.id] !== 'fra') &&
         (!q || `${c.headline} ${c.finding ?? ''} ${DOMAIN_LABEL[c.domain]}`.toLowerCase().includes(q)),
     );
-  }, [caseFile, kinds, onlyRequest, hideReviewed, reviewed, query]);
+  }, [caseFile, kinds, onlyRequest, hideExcluded, choices, query]);
 
   const selected = caseFile.cards.find((c) => c.id === selectedId) ?? visible[0];
   const kindCounts = KIND_ORDER.map((k) => ({ k, n: caseFile.cards.filter((c) => c.kind === k).length })).filter((x) => x.n > 0);
@@ -77,17 +79,19 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
           move(-1);
         }
       },
-      x: () => selected && toggle(selected.id),
+      m: () => selected && choose(selected.id, 'med'),
+      f: () => selected && choose(selected.id, 'fra'),
       '1': () => setView('opm'),
       '2': () => setView('oko'),
       '3': () => setView('data'),
       '4': () => setView('sp'),
+      '5': () => setView('med'),
       '/': (e) => {
         e.preventDefault();
         document.getElementById('a-search')?.focus();
       },
     },
-    [visible, selected, view],
+    [visible, selected, view, choose],
   );
 
   const toggleKind = (k: AttentionKind) => {
@@ -101,7 +105,8 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
   const decisive = caseFile.gaps.filter((g) => g.decisive);
   const conflicts = caseFile.information.filter((r) => r.status === 'conflicting').length;
   const first = caseFile.cards.filter((c) => c.section === 'first');
-  const nReviewed = caseFile.cards.filter((c) => reviewed.has(c.id)).length;
+  const nDecided = caseFile.cards.filter((c) => decided.has(c.id)).length;
+  const nMed = caseFile.cards.filter((c) => choices[c.id] === 'med').length;
 
   return (
     <div className="a">
@@ -114,10 +119,10 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
             <Kbd>k</Kbd> næste/forrige
           </p>
           <p>
-            <Kbd>x</Kbd> gennemgået
+            <Kbd>m</Kbd> tag med · <Kbd>f</Kbd> fravælg
           </p>
           <p>
-            <Kbd>1</Kbd>–<Kbd>4</Kbd> visning · <Kbd>/</Kbd> søg
+            <Kbd>1</Kbd>–<Kbd>5</Kbd> visning · <Kbd>/</Kbd> søg
           </p>
         </div>
       </nav>
@@ -135,12 +140,13 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
             <span className="a__cs">{relDays(caseFile.meeting.daysFromReference)}</span>
           </div>
           <div className="a__cell">
-            <span className="a__cl">Forberedelse</span>
-            <span className="a__cv num">
-              {nReviewed}/{caseFile.cards.length}
+            <span className="a__cl">Med på mødet</span>
+            <span className="a__cv num">{nMed}</span>
+            <span className="a__cs num">
+              {nDecided}/{caseFile.cards.length} taget stilling til
             </span>
             <span className="a__meter" aria-hidden>
-              <span style={{ width: `${(nReviewed / Math.max(1, caseFile.cards.length)) * 100}%` }} />
+              <span style={{ width: `${(nDecided / Math.max(1, caseFile.cards.length)) * 100}%` }} />
             </span>
           </div>
           <div className={cx('a__cell', decisive.length > 0 && 'a__cell--warn')}>
@@ -170,6 +176,7 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
               { value: 'oko', label: 'Økonomi' },
               { value: 'data', label: 'Datagrundlag', count: caseFile.gaps.length },
               { value: 'sp', label: 'Spørgsmål', count: caseFile.questions.length },
+              { value: 'med', label: 'Med på mødet', count: nMed },
             ]}
           />
           {view === 'opm' && (
@@ -197,8 +204,8 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
             <button type="button" className="a__chip" aria-pressed={onlyRequest} onClick={() => setOnlyRequest(!onlyRequest)}>
               Vedrører mødeønsket
             </button>
-            <button type="button" className="a__chip" aria-pressed={hideReviewed} onClick={() => setHideReviewed(!hideReviewed)}>
-              Skjul gennemgåede
+            <button type="button" className="a__chip" aria-pressed={hideExcluded} onClick={() => setHideExcluded(!hideExcluded)}>
+              Skjul fravalgte
             </button>
           </div>
         )}
@@ -208,9 +215,9 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
             <AttentionTable
               cards={visible}
               selectedId={selected?.id}
-              reviewed={reviewed}
+              choices={choices}
               onSelect={setSelectedId}
-              onToggle={toggle}
+              onChoose={choose}
               onOpen={(c) => setSheetCard(c)}
             />
           )}
@@ -226,6 +233,11 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
               </div>
             </div>
           )}
+          {view === 'med' && (
+            <div className="a__pad a__narrow">
+              <MeetingAgenda cards={caseFile.cards} choices={choices} onReset={reset} onSelect={(id) => { setSelectedId(id); setView('opm'); }} />
+            </div>
+          )}
           {view === 'sp' && (
             <div className="a__pad a__narrow">
               <QuestionList caseFile={caseFile} onSelect={(id) => { setSelectedId(id); setView('opm'); }} />
@@ -236,7 +248,7 @@ export function CommandCenter({ caseFile, cases, onOpenCase }: { caseFile: CaseF
 
       <aside className="a__detail" aria-label="Valgt punkt">
         {selected ? (
-          <DetailPane card={selected} reviewed={reviewed.has(selected.id)} onToggle={() => toggle(selected.id)} allocation={caseFile.financials.allocation} />
+          <DetailPane card={selected} choice={choices[selected.id]} onChoose={(c) => choose(selected.id, c)} allocation={caseFile.financials.allocation} />
         ) : (
           <EmptyState title="Intet valgt">Vælg et punkt i listen.</EmptyState>
         )}
@@ -282,16 +294,16 @@ function MeetingList({ cases, activeId, onOpen }: { cases: CaseSummary[]; active
 function AttentionTable({
   cards,
   selectedId,
-  reviewed,
+  choices,
   onSelect,
-  onToggle,
+  onChoose,
   onOpen,
 }: {
   cards: AdvisorCard[];
   selectedId?: string;
-  reviewed: Set<string>;
+  choices: Record<string, Choice>;
   onSelect: (id: string) => void;
-  onToggle: (id: string) => void;
+  onChoose: (id: string, c: Choice) => void;
   onOpen: (c: AdvisorCard) => void;
 }) {
   if (cards.length === 0) return <EmptyState title="Ingen punkter matcher filtrene">Fjern et filter for at se flere.</EmptyState>;
@@ -315,7 +327,7 @@ function AttentionTable({
                 tabIndex={c.id === selectedId ? 0 : -1}
                 data-row={c.id}
                 aria-selected={c.id === selectedId}
-                className={cx('a__row', c.id === selectedId && 'is-sel', reviewed.has(c.id) && 'is-done')}
+                className={cx('a__row', c.id === selectedId && 'is-sel', choices[c.id] === 'fra' && 'is-fra', choices[c.id] === 'med' && 'is-med')}
                 onClick={() => onSelect(c.id)}
                 onFocus={() => onSelect(c.id)}
                 onDoubleClick={() => onOpen(c)}
@@ -328,19 +340,7 @@ function AttentionTable({
                 }}
               >
                 <span role="gridcell" className="a__c-chk">
-                  <button
-                    type="button"
-                    tabIndex={-1}
-                    className={cx('a__chk', reviewed.has(c.id) && 'is-on')}
-                    aria-label={reviewed.has(c.id) ? 'Fjern markering som gennemgået' : 'Markér som gennemgået'}
-                    aria-pressed={reviewed.has(c.id)}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onToggle(c.id);
-                    }}
-                  >
-                    {reviewed.has(c.id) && <Check size={11} strokeWidth={3} aria-hidden />}
-                  </button>
+                  <ChoiceToggle iconOnly choice={choices[c.id]} title={c.product?.name ?? c.headline} onChoose={(v) => onChoose(c.id, v)} />
                 </span>
                 <span role="gridcell" className="a__c-kind">
                   <KindTag kind={c.kind} emphasis={s === 'first'} compact />
@@ -370,7 +370,7 @@ function AttentionTable({
   );
 }
 
-function DetailPane({ card, reviewed, onToggle, allocation }: { card: AdvisorCard; reviewed: boolean; onToggle: () => void; allocation: CaseFile['financials']['allocation'] }) {
+function DetailPane({ card, choice, onChoose, allocation }: { card: AdvisorCard; choice?: Choice; onChoose: (c: Choice) => void; allocation: CaseFile['financials']['allocation'] }) {
   return (
     <div className="a__dp" key={card.id}>
       <div className="a__dphead">
@@ -393,10 +393,9 @@ function DetailPane({ card, reviewed, onToggle, allocation }: { card: AdvisorCar
           <span className="a__cl">Næste skridt</span> {card.nextStep}
         </p>
       )}
+      <BasisLine card={card} />
       <div className="a__dpactions">
-        <button type="button" className={cx('ds-btn ds-btn--sm', reviewed ? 'ds-btn--primary' : 'ds-btn--secondary')} aria-pressed={reviewed} onClick={onToggle}>
-          <Check size={14} aria-hidden /> {reviewed ? 'Gennemgået' : 'Markér gennemgået'}
-        </button>
+        <ChoiceToggle choice={choice} title={card.product?.name ?? card.headline} onChoose={onChoose} />
       </div>
       <div className="a__dpwhy">
         <h3 className="a__h3">Se hvorfor</h3>

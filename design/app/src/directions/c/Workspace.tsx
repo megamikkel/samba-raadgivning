@@ -12,7 +12,8 @@ import { AllocationGauge, BalanceBars, CashflowBars, DeadlineTimeline, StatusStr
 import { DataQualityPanel, MeetingRequest, MeetingWhen, TaskChecklist, taskSummary } from '../../components/CaseParts';
 import { REFERENCE_DATE } from '../../data/repository';
 import { sectionThenDisplayOrder } from '../../data/adapter';
-import { useHotkeys, useReviewed } from '../../state/hooks';
+import { useChoices, useHotkeys } from '../../state/hooks';
+import { MeetingAgenda } from '../../components/Choice';
 import './c.css';
 
 /** Oplysninger, der vises på et områdes flise, i prioriteret rækkefølge (visningsvalg). */
@@ -40,7 +41,8 @@ export function Workspace({ caseFile }: { caseFile: CaseFile }) {
   const [mode, setMode] = useState<Mode>('oekonomi');
   const [why, setWhy] = useState<Card | null>(null);
   const [dqOpen, setDqOpen] = useState(false);
-  const { reviewed, toggle } = useReviewed(caseFile.id);
+  const { choices, choose, reset } = useChoices(caseFile.id);
+  const [hideExcluded, setHideExcluded] = useState(false);
 
   useEffect(() => setDomain('alle'), [caseFile.id]);
 
@@ -49,6 +51,7 @@ export function Workspace({ caseFile }: { caseFile: CaseFile }) {
   );
   const cardsFor = (d: Domain) => caseFile.cards.filter((c) => c.domain === d);
   const selectedCards = (domain === 'alle' ? caseFile.cards : caseFile.cards.filter((c) => c.domain === domain || c.linkedDomains.includes(domain))).slice().sort(sectionThenDisplayOrder);
+  const shownCards = hideExcluded ? selectedCards.filter((c) => choices[c.id] !== 'fra') : selectedCards;
   const linked = useMemo(() => {
     if (domain === 'alle') return new Set<Domain>();
     const s = new Set<Domain>();
@@ -108,7 +111,8 @@ export function Workspace({ caseFile }: { caseFile: CaseFile }) {
       </header>
 
       <div className="c__body">
-        <aside className="c__left" aria-label="Husstand og materiale">
+        <aside className="c__left" aria-label="Med på mødet, husstand og materiale" tabIndex={0}>
+          <MeetingAgenda compact cards={caseFile.cards} choices={choices} onReset={reset} onSelect={(id) => { setDomain('alle'); setTimeout(() => document.querySelector(`.c__obs [data-card-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center' }), 0); }} />
           <section className="c__box">
             <h2 className="c__h">Husstanden</h2>
             <ul className="c__people">
@@ -170,7 +174,10 @@ export function Workspace({ caseFile }: { caseFile: CaseFile }) {
         <section className="c__obs" aria-label="Observationer" aria-live="polite">
           <div className="c__obshead">
             <h2 className="c__h2">{domain === 'alle' ? 'Alle observationer' : DOMAIN_LABEL[domain]}</h2>
-            <span className="c__muted">{plural(selectedCards.length, 'punkt', 'punkter')}</span>
+            <span className="c__muted">{plural(shownCards.length, 'punkt', 'punkter')}</span>
+            <button type="button" className="c__hide" aria-pressed={hideExcluded} onClick={() => setHideExcluded((h) => !h)}>
+              Skjul fravalgte
+            </button>
           </div>
           {domain !== 'alle' && linked.size > 0 && (
             <p className="c__linked">
@@ -178,13 +185,13 @@ export function Workspace({ caseFile }: { caseFile: CaseFile }) {
             </p>
           )}
           <div className="c__obslist">
-            {selectedCards.length === 0 ? (
+            {shownCards.length === 0 ? (
               <EmptyState title="Ingen observationer på området">Agenterne har ikke fundet noget at gøre opmærksom på her. Det betyder ikke, at området er fuldt belyst; se datastatus.</EmptyState>
             ) : (
-              selectedCards.map((c) => (
+              shownCards.map((c) => (
                 <div key={c.id} className="c__obsitem">
                   {domain !== 'alle' && c.domain !== domain && <p className="c__via">Fra {DOMAIN_LABEL[c.domain].toLowerCase()}, bygger på oplysninger herfra</p>}
-                  <AdvisorCard card={c} onWhy={setWhy} reviewed={reviewed.has(c.id)} onToggleReviewed={toggle} emphasis={c.section === 'first'} allocation={caseFile.financials.allocation} />
+                  <AdvisorCard card={c} variant="visual" onWhy={setWhy} choice={choices[c.id]} onChoose={choose} emphasis={c.section === 'first'} allocation={caseFile.financials.allocation} />
                   {c.linkedDomains.length > 0 && (
                     <p className="c__links">
                       Påvirker også:{' '}

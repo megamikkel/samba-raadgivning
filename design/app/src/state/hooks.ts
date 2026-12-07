@@ -29,20 +29,35 @@ export function useCaseList(): CaseSummary[] {
   return list;
 }
 
-/* Forberedelsesstatus: hvilke kort rådgiveren har gennemgået. Fælles for alle retninger. */
+/*
+ * Rådgiverens valg: Cue Cards er "AI first" – agenterne foreslår, og
+ * rådgiveren beslutter, hvad der kommer med på mødet. Valget er den
+ * menneskelige kontrol. Fælles for alle retninger (samme lager).
+ * Et kort uden valg er "ikke taget stilling til".
+ */
 
-const KEY = 'samba.gennemgaaet.v1';
-function readAll(): Record<string, string[]> {
+export type Choice = 'med' | 'fra';
+const KEY = 'samba.valg.v1';
+type Store = Record<string, Record<string, Choice>>;
+
+function readAll(): Store {
   try {
     return JSON.parse(localStorage.getItem(KEY) ?? '{}');
   } catch {
     return {};
   }
 }
+function writeAll(s: Store) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(s));
+  } catch {
+    /* uden lager virker det stadig i sessionen */
+  }
+}
 const listeners = new Set<() => void>();
 
-export function useReviewed(caseId: string) {
-  const [all, setAll] = useState<Record<string, string[]>>(readAll);
+export function useChoices(caseId: string) {
+  const [all, setAll] = useState<Store>(readAll);
   useEffect(() => {
     const fn = () => setAll(readAll());
     listeners.add(fn);
@@ -50,19 +65,16 @@ export function useReviewed(caseId: string) {
       listeners.delete(fn);
     };
   }, []);
-  const reviewed = new Set(all[caseId] ?? []);
-  const toggle = useCallback(
-    (cardId: string) => {
+  const choices: Record<string, Choice> = all[caseId] ?? {};
+  /** Sæt et valg. Samme valg igen (eller undefined) fjerner det. */
+  const choose = useCallback(
+    (cardId: string, value?: Choice) => {
       const cur = readAll();
-      const s = new Set(cur[caseId] ?? []);
-      if (s.has(cardId)) s.delete(cardId);
-      else s.add(cardId);
-      cur[caseId] = [...s];
-      try {
-        localStorage.setItem(KEY, JSON.stringify(cur));
-      } catch {
-        /* uden lager virker det stadig i sessionen */
-      }
+      const c = { ...(cur[caseId] ?? {}) };
+      if (!value || c[cardId] === value) delete c[cardId];
+      else c[cardId] = value;
+      cur[caseId] = c;
+      writeAll(cur);
       setAll({ ...cur });
       listeners.forEach((l) => l());
     },
@@ -71,15 +83,13 @@ export function useReviewed(caseId: string) {
   const reset = useCallback(() => {
     const cur = readAll();
     delete cur[caseId];
-    try {
-      localStorage.setItem(KEY, JSON.stringify(cur));
-    } catch {
-      /* ignorer */
-    }
+    writeAll(cur);
     setAll({ ...cur });
     listeners.forEach((l) => l());
   }, [caseId]);
-  return { reviewed, toggle, reset };
+  /** Kort rådgiveren har taget stilling til (med eller fra). */
+  const decided = new Set(Object.keys(choices));
+  return { choices, decided, choose, reset };
 }
 
 export function useHotkeys(map: Record<string, (e: KeyboardEvent) => void>, deps: unknown[] = []) {

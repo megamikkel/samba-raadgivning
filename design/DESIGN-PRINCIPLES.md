@@ -21,3 +21,7 @@ Version 0.1 · 7. december 2026
 9. **Overblik først, forklaring på forespørgsel.** Fire informationsniveauer; niveau 4 (kilder, beregninger, kontrakt) åbnes med «Se hvorfor» og forstyrrer ikke de tre første.
 
 10. **Ærlighed om prototypen.** Det, der ikke er bygget (prioriteringsmotor, forretningsværdi, integration), siges på skærmen i en diskret linje, ikke skjult og ikke opdigtet.
+
+11. **AI foreslår, rådgiveren vælger** (brugerens beslutning 7/12). Cue Cards er AI first: agenterne foreslår kort, og rådgiverens til- og fravalg er den menneskelige kontrol. Derfor viser hvert kort sit grundlag (beregnet, dokumenteret, kundeoplyst, antaget, modstrid, mangler), så valget træffes på et ordentligt grundlag. Fravalgte kort foldes sammen, men forsvinder ikke, og valget kan fortrydes.
+
+12. **Grafik først, tekst bag et klik** (brugerens ønske 7/12). Teksten fjernes ikke, men hvor et kort har en beregning, vises den som infografik, og brødteksten ligger bag «Læs teksten». Grafikken bruger kun tal fra kortets egne beregninger.

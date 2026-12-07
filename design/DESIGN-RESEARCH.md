@@ -8,7 +8,7 @@ Dette dokument samler den viden, designet bygger på, og hvad der konkret er tag
 
 Rådgiveren har flere møder samme dag og bliver afbrudt. Forberedelsen sker i korte ryk, ofte få minutter før mødet. Det giver tre krav, som går igen i alle beslutninger:
 
-1. **Genoptagelse efter afbrydelse.** Skærmen skal vise, hvor man var (forberedelsesstatus, gennemgåede kort), ikke kræve, at man husker det.
+1. **Genoptagelse efter afbrydelse.** Skærmen skal vise, hvor man var (forberedelsesstatus, kort taget med eller fravalgt), ikke kræve, at man husker det.
 2. **Skelnen mellem «skal» og «kan».** En lovpligtig kreditvurdering og en skattefordel må ikke se lige vigtige ud.
 3. **Tillid uden blind tillid.** Rådgiveren skal kunne se, hvad der er dokumenteret, beregnet, antaget og mangler, før noget siges til kunden.
 

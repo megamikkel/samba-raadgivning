@@ -28,8 +28,13 @@
 /* Produktforslag: neutralt, adskilt fra faglige observationer */
 .card--product { background: var(--subtle); }
 
-.card--reviewed { opacity: 0.62; }
-.card--reviewed:hover, .card--reviewed:focus-within { opacity: 1; }
+.card--fra { background: var(--subtle); box-shadow: inset 0 0 0 1px var(--line); outline: none; }
+.card--fra .card__title { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--faint); text-decoration-thickness: 1px; }
+.card--fra .card__date { display: none; }
+.card--fra .ds-kind { opacity: 0.7; }
+.card--med { box-shadow: inset 0 0 0 1px var(--line-strong), inset 3px 0 0 var(--accent); }
+.card--med.card--emph { box-shadow: inset 0 0 0 1px var(--edge-line, var(--line-strong)), inset 3px 0 0 var(--edge); }
+.card__franote { font-size: var(--fs-xs); color: var(--muted); }
 
 .card__main { flex: 1 1 300px; min-width: 0; display: grid; gap: 6px; }
 .card__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 22px; }
@@ -86,3 +91,11 @@
   .card__date { width: auto; grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 8px; padding: 6px 10px; }
   .card__daterel { margin-top: 0; }
 }
+
+/* «Læs teksten» i infografik-varianten */
+.card__more { justify-self: start; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px 2px 2px; margin-left: -2px; font: inherit; font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--accent-strong); background: none; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.card__more:hover { background: var(--accent-soft); }
+.card__more:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.card__morei { transition: transform var(--dur-fast) var(--ease-out); }
+.card__morei.is-open { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .card__morei { transition: none; } }

@@ -51,3 +51,14 @@ To elementer fra de andre retninger bør overvejes i den endelige version:
 2. Fra C: områdefliserne som sidespalte i stedet for den nuværende nøgletalsboks, så sammenhænge på tværs af områder bliver synlige.
 
 Valget bør bekræftes med 5–6 rådgivere (UX-TEST-REPORT §5), og retningen er ikke den, der isoleret set ser mest imponerende ud (det er C).
+
+## 5. Brugerens valg og opfølgning (7/12)
+
+Brugeren foretrækker **C · Kundearbejdsflade** og ønsker infografik, hvor det er muligt, uden at miste teksten. C er derfor hovedsporet; scorerne i §2 står uændret som den oprindelige vurdering.
+
+Ændret efter valget (gælder alle tre retninger, hvor intet andet er nævnt):
+- **Til- og fravalg af kort** erstatter «Markér gennemgået». Valget deles på tværs af retningerne og vises som «Med på mødet» (A: visning 5 og tasterne m/f; B: højre spalte; C: venstre spalte).
+- **Grundlagslinje** på hvert kort: beregnet / dokumenteret / kundeoplyst / antaget / modstrid / mangler.
+- **C:** kortene bruger infografik-varianten (fratrækningsbjælke, beregnet resultat, profilmåler, datoblok for alle frister), og brødteksten ligger bag «Læs teksten». Se `screenshots/c-tk-06_valg-og-infografik.png`.
+
+Næste skridt i C: bring flere af B's styrker ind (summary-sætning og spørgsmålsliste), og test infografikken med rådgivere.

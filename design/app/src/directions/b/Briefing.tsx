@@ -11,7 +11,8 @@ import { Explanation, ExplanationSubtitle } from '../../components/Explanation';
 import { AllocationGauge, DeadlineTimeline } from '../../components/charts';
 import { DataQualityPanel, MeetingRequest, QuestionList, TaskChecklist, taskSummary } from '../../components/CaseParts';
 import { REFERENCE_DATE } from '../../data/repository';
-import { useHotkeys, useReviewed } from '../../state/hooks';
+import { useChoices, useHotkeys } from '../../state/hooks';
+import { MeetingAgenda } from '../../components/Choice';
 import './b.css';
 
 /**
@@ -21,7 +22,7 @@ import './b.css';
  * Én læseretning, ingen faner. Højre spalte holder kundens nøgletal synlige.
  */
 export function Briefing({ caseFile }: { caseFile: CaseFile }) {
-  const { reviewed, toggle } = useReviewed(caseFile.id);
+  const { choices, decided: reviewed, choose, reset } = useChoices(caseFile.id);
   const [why, setWhy] = useState<Card | null>(null);
   const [dqOpen, setDqOpen] = useState(false);
   const [doneGaps, setDoneGaps] = useState<Set<string>>(new Set());
@@ -84,8 +85,8 @@ export function Briefing({ caseFile }: { caseFile: CaseFile }) {
   const cardProps = (c: Card, emphasis = false) => ({
     card: c,
     onWhy: setWhy,
-    reviewed: reviewed.has(c.id),
-    onToggleReviewed: toggle,
+    choice: choices[c.id],
+    onChoose: choose,
     emphasis,
     allocation: caseFile.financials.allocation,
   });
@@ -111,7 +112,7 @@ export function Briefing({ caseFile }: { caseFile: CaseFile }) {
                   <span>{s.label}</span>
                   {s.done !== undefined ? (
                     <span className={cx('b__tocn num', s.done === s.total && s.total > 0 && 'is-done')}>
-                      {s.done === s.total && s.total > 0 ? <Check size={12} aria-label="Gennemgået" /> : `${s.done}/${s.total}`}
+                      {s.done === s.total && s.total > 0 ? <Check size={12} aria-label="Taget stilling til" /> : `${s.done}/${s.total}`}
                     </span>
                   ) : (
                     <span className="b__tocn num">{s.total}</span>
@@ -230,6 +231,7 @@ export function Briefing({ caseFile }: { caseFile: CaseFile }) {
 
         <aside className="b__aside" aria-label="Kunden kort">
           <div className="b__asidein">
+            <MeetingAgenda compact cards={caseFile.cards} choices={choices} onReset={reset} onSelect={(id) => document.querySelector(`[data-card-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center' })} />
             <section className="b__box">
               <h2 className="b__boxh">Kunden</h2>
               <ul className="b__people">

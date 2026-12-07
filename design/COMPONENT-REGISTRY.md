@@ -24,12 +24,16 @@ Version 0.1 · 7. december 2026. Alle komponenter kan ses levende under `#kompon
 
 | Komponent | Formål | Data | Varianter |
 |---|---|---|---|
-| `AdvisorCard` | Rådgiverkort | `AdvisorCard` | Skelet: type · område · mødeønske · oprindelse / titel / fund / første spørgsmål / belæg + mangler / Markér gennemgået · Se hvorfor. **Frist og kritisk:** datoblok (lægger sig vandret i smalle containere). **Mangler:** stiplet kant og leverandørliste. **Produkt:** produktnavn, behov, status, volumen, forretningsværdi «ukendt». **Profilafvigelse:** indlejret `AllocationGauge`. Tætheder: full/compact. Tilstande: fremhævet, gennemgået. |
+| `AdvisorCard` | Rådgiverkort | `AdvisorCard` | Skelet: type · område · mødeønske · oprindelse / titel / fund / første spørgsmål / belæg + mangler / grundlagslinje / Tag med · Fravælg · Se hvorfor. **Frist og kritisk:** datoblok (lægger sig vandret i smalle containere). **Mangler:** stiplet kant og leverandørliste. **Produkt:** produktnavn, behov, status, volumen, forretningsværdi «ukendt». **Profilafvigelse:** indlejret `AllocationGauge`. Tætheder: full/compact. Tilstande: fremhævet, med på mødet, fravalgt (foldes sammen, kan fortrydes). Variant `visual` (retning C): infografik først (`CardVisual`), datoblok for alle kort med frist, brødtekst bag «Læs teksten». |
 | `Explanation` («Se hvorfor») | Niveau 4 for ét kort | kort + løste belæg | Hvorfor vises det (2–3 grunde), frist, beregning (motorudtryk, formelreference, status, manglende input), datagrundlag (oplysning, værdi, status, kilde, dato, opfundet), antagelser, mangler, produktbetingelser, lovgrundlag, note, hvorfor i denne sektion, oprindelse og blind kontrol, rå kortkontrakt |
 | `MeetingRequest`, `MeetingWhen` | Mødeønske og tidspunkt | `meeting` | sm/md/lg |
 | `TaskChecklist` | Samba-opgaver (flueben = leveret) | `tasks` | normal/kompakt |
 | `GapList` | Mangler | `gaps` | afgørende/øvrige, med «påvirker» |
 | `DataQualityPanel` | Datagrundlag | hele sagen | Afgørende mangler og modstrid øverst; tabel pr. område med statusstribe og ældste dato; analyser der kun kan laves delvist; øvrige mangler |
+| `ChoiceToggle` | Rådgiverens til-/fravalg af et kort (den menneskelige kontrol i en AI first-løsning) | `Choice` fra `useChoices` | Tekst (Tag med / Med på mødet, Fravælg / Fravalgt) og kun ikon (A's liste, tasterne m/f). aria-pressed; samme knap igen fortryder. |
+| `BasisLine` | Hvad kortet bygger på | `basisOf(card)`: beregninger, dokumenteret, kundeoplyst, antaget, modstrid, mangler | Ikon + tal + ord; forhåndsskrevne kort siger «intet registreret grundlag». Ingen vægtning eller score. |
+| `MeetingAgenda` | «Med på mødet»: rådgiverens egen mødeagenda | valgte kort | Status (ikke taget stilling til / fravalgt), kopiér som tekst, nulstil. Normal/kompakt. |
+| `CardVisual` | Infografik på kortet | Kortets egne beregninger (motor/agent) | Profilmåler; fratrækningsbjælke når «A − B = C» kan læses og går op (led navngives fra oplysninger eller motornavn); ellers beregnet resultat som stort tal med udtrykket under. Datoer og formler med ×/min/max bliver aldrig bjælker. Kan intet vises ærligt, vises intet. |
 | `QuestionList` | Spørgsmål til kunden | kortenes `first_question` + mangler hos kunden | Kopiér-knap, link til kort |
 
 ## Visualiseringer (`app/src/components/charts.tsx`)
