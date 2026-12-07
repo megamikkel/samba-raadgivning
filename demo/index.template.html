@@ -129,6 +129,7 @@ const PROV = {agent:['p-agent','Agent-output'],motor:['p-motor','Beregnet af mot
 const CONF = {sufficient:'Tilstrækkeligt belyst',conditional:'Betinget',unresolved:'Uafklaret'};
 const REC = {ready:'Klar',conditional:'Betinget',insufficient_data:'Utilstrækkelige data',rejected:'Afvist'};
 const TASK = {leveret:['✓','Leveret'],delvis:['!','Delvist leveret'],mangler:['','Mangler'],ikke_relevant:['–','Ikke relevant']};
+const VER = {verified:'Genberegnet og regel bekræftet i primærkilde',verified_numbers_rule_secondary:'Genberegnet; reglen kun fra vidensmodul',uncertain:'Usikker',corrected:'Facit rettet efter kontrol'};
 const SECS = [
   ['first','Håndtér først','var(--first)','Frister inden for 12 måneder, lovkrav og kritiske forhold.'],
   ['ranked','Prioriterede forslag','var(--ranked)','Tilstrækkeligt eller betinget dokumenteret. Rækkefølge: direkte relation til mødeønsket først.'],
@@ -164,7 +165,8 @@ function cardHtml(c, color) {
     `<span class="tag">${esc(AGENT[c.source_agent] || c.source_agent)}</span>`,
     c.recommendation_status ? `<span class="tag">${esc(REC[c.recommendation_status])}</span>` : `<span class="tag">${esc(CONF[c.confidence] || c.confidence)}</span>`,
     c.deadline ? `<span class="tag dl">Frist ${esc(fmtDate(c.deadline.last_time))}</span>` : '',
-    c.relation === 'direct' ? `<span class="tag">Direkte mødeønske</span>` : ''].join('');
+    c.relation === 'direct' ? `<span class="tag">Direkte mødeønske</span>` : '',
+    c.verification ? `<span class="tag">${c.verification.status.startsWith('verified') ? 'Kontrolleret' : c.verification.status === 'corrected' ? 'Facit rettet' : 'Kontrol: usikker'}</span>` : ''].join('');
   const reasons = (c.reasons || []).map(r => `<li>${esc(r)}</li>`).join('');
   const calcs = (c.calcs || []).map(x => `<div class="calc">${esc(x.expression || 'Kan ikke beregnes')}<small>${esc(x.engine)}${x.formula_ref ? ' · ' + esc(x.formula_ref) : ''}${x.status !== 'calculated' ? ' · ' + esc({interval_only:'interval',unknown:'ukendt'}[x.status] || x.status) : ''}${x.parameters && x.parameters.length ? ' · parametre ' + esc(x.parameters.join(', ')) : ''}${x.missing && x.missing.length ? ' · mangler ' + esc(x.missing.join(', ')) : ''}</small></div>`).join('');
   const ass = (c.assumptions || []).map(a => `<li class="ass">${esc(a.id)}: ${esc(a.text)} (${esc(a.status)})</li>`).join('');
@@ -188,6 +190,7 @@ function cardHtml(c, color) {
       <h5>Manglende data</h5>${miss ? `<ul>${miss}</ul>` : '<div class="lbl">Ingen registreret.</div>'}
       <h5>Kilder</h5><div class="lbl" style="overflow-wrap:anywhere">${src || 'Testkundens facit-udkast'}${rules ? ' · regler ' + rules : ''}</div>
       ${c.notes ? `<h5>Note til rådgiveren</h5><div>${esc(c.notes)}</div>` : ''}
+      ${c.verification ? `<h5>Uafhængig kontrol af facit (${esc(c.verification.checked)})</h5><div><b>${esc(VER[c.verification.status] || c.verification.status)}.</b> ${esc(c.verification.note)}</div>` : ''}
       <h5>Hvorfor i denne sektion</h5><div>${esc(c.section_reason)}</div>
       ${c.raw ? `<h5>Kortet efter kortkontrakt v2 (som agenten afleverede det)</h5><pre class="raw">${esc(JSON.stringify(c.raw, null, 2))}</pre>` : ''}
     </div></details>

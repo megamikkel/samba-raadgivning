@@ -429,7 +429,7 @@ def prewritten(tk: TK, covered: set) -> list[dict]:
             "headline": sent[0].rstrip("."),
             "finding": " ".join(x.rstrip(".") + "." for x in sent[1:]) or None, "significance": None, "why": None,
             "confidence": e["confidence"], "calcs": [], "evidence": [],
-            "basis": e.get("basis", []),
+            "basis": e.get("basis", []), "verification": e.get("verification"),
             "assumptions": [], "missing": [], "next_step": None, "first_question": None,
             "relation": "indirect",
         })
@@ -437,6 +437,30 @@ def prewritten(tk: TK, covered: set) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------- Sektioner (demo-regel)
+
+OPT_WORDS = {"OPT-01": ("mellemskat", "Personlig indkomst"), "OPT-02": ("Aktiesparekonto",), "OPT-03": ("Realiser", "gevinst"),
+             "OPT-04": ("amlev", "gtefælle"), "OPT-05": ("Rentefradrag",), "OPT-06": ("Gave", "gave"),
+             "OPT-07": ("Børneopsparing", "børneopsparing"), "OPT-09": ("olkepension",), "DQ-01": ("hjemsted",)}
+
+
+def attach_verification(tk: TK, cards: list[dict]) -> None:
+    """Blind kontrol af facit (testkunder/README §6): knyt status til det kort, observationen svarer til."""
+    exp = tk.d.get("expected_observations", [])
+    for c in cards:
+        if c.get("verification") or c["provenance"] == "forhaandsskrevet":
+            continue
+        hit = None
+        if c["source_agent"] == "tax":
+            code = c["card_id"].rsplit("/", 1)[-1]
+            words = OPT_WORDS.get(code, ())
+            hit = next((e for e in exp if e["agent"] == "tax" and any(w in e["expected"] for w in words)), None)
+        for a, k, w in c.get("covers", []):
+            hit = hit or next((e for e in exp if e["agent"] == a and e["kind"] == k and w in e["expected"]), None)
+        if hit and hit.get("verification"):
+            c["verification"] = dict(hit["verification"], facit=hit["expected"])
+    for c in cards:
+        c.pop("covers", None)
+
 
 def sektion(c: dict, meeting: date) -> str:
     """Demo-regel efter P-22 §6 og §8 (ikke prioriteringsmotoren):
@@ -491,7 +515,8 @@ def build(args):
         mc = motor_cards(tk, None)
         cards += mc
         cards += product_cards(tk, reg)
-        covered = [cv for c in mc for cv in c.pop("covers", [])]
+        covered = [cv for c in mc for cv in c.get("covers", [])]
+        attach_verification(tk, cards)
         cards += prewritten(tk, covered)
         for c in cards:
             c["section"], c["section_reason"] = sektion(c, meet)
