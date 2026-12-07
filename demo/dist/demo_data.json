@@ -1,7 +1,7 @@
 {
  "meta": {
-  "built_at": "2026-12-07T15:05+00:00",
-  "motor_commit": "42f852e",
+  "built_at": "2026-12-07T15:10+00:00",
+  "motor_commit": "281e518",
   "fictional": true,
   "note": "Kun fiktive testkunder (P-23). Ingen kreditafgørelse eller anbefaling. Prioriteringsmotoren er ikke bygget; sektionerne er en demo-regel."
  },
@@ -807,6 +807,12 @@
      "next_step": "Gennemgå budgettet med kunden og få øvrigt forbrug med.",
      "first_question": "Hvad bruger I ud over de faste udgifter på en almindelig måned?",
      "relation": "indirect",
+     "verification": {
+      "status": "verified",
+      "note": "9.100 − 5.656 = 3.444 genberegnet. Status-reglen følger DATAKVALITET §3.",
+      "checked": "2026-12-07",
+      "facit": "Faktisk rådighedsbeløb er 3.444 kr./md. (9.100 − 5.656), kundeoplyst. Konklusionen er højst betinget."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
@@ -993,6 +999,11 @@
       "VM-C 1.3",
       "T-C02"
      ],
+     "verification": {
+      "status": "verified_numbers_rule_secondary",
+      "note": "9.100/5.656/4.200 genberegnet. Reglen om dokumentation står i VM-C 1.3 (vejledning L-04, gengivet via opsummerende værktøj, ikke læst ordret).",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -1022,6 +1033,11 @@
       "VM-C 1.1.8",
       "R-L04"
      ],
+     "verification": {
+      "status": "verified_numbers_rule_secondary",
+      "note": "Regel fra VM-C 1.1.1/1.1.8 (L-01/L-04 gengivet, ikke læst ordret i dag).",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -1669,6 +1685,11 @@
      "basis": [
       "VM-A05"
      ],
+     "verification": {
+      "status": "uncertain",
+      "note": "Hvidvaskkravet er kun gengivet via FU (VM-A05). Hvidvaskloven er ikke læst [verificeres af compliance].",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -1699,6 +1720,11 @@
       "T-C05",
       "R-D06"
      ],
+     "verification": {
+      "status": "uncertain",
+      "note": "Solidarisk hæftelse er [UDLEDT] i VM-C 3.2, ikke kildebelagt.",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -1727,6 +1753,11 @@
       "R-B01",
       "D-11"
      ],
+     "verification": {
+      "status": "verified",
+      "note": "90.320 / 74.000 / 49.000 kontrolleret mod datasættet (K007).",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -1754,6 +1785,11 @@
      "basis": [
       "VM-E03"
      ],
+     "verification": {
+      "status": "verified",
+      "note": "3 ordninger, 289.300 kr. kontrolleret mod datasættet.",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -1997,6 +2033,12 @@
      ],
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
+     "verification": {
+      "status": "verified",
+      "note": "Primærkilde S-20 (JV C.B.5.2): 'Personer, der er fuldt skattepligtige til Danmark, kan oprette en aktiesparekonto'.",
+      "checked": "2026-12-07",
+      "facit": "Aktiesparekonto kræver fuld skattepligt til Danmark; skal afklares først."
+     },
      "section": "clarify",
      "section_reason": "Konklusionen er uafklaret, til de afgørende mangler er leveret (P-22 §6, trin 4).",
      "reasons": [
@@ -2177,6 +2219,12 @@
      ],
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
+     "verification": {
+      "status": "verified",
+      "note": "Modstriden er konstrueret i data; reglen R-D04 er projektets egen.",
+      "checked": "2026-12-07",
+      "facit": "Skattemæssigt hjemsted Sverige er i modstrid med danske lønsedler og SKAT-data."
+     },
      "section": "clarify",
      "section_reason": "Konklusionen er uafklaret, til de afgørende mangler er leveret (P-22 §6, trin 4).",
      "reasons": [
@@ -2251,7 +2299,7 @@
        "BOLIG"
       ],
       "customer_need": "Kunden overvejer lån eller rentevilkår, hvor nettorenten afhænger af fradraget.",
-      "finding": "Renteudgifter på 31.664 kr. giver et fradrag værd ca. 10.623 kr. (33,5 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
+      "finding": "Renteudgifter på 31.664 kr. giver et fradrag værd ca. 9.471 kr. (29,9 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
       "significance": "Brug nettorenten efter fradrag i sammenligninger af lån, men ikke som en fast procent.",
       "first_question": "Hvilken kommune bor du i, og er du medlem af folkekirken?",
       "need_ids": [],
@@ -2275,7 +2323,7 @@
      "observation_kind": "finding",
      "headline": "Rentefradraget er mindre værd end mange tror",
      "why": "Fradragsværdien består af kommune-/kirkeskat plus et nedslag, der er loftbelagt.",
-     "finding": "Renteudgifter på 31.664 kr. giver et fradrag værd ca. 10.623 kr. (33,5 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
+     "finding": "Renteudgifter på 31.664 kr. giver et fradrag værd ca. 9.471 kr. (29,9 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
      "significance": "Brug nettorenten efter fradrag i sammenligninger af lån, men ikke som en fast procent.",
      "confidence": "conditional",
      "calcs": [
@@ -2284,7 +2332,7 @@
        "engine": "tax.interest_deduction_value",
        "formula_ref": "VM-F §1.4",
        "status": "calculated",
-       "expression": "31.664 × 25,55 % + 31.664 × 8 % = 10.623 · Kilder: S-02, S-04, S-13, S-15",
+       "expression": "31.664 × 25,55 % + 17.264 × 8 % = 9.471 · Kilder: S-02, S-04, S-13, S-15",
        "parameters": [],
        "missing": []
       }
@@ -2320,10 +2368,16 @@
      ],
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
+     "verification": {
+      "status": "uncertain",
+      "note": "10.623 = 25,55 % × 31.664 + 8 % × 31.664 genberegnet. Usikkert: (1) S-15 kunne ikke læses 7/12; (2) om nedslaget regnes af renteudgiften eller af negativ nettokapitalindkomst (−31.264); (3) ægtefællens positive kapitalindkomst (+14.000) kan mindske nedslaget. S-11 nævner kun overførsel af uudnyttet nedslag.",
+      "checked": "2026-12-07",
+      "facit": "Rentefradragets værdi ca. 10.623 kr."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
-      "Renteudgifter på 31.664 kr. giver et fradrag værd ca. 10.623 kr. (33,5 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
+      "Renteudgifter på 31.664 kr. giver et fradrag værd ca. 9.471 kr. (29,9 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
       "Brug nettorenten efter fradrag i sammenligninger af lån, men ikke som en fast procent.",
       "Fradragsværdien består af kommune-/kirkeskat plus et nedslag, der er loftbelagt."
      ]
@@ -2348,28 +2402,28 @@
        "relation": "indirect",
        "text": "[OPFUNDET] Vi vil gerne høre om aktiesparekonto, og om vi skal binde renten på huset."
       },
-      "headline": "Ægtefællens skatteforhold mangler: flere fradrag kan deles",
-      "why": "Kunden er gift, men der er ingen skatteoplysninger om ægtefællen.",
+      "headline": "Ægtepar: grænser og fradrag kan deles mellem jer",
+      "why": "Overførslerne forudsætter, at I er gift og bor sammen ved årets udgang (PSL §§ 8 a, 11; JV C.A.8.2).",
       "evidence_refs": [
        {
         "ref_type": "information",
         "ref_id": "TK-03/civil_status"
-       }
-      ],
-      "confidence": "unresolved",
-      "missing_fields": [
+       },
        {
-        "field": "tax.spouse_preliminary_assessment",
-        "description": "Ægtefællens forskudsopgørelse (kræver samtykke, R-D06).",
-        "who_can_supply": "co_owner_or_partner",
-        "affects": [
-         "Aktieskat",
-         "Rentefradrag",
-         "Personfradrag"
-        ],
-        "decisive": true
+        "ref_type": "information",
+        "ref_id": "TK-03/OPF/spouse_share_income_ytd"
+       },
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-03/calc/skat-aegtepar-aktie"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-03/OPF/spouse_net_capital_income"
        }
       ],
+      "confidence": "sufficient",
+      "missing_fields": [],
       "assumptions": [],
       "rule_versions": [
        {
@@ -2386,17 +2440,19 @@
        }
       ],
       "legal": [],
-      "observation_kind": "data_gap",
+      "observation_kind": "finding",
       "facets": [
        "SKAT",
        "AEGTEFAELLE"
       ],
       "customer_need": "Ægtepar kan udnytte hinandens uudnyttede grænser og fradrag.",
-      "finding": "Mellem ægtefæller overføres uudnyttet personfradrag, uudnyttet progressionsgrænse for aktieindkomst (79.400 kr. pr. person), negativ kapitalindkomst og bundfradraget for positiv kapitalindkomst (PSL §§ 7, 8 a, 9-11).",
-      "significance": "Hvem der ejer depot, gæld og realiserer gevinster, kan ændre parrets samlede skat.",
-      "first_question": "Må vi se din ægtefælles forskudsopgørelse, så vi kan se jeres samlede skat?",
+      "finding": "Parrets aktieindkomst i år er 4.800 og 20.000 kr.; overførsel af progressionsgrænsen giver ingen besparelse i år. Der er 134.000 kr. tilbage under parrets samlede grænse på 158.800 kr. Kapitalindkomsten er −31.264 og 14.000 kr.: den negative modregnes i den positive ved bund- og mellemskat, og nedslaget på 8 % gælder for parret samlet op til 100.000 kr.",
+      "significance": "Hvem der ejer depot og gæld, og hvem der realiserer gevinster, kan ændre parrets samlede skat. Topskat og mellemskat af løn kan ikke deles.",
+      "first_question": "Står jeres depoter og lån i begges navne, eller hos den ene?",
       "need_ids": [],
-      "amounts": [],
+      "amounts": [
+       "TK-03/calc/skat-aegtepar-aktie"
+      ],
       "consequence_of_delay": null,
       "deadline": null,
       "critical_flag": {
@@ -2411,26 +2467,33 @@
      "agent_label": "Skatteagent v0.1",
      "source_agent": "tax",
      "card_type": "observation",
-     "observation_kind": "data_gap",
-     "headline": "Ægtefællens skatteforhold mangler: flere fradrag kan deles",
-     "why": "Kunden er gift, men der er ingen skatteoplysninger om ægtefællen.",
-     "finding": "Mellem ægtefæller overføres uudnyttet personfradrag, uudnyttet progressionsgrænse for aktieindkomst (79.400 kr. pr. person), negativ kapitalindkomst og bundfradraget for positiv kapitalindkomst (PSL §§ 7, 8 a, 9-11).",
-     "significance": "Hvem der ejer depot, gæld og realiserer gevinster, kan ændre parrets samlede skat.",
-     "confidence": "unresolved",
-     "calcs": [],
-     "evidence": [
-      "TK-03/civil_status"
-     ],
-     "assumptions": [],
-     "missing": [
+     "observation_kind": "finding",
+     "headline": "Ægtepar: grænser og fradrag kan deles mellem jer",
+     "why": "Overførslerne forudsætter, at I er gift og bor sammen ved årets udgang (PSL §§ 8 a, 11; JV C.A.8.2).",
+     "finding": "Parrets aktieindkomst i år er 4.800 og 20.000 kr.; overførsel af progressionsgrænsen giver ingen besparelse i år. Der er 134.000 kr. tilbage under parrets samlede grænse på 158.800 kr. Kapitalindkomsten er −31.264 og 14.000 kr.: den negative modregnes i den positive ved bund- og mellemskat, og nedslaget på 8 % gælder for parret samlet op til 100.000 kr.",
+     "significance": "Hvem der ejer depot og gæld, og hvem der realiserer gevinster, kan ændre parrets samlede skat. Topskat og mellemskat af løn kan ikke deles.",
+     "confidence": "sufficient",
+     "calcs": [
       {
-       "description": "Ægtefællens forskudsopgørelse (kræver samtykke, R-D06).",
-       "who": "Partner/medejer",
-       "decisive": true
+       "calc_id": "TK-03/calc/skat-aegtepar-aktie",
+       "engine": "tax.spouse_share_income",
+       "formula_ref": "VM-F §7.1",
+       "status": "calculated",
+       "expression": "Med overførsel 6.696 mod 6.696 uden; forskel 0 · Kilder: S-02, S-04, S-13, S-15",
+       "parameters": [],
+       "missing": []
       }
      ],
+     "evidence": [
+      "TK-03/civil_status",
+      "TK-03/OPF/spouse_share_income_ytd",
+      "TK-03/calc/skat-aegtepar-aktie",
+      "TK-03/OPF/spouse_net_capital_income"
+     ],
+     "assumptions": [],
+     "missing": [],
      "next_step": null,
-     "first_question": "Må vi se din ægtefælles forskudsopgørelse, så vi kan se jeres samlede skat?",
+     "first_question": "Står jeres depoter og lån i begges navne, eller hos den ene?",
      "relation": "indirect",
      "rule_versions": [
       {
@@ -2448,12 +2511,18 @@
      ],
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
-     "section": "clarify",
-     "section_reason": "Konklusionen er uafklaret, til de afgørende mangler er leveret (P-22 §6, trin 4).",
+     "verification": {
+      "status": "verified",
+      "note": "79.400 kr. (S-01) og overførsel af uudnyttet bundfradrag mellem ægtefæller (S-11, PSL § 8 a, stk. 4). 2 × 79.400 − 4.800 − 20.000 = 134.000 genberegnet. Modregning af kapitalindkomst er ikke bekræftet i S-11, se OPT-05.",
+      "checked": "2026-12-07",
+      "facit": "Parrets aktieindkomst 4.800 + 20.000 kr.: ingen besparelse i år, 134.000 kr. tilbage under den fælles grænse på 158.800 kr. Kapitalindkomst −31.264 kr. modregnes i ægtefællens +14.000 kr."
+     },
+     "section": "ranked",
+     "section_reason": "Tilstrækkeligt dokumenteret.",
      "reasons": [
-      "Mellem ægtefæller overføres uudnyttet personfradrag, uudnyttet progressionsgrænse for aktieindkomst (79.400 kr. pr. person), negativ kapitalindkomst og bundfradraget for positiv kapitalindkomst (PSL §§ 7, 8 a, 9-11).",
-      "Hvem der ejer depot, gæld og realiserer gevinster, kan ændre parrets samlede skat.",
-      "Kunden er gift, men der er ingen skatteoplysninger om ægtefællen."
+      "Parrets aktieindkomst i år er 4.800 og 20.000 kr.; overførsel af progressionsgrænsen giver ingen besparelse i år. Der er 134.000 kr. tilbage under parrets samlede grænse på 158.800 kr. Kapitalindkomsten er −31.264 og 14.000 kr.: den negative modregnes i den positive ved bund- og mellemskat, og nedslaget på 8 % gælder for parret samlet op til 100.000 kr.",
+      "Hvem der ejer depot og gæld, og hvem der realiserer gevinster, kan ændre parrets samlede skat. Topskat og mellemskat af løn kan ikke deles.",
+      "Overførslerne forudsætter, at I er gift og bor sammen ved årets udgang (PSL §§ 8 a, 11; JV C.A.8.2)."
      ]
     },
     {
@@ -2593,6 +2662,12 @@
       "basis": "PBL § 51, stk. 3: højst 6.000 kr. pr. kalenderår",
       "status": "known"
      },
+     "verification": {
+      "status": "verified",
+      "note": "S-19 (PBL § 51, stk. 3): 6.000 kr. pr. år, 72.000 kr. i alt. Indskud i år 0.",
+      "checked": "2026-12-07",
+      "facit": "Børneopsparing: rum 6.000 kr. i år."
+     },
      "section": "ranked",
      "section_reason": "Tilstrækkeligt dokumenteret. Har en årsfrist, men er en mulighed, ikke en tvingende frist.",
      "reasons": [
@@ -2619,6 +2694,11 @@
       "R-D06",
       "T-C01"
      ],
+     "verification": {
+      "status": "verified",
+      "note": "64.900 > 53.000 kontrolleret. Reglen om partnerindkomst: VM-C 1.2 (L-04 gengivet).",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -2647,6 +2727,11 @@
       "VM-C 1.2",
       "T-C08"
      ],
+     "verification": {
+      "status": "verified_numbers_rule_secondary",
+      "note": "896.000 og 3,25 % kontrolleret. Reglen om rentestigning: VM-C 1.2 (L-04 gengivet).",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -2675,6 +2760,11 @@
       "Profilkontrol",
       "foreslået A-052"
      ],
+     "verification": {
+      "status": "uncertain",
+      "note": "100 % genberegnet fra depotlinjer, men demorammen har intet A-nummer (Q-53).",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -2694,7 +2784,7 @@
     "missing": 0,
     "conflicting": 1,
     "invented": 16,
-    "calcs": 4,
+    "calcs": 5,
     "by_prov": {
      "agent": 5,
      "motor": 1,
@@ -2852,6 +2942,12 @@
      "next_step": "Hent lånedokumentet før mødet, og regn ydelsen igennem i kundens budget.",
      "first_question": "Har I talt om, hvad I helst vil: betale afdrag fra oktober eller søge ny afdragsfrihed?",
      "relation": "direct",
+     "verification": {
+      "status": "verified_numbers_rule_secondary",
+      "note": "Udløbsdatoen er opfundet. Reglen: VM-C 1.2 (L-04 gengivet).",
+      "checked": "2026-12-07",
+      "facit": "Afdragsfriheden udløber 1/10 2027 (kundeoplyst). Budgettet skal kunne bære ydelsen efter udløb. Ydelsen mangler."
+     },
      "section": "first",
      "section_reason": "Fristkort med frist 291 dage efter mødet (P-22 §6, trin 1).",
      "reasons": [
@@ -2981,6 +3077,12 @@
      "next_step": "Drøft risikoen og om profilen stadig passer. Opdatér profilen eller dokumentér kundens valg.",
      "first_question": "Hvornår regner du med at skulle bruge pengene i depotet?",
      "relation": "indirect",
+     "verification": {
+      "status": "uncertain",
+      "note": "85 % og 51 % genberegnet (187.000+33.000 → 187.000/220.000; 112.200/220.000). Demorammen har intet A-nummer (Q-53).",
+      "checked": "2026-12-07",
+      "facit": "Profil Middel (demoramme 30–70 %). Aktieandelen er 85 %, altså 15 procentpoint over. Novo Nordisk B er 51 % af depotet (koncentration)."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
@@ -3109,7 +3211,7 @@
        "engine": "tax.ask_vs_free_custody",
        "formula_ref": "VM-F §3.3",
        "status": "calculated",
-       "expression": "Frit depot 2.700 − ASK 1.700 = 1.000 af afkast 10.000 · Kilder: S-02, S-04, S-13, S-16",
+       "expression": "Frit depot 2.700 − ASK 1.700 = 1.000 af afkast 10.000 · Kilder: S-02, S-03, S-04, S-13, S-16",
        "parameters": [],
        "missing": []
       }
@@ -3216,7 +3318,7 @@
        "BOLIG"
       ],
       "customer_need": "Kunden overvejer lån eller rentevilkår, hvor nettorenten afhænger af fradraget.",
-      "finding": "Renteudgifter på 37.832 kr. giver et fradrag værd ca. 13.052 kr. (34,5 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
+      "finding": "Renteudgifter på 37.832 kr. giver et fradrag værd ca. 12.932 kr. (34,2 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
       "significance": "Brug nettorenten efter fradrag i sammenligninger af lån, men ikke som en fast procent.",
       "first_question": "Hvilken kommune bor du i, og er du medlem af folkekirken?",
       "need_ids": [],
@@ -3240,7 +3342,7 @@
      "observation_kind": "finding",
      "headline": "Rentefradraget er mindre værd end mange tror",
      "why": "Fradragsværdien består af kommune-/kirkeskat plus et nedslag, der er loftbelagt.",
-     "finding": "Renteudgifter på 37.832 kr. giver et fradrag værd ca. 13.052 kr. (34,5 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
+     "finding": "Renteudgifter på 37.832 kr. giver et fradrag værd ca. 12.932 kr. (34,2 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
      "significance": "Brug nettorenten efter fradrag i sammenligninger af lån, men ikke som en fast procent.",
      "confidence": "sufficient",
      "calcs": [
@@ -3249,7 +3351,7 @@
        "engine": "tax.interest_deduction_value",
        "formula_ref": "VM-F §1.4",
        "status": "calculated",
-       "expression": "37.832 × 26,5 % + 37.832 × 8 % = 13.052 · Kilder: S-02, S-04, S-05, S-13, S-16",
+       "expression": "37.832 × 26,5 % + 36.332 × 8 % = 12.932 · Kilder: S-02, S-03, S-04, S-05, S-13, S-16",
        "parameters": [],
        "missing": []
       }
@@ -3279,10 +3381,16 @@
      ],
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
+     "verification": {
+      "status": "uncertain",
+      "note": "13.052 = 26,5 % × 37.832 + 8 % × 37.832 genberegnet. Regnes nedslaget af negativ nettokapitalindkomst (36.332), bliver det 12.932 kr. S-15 kunne ikke læses.",
+      "checked": "2026-12-07",
+      "facit": "Rentefradragets værdi ca. 13.052 kr."
+     },
      "section": "ranked",
      "section_reason": "Tilstrækkeligt dokumenteret.",
      "reasons": [
-      "Renteudgifter på 37.832 kr. giver et fradrag værd ca. 13.052 kr. (34,5 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
+      "Renteudgifter på 37.832 kr. giver et fradrag værd ca. 12.932 kr. (34,2 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
       "Brug nettorenten efter fradrag i sammenligninger af lån, men ikke som en fast procent.",
       "Fradragsværdien består af kommune-/kirkeskat plus et nedslag, der er loftbelagt."
      ]
@@ -3405,6 +3513,12 @@
      ],
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
+     "verification": {
+      "status": "verified_numbers_rule_secondary",
+      "note": "VM-F §7.2; samlevende er ikke ægtefæller. Ikke læst i primærkilde i dag.",
+      "checked": "2026-12-07",
+      "facit": "Samlevende, ikke gift: skattemæssige overførsler mellem ægtefæller gælder ikke."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
@@ -3515,7 +3629,7 @@
        "engine": "tax.child_savings_room",
        "formula_ref": "VM-F §7.4",
        "status": "calculated",
-       "expression": "min(6.000 − 0; 72.000 − 18.000) = 6.000 · Kilder: S-02, S-04, S-05, S-13, S-15, S-16, S-17, S-19",
+       "expression": "min(6.000 − 0; 72.000 − 18.000) = 6.000 · Kilder: S-02, S-03, S-04, S-05, S-13, S-15, S-16, S-17, S-19",
        "parameters": [],
        "missing": []
       }
@@ -3549,6 +3663,12 @@
       "last_time": "2026-12-31",
       "basis": "PBL § 51, stk. 3: højst 6.000 kr. pr. kalenderår",
       "status": "known"
+     },
+     "verification": {
+      "status": "verified",
+      "note": "S-19: 6.000 kr./år; indskud i år 0, i alt 18.000 < 72.000.",
+      "checked": "2026-12-07",
+      "facit": "Børneopsparing: rum 6.000 kr. i år."
      },
      "section": "ranked",
      "section_reason": "Tilstrækkeligt dokumenteret. Har en årsfrist, men er en mulighed, ikke en tvingende frist.",
@@ -3718,6 +3838,11 @@
       "R-D03",
       "VM-C 1.2"
      ],
+     "verification": {
+      "status": "verified",
+      "note": "R-D03 er projektets egen kontraktregel.",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -3746,6 +3871,11 @@
       "VM-C 1.2",
       "T-C01"
      ],
+     "verification": {
+      "status": "verified_numbers_rule_secondary",
+      "note": "VM-C 1.2 (L-04 gengivet, ikke læst ordret).",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -3773,6 +3903,11 @@
      "basis": [
       "VM-E02"
      ],
+     "verification": {
+      "status": "verified",
+      "note": "12.000 kr./år kontrolleret mod datasættet.",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -3952,6 +4087,12 @@
      "next_step": "Drøft risikoen og om profilen stadig passer. Opdatér profilen eller dokumentér kundens valg.",
      "first_question": "Hvornår regner du med at skulle bruge pengene i depotet?",
      "relation": "direct",
+     "verification": {
+      "status": "uncertain",
+      "note": "100 % mod 70 % → 30 point genberegnet. Demorammen har intet A-nummer (Q-53).",
+      "checked": "2026-12-07",
+      "facit": "Profil Middel (demoramme 30–70 %). Aktieandelen er 100 %, altså 30 procentpoint over, og horisonten kan være kort. Agenten anbefaler ikke salg (D-11)."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
@@ -3986,19 +4127,22 @@
        {
         "ref_type": "information",
         "ref_id": "TK-05/birth_year"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-05/OPF/state_pension_age"
        }
       ],
-      "confidence": "unresolved",
+      "confidence": "conditional",
       "missing_fields": [
        {
         "field": "pension.state_pension_age",
-        "description": "Kundens folkepensionsalder (fødselsdato og lov om social pension).",
+        "description": "Kunden er præcis 7 år fra folkepensionsalderen: kontrollér fødselsdatoen, før det højere loft bruges.",
         "who_can_supply": "bank",
         "affects": [
-         "Loft for aldersopsparing",
-         "Ekstra pensionsfradrag"
+         "Loft for aldersopsparing"
         ],
-        "decisive": true
+        "decisive": false
        }
       ],
       "assumptions": [],
@@ -4023,7 +4167,7 @@
        "PENSION"
       ],
       "customer_need": "Kunden nærmer sig pension og kan have større skattebegunstiget indbetalingsrum.",
-      "finding": "Loftet for aldersopsparing er 64.200 kr. i 2026. Inden for 15 år af folkepensionsalderen giver ekstra pensionsfradrag 32 % i stedet for 12 % af indbetalinger til rate/livrente (grundlag højst 87.800 kr.).",
+      "finding": "Loftet for aldersopsparing er 64.200 kr. i 2026 (folkepensionsalder 68, 7 år til). Inden for 15 år af folkepensionsalderen giver ekstra pensionsfradrag 32 % i stedet for 12 % af indbetalinger til rate/livrente (grundlag højst 87.800 kr.).",
       "significance": "Folkepensionsalderen afhænger af fødselsdato og skal fastslås, før lofterne kan bruges. Udbetalingsskat og modregning hører til pensionsagenten.",
       "first_question": "Hvornår når du folkepensionsalderen, og hvor meget er der indbetalt på aldersopsparing i år?",
       "need_ids": [],
@@ -4045,19 +4189,20 @@
      "observation_kind": "finding",
      "headline": "Tæt på folkepensionsalder: højere lofter og større ekstra pensionsfradrag",
      "why": "Kunden er født i 1965; lofterne skifter 7 og 15 år før folkepensionsalderen.",
-     "finding": "Loftet for aldersopsparing er 64.200 kr. i 2026. Inden for 15 år af folkepensionsalderen giver ekstra pensionsfradrag 32 % i stedet for 12 % af indbetalinger til rate/livrente (grundlag højst 87.800 kr.).",
+     "finding": "Loftet for aldersopsparing er 64.200 kr. i 2026 (folkepensionsalder 68, 7 år til). Inden for 15 år af folkepensionsalderen giver ekstra pensionsfradrag 32 % i stedet for 12 % af indbetalinger til rate/livrente (grundlag højst 87.800 kr.).",
      "significance": "Folkepensionsalderen afhænger af fødselsdato og skal fastslås, før lofterne kan bruges. Udbetalingsskat og modregning hører til pensionsagenten.",
-     "confidence": "unresolved",
+     "confidence": "conditional",
      "calcs": [],
      "evidence": [
-      "TK-05/birth_year"
+      "TK-05/birth_year",
+      "TK-05/OPF/state_pension_age"
      ],
      "assumptions": [],
      "missing": [
       {
-       "description": "Kundens folkepensionsalder (fødselsdato og lov om social pension).",
+       "description": "Kunden er præcis 7 år fra folkepensionsalderen: kontrollér fødselsdatoen, før det højere loft bruges.",
        "who": "Banken",
-       "decisive": true
+       "decisive": false
       }
      ],
      "next_step": "Inddrag pension",
@@ -4079,10 +4224,10 @@
      ],
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
-     "section": "clarify",
-     "section_reason": "Konklusionen er uafklaret, til de afgørende mangler er leveret (P-22 §6, trin 4).",
+     "section": "ranked",
+     "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
-      "Loftet for aldersopsparing er 64.200 kr. i 2026. Inden for 15 år af folkepensionsalderen giver ekstra pensionsfradrag 32 % i stedet for 12 % af indbetalinger til rate/livrente (grundlag højst 87.800 kr.).",
+      "Loftet for aldersopsparing er 64.200 kr. i 2026 (folkepensionsalder 68, 7 år til). Inden for 15 år af folkepensionsalderen giver ekstra pensionsfradrag 32 % i stedet for 12 % af indbetalinger til rate/livrente (grundlag højst 87.800 kr.).",
       "Folkepensionsalderen afhænger af fødselsdato og skal fastslås, før lofterne kan bruges. Udbetalingsskat og modregning hører til pensionsagenten.",
       "Kunden er født i 1965; lofterne skifter 7 og 15 år før folkepensionsalderen."
      ]
@@ -4133,6 +4278,12 @@
      "next_step": "Gennemgå budgettet med kunden og få øvrigt forbrug med.",
      "first_question": "Hvad bruger I ud over de faste udgifter på en almindelig måned?",
      "relation": "indirect",
+     "verification": {
+      "status": "verified",
+      "note": "22.800 − 9.748 = 13.052 genberegnet.",
+      "checked": "2026-12-07",
+      "facit": "Faktisk rådighedsbeløb 13.052 kr./md. (22.800 − 9.748), kundeoplyst. Indkomstfald ved pension skal med som kendt fremtidig ændring."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
@@ -4329,6 +4480,11 @@
       "VM-E01",
       "VM-E07"
      ],
+     "verification": {
+      "status": "verified",
+      "note": "Datamangel; ingen regel.",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -4503,6 +4659,12 @@
      "next_step": "Gennemgå finansieringen før fristen, så kunden ved, om handlen kan gennemføres.",
      "first_question": "Er der noget i handlen, I er i tvivl om, før fortrydelsesretten udløber?",
      "relation": "direct",
+     "verification": {
+      "status": "verified",
+      "note": "Lov 1123/2015 § 8: 6 hverdage fra købers kundskab om accept; § 13: lørdage og grundlovsdag er ikke hverdage. Ingen helligdage 4.–11/12. Loven siger ikke, om startdagen tælles; tælles den, bliver sidste dag 10/12 – derfor står 'startdagen tælles ikke' som A-029/A-045.",
+      "checked": "2026-12-07",
+      "facit": "Fortrydelsesfrist: start dokumenteret 3/12 2026 kl. 17.42 (købers kundskab om accept). Startdagen tælles ikke; 6. hverdag er fredag 11/12 2026. Status known. Ingen kursaftale før fristen er udløbet."
+     },
      "section": "first",
      "section_reason": "Kritisk kundekonsekvens ved udsættelse (P-22 §6, trin 1).",
      "reasons": [
@@ -4552,6 +4714,12 @@
      "next_step": "Afklar, hvordan deponeringen finansieres (gave, brofinansiering eller udlæg).",
      "first_question": "Hvornår kommer gaven fra jeres forældre, og er den en gave eller et lån?",
      "relation": "direct",
+     "verification": {
+      "status": "verified",
+      "note": "5 % × 4.250.000 = 212.500 genberegnet. Datoen står i den opfundne aftale.",
+      "checked": "2026-12-07",
+      "facit": "Deponering af 212.500 kr. (5 %) senest 18/12 2026 efter købsaftalens § 4. Datoen står i aftalen (explicit_date)."
+     },
      "section": "first",
      "section_reason": "Fristkort med frist 9 dage efter mødet (P-22 §6, trin 1).",
      "reasons": [
@@ -4645,6 +4813,12 @@
      "next_step": "Bestil indfrielsestilbud og få købers underskriftsdato fra mægleren.",
      "first_question": "Har mægleren oplyst, hvornår køberen skrev under?",
      "relation": "direct",
+     "verification": {
+      "status": "verified_numbers_rule_secondary",
+      "note": "2.900.000 − 1.650.000 − 120.000 − 85.000 = 1.045.000 genberegnet. Provenureglen er A-024/A-025 (LSB-referat, ikke bankkilde).",
+      "checked": "2026-12-07",
+      "facit": "Forventet provenu 1.045.000 kr. (2.900.000 − 1.650.000 − 120.000 − 85.000) før indfrielseskurs. Status aftalt-betinget. ikke disponibelt. så det må ikke bruges som egenfinansiering."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
@@ -4803,6 +4977,12 @@
      ],
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
+     "verification": {
+      "status": "verified",
+      "note": "Bundfradrag 80.600 kr. (S-01, BAL § 22). 15 % × (161.200 − 80.600) = 12.090 genberegnet. Satsen 15 % fra S-07.",
+      "checked": "2026-12-07",
+      "facit": "Planlagt gave: afgift 0 kr. med to givere à 80.600 kr.; 12.090 kr. hvis hele beløbet kommer fra én giver."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
@@ -4857,6 +5037,12 @@
      "next_step": "Gennemgå budgettet med kunden og få øvrigt forbrug med.",
      "first_question": "Hvad bruger I ud over de faste udgifter på en almindelig måned?",
      "relation": "indirect",
+     "verification": {
+      "status": "verified_numbers_rule_secondary",
+      "note": "1/3–1/4 2027 = 31 dage genberegnet. 6 måneder er A-021 (LSB-referat, markeret [USIKKER] om 6/12 mdr.).",
+      "checked": "2026-12-07",
+      "facit": "Faktisk overlap 1/3–1/4 2027 (31 dage), men dobbelt boligøkonomi belyses i mindst 6 måneder. Boligagenten spørger budget om rådighedsbeløbet før, under og efter. Ny ydelse mangler."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
@@ -5000,140 +5186,18 @@
      ],
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
+     "verification": {
+      "status": "uncertain",
+      "note": "Samme usikkerhed om nedslagets grundlag som TK-03 OPT-05; intet tal i facit.",
+      "checked": "2026-12-07",
+      "facit": "Rentefradragets værdi for parret."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
       "Renteudgifter på 26.000 kr. giver et fradrag værd ca. 8.606 kr. (33,1 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
       "Brug nettorenten efter fradrag i sammenligninger af lån, men ikke som en fast procent.",
       "Fradragsværdien består af kommune-/kirkeskat plus et nedslag, der er loftbelagt."
-     ]
-    },
-    {
-     "raw": {
-      "contract_version": "2.0",
-      "card_id": "TK-06/skat/OPT-04",
-      "card_version": 1,
-      "supersedes": null,
-      "customer_case_id": "TK-06",
-      "meeting_id": "TK-06/M1",
-      "fictional": true,
-      "card_type": "observation",
-      "source_agent": "tax",
-      "domain": "tax",
-      "created_at": "2026-12-07T12:00:00+01:00",
-      "scope": [
-       "household"
-      ],
-      "meeting_request_link": {
-       "relation": "indirect",
-       "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
-      },
-      "headline": "Ægtefællens skatteforhold mangler: flere fradrag kan deles",
-      "why": "Kunden er gift, men der er ingen skatteoplysninger om ægtefællen.",
-      "evidence_refs": [
-       {
-        "ref_type": "information",
-        "ref_id": "TK-06/OPF/civil_status_a"
-       }
-      ],
-      "confidence": "unresolved",
-      "missing_fields": [
-       {
-        "field": "tax.spouse_preliminary_assessment",
-        "description": "Ægtefællens forskudsopgørelse (kræver samtykke, R-D06).",
-        "who_can_supply": "co_owner_or_partner",
-        "affects": [
-         "Aktieskat",
-         "Rentefradrag",
-         "Personfradrag"
-        ],
-        "decisive": true
-       }
-      ],
-      "assumptions": [],
-      "rule_versions": [
-       {
-        "rule_set": "tax.OPT-04",
-        "version": "0.1.0"
-       },
-       {
-        "rule_set": "tax.engine",
-        "version": "0.1.0"
-       },
-       {
-        "rule_set": "skattesatser.2026",
-        "version": "2026-12-07"
-       }
-      ],
-      "legal": [],
-      "observation_kind": "data_gap",
-      "facets": [
-       "SKAT",
-       "AEGTEFAELLE"
-      ],
-      "customer_need": "Ægtepar kan udnytte hinandens uudnyttede grænser og fradrag.",
-      "finding": "Mellem ægtefæller overføres uudnyttet personfradrag, uudnyttet progressionsgrænse for aktieindkomst (79.400 kr. pr. person), negativ kapitalindkomst og bundfradraget for positiv kapitalindkomst (PSL §§ 7, 8 a, 9-11).",
-      "significance": "Hvem der ejer depot, gæld og realiserer gevinster, kan ændre parrets samlede skat.",
-      "first_question": "Må vi se din ægtefælles forskudsopgørelse, så vi kan se jeres samlede skat?",
-      "need_ids": [],
-      "amounts": [],
-      "consequence_of_delay": null,
-      "deadline": null,
-      "critical_flag": {
-       "is_critical": false,
-       "basis": null
-      },
-      "escalation": null,
-      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
-     },
-     "card_id": "TK-06/skat/OPT-04",
-     "provenance": "agent",
-     "agent_label": "Skatteagent v0.1",
-     "source_agent": "tax",
-     "card_type": "observation",
-     "observation_kind": "data_gap",
-     "headline": "Ægtefællens skatteforhold mangler: flere fradrag kan deles",
-     "why": "Kunden er gift, men der er ingen skatteoplysninger om ægtefællen.",
-     "finding": "Mellem ægtefæller overføres uudnyttet personfradrag, uudnyttet progressionsgrænse for aktieindkomst (79.400 kr. pr. person), negativ kapitalindkomst og bundfradraget for positiv kapitalindkomst (PSL §§ 7, 8 a, 9-11).",
-     "significance": "Hvem der ejer depot, gæld og realiserer gevinster, kan ændre parrets samlede skat.",
-     "confidence": "unresolved",
-     "calcs": [],
-     "evidence": [
-      "TK-06/OPF/civil_status_a"
-     ],
-     "assumptions": [],
-     "missing": [
-      {
-       "description": "Ægtefællens forskudsopgørelse (kræver samtykke, R-D06).",
-       "who": "Partner/medejer",
-       "decisive": true
-      }
-     ],
-     "next_step": null,
-     "first_question": "Må vi se din ægtefælles forskudsopgørelse, så vi kan se jeres samlede skat?",
-     "relation": "indirect",
-     "rule_versions": [
-      {
-       "rule_set": "tax.OPT-04",
-       "version": "0.1.0"
-      },
-      {
-       "rule_set": "tax.engine",
-       "version": "0.1.0"
-      },
-      {
-       "rule_set": "skattesatser.2026",
-       "version": "2026-12-07"
-      }
-     ],
-     "legal": [],
-     "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
-     "section": "clarify",
-     "section_reason": "Konklusionen er uafklaret, til de afgørende mangler er leveret (P-22 §6, trin 4).",
-     "reasons": [
-      "Mellem ægtefæller overføres uudnyttet personfradrag, uudnyttet progressionsgrænse for aktieindkomst (79.400 kr. pr. person), negativ kapitalindkomst og bundfradraget for positiv kapitalindkomst (PSL §§ 7, 8 a, 9-11).",
-      "Hvem der ejer depot, gæld og realiserer gevinster, kan ændre parrets samlede skat.",
-      "Kunden er gift, men der er ingen skatteoplysninger om ægtefællen."
      ]
     },
     {
@@ -5273,6 +5337,12 @@
       "basis": "PBL § 51, stk. 3: højst 6.000 kr. pr. kalenderår",
       "status": "known"
      },
+     "verification": {
+      "status": "verified",
+      "note": "S-19: 6.000 kr./år, indskud i år 6.000 → rum 0.",
+      "checked": "2026-12-07",
+      "facit": "Børneopsparing: rum 0 kr. i år."
+     },
      "section": "ranked",
      "section_reason": "Tilstrækkeligt dokumenteret. Har en årsfrist, men er en mulighed, ikke en tvingende frist.",
      "reasons": [
@@ -5297,6 +5367,11 @@
      "basis": [
       "R-K05"
      ],
+     "verification": {
+      "status": "verified",
+      "note": "R-K05 er projektets egen regel; klausulen er opfundet.",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -5324,6 +5399,11 @@
      "basis": [
       "A-046"
      ],
+     "verification": {
+      "status": "verified",
+      "note": "Listen svarer til de opfundne mangler.",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -5345,7 +5425,7 @@
     "invented": 61,
     "calcs": 12,
     "by_prov": {
-     "agent": 4,
+     "agent": 3,
      "motor": 4,
      "forhaandsskrevet": 2
     }
@@ -5518,6 +5598,12 @@
      "next_step": "Drøft risikoen og om profilen stadig passer. Opdatér profilen eller dokumentér kundens valg.",
      "first_question": "Hvornår regner du med at skulle bruge pengene i depotet?",
      "relation": "direct",
+     "verification": {
+      "status": "verified",
+      "note": "1.450.000/1.850.000 = 78,4 %; (1.450.000+112.000)/(1.850.000+112.000) = 79,6 %; 18,4 point genberegnet. Rammen er A-040.",
+      "checked": "2026-12-07",
+      "facit": "Aktieandel i det frie depot 78,4 % (1.450.000 af 1.850.000 kr.) mod profil Moderat 40–60 %: 18,4 procentpoint over. Med aktiesparekontoen 79,6 %. Hvilken der gælder, afhænger af profilens omfang (Q-32)."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
@@ -5661,6 +5747,12 @@
      ],
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
+     "verification": {
+      "status": "uncertain",
+      "note": "2026: 27 %/42 % (S-08) og 79.400 kr. (S-01) bekræftet; alt i 2026: 27 % × 79.400 + 42 % × 525.600 − 27 % × 35.000 = 232.740 genberegnet. 2027-grænsen 89.600 kr. kunne ikke læses entydigt i S-01 (rækken var forvansket), så 219.300 og forskellen 13.440 er usikre.",
+      "checked": "2026-12-07",
+      "facit": "Realisering af gevinsten: 232.740 kr. mod 219.300 kr. i skat afhængigt af fordeling, forskel 13.440 kr. Ingen anbefaling."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
@@ -5695,9 +5787,13 @@
        {
         "ref_type": "information",
         "ref_id": "TK-07/OPF/birth_year"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-07/OPF/within_7y"
        }
       ],
-      "confidence": "unresolved",
+      "confidence": "conditional",
       "missing_fields": [
        {
         "field": "pension.state_pension_age",
@@ -5707,7 +5803,7 @@
          "Loft for aldersopsparing",
          "Ekstra pensionsfradrag"
         ],
-        "decisive": true
+        "decisive": false
        }
       ],
       "assumptions": [],
@@ -5756,17 +5852,18 @@
      "why": "Kunden er født i 1969; lofterne skifter 7 og 15 år før folkepensionsalderen.",
      "finding": "Loftet for aldersopsparing er 9.900 kr. i 2026. Inden for 15 år af folkepensionsalderen giver ekstra pensionsfradrag 32 % i stedet for 12 % af indbetalinger til rate/livrente (grundlag højst 87.800 kr.).",
      "significance": "Folkepensionsalderen afhænger af fødselsdato og skal fastslås, før lofterne kan bruges. Udbetalingsskat og modregning hører til pensionsagenten.",
-     "confidence": "unresolved",
+     "confidence": "conditional",
      "calcs": [],
      "evidence": [
-      "TK-07/OPF/birth_year"
+      "TK-07/OPF/birth_year",
+      "TK-07/OPF/within_7y"
      ],
      "assumptions": [],
      "missing": [
       {
        "description": "Kundens folkepensionsalder (fødselsdato og lov om social pension).",
        "who": "Banken",
-       "decisive": true
+       "decisive": false
       }
      ],
      "next_step": "Inddrag pension",
@@ -5788,8 +5885,14 @@
      ],
      "legal": [],
      "notes": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten.",
-     "section": "clarify",
-     "section_reason": "Konklusionen er uafklaret, til de afgørende mangler er leveret (P-22 §6, trin 4).",
+     "verification": {
+      "status": "verified_numbers_rule_secondary",
+      "note": "Ekstra pensionsfradrag 15 år før folkepensionsalder fra VM-F §2 (S-04 gengivet); ikke læst ordret i dag.",
+      "checked": "2026-12-07",
+      "facit": "Folkepensionsalder mangler; kunden kan være inden for 15-årsvinduet for ekstra pensionsfradrag."
+     },
+     "section": "ranked",
+     "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser.",
      "reasons": [
       "Loftet for aldersopsparing er 9.900 kr. i 2026. Inden for 15 år af folkepensionsalderen giver ekstra pensionsfradrag 32 % i stedet for 12 % af indbetalinger til rate/livrente (grundlag højst 87.800 kr.).",
       "Folkepensionsalderen afhænger af fødselsdato og skal fastslås, før lofterne kan bruges. Udbetalingsskat og modregning hører til pensionsagenten.",
@@ -5878,6 +5981,22 @@
         "ref_id": "TK-07/OPF/gross"
        },
        {
+        "ref_type": "information",
+        "ref_id": "TK-07/OPF/net_capital_income"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-07/OPF/pension_employer"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-07/OPF/pension_rate"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-07/OPF/pension_rate"
+       },
+       {
         "ref_type": "calculation",
         "ref_id": "TK-07/calc/skat-marginal"
        },
@@ -5888,24 +6007,6 @@
       ],
       "confidence": "conditional",
       "missing_fields": [
-       {
-        "field": "pension.employer_contribution_yearly",
-        "description": "Arbejdsgiverens pensionsbidrag og øvrige ligningsmæssige fradrag (befordring, fagforening) fra forskudsopgørelsen.",
-        "who_can_supply": "customer",
-        "affects": [
-         "Beskæftigelsesfradrag og skattepligtig indkomst"
-        ],
-        "decisive": false
-       },
-       {
-        "field": "pension.rate_contribution_yearly",
-        "description": "Hvor meget af pensionsindbetalingen der i forvejen går til ratepension/ophørende alderspension (arbejdsgiver og privat), så loftet ikke overskrides.",
-        "who_can_supply": "third_party",
-        "affects": [
-         "Resterende fradragsrum på ratepension"
-        ],
-        "decisive": true
-       },
        {
         "field": "pension.years_to_state_pension_age",
         "description": "Folkepensionsalder: inden for 15 år giver 32 % i ekstra pensionsfradrag i stedet for 12 %.",
@@ -5938,14 +6039,14 @@
        "PENSION"
       ],
       "customer_need": "Kunden betaler mellemskat af de sidste kroner og kan muligvis flytte indkomst til pension med fradrag.",
-      "finding": "Personlig indkomst ca. 684.480 kr. ligger 43.280 kr. over mellemskattegrænsen (2026). Marginalskat på løn ca. 49,7 %. En privat indbetaling på 43.280 kr. til ratepension/livrente sparer ca. 20.950 kr. i skat (48,4 %). Via arbejdsgiver (lønomlægning) spares yderligere ca. 1.894 kr. (AM-bidrag).",
+      "finding": "Personlig indkomst ca. 664.480 kr. ligger 23.280 kr. over mellemskattegrænsen (2026). Marginalskat på løn ca. 49,7 %. En privat indbetaling på 23.280 kr. til ratepension (786 kr.) og livsvarig livrente sparer ca. 11.269 kr. i skat (48,4 %). Loftet for ratepension gælder arbejdsgiverbidraget efter AM-bidrag. Resterende rum på ratepension: 786 kr.",
       "significance": "Skatteværdien nu skal holdes op mod skatten ved udbetaling og modregning i offentlige ydelser. Den vurdering hører til pensionsagenten og skal ikke gives som facit.",
-      "first_question": "Hvor meget indbetaler du og din arbejdsgiver i dag til ratepension, og kan din løn omlægges til pension?",
+      "first_question": "Hvor meget indbetaler du og din arbejdsgiver i dag til ratepension og livrente?",
       "need_ids": [],
       "amounts": [
        "TK-07/calc/skat-marginal",
        "TK-07/calc/skat-pension-effekt",
-       "TK-07/calc/skat-bruttoloen"
+       "TK-07/calc/skat-rate-rum"
       ],
       "consequence_of_delay": "Årets fradragsrum på ratepension kan ikke flyttes til et senere år (JV C.A.10.2.2.3.3).",
       "deadline": {
@@ -5977,7 +6078,7 @@
      "observation_kind": "finding",
      "headline": "Indkomsten ligger over mellemskattegrænsen: fradrag for pension er mere værd",
      "why": "Indkomsten over grænsen beskattes med ca. 49,7 %; et pensionsfradrag trækkes fra i samme indkomst.",
-     "finding": "Personlig indkomst ca. 684.480 kr. ligger 43.280 kr. over mellemskattegrænsen (2026). Marginalskat på løn ca. 49,7 %. En privat indbetaling på 43.280 kr. til ratepension/livrente sparer ca. 20.950 kr. i skat (48,4 %). Via arbejdsgiver (lønomlægning) spares yderligere ca. 1.894 kr. (AM-bidrag).",
+     "finding": "Personlig indkomst ca. 664.480 kr. ligger 23.280 kr. over mellemskattegrænsen (2026). Marginalskat på løn ca. 49,7 %. En privat indbetaling på 23.280 kr. til ratepension (786 kr.) og livsvarig livrente sparer ca. 11.269 kr. i skat (48,4 %). Loftet for ratepension gælder arbejdsgiverbidraget efter AM-bidrag. Resterende rum på ratepension: 786 kr.",
      "significance": "Skatteværdien nu skal holdes op mod skatten ved udbetaling og modregning i offentlige ydelser. Den vurdering hører til pensionsagenten og skal ikke gives som facit.",
      "confidence": "conditional",
      "calcs": [
@@ -5986,7 +6087,7 @@
        "engine": "tax.marginal_rate",
        "formula_ref": "VM-F §1.2",
        "status": "calculated",
-       "expression": "Skat af 1.000 kr. ekstra loen_am: 49,7 % · Kilder: S-02, S-04, S-13",
+       "expression": "Skat af 1.000 kr. ekstra loen_am: 49,7 % · Kilder: S-02, S-03, S-04, S-13",
        "parameters": [],
        "missing": []
       },
@@ -5995,37 +6096,31 @@
        "engine": "tax.private_pension_deduction",
        "formula_ref": "VM-F §4.2",
        "status": "calculated",
-       "expression": "Skat før 283.981 − skat efter 263.031 = 20.950 (indbetaling 43.280, ekstra pensionsfradrag 5.194) · Kilder: S-02, S-03, S-04, S-13",
+       "expression": "Skat før 279.540 − skat efter 268.271 = 11.269 (indbetaling 23.280, ekstra pensionsfradrag 2.794) · Kilder: S-02, S-03, S-04, S-13",
        "parameters": [],
        "missing": []
       },
       {
-       "calc_id": "TK-07/calc/skat-bruttoloen",
-       "engine": "tax.salary_sacrifice",
-       "formula_ref": "VM-F §4.3",
+       "calc_id": "TK-07/calc/skat-rate-rum",
+       "engine": "tax.rate_pension_room",
+       "formula_ref": "VM-F §4.2",
        "status": "calculated",
-       "expression": "Skat ved privat indbetaling 264.371 − via arbejdsgiver 262.478 = 1.894 · Kilder: S-02, S-03, S-04, S-13",
+       "expression": "68.700 − (47.914 + 20.000) = 786 · Kilder: S-02, S-03, S-04, S-13",
        "parameters": [],
        "missing": []
       }
      ],
      "evidence": [
       "TK-07/OPF/gross",
+      "TK-07/OPF/net_capital_income",
+      "TK-07/OPF/pension_employer",
+      "TK-07/OPF/pension_rate",
+      "TK-07/OPF/pension_rate",
       "TK-07/calc/skat-marginal",
       "TK-07/calc/skat-pension-effekt"
      ],
      "assumptions": [],
      "missing": [
-      {
-       "description": "Arbejdsgiverens pensionsbidrag og øvrige ligningsmæssige fradrag (befordring, fagforening) fra forskudsopgørelsen.",
-       "who": "Kunden",
-       "decisive": false
-      },
-      {
-       "description": "Hvor meget af pensionsindbetalingen der i forvejen går til ratepension/ophørende alderspension (arbejdsgiver og privat), så loftet ikke overskrides.",
-       "who": "Tredjepart",
-       "decisive": true
-      },
       {
        "description": "Folkepensionsalder: inden for 15 år giver 32 % i ekstra pensionsfradrag i stedet for 12 %.",
        "who": "Banken",
@@ -6033,7 +6128,7 @@
       }
      ],
      "next_step": "Inddrag pension",
-     "first_question": "Hvor meget indbetaler du og din arbejdsgiver i dag til ratepension, og kan din løn omlægges til pension?",
+     "first_question": "Hvor meget indbetaler du og din arbejdsgiver i dag til ratepension og livrente?",
      "relation": "indirect",
      "rule_versions": [
       {
@@ -6056,10 +6151,16 @@
       "basis": "PBL § 18 / LL § 9 L: fradrag i det indkomstår, hvor indbetalingen sker",
       "status": "known"
      },
+     "verification": {
+      "status": "corrected",
+      "note": "Rettet. Ifølge S-24 gælder 68.700 kr. for arbejdsgiverbidraget efter AM-bidrag: 52.080 × 0,92 = 47.914, så hele den private indbetaling på 20.000 kr. kan fradrages (rum 20.786). Personlig indkomst = 744.000 × 0,92 − 20.000 = 664.480 kr., 23.280 kr. over mellemskattegrænsen 641.200 kr. (S-01). Forudsætter, at 52.080 er før AM-bidrag.",
+      "checked": "2026-12-07",
+      "facit": "Personlig indkomst ca. 664.480 kr. (744.000 × 0,92 − 20.000), 23.280 kr. over mellemskattegrænsen 641.200 kr. Ratepensionen er inden for loftet 68.700 kr., fordi arbejdsgiverbidraget tælles efter AM-bidrag (47.914 kr.); hele den private indbetaling på 20.000 kr. kan fradrages. Livrente kan nævnes som mulighed."
+     },
      "section": "ranked",
      "section_reason": "Betinget dokumenteret: konklusionen holder under de viste betingelser. Har en årsfrist, men er en mulighed, ikke en tvingende frist.",
      "reasons": [
-      "Personlig indkomst ca. 684.480 kr. ligger 43.280 kr. over mellemskattegrænsen (2026). Marginalskat på løn ca. 49,7 %. En privat indbetaling på 43.280 kr. til ratepension/livrente sparer ca. 20.950 kr. i skat (48,4 %). Via arbejdsgiver (lønomlægning) spares yderligere ca. 1.894 kr. (AM-bidrag).",
+      "Personlig indkomst ca. 664.480 kr. ligger 23.280 kr. over mellemskattegrænsen (2026). Marginalskat på løn ca. 49,7 %. En privat indbetaling på 23.280 kr. til ratepension (786 kr.) og livsvarig livrente sparer ca. 11.269 kr. i skat (48,4 %). Loftet for ratepension gælder arbejdsgiverbidraget efter AM-bidrag. Resterende rum på ratepension: 786 kr.",
       "Skatteværdien nu skal holdes op mod skatten ved udbetaling og modregning i offentlige ydelser. Den vurdering hører til pensionsagenten og skal ikke gives som facit.",
       "Indkomsten over grænsen beskattes med ca. 49,7 %; et pensionsfradrag trækkes fra i samme indkomst."
      ]
@@ -6226,6 +6327,12 @@
       "basis": "ASKL § 9: loftet gælder pr. kalenderår",
       "status": "known"
      },
+     "verification": {
+      "status": "verified",
+      "note": "S-20: samlet indskud = værdi 31/12 året før + årets nettoindskud, loft 174.200 kr. 174.200 − 98.000 − 10.000 = 66.200 genberegnet.",
+      "checked": "2026-12-07",
+      "facit": "Aktiesparekonto: rum 66.200 kr."
+     },
      "section": "ranked",
      "section_reason": "Tilstrækkeligt dokumenteret. Har en årsfrist, men er en mulighed, ikke en tvingende frist.",
      "reasons": [
@@ -6251,6 +6358,11 @@
       "A-047",
       "R-B04"
      ],
+     "verification": {
+      "status": "verified",
+      "note": "Kurs − anskaffelse pr. position genberegnet.",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -6279,6 +6391,11 @@
       "A-042",
       "INV §3"
      ],
+     "verification": {
+      "status": "verified",
+      "note": "A-042 kontrolleret i ASSUMPTIONS.",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
@@ -6306,6 +6423,11 @@
      "basis": [
       "R-D07"
      ],
+     "verification": {
+      "status": "verified",
+      "note": "310.000 og 100.000 kontrolleret.",
+      "checked": "2026-12-07"
+     },
      "assumptions": [],
      "missing": [],
      "next_step": null,
