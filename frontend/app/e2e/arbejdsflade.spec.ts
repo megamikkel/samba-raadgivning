@@ -203,6 +203,16 @@ test('disposition sag 3 (TK-08): fælden fanges, rådgiveren retter og godkender
   await expect(page.getByTestId('mm-TK-08/pension/PEN-UDBET')).toBeVisible()
   const r = await new AxeBuilder({ page }).analyze()
   expect(r.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => x.id)).toEqual([])
+  // Godkendelsen kan fortrydes, og en ændring bagefter ophæver den synligt
+  await page.getByRole('button', { name: 'Tilbage til sagen' }).click()
+  await page.getByTestId('unapprove-plan').click()
+  await expect(page.getByTestId('plan-reopened')).toContainText('Godkendelsen er fortrudt')
+  await expect(page.getByTestId('choice-med-TK-08/pension/PEN-UDBET')).toBeChecked()
+  await page.getByTestId('approve-plan').click()
+  await expect(page.getByTestId('unapprove-plan')).toBeVisible()
+  await page.getByTestId('choice-maaske-TK-08/pension/PEN-UDBET').click()
+  await expect(page.getByTestId('plan-reopened')).toContainText('ophævet, fordi du ændrede planen')
+  await expect(page.getByTestId('approve-plan')).toHaveText('Godkend mødeplan igen')
 })
 
 test('oplysningspligter står på kortet og samles i mødematerialet (TK-07)', async ({ page }) => {

@@ -138,6 +138,8 @@
 .ra-proposal-actions { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
 .ra-btn-primary { height: 28px; padding: 0 12px; border: 0; background: var(--s-teal); color: #fff; font-size: 11.5px; font-weight: 700; border-radius: var(--s-radius); cursor: pointer; }
 .ra-btn-primary:hover { background: var(--s-teal-hover); }
+.ra-btn-secondary { height: 28px; padding: 0 12px; border: 1px solid var(--s-border, #c9d3d1); background: #fff; color: var(--s-teal); font-size: 11.5px; font-weight: 600; border-radius: var(--s-radius); cursor: pointer; }
+.ra-btn-secondary:hover { background: #eef4f3; }
 .ra-btn-text { background: none; border: 0; padding: 0; color: var(--s-label); font-size: 11.5px; cursor: pointer; }
 .ra-existing { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 3px; }
 .ra-existing li { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; }
