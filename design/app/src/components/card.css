@@ -1,0 +1,101 @@
+.card {
+  container-type: inline-size;
+  --edge: transparent;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 16px 12px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur) var(--ease-out);
+}
+.card:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+/* Selektiv fremhævning: kun "Håndtér først" får farvet kant. */
+.card--emph { box-shadow: inset 0 0 0 1px var(--edge-line, var(--line-strong)), inset 3px 0 0 var(--edge); }
+.card--emph.card--critical { --edge: var(--critical); --edge-line: var(--critical-line); }
+.card--emph.card--deadline { --edge: var(--deadline); --edge-line: var(--deadline-line); }
+.card--emph.card--legal { --edge: var(--legal); --edge-line: var(--legal-line); }
+.card--emph.card--conflict { --edge: var(--conflict); --edge-line: var(--conflict-line); }
+.card--emph.card--missing { --edge: var(--missing); --edge-line: var(--missing-line); }
+
+/* Mangler: stiplet kant = hul i datagrundlaget */
+.card--missing { box-shadow: none; outline: 1.5px dashed var(--missing-line); outline-offset: -1.5px; background: var(--subtle); }
+.card--missing.card--emph { outline-color: var(--missing); }
+
+/* Produktforslag: neutralt, adskilt fra faglige observationer */
+.card--product { background: var(--subtle); }
+
+.card--fra { background: var(--subtle); box-shadow: inset 0 0 0 1px var(--line); outline: none; }
+.card--fra .card__title { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--faint); text-decoration-thickness: 1px; }
+.card--fra .card__date { display: none; }
+.card--fra .ds-kind { opacity: 0.7; }
+.card--med { box-shadow: inset 0 0 0 1px var(--line-strong), inset 3px 0 0 var(--accent); }
+.card--med.card--emph { box-shadow: inset 0 0 0 1px var(--edge-line, var(--line-strong)), inset 3px 0 0 var(--edge); }
+.card__franote { font-size: var(--fs-xs); color: var(--muted); }
+
+.card__main { flex: 1 1 300px; min-width: 0; display: grid; gap: 6px; }
+.card__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 22px; }
+.card__domain { font-size: var(--fs-xs); color: var(--muted); }
+.card__req { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--accent-strong); background: var(--accent-soft); padding: 2px 6px; border-radius: var(--radius-sm); }
+.card__spacer { flex: 1; }
+.card__title { font-size: 15.5px; font-weight: var(--fw-semibold); line-height: 1.35; letter-spacing: -0.005em; color: var(--ink); text-wrap: pretty; }
+.card--compact .card__title { font-size: var(--fs-md); }
+.card__finding { color: var(--ink-2); font-size: var(--fs-md); text-wrap: pretty; }
+.card__q { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; background: var(--subtle); border-radius: var(--radius); color: var(--ink); font-size: var(--fs-md); }
+.card__q svg { flex: none; margin-top: 3px; color: var(--accent); }
+.card--missing .card__q, .card--product .card__q { background: var(--surface); }
+.card__next { display: flex; gap: 8px; align-items: flex-start; color: var(--ink-2); font-size: var(--fs-sm); }
+.card__next svg { flex: none; margin-top: 3px; color: var(--muted); }
+.card__missing { display: grid; gap: 4px; font-size: var(--fs-sm); color: var(--ink-2); }
+.card__missing li { display: flex; gap: 8px; align-items: baseline; }
+.card__who { flex: none; min-width: 64px; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--missing); }
+.card__foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; padding-top: 8px; border-top: 1px solid var(--line); }
+.card__gapnote { font-size: var(--fs-xs); color: var(--deadline); font-weight: var(--fw-medium); }
+
+.card__product { display: grid; gap: 6px; }
+.card__pdl { display: flex; gap: 20px; flex-wrap: wrap; font-size: var(--fs-xs); }
+.card__pdl dt { color: var(--muted); }
+.card__pdl dd { font-weight: var(--fw-semibold); color: var(--ink-2); font-size: var(--fs-sm); }
+
+/* Datoblok til frister */
+.card__date {
+  flex: none;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 1px;
+  width: 76px;
+  padding: 8px 4px;
+  border-radius: var(--radius);
+  background: var(--deadline-bg);
+  color: var(--deadline);
+  text-align: center;
+}
+.card--critical .card__date { background: var(--critical-bg); color: var(--critical); }
+.card__dateday { font-size: var(--fs-lg); font-weight: var(--fw-bold); line-height: 1.15; }
+.card__datesub { font-size: 11px; color: var(--ink-2); }
+.card__daterel { margin-top: 3px; font-size: 11px; font-weight: var(--fw-semibold); }
+.card__date--unknown { background: var(--surface); outline: 1.5px dashed var(--deadline-line); outline-offset: -1.5px; }
+.card__dateq { font-size: var(--fs-2xl); font-weight: var(--fw-bold); line-height: 1; }
+
+@media (max-width: 640px) {
+  .card { flex-direction: column; }
+  .card__date { width: auto; grid-auto-flow: column; justify-content: start; gap: 8px; }
+}
+
+/* Smalle placeringer (sidepaneler, fliser): datoblokken lægger sig ned */
+@container (max-width: 470px) {
+  .card__date { width: auto; grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 8px; padding: 6px 10px; }
+  .card__daterel { margin-top: 0; }
+}
+
+/* «Læs teksten» i infografik-varianten */
+.card__more { justify-self: start; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px 2px 2px; margin-left: -2px; font: inherit; font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--accent-strong); background: none; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.card__more:hover { background: var(--accent-soft); }
+.card__more:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.card__morei { transition: transform var(--dur-fast) var(--ease-out); }
+.card__morei.is-open { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .card__morei { transition: none; } }

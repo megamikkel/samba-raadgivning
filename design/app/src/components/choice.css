@@ -1,0 +1,56 @@
+/* Grundlagslinje */
+.basis { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-xs); color: var(--ink-2); }
+.basis__label { font-weight: var(--fw-semibold); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-size: 10.5px; }
+.basis__item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.basis__item svg { flex: none; }
+.basis__item .num { font-weight: var(--fw-semibold); color: var(--ink); }
+.basis__item--calculated svg { color: var(--accent); }
+.basis__item--documented svg { color: var(--st-documented); }
+.basis__item--stated svg { color: var(--st-stated); }
+.basis__item--assumed svg { color: var(--st-assumed); }
+.basis__item--conflicting svg { color: var(--st-conflicting); }
+.basis__item--missing svg { color: var(--st-missing); }
+.basis__item--missing, .basis__item--conflicting { font-weight: var(--fw-medium); }
+.basis__none { color: var(--muted); font-style: italic; }
+.basis--compact { gap: 2px 10px; }
+
+/* Til-/fravalg */
+.choice { display: inline-flex; border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--line-strong); background: var(--surface); }
+.choice__btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: var(--ctl-h-sm); padding: 0 10px;
+  font: inherit; font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--ink-2);
+  background: transparent; border: 0; cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.choice__btn:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.choice__btn:last-child { border-radius: 0 var(--radius) var(--radius) 0; box-shadow: inset 1px 0 0 var(--line-strong); }
+.choice__btn:hover { background: var(--hover); color: var(--ink); }
+.choice__btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; position: relative; z-index: 1; }
+.choice__btn--med.is-on { background: var(--accent); color: #fff; }
+.choice__btn--med.is-on:hover { background: var(--accent-strong); }
+.choice__btn--fra.is-on { background: var(--ink-2); color: #fff; }
+.choice--icon .choice__btn { height: 22px; width: 24px; padding: 0; justify-content: center; }
+
+/* Mødeagenda */
+.agenda { display: grid; gap: 8px; padding: 12px 14px; background: var(--surface); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line); }
+.agenda__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.agenda__h { font-size: var(--fs-md); font-weight: var(--fw-semibold); color: var(--ink); }
+.agenda__n { margin-left: 4px; color: var(--accent-strong); }
+.agenda__status { font-size: var(--fs-xs); color: var(--muted); }
+.agenda__empty { font-size: var(--fs-sm); color: var(--ink-2); text-wrap: pretty; }
+.agenda__list { display: grid; gap: 6px; counter-reset: ag; }
+.agenda__list li { display: flex; gap: 8px; align-items: baseline; font-size: var(--fs-sm); color: var(--ink); counter-increment: ag; }
+.agenda__list li::before { content: counter(ag) "."; flex: none; width: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.agenda__list .ds-kind { flex: none; }
+.agenda__link { font: inherit; text-align: left; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-wrap: pretty; }
+.agenda__link:hover { color: var(--accent-strong); text-decoration: underline; }
+.agenda__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.agenda__actions { display: flex; gap: 4px; flex-wrap: wrap; margin-left: -8px; }
+.agenda--compact { padding: 10px 12px; }
+.agenda--compact .agenda__list li { display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 8px; row-gap: 2px; align-items: start; }
+.agenda--compact .agenda__list li::before { grid-row: 1 / span 2; }
+.agenda--compact .agenda__list .ds-kind { justify-self: start; }
+.choice__proposal { font-size: var(--fs-xs); color: var(--accent-strong); font-style: italic; }
+.agenda__prop { flex: none; font-size: 10.5px; color: var(--accent-strong); border: 1px dashed var(--accent); border-radius: var(--radius-sm); padding: 0 4px; font-style: italic; }
+.agenda--compact .agenda__prop { justify-self: start; grid-column: 2; }

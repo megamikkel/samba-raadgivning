@@ -1,0 +1,120 @@
+/*
+ * Samba Rådgivning · design tokens v0.1 (FORELØBIGE)
+ * Lån & Spars officielle brandmanual er ikke tilgængelig for projektet. Ingen
+ * farve eller skrift her er en brandfarve. Accent og neutraler er valgt til
+ * et roligt arbejdsredskab og skal udskiftes, når banken leverer sin identitet.
+ * Alle tekstfarver er kontrolleret til mindst 4,5:1 mod --surface og --canvas.
+ */
+:root {
+  color-scheme: light;
+
+  /* Typografi */
+  --font-sans: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  --fs-xs: 12px;   /* metadata, aldrig brødtekst */
+  --fs-sm: 13px;   /* labels, tabelceller i tæt visning */
+  --fs-md: 14px;   /* standard brødtekst i arbejdsfladen */
+  --fs-lg: 16px;   /* læsetekst (briefing) */
+  --fs-xl: 18px;   /* korttitler, sektionsoverskrifter */
+  --fs-2xl: 22px;  /* sideoverskrift */
+  --fs-3xl: 28px;  /* ét nøgletal eller mødeønske */
+  --lh-tight: 1.25;
+  --lh-body: 1.5;
+  --fw-regular: 420;
+  --fw-medium: 520;
+  --fw-semibold: 600;
+  --fw-bold: 680;
+
+  /* Spacing: 4 px-grid */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* Neutraler */
+  --ink: #151a22;
+  --ink-2: #3b4453;
+  --muted: #5a6372;
+  --faint: #8b93a1;        /* kun dekoration og deaktiveret, aldrig tekst */
+  --line: #e1e4ea;
+  --line-strong: #c9ced8;
+  --surface: #ffffff;
+  --canvas: #f3f4f7;
+  --subtle: #f8f9fb;
+  --hover: #eef1f6;
+
+  /* Interaktion (foreløbig accent) */
+  --accent: #1f4fb3;
+  --accent-strong: #173c8a;
+  --accent-soft: #e8eefb;
+  --focus: #1f4fb3;
+  --selected: #e8eefb;
+
+  /* Semantiske farver: farve er aldrig eneste bærer; altid ikon + tekst */
+  --critical: #b42318;   --critical-bg: #fdf0ef;  --critical-line: #f1b9b4;
+  --deadline: #8f5a00;   --deadline-bg: #fdf6e7;  --deadline-line: #ecd29a;
+  --legal: #5b3cc4;      --legal-bg: #f3f0fd;     --legal-line: #cfc4f4;
+  --conflict: #b0195f;   --conflict-bg: #fcf0f5;  --conflict-line: #efb7d0;
+  --missing: #4b5565;    --missing-bg: #f4f5f7;   --missing-line: #a9b0bc;
+  --risk: #b54708;       --risk-bg: #fef4ec;      --risk-line: #f3c39e;
+  --opportunity: #08714a; --opportunity-bg: #ecf7f2; --opportunity-line: #a9dcc6;
+  --info: #5a6372;       --info-bg: #f4f5f7;      --info-line: #d6dae2;
+  --product: #0b6b84;    --product-bg: #eaf5f8;   --product-line: #a9d6e2;
+
+  /* Datastatus */
+  --st-documented: #1d6b4f;
+  --st-stated: #3d5a99;
+  --st-missing: #4b5565;
+  --st-conflicting: #b0195f;
+  --st-assumed: #8f5a00;
+
+  /* Datavisualisering: kategorisk (kontrol: ≥3:1 mod hvid til flader) */
+  --viz-1: #2f5fb8;
+  --viz-2: #6e8fcf;
+  --viz-3: #a9bde6;
+  --viz-neg: #9a4a2a;
+  --viz-neg-2: #cf9a80;
+  --viz-axis: #c9ced8;
+  --viz-range: #dfe9da;
+  --viz-range-line: #6b8f5e;
+
+  /* Form */
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-lg: 6px;
+  --border: 1px solid var(--line);
+  --border-strong: 1px solid var(--line-strong);
+
+  /* Elevation: kun til lag over arbejdsfladen */
+  --shadow-1: 0 1px 2px rgba(21, 26, 34, 0.06);
+  --shadow-2: 0 4px 16px rgba(21, 26, 34, 0.10), 0 1px 3px rgba(21, 26, 34, 0.08);
+  --shadow-3: 0 16px 48px rgba(21, 26, 34, 0.18);
+
+  /* Komponentstørrelser */
+  --ctl-h-sm: 28px;
+  --ctl-h: 32px;
+  --ctl-h-lg: 40px;
+  --row-h: 36px;
+  --rail-w: 232px;
+  --pane-w: 440px;
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --z-sticky: 10;
+  --z-overlay: 50;
+  --z-devbar: 80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+  }
+}

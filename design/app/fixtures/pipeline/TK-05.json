@@ -1,0 +1,1039 @@
+{
+ "format": "samba.cue_cards",
+ "format_version": "1.0",
+ "fictional": true,
+ "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
+ "generated_at": "2026-12-14T07:00:00+01:00",
+ "versions": {
+  "engine": "0.3.0",
+  "agents": "0.2.0",
+  "tax_agent": "0.1.0",
+  "quality_gate": "0.1.0",
+  "prioritization": "0.1.0",
+  "rule_catalogue": "0.1-udkast-ikke-godkendt",
+  "git_sha": "4110975"
+ },
+ "case": {
+  "customer_case_id": "TK-05",
+  "title": "61-årig på nedsat tid overvejer pension",
+  "testkunde_id": "TK-05"
+ },
+ "meeting": {
+  "meeting_id": "TK-05/M1",
+  "date": "2026-12-14",
+  "request_text": "Jeg er gået ned i tid og overvejer at stoppe helt om et par år. Kan jeg det, og hvordan skal mine penge stå?",
+  "topics": {
+   "version": "0.1.0",
+   "request_text": "Jeg er gået ned i tid og overvejer at stoppe helt om et par år. Kan jeg det, og hvordan skal mine penge stå?",
+   "direct_topics": [
+    "investment",
+    "pension"
+   ],
+   "derived_topics": [
+    "budget",
+    "tax"
+   ],
+   "relations": {
+    "housing": "indirect",
+    "budget": "indirect",
+    "investment": "direct",
+    "pension": "direct",
+    "tax": "indirect"
+   },
+   "matched_terms": {
+    "investment": [
+     "penge stå"
+    ],
+    "pension": [
+     "stoppe",
+     "ned i tid"
+    ]
+   },
+   "topics_da": [
+    "Investering",
+    "Pension"
+   ]
+  }
+ },
+ "prioritization": {
+  "engine": "samba_prioritering",
+  "version": "0.1.0",
+  "parameters": "A-053",
+  "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
+  "rule_order": [
+   "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
+   "Uafklaret eller ikke-klar → Kræver afklaring",
+   "Kundeværdiklasse K1 → K2 → K3",
+   "Nærhed til mødeønsket (eget fag før delaspekt)",
+   "Tidspres (frist)",
+   "Korttype (frist, lovkrav, risiko, fund)",
+   "Antal beregnede tal",
+   "Forretningsværdi kun som tie-breaker"
+  ]
+ },
+ "sections": {
+  "handle_first": [],
+  "prioritized": [
+   {
+    "card_id": "TK-05/inv/INV-ANDEL",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 1,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [
+      "TK-05/calc/inv-aktieandel",
+      "TK-05/calc/inv-profilafvigelse"
+     ],
+     "documented": [
+      "TK-05/pos_K017-E_IE00B4L5Y983",
+      "TK-05/profile"
+     ],
+     "customer_stated": [
+      "TK-05/pos_K017-X_DK0062498333",
+      "TK-05/pos_K017-X_IE00B4L5Y983"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "investment.profile.horizon",
+      "investment.profile.frame",
+      "investment.external_custody",
+      "investment.profile.frame_approved"
+     ],
+     "decisive_missing": [],
+     "summary_da": "2 beregnet, 2 dokumenteret, 2 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-05/inv/INV-ANDEL",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-05",
+     "meeting_id": "TK-05/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "investment",
+     "domain": "investment",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg er gået ned i tid og overvejer at stoppe helt om et par år. Kan jeg det, og hvordan skal mine penge stå?"
+     },
+     "headline": "Aktieandel over profil Middel: 30,0 procentpoint over rammen",
+     "why": "Aktieandelen er beregnet pr. position og holdt op mod profilens ramme.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/pos_K017-E_IE00B4L5Y983"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/pos_K017-X_IE00B4L5Y983"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/pos_K017-X_DK0062498333"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-05/calc/inv-aktieandel"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-05/calc/inv-profilafvigelse"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "investment.profile.horizon",
+       "description": "Profilens tidshorisont [LSB leverer].",
+       "who_can_supply": "bank",
+       "affects": [
+        "Horisontcheck"
+       ],
+       "decisive": false
+      },
+      {
+       "field": "investment.profile.frame",
+       "description": "Profilrammen er en demoramme fra datasættet (A-052, Q-53) [LSB leverer: faktiske profiler].",
+       "who_can_supply": "bank",
+       "affects": [
+        "Profilafvigelse"
+       ],
+       "decisive": false
+      },
+      {
+       "field": "investment.external_custody",
+       "description": "Depotoversigt fra den anden bank.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Aktieandel"
+       ],
+       "decisive": false
+      },
+      {
+       "field": "investment.profile.frame_approved",
+       "description": "Profilrammen 30–70 % er en fiktiv antagelse (A-052) [LSB leverer].",
+       "who_can_supply": "bank",
+       "affects": [
+        "Profilafvigelse"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [
+      "A-052"
+     ],
+     "rule_versions": [
+      {
+       "rule_set": "investment.INV-ANDEL",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "INVESTERING"
+     ],
+     "customer_need": "Kundens investeringer skal passe til kundens profil og tidshorisont.",
+     "finding": "Aktieandel 100,0 % i det frie depot (436.360 af 436.360 kr.) mod profil Middel (30–70 %, demoramme A-052): 30,0 procentpoint over rammen. Depot i anden bank på 407.360 kr. er kundeoplyst. Kunden vil stoppe om ca. 3 år; profilens tidshorisont kendes ikke, så horisonten kan være kort.",
+     "significance": "En afvigelse er et emne for egnethedsvurderingen. Agenten anbefaler ikke salg (D-11).",
+     "first_question": "Passer den nuværende risiko til, hvad du ønsker, og hvornår skal du bruge pengene?",
+     "need_ids": [],
+     "amounts": [
+      "TK-05/calc/inv-aktieandel",
+      "TK-05/calc/inv-profilafvigelse"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering"
+    }
+   },
+   {
+    "card_id": "TK-05/skat/OPT-02",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": "2026-12-31",
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Tidspres: frist 2026-12-31.",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100,
+      "T": 70
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I"
+     ],
+     "partial_weighted_sum": 40.5,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 2,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [
+      "TK-05/calc/skat-ask-diff"
+     ],
+     "documented": [
+      "TK-05/pos_K017-E_IE00B4L5Y983"
+     ],
+     "customer_stated": [
+      "TK-05/pos_K017-X_DK0062498333",
+      "TK-05/pos_K017-X_IE00B4L5Y983"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "investment.ask.value_prev_year_end"
+     ],
+     "decisive_missing": [
+      "investment.ask.value_prev_year_end"
+     ],
+     "summary_da": "1 beregnet, 1 dokumenteret, 2 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-05/skat/OPT-02",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-05",
+     "meeting_id": "TK-05/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg er gået ned i tid og overvejer at stoppe helt om et par år. Kan jeg det, og hvordan skal mine penge stå?"
+     },
+     "headline": "Aktiesparekonto: lavere skat på aktieafkast end i frit depot",
+     "why": "ASK-satsen er 17 % mod mindst 27 % i frit depot.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/pos_K017-E_IE00B4L5Y983"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/pos_K017-X_IE00B4L5Y983"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/pos_K017-X_DK0062498333"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-05/calc/skat-ask-diff"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "investment.ask.value_prev_year_end",
+       "description": "Om kunden har en aktiesparekonto, og værdien 31/12 sidste år samt årets nettoindskud.",
+       "who_can_supply": "bank",
+       "affects": [
+        "Resterende indskudsrum"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-02",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "ASK"
+     ],
+     "customer_need": "Kunden investerer i aktier og kan muligvis få lavere skat på afkastet.",
+     "finding": "Afkast på aktiesparekonto beskattes med 17 % (lager); i frit depot med 27 %/42 %. Pr. 10.000 kr. afkast er forskellen mindst 1.000 kr. Loftet for 2026 er 174.200 kr.; kundens rum kendes ikke. Aktie-ETF'er i frit depot beskattes typisk løbende (lager) som aktieindkomst, hvis de står på SKATs positivliste [verificeres pr. ISIN].",
+     "significance": "Flytning af værdipapirer fra frit depot til ASK er et salg (ABL § 32) og kan udløse skat nu. Tab på ASK kan kun bruges på kontoen. Investeringsrådgivning hører til investeringsagenten.",
+     "first_question": "Har du allerede en aktiesparekonto, og hvor meget har du sat ind i år?",
+     "need_ids": [],
+     "amounts": [
+      "TK-05/calc/skat-ask-diff"
+     ],
+     "consequence_of_delay": "Ubrugt indskudsrum i år kan ikke gemmes: loftet beregnes ud fra kontoens værdi.",
+     "deadline": {
+      "basis": "ASKL § 9: loftet gælder pr. kalenderår",
+      "obligated_party": "Kunden",
+      "start_event": "Indkomståret 2026",
+      "start_documented": true,
+      "start_time": "2026-01-01",
+      "calendar": "explicit_date",
+      "duration": null,
+      "last_time": "2026-12-31",
+      "recipient": "Pengeinstitut/pensionsselskab",
+      "form": "Indskud på aktiesparekonto",
+      "status": "known",
+      "proof_required": "Bankens interne frist for at nå årets indbetaling kan være tidligere [LSB leverer]"
+     },
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering",
+     "notes_for_adviser": "2027: gældende lov giver loft på 179.300 kr.; aftalen af 12/11 2026 (ikke vedtaget) 257.300 kr. Må ikke loves. Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   },
+   {
+    "card_id": "TK-05/skat/OPT-09",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-05/OPF/state_pension_age",
+      "TK-05/birth_year"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.state_pension_age"
+     ],
+     "decisive_missing": [],
+     "summary_da": "2 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-05/skat/OPT-09",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-05",
+     "meeting_id": "TK-05/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg er gået ned i tid og overvejer at stoppe helt om et par år. Kan jeg det, og hvordan skal mine penge stå?"
+     },
+     "headline": "Tæt på folkepensionsalder: højere lofter og større ekstra pensionsfradrag",
+     "why": "Kunden er født i 1965; lofterne skifter 7 og 15 år før folkepensionsalderen.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/birth_year"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/OPF/state_pension_age"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "pension.state_pension_age",
+       "description": "Kunden er præcis 7 år fra folkepensionsalderen: kontrollér fødselsdatoen, før det højere loft bruges.",
+       "who_can_supply": "bank",
+       "affects": [
+        "Loft for aldersopsparing"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-09",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "PENSION"
+     ],
+     "customer_need": "Kunden nærmer sig pension og kan have større skattebegunstiget indbetalingsrum.",
+     "finding": "Loftet for aldersopsparing er 64.200 kr. i 2026 (folkepensionsalder 68, 7 år til). Inden for 15 år af folkepensionsalderen giver ekstra pensionsfradrag 32 % i stedet for 12 % af indbetalinger til rate/livrente (grundlag højst 87.800 kr.).",
+     "significance": "Folkepensionsalderen afhænger af fødselsdato og skal fastslås, før lofterne kan bruges. Udbetalingsskat og modregning hører til pensionsagenten.",
+     "first_question": "Hvornår når du folkepensionsalderen, og hvor meget er der indbetalt på aldersopsparing i år?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension",
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   },
+   {
+    "card_id": "TK-05/budget/BUD-RAAD",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K3",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 12.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 4,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [
+      "TK-05/calc/budget-raadighed"
+     ],
+     "documented": [],
+     "customer_stated": [
+      "TK-05/fixed_costs_hh",
+      "TK-05/net_income_hh"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.income_after_retirement"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 2 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-05/budget/BUD-RAAD",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-05",
+     "meeting_id": "TK-05/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Jeg er gået ned i tid og overvejer at stoppe helt om et par år. Kan jeg det, og hvordan skal mine penge stå?"
+     },
+     "headline": "Kundens faktiske rådighedsbeløb er 13.052 kr. pr. måned",
+     "why": "Rådighedsbeløbet afgør, hvad kunden kan bære af ydelser og opsparing.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/net_income_hh"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/fixed_costs_hh"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-05/calc/budget-raadighed"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "pension.income_after_retirement",
+       "description": "Forventet indkomst efter pensionering (pensionsoversigt fra PensionsInfo).",
+       "who_can_supply": "customer",
+       "affects": [
+        "Rådighedsbeløb efter pension"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-RAAD",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BUDGET"
+     ],
+     "customer_need": "Rådgivningen skal bygge på, hvad kunden har tilbage hver måned efter faste udgifter.",
+     "finding": "Nettoindkomst 22.800 kr. minus faste udgifter 9.748 kr. giver 13.052 kr. pr. måned (faktisk rådighedsbeløb, ikke det kreditmæssige). Kunden planlægger at stoppe som 64-årig: indkomstfaldet skal med som en kendt fremtidig ændring i budgettet.",
+     "significance": "Beløbet er grundlaget for opsparing, ydelser og buffer. Det er ikke en kreditvurdering.",
+     "first_question": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+     "need_ids": [],
+     "amounts": [
+      "TK-05/calc/budget-raadighed"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   }
+  ],
+  "needs_clarification": [
+   {
+    "card_id": "TK-05/pension/PEN-STOP",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: pension.agreement_terms, pension.pensionsinfo.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 1,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-05/OPF/planned_retirement_age",
+      "TK-05/OPF/state_pension_age",
+      "TK-05/birth_year",
+      "TK-05/pension_value"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.agreement_terms",
+      "pension.pensionsinfo"
+     ],
+     "decisive_missing": [
+      "pension.agreement_terms",
+      "pension.pensionsinfo"
+     ],
+     "summary_da": "4 kundeoplyst, 2 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-05/pension/PEN-STOP",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-05",
+     "meeting_id": "TK-05/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "pension",
+     "domain": "pension",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg er gået ned i tid og overvejer at stoppe helt om et par år. Kan jeg det, og hvordan skal mine penge stå?"
+     },
+     "headline": "Kan kunden stoppe som 64-årig? Det kræver ordningernes vilkår",
+     "why": "En prognose dokumenterer ikke retten til udbetaling (D-14); aftalevilkårene mangler.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/OPF/planned_retirement_age"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/birth_year"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/OPF/state_pension_age"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-05/pension_value"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-05/calc/pension-udbetalingsalder"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "pension.agreement_terms",
+       "description": "Type, udbyder og tidligste udbetalingsalder for hver ordning (aftalevilkår, ikke prognose).",
+       "who_can_supply": "third_party",
+       "affects": [
+        "Om kunden kan stoppe",
+        "Udbetalingsplan"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "pension.pensionsinfo",
+       "description": "Udskrift fra PensionsInfo med prognoser.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Indkomst efter pensionering"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "pension.PEN-STOP",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "data_gap",
+     "facets": [
+      "PENSION"
+     ],
+     "customer_need": "Kunden vil vide, om økonomien kan bære at stoppe før folkepensionsalderen.",
+     "finding": "Kunden (61 år) vil stoppe som 64-årig. Folkepensionsalder 68 år (kundeoplyst): 4 år uden folkepension. Pensionsformue 2.016.300 kr. (kundeoplyst). Om ordningerne kan udbetales fra den alder, og hvor meget de giver, kendes ikke.",
+     "significance": "Svaret afhænger af udbetalingsregler, skat ved udbetaling og modregning i offentlige ydelser.",
+     "first_question": "Må vi hente dine pensionsoplysninger fra PensionsInfo?",
+     "need_ids": [],
+     "amounts": [
+      "TK-05/birth_year",
+      "TK-05/OPF/state_pension_age",
+      "TK-05/pension_value"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension"
+    }
+   }
+  ]
+ },
+ "section_order": [
+  "handle_first",
+  "prioritized",
+  "needs_clarification"
+ ],
+ "section_labels": {
+  "handle_first": "Håndtér først",
+  "prioritized": "Prioriterede forslag",
+  "needs_clarification": "Kræver afklaring"
+ },
+ "document_checklist": [
+  {
+   "field": "investment.ask.value_prev_year_end",
+   "description": "Om kunden har en aktiesparekonto, og værdien 31/12 sidste år samt årets nettoindskud.",
+   "who_can_supply": "bank",
+   "card_ids": [
+    "TK-05/skat/OPT-02"
+   ]
+  },
+  {
+   "field": "pension.agreement_terms",
+   "description": "Type, udbyder og tidligste udbetalingsalder for hver ordning (aftalevilkår, ikke prognose).",
+   "who_can_supply": "third_party",
+   "card_ids": [
+    "TK-05/pension/PEN-STOP"
+   ]
+  },
+  {
+   "field": "pension.pensionsinfo",
+   "description": "Udskrift fra PensionsInfo med prognoser.",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-05/pension/PEN-STOP"
+   ]
+  }
+ ],
+ "needs": [],
+ "calculations": [
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-05/calc/budget-raadighed",
+   "customer_case_id": "TK-05",
+   "fictional": true,
+   "engine": "budget.disposable_actual",
+   "engine_version": "0.3.0",
+   "formula_ref": "BUD §5 / VM-C 1.2",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-05/net_income_hh",
+    "TK-05/fixed_costs_hh"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 13052,
+    "unit": "DKK/month"
+   },
+   "result_status": "calculated",
+   "expression": "22.800 − 9.748 = 13.052 kr. pr. måned"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-05/calc/inv-aktieandel",
+   "customer_case_id": "TK-05",
+   "fictional": true,
+   "engine": "investment.look_through",
+   "engine_version": "0.3.0",
+   "formula_ref": "INV §6 ANDEL",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-05/pos_K017-E_IE00B4L5Y983",
+    "TK-05/pos_K017-X_IE00B4L5Y983",
+    "TK-05/pos_K017-X_DK0062498333"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 100,
+    "unit": "percent"
+   },
+   "result_status": "calculated",
+   "expression": "29.000 × 100 % + 328.815 × 100 % + 78.545 × 100 % = 436.360 DKK. Ud af 436.360 DKK er det 100 %."
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-05/calc/inv-profilafvigelse",
+   "customer_case_id": "TK-05",
+   "fictional": true,
+   "engine": "investment.profile_gap",
+   "engine_version": "0.3.0",
+   "formula_ref": "INV §6 ANDEL",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-05/pos_K017-E_IE00B4L5Y983",
+    "TK-05/pos_K017-X_IE00B4L5Y983",
+    "TK-05/pos_K017-X_DK0062498333",
+    "TK-05/profile"
+   ],
+   "parameters": [
+    "A-052"
+   ],
+   "result": {
+    "value": 30,
+    "unit": "percentage_points"
+   },
+   "result_status": "calculated",
+   "expression": "100 % mod Middel 30–70 %: 30 procentpoint over rammen."
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-05/calc/pension-udbetalingsalder",
+   "customer_case_id": "TK-05",
+   "fictional": true,
+   "engine": "pension.earliest_payout_age",
+   "engine_version": "0.3.0",
+   "formula_ref": "PEN §5 / D-14",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-05/OPF/planned_retirement_age"
+   ],
+   "parameters": [],
+   "result": {
+    "value": null,
+    "unit": "years"
+   },
+   "result_status": "unknown",
+   "expression": "Kan ikke beregnes: mangler dokumenteret udbetalingsalder for alle",
+   "quality": "unresolved"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-05/calc/skat-ask-diff",
+   "customer_case_id": "TK-05",
+   "fictional": true,
+   "engine": "tax.ask_vs_free_custody",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §3.3",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-05/pos_K017-E_IE00B4L5Y983",
+    "TK-05/pos_K017-X_IE00B4L5Y983",
+    "TK-05/pos_K017-X_DK0062498333"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 1000,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "Frit depot 2.700 − ASK 1.700 = 1.000 af afkast 10.000 · Kilder: S-02, S-04, S-13, S-16"
+  }
+ ],
+ "legal_instances": [],
+ "product_screening": [],
+ "quality_log": [
+  {
+   "card_id": "TK-05/skat/OPT-02",
+   "check": "relation",
+   "action": "indirect → direct"
+  }
+ ],
+ "trace": [
+  {
+   "step": "moedeindgang",
+   "version": "0.1.0",
+   "direct_topics": [
+    "investment",
+    "pension"
+   ],
+   "derived_topics": [
+    "budget",
+    "tax"
+   ]
+  },
+  {
+   "step": "agent.budget",
+   "version": "0.2.0",
+   "cards": 1,
+   "needs": 0
+  },
+  {
+   "step": "agent.housing",
+   "version": "0.2.0",
+   "cards": 0,
+   "needs": 0
+  },
+  {
+   "step": "agent.pension",
+   "version": "0.2.0",
+   "cards": 1,
+   "needs": 0
+  },
+  {
+   "step": "agent.investment",
+   "version": "0.2.0",
+   "cards": 1,
+   "needs": 0
+  },
+  {
+   "step": "agent.tax",
+   "version": "0.1.0",
+   "cards": 2
+  },
+  {
+   "step": "bankprodukt",
+   "register_version": "0.2.0-lsbdk-20261207",
+   "proposals": 0
+  },
+  {
+   "step": "lovkontrol",
+   "catalogue": "0.1-udkast-ikke-godkendt",
+   "instances": 0
+  },
+  {
+   "step": "kvalitetsport",
+   "version": "0.1.0",
+   "in": 5,
+   "out": 5,
+   "withheld": 0
+  },
+  {
+   "step": "prioritering",
+   "version": "0.1.0",
+   "parameters": "A-053 (foreløbig)"
+  }
+ ],
+ "content_hash": "cdbe8fd14b5673e9"
+}
