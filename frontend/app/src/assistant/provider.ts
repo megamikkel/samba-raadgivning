@@ -34,6 +34,28 @@ export function interpret(idx: SharedIndex, question: string): Interpretation {
   return { intent: 'emne', parameters }
 }
 
+const norm = (q: string) => q.toLowerCase().replace(/[^a-zæøå0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
+const words = (q: string) => new Set(norm(q).split(' ').filter((w) => w.length > 2))
+
+/** Claudes forudberegnede fortolkning, hvis spørgsmålet ligner en af de forberedte formuleringer (ens ord ≥ 75 %).
+ *  Ellers null, og ordlisterne (interpret) afgør hensigten. */
+export function claudeInterpretation(idx: SharedIndex, question: string): Interpretation | null {
+  const list = idx.claude_interpretations ?? []
+  const q = norm(question)
+  const qw = words(question)
+  let best: { s: number; c: (typeof list)[number] } | null = null
+  for (const c of list) {
+    if (norm(c.question) === q) { best = { s: 1, c }; break }
+    const cw = words(c.question)
+    const common = [...qw].filter((w) => cw.has(w)).length
+    const s = qw.size + cw.size ? (2 * common) / (qw.size + cw.size) : 0
+    if (!best || s > best.s) best = { s, c }
+  }
+  if (!best || best.s < 0.75) return null
+  const own = interpret(idx, question)   // tal i spørgsmålet (horisont, beløb) læses af det, rådgiveren skrev
+  return { intent: best.c.intent, parameters: { ...best.c.parameters, ...own.parameters }, topic: best.c.topic ?? own.topic }
+}
+
 export function answerKey(i: Interpretation): string {
   if (i.intent === 'bilkoeb') {
     const h = i.parameters.horizon_years
@@ -49,7 +71,8 @@ export class SimulatedProvider implements AssistantProvider {
   constructor(private idx: SharedIndex, private delayMs = 450) {}
 
   async ask(fx: CaseFixture, question: string): Promise<AssistantAnswer> {
-    const i = interpret(this.idx, question)
+    const ci = claudeInterpretation(this.idx, question)
+    const i = ci ?? interpret(this.idx, question)
     const key = answerKey(i)
     const base = fx.assistant.answers[key] ?? fx.assistant.answers['uden_for_emne']
     const ans: AssistantAnswer = structuredClone(base)
@@ -57,6 +80,9 @@ export class SimulatedProvider implements AssistantProvider {
     const notes: string[] = []
     if (i.parameters.amount_dkk !== undefined) {
       notes.push('Beløbet i spørgsmålet er ikke regnet med i simuleringen. Backenden (python -m samba_assistent) kan beregne det.')
+    }
+    if (!ci && (this.idx.claude_interpretations?.length ?? 0) > 0) {
+      notes.push('Spørgsmålet ligner ikke de formuleringer, Claude har fortolket på forhånd; hensigten er fundet med ordlister.')
     }
     ans.simulation_note = notes.join(' ') || undefined
     await new Promise((r) => setTimeout(r, this.delayMs))
