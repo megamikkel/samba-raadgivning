@@ -17,6 +17,14 @@ describe('adapter', () => {
     expect(m.sections[0].items[0].id).toBe('TK-08/pension/PEN-VILKAAR')
     expect(m.byId['TK-08/pension/PEN-UDBET'].condition).toMatch(/^Når dette er afklaret/)
   })
+  it('placerer oplysningspligter på de investeringskort, hvor de gælder (MiFID II art. 24-25)', () => {
+    const m = buildCase(CASES['TK-07'])
+    expect(m.byId['TK-07/inv/INV-SALG'].duties).toEqual(['L-006', 'L-007'])
+    expect(m.byId['TK-07/inv/INV-SAMLET'].duties).toEqual(['L-006'])
+    expect(m.byId['TK-07/lov/L-004'].duties).toEqual([])
+    const tk04 = buildCase(CASES['TK-04'])
+    expect(Object.values(tk04.byId).every((o) => o.duties.length === 0)).toBe(true)
+  })
   it('markerer lovkrav og afgørende mangler', () => {
     const m = buildCase(CASES['TK-07'])
     const egnet = m.byId['TK-07/lov/L-004']

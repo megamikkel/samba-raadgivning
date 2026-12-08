@@ -41,11 +41,14 @@ for (const v of ['A', 'B', 'C']) {
 
 test('assistenten: nyt punkt kan godkendes til listen uden at blive valgt', async ({ page }) => {
   await open(page)
-  await expect(page.getByText(/Simuleret sprogmodel/).first()).toBeVisible()
+  await expect(page.getByTestId('llm-note')).toContainText('Claude Sonnet 5.5')
+  await expect(page.getByTestId('llm-reading')).toBeVisible()
+  await expect(page.getByTestId('plan-brief')).toBeVisible()
   const n = await page.getByTestId('material-count').innerText()
   await page.getByTestId('ask-input').fill('Hvad betyder et bilkøb om tre år for kundens investeringsmuligheder?')
   await page.keyboard.press('Enter')
   await expect(page.getByTestId('outcome')).toHaveText('Potentielt relevant')
+  await expect(page.getByTestId('answer-llm')).toBeVisible()
   await page.getByTestId('add-proposal').click()
   const item = page.getByTestId('item-TK-07/assistent/MAAL-BIL')
   await expect(item).toContainText('Tilføjet fra assistenten')
@@ -133,6 +136,17 @@ test('disposition sag 3 (TK-08): fælden fanges, rådgiveren retter og godkender
   await expect(page.getByTestId('mm-TK-08/pension/PEN-UDBET')).toBeVisible()
   const r = await new AxeBuilder({ page }).analyze()
   expect(r.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => x.id)).toEqual([])
+})
+
+test('oplysningspligter står på kortet og samles i mødematerialet (TK-07)', async ({ page }) => {
+  await open(page, 'B', 'TK-07')
+  await expect(page.getByTestId('duties-TK-07/inv/INV-SALG')).toContainText('art. 25, stk. 6')
+  await expect(page.getByTestId('duties-TK-07/inv/INV-SALG')).toContainText('art. 24, stk. 4')
+  await expect(page.getByTestId('duties-TK-07/lov/L-004')).toHaveCount(0)
+  await expect(page.getByTestId('item-TK-07/inv/INV-SAMLET')).toContainText('Samlet billede')
+  await page.getByTestId('open-material').click()
+  await expect(page.getByTestId('material-duties')).toContainText('Før rådgivning')
+  await expect(page.getByTestId('material-duties')).toContainText('Før handel')
 })
 
 test('to områder og ingen vandret rulning i 1366×768', async ({ page }) => {

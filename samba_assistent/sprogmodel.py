@@ -124,6 +124,11 @@ class Vagt:
         return fejl
 
     @staticmethod
+    def engelsk_decimal(s: str) -> list[str]:
+        """Tal med punktum som decimaltegn (0.0325, 3.25) er ikke dansk talformat og kan være en rå brøk. Afvises."""
+        return re.findall(r"\d\.(?:\d{1,2}|\d{4,})(?!\d)", s or "")
+
+    @staticmethod
     def _tal(s: str) -> set[str]:
         return {re.sub(r"[.\s]", "", x) for x in re.findall(r"\d[\d.]*", s or "")}
 
@@ -134,6 +139,8 @@ class Vagt:
         ukendte = self._tal(tekst) - kendte
         if ukendte:
             fejl.append(f"tal uden kilde: {sorted(ukendte)}")
+        if self.engelsk_decimal(tekst):
+            fejl.append("tal i engelsk format (punktum som decimaltegn)")
         for p, why in kvalitet.FORBUDT:
             if re.search(p, tekst.lower()):
                 fejl.append(f"forbudt formulering: {why}")

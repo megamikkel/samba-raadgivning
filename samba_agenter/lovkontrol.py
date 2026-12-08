@@ -133,6 +133,20 @@ class LovKontrol(Builder):
                          why="Egnethedsvurderingen bygger på et andet mål end det, kunden har nu.",
                          evidence=[("card", eg["card_id"]), ("legal_instance", li)], amounts=[], missing=m,
                          critical="Lovkrav før rådgivning", confidence="unresolved")
+        # L-006/L-007 oplysningspligter (MiFID II art. 24, stk. 4 og art. 25, stk. 6): placeres på de investeringskort,
+        # hvor de bliver relevante, i stedet for som en generel liste (dispositionens pkt. 2)
+        inv = [c for c in cards if c.get("domain") == "investment" and c.get("source_agent") == "investment"
+               and c["meeting_request_link"]["relation"] == "direct"]
+        if inv:
+            li6 = self.inst("L-006", "current", [("card", c["card_id"]) for c in inv], self.rules["L-006"]["required_action"])
+            handel = [c for c in inv if any(x in c["card_id"] for x in ("INV-SALG", "INV-KONC", "INV-ANDEL"))]
+            li7 = self.inst("L-007", "current", [("card", c["card_id"]) for c in handel],
+                            self.rules["L-007"]["required_action"]) if handel else None
+            for c in inv:
+                for li in [li6] + ([li7] if li7 and c in handel else []):
+                    if li not in c["legal"]:
+                        c["legal"].append(li)
+                        c["evidence_refs"].append({"ref_type": "legal_instance", "ref_id": li})
         # L-005 variabel rente / afdragsfrihed (§ 19)
         io = k.val("housing.mortgage.interest_only") is True
         # § 19 gælder ved ny aftale: binder kunden renten (fast), udløses reglen ikke af den variable rente

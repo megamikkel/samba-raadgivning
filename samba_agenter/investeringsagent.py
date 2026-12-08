@@ -7,6 +7,8 @@ Regler:
 - INV-KONC    Enkeltaktie over A-054 af depotet (koncentration). Agenten anbefaler ikke salg (D-11).
 - INV-SALG    Gevinst/tab pr. position ved et fiktivt salg; skat fra skattemotoren (AB-003, F-010), én værdi.
 - INV-EGNET   Egnethedsvurderingens dato og ændret mål; bæredygtighedspræferencer mangler.
+- INV-SAMLET  Samlet billede: frit depot, aktiesparekonto og pension holdt op mod kundens risikoprofil (BEK 760 § 9:
+              finansiel situation inkl. evne til at bære tab og risikovillighed). Ukendt fordeling giver et interval.
 Ingen rådgivning om køb eller salg; kortene er forberedelse til rådgiverens egnethedsvurdering.
 """
 from __future__ import annotations
@@ -44,6 +46,7 @@ class InvesteringsAgent(Builder):
             return
         self.pos = pos
         self.r_andel()
+        self.r_samlet()
         self.r_konc()
         self.r_salg()
         self.r_egnet()
@@ -124,6 +127,66 @@ class InvesteringsAgent(Builder):
                   evidence=[("information", i) for i in ids] + [("calculation", a) for a in amounts], amounts=amounts,
                   missing=miss, assumptions=[aid] if gap is not None else [], escalation="Investering",
                   confidence="conditional" if lt.known else None)
+
+    def r_samlet(self):
+        """BEK 760 § 9 (RS-BEK760-9): investeringerne ses i sammenhæng med kundens samlede formue og risikoprofil."""
+        k = self.k
+        ask = k.alle("investment.ask.market_value")
+        pen = k.rec("pension.total_value")
+        pen_v = k.num("pension.total_value")
+        if not ask and (pen_v is None or pen_v == 0):
+            return
+        prof = k.val("investment.profile.name")
+        ps = [investering.Position(_navn(r["value"]), Decimal(str(r["value"]["market_value"])), _eq(r["value"]))
+              for r in self.pos]
+        dep = sum((p.market_value for p in ps), Decimal(0))
+        ids = [r["info_id"] for r in self.pos]
+        dele = [f"frit depot {dk(dep)} kr."]
+        alle = list(ps)
+        if ask:
+            ask_v = sum((Decimal(str(r["value"])) for r in ask), Decimal(0))
+            alle.append(investering.Position("Aktiesparekonto", ask_v, Decimal(100) if "GLOBAL" in ask[0]["subject"] else None))
+            ids += [r["info_id"] for r in ask]
+            dele.append(f"aktiesparekonto {dk(ask_v)} kr.")
+        pen_eq = k.num("pension.equity_share_pct")
+        if pen_v:
+            alle.append(investering.Position("Pension", pen_v, pen_eq))
+            ids.append(pen["info_id"])
+            dele.append(f"pension {dk(pen_v)} kr. ({'kundeoplyst' if pen.get('status') == 'customer_stated' else 'registreret'})")
+        lt = investering.look_through(alle)
+        cid = self.calc("aktieandel-samlet", lt, "investment.look_through", ids, "INV §6 ANDEL / BEK 760 § 9")
+        total = sum((p.market_value for p in alle), Decimal(0))
+        andel_dep = andel(dep, total)
+
+        def p1(v):
+            return str(Decimal(str(v)).quantize(Decimal("0.1"))).replace(".", ",")
+        if lt.known:
+            aktie = f"Samlet aktieandel {p1(lt.value)} %."
+        elif lt.interval is not None:
+            aktie = (f"Samlet aktieandel mellem {p1(lt.interval[0])} % og {p1(lt.interval[1])} %, fordi fordelingen i "
+                     + ("pensionen" if pen_v and pen_eq is None else "en del af formuen") + " ikke kendes.")
+        else:
+            aktie = "Den samlede aktieandel kan ikke opgøres."
+        miss = []
+        if pen_v and pen_eq is None:
+            miss.append(self.mangel("pension.investment_profile", "Investeringsprofil eller aktieandel i pensionsordningerne "
+                                    "(PensionsInfo eller udbyder).", "customer", ["Samlet risiko"], False))
+        miss.append(self.mangel("investment.loss_capacity", "Kundens evne til at bære tab set i forhold til hele formuen "
+                                "(BEK 760 § 9, stk. 1, nr. 2).", "customer", ["Egnethed"], False))
+        self.card("INV-SAMLET", kind="finding", facets=["INVESTERING", "PENSION"], relation=self.relation("investment"),
+                  headline=f"Samlet billede: det frie depot er {p1(andel_dep)} % af formuen på {dk(total)} kr.",
+                  need="Investeringerne skal passe til kundens samlede økonomi, tabsevne og risikovillighed.",
+                  finding="Formuen består af " + ", ".join(dele) + ". " + aktie
+                          + (f" Profilen {prof} er registreret for depotet; om den dækker pension og aktiesparekonto, "
+                             "fremgår ikke (Q-32)." if prof else ""),
+                  significance="Risikoen i depotet skal ses sammen med risikoen i pensionen. Agenten anbefaler ikke "
+                               "køb eller salg (D-11).",
+                  question="Hvordan er din pension investeret, og hvor stort et fald i hele formuen kan du leve med?",
+                  why="BEK 760 § 9 kræver oplysninger om kundens finansielle situation, herunder evne til at bære tab, "
+                      "og risikovillighed, før der rådgives.",
+                  evidence=[("information", i) for i in ids] + [("calculation", cid)], amounts=[cid], missing=miss,
+                  escalation="Investering", confidence="conditional",
+                  notes="Lovgrundlag: BEK nr. 760 af 14/06/2024 § 9 (læst 7/12 2026). [verificeres af Compliance]")
 
     def r_konc(self):
         total = sum(Decimal(str(r["value"]["market_value"])) for r in self.pos)

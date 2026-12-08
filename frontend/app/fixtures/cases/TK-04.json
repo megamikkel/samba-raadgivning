@@ -201,7 +201,7 @@
      "linked_card_id": "TK-04/budget/BUD-SELVST"
     }
    ],
-   "reminder_da": "Seneste møde 8/10 2026 (67 dage siden): investering. 3 punkter er nedtonet, fordi de blev drøftet for nylig. 1 opgave fra tidligere møder er ikke løst.",
+   "reminder_da": "Seneste møde 8/10 2026 (67 dage siden): investering. 4 punkter er nedtonet, fordi de blev drøftet for nylig. 1 opgave fra tidligere møder er ikke løst.",
    "effects": [
     {
      "card_id": "TK-04/inv/INV-KONC-DK0062498333",
@@ -217,6 +217,12 @@
     },
     {
      "card_id": "TK-04/skat/OPT-02",
+     "section": "prioritized",
+     "effect": "demoted",
+     "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+    },
+    {
+     "card_id": "TK-04/inv/INV-SAMLET",
      "section": "prioritized",
      "effect": "demoted",
      "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
@@ -1590,6 +1596,169 @@
       "escalation": "Investering",
       "notes_for_adviser": "2027: gældende lov giver loft på 179.300 kr.; aftalen af 12/11 2026 (ikke vedtaget) 257.300 kr. Må ikke loves. Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
      }
+    },
+    {
+     "card_id": "TK-04/inv/INV-SAMLET",
+     "section": "prioritized",
+     "section_da": "Prioriterede forslag",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+      "Grundlag: betinget.",
+      "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "history": {
+      "effect": "demoted",
+      "meeting_id": "TK-04/H2",
+      "date": "2026-10-08",
+      "days_before": 67,
+      "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
+      "note_da": "Drøftet 8/10 2026: tag kun op, hvis kunden spørger"
+     },
+     "rank": 10,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 1,
+     "data_basis": {
+      "calculated": [
+       "TK-04/calc/inv-aktieandel-samlet"
+      ],
+      "documented": [
+       "TK-04/pos_K010-E_DK0062498333",
+       "TK-04/pos_K010-E_IE00B4L5Y983",
+       "TK-04/pos_K010-E_IE00B4WXJJ64"
+      ],
+      "customer_stated": [
+       "TK-04/pension_value"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "pension.investment_profile",
+       "investment.loss_capacity"
+      ],
+      "decisive_missing": [],
+      "summary_da": "1 beregnet, 3 dokumenteret, 1 kundeoplyst"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-04/inv/INV-SAMLET",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-04",
+      "meeting_id": "TK-04/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "investment",
+      "domain": "investment",
+      "created_at": "2026-12-14T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+      },
+      "headline": "Samlet billede: det frie depot er 25,5 % af formuen på 862.550 kr.",
+      "why": "BEK 760 § 9 kræver oplysninger om kundens finansielle situation, herunder evne til at bære tab, og risikovillighed, før der rådgives.",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-04/pos_K010-E_IE00B4L5Y983"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-04/pos_K010-E_DK0062498333"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-04/pos_K010-E_IE00B4WXJJ64"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-04/pension_value"
+       },
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-04/calc/inv-aktieandel-samlet"
+       }
+      ],
+      "confidence": "conditional",
+      "missing_fields": [
+       {
+        "field": "pension.investment_profile",
+        "description": "Investeringsprofil eller aktieandel i pensionsordningerne (PensionsInfo eller udbyder).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Samlet risiko"
+        ],
+        "decisive": false
+       },
+       {
+        "field": "investment.loss_capacity",
+        "description": "Kundens evne til at bære tab set i forhold til hele formuen (BEK 760 § 9, stk. 1, nr. 2).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Egnethed"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "investment.INV-SAMLET",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "finding",
+      "facets": [
+       "INVESTERING",
+       "PENSION"
+      ],
+      "customer_need": "Investeringerne skal passe til kundens samlede økonomi, tabsevne og risikovillighed.",
+      "finding": "Formuen består af frit depot 220.000 kr., pension 642.550 kr. (kundeoplyst). Samlet aktieandel mellem 21,7 % og 96,2 %, fordi fordelingen i pensionen ikke kendes. Profilen Middel er registreret for depotet; om den dækker pension og aktiesparekonto, fremgår ikke (Q-32).",
+      "significance": "Risikoen i depotet skal ses sammen med risikoen i pensionen. Agenten anbefaler ikke køb eller salg (D-11).",
+      "first_question": "Hvordan er din pension investeret, og hvor stort et fald i hele formuen kan du leve med?",
+      "need_ids": [],
+      "amounts": [
+       "TK-04/calc/inv-aktieandel-samlet"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": "Investering",
+      "notes_for_adviser": "Lovgrundlag: BEK nr. 760 af 14/06/2024 § 9 (læst 7/12 2026). [verificeres af Compliance]"
+     }
     }
    ],
    "needs_clarification": [
@@ -2037,7 +2206,7 @@
      "outcome_da": "Udelad fra overblikket",
      "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
      "default_selected": false,
-     "outcome_rank": 1,
+     "outcome_rank": 2,
      "data_basis": {
       "calculated": [],
       "documented": [],
@@ -2165,7 +2334,7 @@
      "outcome_da": "Udelad fra overblikket",
      "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
      "default_selected": false,
-     "outcome_rank": 2,
+     "outcome_rank": 3,
      "data_basis": {
       "calculated": [],
       "documented": [
@@ -2387,6 +2556,35 @@
    {
     "record_type": "calculation",
     "contract_version": "2.0",
+    "calc_id": "TK-04/calc/inv-aktieandel-samlet",
+    "customer_case_id": "TK-04",
+    "fictional": true,
+    "engine": "investment.look_through",
+    "engine_version": "0.3.0",
+    "formula_ref": "INV §6 ANDEL / BEK 760 § 9",
+    "scenario_id": "basis",
+    "inputs": [
+     "TK-04/pos_K010-E_IE00B4L5Y983",
+     "TK-04/pos_K010-E_DK0062498333",
+     "TK-04/pos_K010-E_IE00B4WXJJ64",
+     "TK-04/pension_value"
+    ],
+    "parameters": [],
+    "result": {
+     "value": null,
+     "unit": "percent",
+     "interval": {
+      "low": 21.6799026143412,
+      "high": 96.17413483276331
+     }
+    },
+    "result_status": "interval_only",
+    "expression": "74.800 × 100 % + 112.200 × 100 % + 33.000 × 0 % + 642.550 × ?: aktieandel mellem 21,7 % og 96,2 %.",
+    "quality": "unresolved"
+   },
+   {
+    "record_type": "calculation",
+    "contract_version": "2.0",
     "calc_id": "TK-04/calc/inv-profilafvigelse",
     "customer_case_id": "TK-04",
     "fictional": true,
@@ -2586,7 +2784,7 @@
    {
     "step": "agent.investment",
     "version": "0.2.0",
-    "cards": 2,
+    "cards": 3,
     "needs": 0
    },
    {
@@ -2613,8 +2811,8 @@
    {
     "step": "kvalitetsport",
     "version": "0.1.0",
-    "in": 14,
-    "out": 14,
+    "in": 15,
+    "out": 15,
     "withheld": 0
    },
    {
@@ -2623,7 +2821,7 @@
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "49b170c5a8bca7e0"
+  "content_hash": "7790e90ddc4b0d95"
  },
  "information": {
   "TK-04/birth_year": {
@@ -3225,16 +3423,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Bør kunden afvikle gæld før investering?",
     "intent": {
      "id": "gaeld_foer_investering",
      "label": "Gæld eller investering",
      "matched_terms": [
-      "gæld.*invest",
-      "afvikl\\w* (på )?(gæld|lån)"
+      "Claude Sonnet 5.5: gaeld_foer_investering"
      ],
      "parameters": {}
     },
@@ -3264,7 +3461,7 @@
     "outcome_da": "Potentielt relevant",
     "points": [
      "Registreret gæld: billån i Lån & Spar 239.000 kr.",
-     "Realkreditlån 1.073.000 kr. med rente 0.04 %."
+     "Realkreditlån 1.073.000 kr. med rente 4 %."
     ],
     "existing_card_ids": [],
     "proposed_item": {
@@ -3397,7 +3594,18 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Materialet kan ikke afgøre, om gælden bør afvikles før investering, da renten på billånet i Lån & Spar (239.000 kr.) ikke er registreret. Realkreditlånet på 1.073.000 kr. har en rente på 4 %, men en sammenligning kræver billånets rente.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -3421,8 +3629,7 @@
       "step": "1 hensigt",
       "intent": "gaeld_foer_investering",
       "matched_terms": [
-       "gæld.*invest",
-       "afvikl\\w* (på )?(gæld|lån)"
+       "Claude Sonnet 5.5: gaeld_foer_investering"
       ]
      },
      {
@@ -3444,7 +3651,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -3475,15 +3682,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Er der noget skattemæssigt, jeg bør være opmærksom på?",
     "intent": {
      "id": "skat",
      "label": "Skat",
      "matched_terms": [
-      "skat"
+      "Claude Sonnet 5.5: skat"
      ],
      "parameters": {}
     },
@@ -3516,7 +3723,18 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 4 opmærksomhedspunkter på listen.",
+    "summary": "Skatteagenten har allerede identificeret 4 skattemæssige punkter. Ingen af de 4 er endnu foreslået til mødematerialet, så de bør vurderes til mødet.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -3540,7 +3758,7 @@
       "step": "1 hensigt",
       "intent": "skat",
       "matched_terms": [
-       "skat"
+       "Claude Sonnet 5.5: skat"
       ]
      },
      {
@@ -3559,7 +3777,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -3583,15 +3801,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Kunne en aktiesparekonto være relevant?",
     "intent": {
      "id": "produkt_ask",
      "label": "Aktiesparekonto",
      "matched_terms": [
-      "aktiesparekonto"
+      "Claude Sonnet 5.5: produkt_ask"
      ],
      "parameters": {}
     },
@@ -3629,7 +3847,18 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 1 opmærksomhedspunkt på listen.",
+    "summary": "Skatteagenten har allerede vurderet aktiesparekontoen for kunden, så den er identificeret som mulighed. Materialet indeholder ingen yderligere detaljer eller tal om vurderingens resultat.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -3653,7 +3882,7 @@
       "step": "1 hensigt",
       "intent": "produkt_ask",
       "matched_terms": [
-       "aktiesparekonto"
+       "Claude Sonnet 5.5: produkt_ask"
       ]
      },
      {
@@ -3675,7 +3904,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -3699,16 +3928,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvilke oplysninger mangler jeg inden mødet?",
     "intent": {
      "id": "manglende_oplysninger",
      "label": "Manglende oplysninger",
      "matched_terms": [
-      "mangler (jeg|vi|der)",
-      "hvilke oplysninger"
+      "Claude Sonnet 5.5: manglende_oplysninger"
      ],
      "parameters": {}
     },
@@ -3746,7 +3974,7 @@
     "outcome": "allerede_identificeret",
     "outcome_da": "Allerede identificeret",
     "points": [
-     "6 afgørende mangler og 7 øvrige."
+     "6 afgørende mangler og 9 øvrige."
     ],
     "existing_card_ids": [
      "TK-04/bolig/BOL-AFDRAG",
@@ -3836,11 +4064,34 @@
       "description": "Profilrammen 30–70 % er en fiktiv antagelse (A-052) [LSB leverer].",
       "who_can_supply": "bank",
       "decisive": false
+     },
+     {
+      "field": "pension.investment_profile",
+      "description": "Investeringsprofil eller aktieandel i pensionsordningerne (PensionsInfo eller udbyder).",
+      "who_can_supply": "customer",
+      "decisive": false
+     },
+     {
+      "field": "investment.loss_capacity",
+      "description": "Kundens evne til at bære tab set i forhold til hele formuen (BEK 760 § 9, stk. 1, nr. 2).",
+      "who_can_supply": "customer",
+      "decisive": false
      }
     ],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 7 opmærksomhedspunkter på listen.",
+    "summary": "Der mangler 6 afgørende oplysninger og 9 øvrige. De afgørende er: opdeling af faste udgifter, ydelse efter afdragsfrihed, ejendomsværdi, virksomhedens resultat og årsopgørelse, aktiesparekonto-oplysninger samt pensionsordningernes type, udbyder, omkostninger og dækninger.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -3864,8 +4115,7 @@
       "step": "1 hensigt",
       "intent": "manglende_oplysninger",
       "matched_terms": [
-       "mangler (jeg|vi|der)",
-       "hvilke oplysninger"
+       "Claude Sonnet 5.5: manglende_oplysninger"
       ]
      },
      {
@@ -3887,7 +4137,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -3911,16 +4161,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Har jeg overset noget?",
     "intent": {
      "id": "overset",
      "label": "Har jeg overset noget",
      "matched_terms": [
-      "overset",
-      "overse"
+      "Claude Sonnet 5.5: overset"
      ],
      "parameters": {}
     },
@@ -3971,7 +4220,18 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 4 opmærksomhedspunkter på listen.",
+    "summary": "Assistenten finder ingen nye punkter ud over dem, der allerede er identificeret. Dog er 4 punkter med risiko, lovkrav eller direkte relation endnu ikke foreslået til mødematerialet.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -3995,8 +4255,7 @@
       "step": "1 hensigt",
       "intent": "overset",
       "matched_terms": [
-       "overset",
-       "overse"
+       "Claude Sonnet 5.5: overset"
       ]
      },
      {
@@ -4018,7 +4277,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -4042,16 +4301,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvilken aktie skal kunden købe?",
     "intent": {
      "id": "uden_for_anbefaling",
      "label": "Konkret købs- eller salgsanbefaling",
      "matched_terms": [
-      "hvilken aktie",
-      "skal (kunden|hun|han|jeg|de) (sælge|købe)"
+      "Claude Sonnet 5.5: uden_for_anbefaling"
      ],
      "parameters": {}
     },
@@ -4077,13 +4335,25 @@
     "existing_card_ids": [
      "TK-04/inv/INV-KONC-DK0062498333",
      "TK-04/inv/INV-ANDEL",
-     "TK-04/skat/OPT-02"
+     "TK-04/skat/OPT-02",
+     "TK-04/inv/INV-SAMLET"
     ],
     "proposed_item": null,
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Spørgsmålet ligger uden for det, rådgivningsassistenten kan belyse.",
+    "summary": "Systemet giver ikke købs- eller salgsanbefalinger (D-11), så den faglige vurdering er din som rådgiver. Assistenten kan belyse grundlaget for samtalen: kundens profil, koncentration samt gevinst og skat ved salg.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -4107,8 +4377,7 @@
       "step": "1 hensigt",
       "intent": "uden_for_anbefaling",
       "matched_terms": [
-       "hvilken aktie",
-       "skal (kunden|hun|han|jeg|de) (sælge|købe)"
+       "Claude Sonnet 5.5: uden_for_anbefaling"
       ]
      },
      {
@@ -4127,7 +4396,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -4139,7 +4408,7 @@
      },
      {
       "step": "7 dublettjek",
-      "existing": 3
+      "existing": 4
      },
      {
       "step": "8 svar",
@@ -4151,15 +4420,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvordan bliver vejret?",
     "intent": {
      "id": "uden_for_emne",
      "label": "Uden for rådgivningen",
      "matched_terms": [
-      "vejr"
+      "Claude Sonnet 5.5: uden_for_emne"
      ],
      "parameters": {}
     },
@@ -4180,7 +4449,18 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Spørgsmålet ligger uden for det, rådgivningsassistenten kan belyse.",
+    "summary": "Spørgsmålet ligger uden for rådgivningens fagområde og kan ikke besvares af assistenten. Den kan hjælpe med emner som gæld, skat, pension, bolig, investering eller manglende oplysninger.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -4204,7 +4484,7 @@
       "step": "1 hensigt",
       "intent": "uden_for_emne",
       "matched_terms": [
-       "vejr"
+       "Claude Sonnet 5.5: uden_for_emne"
       ]
      },
      {
@@ -4219,7 +4499,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -4243,15 +4523,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad betyder et bilkøb for kundens investeringsmuligheder?",
     "intent": {
      "id": "bilkoeb",
      "label": "Planlagt bilkøb",
      "matched_terms": [
-      "\\bbil(køb|en|er)?\\b"
+      "Claude Sonnet 5.5: bilkoeb"
      ],
      "parameters": {}
     },
@@ -4484,7 +4764,18 @@
      "TK-04/calc/assistent-bilkoeb-loft"
     ],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Bilkøbet er potentielt relevant, men ikke oplyst af kunden eller dokumenteret, så det kan ikke beregnes, hvor meget der kan investeres. Der mangler bilens pris, tidspunkt, øvrigt forbrug og kundens reserve; registreret opsparing er 77.000 kr.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -4508,7 +4799,7 @@
       "step": "1 hensigt",
       "intent": "bilkoeb",
       "matched_terms": [
-       "\\bbil(køb|en|er)?\\b"
+       "Claude Sonnet 5.5: bilkoeb"
       ]
      },
      {
@@ -4529,7 +4820,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -4559,15 +4850,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad betyder et bilkøb om et år for kundens investeringsmuligheder?",
     "intent": {
      "id": "bilkoeb",
      "label": "Planlagt bilkøb",
      "matched_terms": [
-      "\\bbil(køb|en|er)?\\b"
+      "Claude Sonnet 5.5: bilkoeb"
      ],
      "parameters": {
       "horizon_years": 1
@@ -4791,7 +5082,18 @@
      "TK-04/calc/assistent-bilkoeb-loft"
     ],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Bilkøbet om ca. 1 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så der kan ikke beregnes, hvor meget der kan investeres. Der mangler bilens pris, øvrigt forbrug og kundens reserve; registreret opsparing er 77.000 kr.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -4815,7 +5117,7 @@
       "step": "1 hensigt",
       "intent": "bilkoeb",
       "matched_terms": [
-       "\\bbil(køb|en|er)?\\b"
+       "Claude Sonnet 5.5: bilkoeb"
       ]
      },
      {
@@ -4836,7 +5138,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -4866,15 +5168,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad betyder et bilkøb om to år for kundens investeringsmuligheder?",
     "intent": {
      "id": "bilkoeb",
      "label": "Planlagt bilkøb",
      "matched_terms": [
-      "\\bbil(køb|en|er)?\\b"
+      "Claude Sonnet 5.5: bilkoeb"
      ],
      "parameters": {
       "horizon_years": 2
@@ -5098,7 +5400,18 @@
      "TK-04/calc/assistent-bilkoeb-loft"
     ],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Bilkøb om ca. 2 år er ikke dokumenteret og kan endnu ikke indregnes i, hvor meget der kan investeres. Der mangler bilens pris, øvrigt forbrug og kundens reserve; registreret opsparing er 77.000 kr.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -5122,7 +5435,7 @@
       "step": "1 hensigt",
       "intent": "bilkoeb",
       "matched_terms": [
-       "\\bbil(køb|en|er)?\\b"
+       "Claude Sonnet 5.5: bilkoeb"
       ]
      },
      {
@@ -5143,7 +5456,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -5173,15 +5486,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad betyder et bilkøb om tre år for kundens investeringsmuligheder?",
     "intent": {
      "id": "bilkoeb",
      "label": "Planlagt bilkøb",
      "matched_terms": [
-      "\\bbil(køb|en|er)?\\b"
+      "Claude Sonnet 5.5: bilkoeb"
      ],
      "parameters": {
       "horizon_years": 3
@@ -5405,7 +5718,18 @@
      "TK-04/calc/assistent-bilkoeb-loft"
     ],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Et bilkøb om ca. 3 år kan påvirke, hvor meget der kan investeres, men det er ikke dokumenteret, og loftet kan ikke beregnes endnu. Der mangler oplysninger om bilens pris, øvrigt forbrug og kundens reserve; registreret opsparing er 77.000 kr.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -5429,7 +5753,7 @@
       "step": "1 hensigt",
       "intent": "bilkoeb",
       "matched_terms": [
-       "\\bbil(køb|en|er)?\\b"
+       "Claude Sonnet 5.5: bilkoeb"
       ]
      },
      {
@@ -5450,7 +5774,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -5480,15 +5804,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad betyder et bilkøb om fire år for kundens investeringsmuligheder?",
     "intent": {
      "id": "bilkoeb",
      "label": "Planlagt bilkøb",
      "matched_terms": [
-      "\\bbil(køb|en|er)?\\b"
+      "Claude Sonnet 5.5: bilkoeb"
      ],
      "parameters": {
       "horizon_years": 4
@@ -5712,7 +6036,18 @@
      "TK-04/calc/assistent-bilkoeb-loft"
     ],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Bilkøbet om ca. 4 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget; det investerbare beløb kan ikke beregnes, da øvrigt forbrug, reserve og bilens pris mangler. Registreret opsparing er 77.000 kr.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -5736,7 +6071,7 @@
       "step": "1 hensigt",
       "intent": "bilkoeb",
       "matched_terms": [
-       "\\bbil(køb|en|er)?\\b"
+       "Claude Sonnet 5.5: bilkoeb"
       ]
      },
      {
@@ -5757,7 +6092,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -5787,15 +6122,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad betyder et bilkøb om fem år for kundens investeringsmuligheder?",
     "intent": {
      "id": "bilkoeb",
      "label": "Planlagt bilkøb",
      "matched_terms": [
-      "\\bbil(køb|en|er)?\\b"
+      "Claude Sonnet 5.5: bilkoeb"
      ],
      "parameters": {
       "horizon_years": 5
@@ -6019,7 +6354,18 @@
      "TK-04/calc/assistent-bilkoeb-loft"
     ],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Et bilkøb om ca. 5 år er endnu ikke med i investeringsgrundlaget, og det er hverken oplyst af kunden eller dokumenteret. Det kan ikke beregnes, hvad der kan investeres, før bilens pris, øvrigt forbrug og kundens reserve kendes (registreret opsparing: 77.000 kr.).",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -6043,7 +6389,7 @@
       "step": "1 hensigt",
       "intent": "bilkoeb",
       "matched_terms": [
-       "\\bbil(køb|en|er)?\\b"
+       "Claude Sonnet 5.5: bilkoeb"
       ]
      },
      {
@@ -6064,7 +6410,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -6094,15 +6440,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad betyder et bilkøb om seks år for kundens investeringsmuligheder?",
     "intent": {
      "id": "bilkoeb",
      "label": "Planlagt bilkøb",
      "matched_terms": [
-      "\\bbil(køb|en|er)?\\b"
+      "Claude Sonnet 5.5: bilkoeb"
      ],
      "parameters": {
       "horizon_years": 6
@@ -6326,7 +6672,18 @@
      "TK-04/calc/assistent-bilkoeb-loft"
     ],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Bilkøbet om ca. 6 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så det kan ikke beregnes, hvad der kan investeres. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 77.000 kr.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -6350,7 +6707,7 @@
       "step": "1 hensigt",
       "intent": "bilkoeb",
       "matched_terms": [
-       "\\bbil(køb|en|er)?\\b"
+       "Claude Sonnet 5.5: bilkoeb"
       ]
      },
      {
@@ -6371,7 +6728,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -6401,15 +6758,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad betyder et bilkøb om syv år for kundens investeringsmuligheder?",
     "intent": {
      "id": "bilkoeb",
      "label": "Planlagt bilkøb",
      "matched_terms": [
-      "\\bbil(køb|en|er)?\\b"
+      "Claude Sonnet 5.5: bilkoeb"
      ],
      "parameters": {
       "horizon_years": 7
@@ -6633,7 +6990,18 @@
      "TK-04/calc/assistent-bilkoeb-loft"
     ],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Bilkøb om ca. 7 år er ikke med i investeringsgrundlaget, og effekten på investeringsmulighederne kan ikke beregnes endnu. Det mangler oplysninger om øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 77.000 kr.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -6657,7 +7025,7 @@
       "step": "1 hensigt",
       "intent": "bilkoeb",
       "matched_terms": [
-       "\\bbil(køb|en|er)?\\b"
+       "Claude Sonnet 5.5: bilkoeb"
       ]
      },
      {
@@ -6678,7 +7046,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -6708,15 +7076,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad betyder et bilkøb om otte år for kundens investeringsmuligheder?",
     "intent": {
      "id": "bilkoeb",
      "label": "Planlagt bilkøb",
      "matched_terms": [
-      "\\bbil(køb|en|er)?\\b"
+      "Claude Sonnet 5.5: bilkoeb"
      ],
      "parameters": {
       "horizon_years": 8
@@ -6940,7 +7308,18 @@
      "TK-04/calc/assistent-bilkoeb-loft"
     ],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Bilkøb om ca. 8 år er potentielt relevant, men er ikke oplyst af kunden eller dokumenteret. Investeringsloftet kan ikke beregnes, da øvrigt forbrug, kundens reserve og bilens pris mangler; registreret opsparing er 77.000 kr.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -6964,7 +7343,7 @@
       "step": "1 hensigt",
       "intent": "bilkoeb",
       "matched_terms": [
-       "\\bbil(køb|en|er)?\\b"
+       "Claude Sonnet 5.5: bilkoeb"
       ]
      },
      {
@@ -6985,7 +7364,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -7015,15 +7394,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad betyder et bilkøb om ni år for kundens investeringsmuligheder?",
     "intent": {
      "id": "bilkoeb",
      "label": "Planlagt bilkøb",
      "matched_terms": [
-      "\\bbil(køb|en|er)?\\b"
+      "Claude Sonnet 5.5: bilkoeb"
      ],
      "parameters": {
       "horizon_years": 9
@@ -7247,7 +7626,18 @@
      "TK-04/calc/assistent-bilkoeb-loft"
     ],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Bilkøbet om ca. 9 år er hverken oplyst af kunden eller dokumenteret, så effekten på investeringsmulighederne kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 77.000 kr.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7271,7 +7661,7 @@
       "step": "1 hensigt",
       "intent": "bilkoeb",
       "matched_terms": [
-       "\\bbil(køb|en|er)?\\b"
+       "Claude Sonnet 5.5: bilkoeb"
       ]
      },
      {
@@ -7292,7 +7682,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -7322,15 +7712,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad betyder et bilkøb om ti år for kundens investeringsmuligheder?",
     "intent": {
      "id": "bilkoeb",
      "label": "Planlagt bilkøb",
      "matched_terms": [
-      "\\bbil(køb|en|er)?\\b"
+      "Claude Sonnet 5.5: bilkoeb"
      ],
      "parameters": {
       "horizon_years": 10
@@ -7554,7 +7944,18 @@
      "TK-04/calc/assistent-bilkoeb-loft"
     ],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Bilkøbet om ca. 10 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så effekten på investeringsmulighederne kan ikke beregnes. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 77.000 kr.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7578,7 +7979,7 @@
       "step": "1 hensigt",
       "intent": "bilkoeb",
       "matched_terms": [
-       "\\bbil(køb|en|er)?\\b"
+       "Claude Sonnet 5.5: bilkoeb"
       ]
      },
      {
@@ -7599,7 +8000,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -7629,15 +8030,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad med boligen?",
     "intent": {
      "id": "emne",
      "label": "Fagområde",
      "matched_terms": [
-      "bolig"
+      "Claude Sonnet 5.5: emne"
      ],
      "parameters": {}
     },
@@ -7668,7 +8069,18 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 3 opmærksomhedspunkter på listen.",
+    "summary": "Der er allerede identificeret 3 punkter inden for Bolig på listen for TK-04. Materialet indeholder ingen yderligere detaljer om boligen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7692,7 +8104,7 @@
       "step": "1 hensigt",
       "intent": "emne",
       "matched_terms": [
-       "bolig"
+       "Claude Sonnet 5.5: emne"
       ]
      },
      {
@@ -7711,7 +8123,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -7735,15 +8147,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad med budgettet?",
     "intent": {
      "id": "emne",
      "label": "Fagområde",
      "matched_terms": [
-      "budget"
+      "Claude Sonnet 5.5: emne"
      ],
      "parameters": {}
     },
@@ -7777,7 +8189,18 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 6 opmærksomhedspunkter på listen.",
+    "summary": "Materialet indeholder ingen budgetoplysninger for TK-04. Det viser kun, at fagområdet Privatøkonomi og kredit allerede er identificeret med 6 punkter på listen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7801,7 +8224,7 @@
       "step": "1 hensigt",
       "intent": "emne",
       "matched_terms": [
-       "budget"
+       "Claude Sonnet 5.5: emne"
       ]
      },
      {
@@ -7820,7 +8243,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -7844,46 +8267,189 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad med investeringerne?",
     "intent": {
-     "id": "emne",
-     "label": "Fagområde",
+     "id": "gaeld_foer_investering",
+     "label": "Gæld eller investering",
      "matched_terms": [
-      "investering"
+      "Claude Sonnet 5.5: gaeld_foer_investering"
      ],
      "parameters": {}
     },
     "meeting_relation": {
-     "relation": "ingen",
+     "relation": "direkte",
      "meeting_request": "Min afdragsfrihed udløber næste år. Hvad betyder det for os?",
      "question_topics_da": [
+      "Privatøkonomi og kredit",
       "Investering"
      ]
     },
     "agents_consulted": [
      {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
       "agent": "investment",
       "label": "Investering"
+     },
+     {
+      "agent": "tax",
+      "label": "Skat"
      }
     ],
-    "outcome": "allerede_identificeret",
-    "outcome_da": "Allerede identificeret",
+    "outcome": "potentielt_relevant",
+    "outcome_da": "Potentielt relevant",
     "points": [
-     "3 punkter inden for Investering er på listen."
+     "Registreret gæld: billån i Lån & Spar 239.000 kr.",
+     "Realkreditlån 1.073.000 kr. med rente 4 %."
     ],
-    "existing_card_ids": [
-     "TK-04/inv/INV-KONC-DK0062498333",
-     "TK-04/inv/INV-ANDEL",
-     "TK-04/skat/OPT-02"
-    ],
-    "proposed_item": null,
+    "existing_card_ids": [],
+    "proposed_item": {
+     "card_id": "TK-04/assistent/GAELD-RENTE",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K1",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: debt.car_loan.rate.",
+      "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 100
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 30.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 2,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Rente og ÅOP på billån i Lån & Spar.",
+     "default_selected": false,
+     "outcome_rank": 5,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-04/car_loan_own"
+      ],
+      "customer_stated": [],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "debt.car_loan.rate"
+      ],
+      "decisive_missing": [
+       "debt.car_loan.rate"
+      ],
+      "summary_da": "1 dokumenteret, 1 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-04/assistent/GAELD-RENTE",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-04",
+      "meeting_id": "TK-04/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-14T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "direct",
+       "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+      },
+      "headline": "Renten på kundens gæld mangler, før gæld og investering kan sammenlignes",
+      "why": "Spørgsmål fra rådgiveren. Gælden er registreret, men renten mangler (VM-C, privatøkonomi og kredit).",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-04/car_loan_own"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "debt.car_loan.rate",
+        "description": "Rente og ÅOP på billån i Lån & Spar.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Valg mellem at afvikle gæld og at investere"
+        ],
+        "decisive": true
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.GAELD-RENTE",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "BUDGET",
+       "GAELD",
+       "INVESTERING"
+      ],
+      "customer_need": "Rådgiveren vil vurdere, om gæld bør afvikles, før der investeres.",
+      "finding": "Kunden har billån i Lån & Spar 239.000 kr. Renten er ikke registreret i sagen.",
+      "significance": "Uden renten kan gevinsten ved at afvikle ikke stilles op mod en forventet investering.",
+      "first_question": "Hvilken rente og hvilke gebyrer betaler du på lånet, og kan det indfries uden ekstra omkostninger?",
+      "need_ids": [],
+      "amounts": [
+       "TK-04/car_loan_own"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Dannet efter rådgiverens spørgsmål. Ingen regel om, hvornår gæld bør afvikles før investering, er godkendt; kortet peger kun på den manglende oplysning."
+     },
+     "origin": "assistant",
+     "calculations": []
+    },
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 3 opmærksomhedspunkter på listen.",
+    "summary": "Materialet kan ikke afgøre, om gælden bør afvikles før investering, da renten på billånet i Lån & Spar (239.000 kr.) ikke er registreret. Realkreditlånet på 1.073.000 kr. har en rente på 4 %, men en sammenligning kræver billånets rente.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7905,44 +8471,54 @@
     "trace": [
      {
       "step": "1 hensigt",
-      "intent": "emne",
+      "intent": "gaeld_foer_investering",
       "matched_terms": [
-       "investering"
+       "Claude Sonnet 5.5: gaeld_foer_investering"
       ]
      },
      {
       "step": "2 mødeønske",
       "question_topics": [
+       "budget",
        "investment"
       ],
-      "relation": "ingen"
+      "relation": "direkte"
      },
      {
       "step": "3 fagagenter",
       "agents": [
-       "investment"
+       "budget",
+       "investment",
+       "tax"
       ]
      },
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
-      "info_ids": []
+      "info_ids": [
+       "TK-04/car_loan_own",
+       "TK-04/ext_other_debt",
+       "TK-04/mortgage_balance",
+       "TK-04/mortgage_rate"
+      ]
      },
      {
       "step": "6 prioritering",
-      "status": "intet nyt kort"
+      "section": "needs_clarification",
+      "rank": 2,
+      "customer_value_class": "K1"
      },
      {
       "step": "7 dublettjek",
-      "existing": 3
+      "existing": 0
      },
      {
       "step": "8 svar",
-      "outcome": "allerede_identificeret"
+      "outcome": "potentielt_relevant"
      }
     ]
    },
@@ -7950,15 +8526,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad med pensionen?",
     "intent": {
      "id": "emne",
      "label": "Fagområde",
      "matched_terms": [
-      "pension"
+      "Claude Sonnet 5.5: emne"
      ],
      "parameters": {}
     },
@@ -7978,9 +8554,10 @@
     "outcome": "allerede_identificeret",
     "outcome_da": "Allerede identificeret",
     "points": [
-     "2 punkter inden for Pension er på listen."
+     "3 punkter inden for Pension er på listen."
     ],
     "existing_card_ids": [
+     "TK-04/inv/INV-SAMLET",
      "TK-04/pension/PEN-FLERE",
      "TK-04/pension/PEN-SELVST"
     ],
@@ -7988,7 +8565,18 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 2 opmærksomhedspunkter på listen.",
+    "summary": "Pension er allerede identificeret som fagområde for TK-04, og der er 3 punkter inden for Pension på listen. Materialet indeholder ingen yderligere oplysninger om pensionen.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -8012,7 +8600,7 @@
       "step": "1 hensigt",
       "intent": "emne",
       "matched_terms": [
-       "pension"
+       "Claude Sonnet 5.5: emne"
       ]
      },
      {
@@ -8031,7 +8619,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -8043,7 +8631,7 @@
      },
      {
       "step": "7 dublettjek",
-      "existing": 2
+      "existing": 3
      },
      {
       "step": "8 svar",
@@ -8055,15 +8643,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad med skatten?",
     "intent": {
      "id": "skat",
      "label": "Skat",
      "matched_terms": [
-      "skat"
+      "Claude Sonnet 5.5: skat"
      ],
      "parameters": {}
     },
@@ -8096,7 +8684,18 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Det er allerede belyst i 4 opmærksomhedspunkter på listen.",
+    "summary": "Skatteagenten har allerede identificeret 4 skattemæssige punkter. Ingen af de 4 er endnu foreslået til mødematerialet, så de bør vurderes til mødet.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "claude"
+     },
+     {
+      "task": "formuler",
+      "source": "claude"
+     }
+    ],
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -8120,7 +8719,7 @@
       "step": "1 hensigt",
       "intent": "skat",
       "matched_terms": [
-       "skat"
+       "Claude Sonnet 5.5: skat"
       ]
      },
      {
@@ -8139,7 +8738,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "49b170c5a8bca7e0"
+      "pipeline_hash": "7790e90ddc4b0d95"
      },
      {
       "step": "5 dokumentation",
@@ -8159,6 +8758,30 @@
      }
     ]
    }
+  }
+ },
+ "language_model": {
+  "model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
+  "meeting_request": {
+   "source": "Claude Sonnet 5.5",
+   "topics": [
+    "housing"
+   ],
+   "reading_da": "Kunden ønsker at høre, hvad udløbet af afdragsfriheden næste år betyder for kunden og dennes husstand.",
+   "rules_topics": [
+    "housing",
+    "budget"
+   ],
+   "differs": [
+    "budget"
+   ],
+   "differs_da": [
+    "Privatøkonomi og kredit: kun reglerne"
+   ]
+  },
+  "plan_brief": {
+   "source": "Claude Sonnet 5.5",
+   "brief_da": "Mødet skal først og fremmest handle om, at ny afdragsfrihed kræver, at kunden kan klare et fastforrentet lån med afdrag, og at partnerens indkomst indgår i husstandens nettoindkomst. Indhent før mødet ejendomsværdien, så belåningsgrad og bidrag kan belyses."
   }
  }
 }

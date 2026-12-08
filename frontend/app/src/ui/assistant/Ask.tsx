@@ -19,9 +19,11 @@ interface AskProps {
   busy: boolean
   onAsk: (q: string) => void
   simulated: boolean
+  /** Navn på den rigtige sprogmodel, når svarene er forudberegnet med den. */
+  llm?: string | null
 }
 
-export function AskBox({ examples, busy, onAsk, simulated }: AskProps) {
+export function AskBox({ examples, busy, onAsk, simulated, llm }: AskProps) {
   const [q, setQ] = useState('')
   const [focus, setFocus] = useState(false)
   const ref = useRef<HTMLInputElement>(null)
@@ -46,7 +48,9 @@ export function AskBox({ examples, busy, onAsk, simulated }: AskProps) {
           placeholder="Mangler du et opmærksomhedspunkt?" autoComplete="off" data-testid="ask-input" />
         <button type="submit" disabled={busy || !q.trim()} aria-label="Spørg">{busy ? '…' : 'Spørg'}</button>
       </form>
-      {simulated && <p className="ra-sim-note">Simuleret sprogmodel · svarene kommer fra fagagenterne</p>}
+      {simulated && (llm
+        ? <p className="ra-sim-note" data-testid="llm-note">Formuleret af {llm.split(' (')[0]}, forudberegnet på fiktive data · indholdet kommer fra fagagenterne</p>
+        : <p className="ra-sim-note">Simuleret sprogmodel · svarene kommer fra fagagenterne</p>)}
     </div>
   )
 }
@@ -97,6 +101,7 @@ function Answer({ c, model, state, onClose, onAdd, onDismiss, onShow }: { c: Con
       </div>
       <p className={`ra-outcome ${OUTCOME_CLASS[a.outcome]}`} data-testid="outcome">{a.outcome_da}</p>
       <p className="ra-answer-sum">{a.summary}</p>
+      {a.summary_source === 'claude' && <p className="ra-sim" data-testid="answer-llm">Sammenfatning skrevet af sprogmodellen og kontrolleret af vagten.</p>}
       {a.points.length > 0 && <ul className="ra-points">{a.points.slice(0, 4).map((p) => <li key={p}>{p}</li>)}</ul>}
 
       {prop && (

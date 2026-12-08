@@ -78,14 +78,15 @@ def test_vindue_er_parameter_A055():
 def test_tk04_investering_droeftet_for_nylig_nedtones_sidst_og_ikke_forvalgt():
     out = kør("TK-04")
     pri = [it["card_id"].split("/", 1)[1] for it in out["sections"]["prioritized"]]
-    nedtonet = ["inv/INV-KONC-DK0062498333", "inv/INV-ANDEL", "skat/OPT-02"]
-    assert pri[-3:] == nedtonet
+    # INV-SAMLET (samlet risikoprofil, BEK 760 § 9) er også investering og nedtones
+    nedtonet = ["inv/INV-KONC-DK0062498333", "inv/INV-ANDEL", "skat/OPT-02", "inv/INV-SAMLET"]
+    assert pri[-4:] == nedtonet
     for k in nedtonet:
         it = items(out)[k]
         assert it["history"]["effect"] == "demoted"
         assert it["default_selected"] is False
         assert "8/10 2026" in it["priority_reasons"][-1] and "A-055" in it["priority_reasons"][-1]
-    assert "3 punkter er nedtonet" in out["meeting_history"]["reminder_da"]
+    assert "4 punkter er nedtonet" in out["meeting_history"]["reminder_da"]
 
 
 def test_kunden_beder_selv_om_emnet_igen_ingen_nedtoning():

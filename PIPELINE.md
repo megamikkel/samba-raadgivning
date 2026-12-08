@@ -93,6 +93,12 @@ v1.1 (7/12 2026) er additiv i forhold til v1.0: `meeting_history` og `items[].hi
 
 `card.confidence` vises som: `sufficient` = Tilstrækkeligt belyst, `conditional` = Betinget, `unresolved` = Uafklaret.
 
+## Samlet risikoprofil og oplysningspligter (7/12 2026, aften)
+- **INV-SAMLET** (investeringsagenten, `r_samlet`): depot + aktiesparekonto + pension ses samlet (BEK nr. 760 af 14/06/2024 § 9). Kendes pensionens aktieandel ikke, vises et interval (fx TK-07: 30,9–92,1 %). Mangler: pensionens investeringsprofil og kundens tabsevne. Confidence `conditional`. [verificeres af Compliance]
+- **L-006** (MiFID II art. 24, stk. 4): oplysning før rådgivning om rådgivningens karakter, risici og omkostninger. Sættes på alle direkte investeringskort.
+- **L-007** (MiFID II art. 25, stk. 6): erklæring om egnethed før handel. Kun på kort, hvor handel kan komme på tale (INV-SALG, INV-KONC, INV-ANDEL).
+- Pligterne placeres på kortene (dispositionens pkt. 2), ikke som generel liste. Arbejdsfladen viser dem på rækken og samlet i mødematerialet.
+
 ## Facit og blind kontrol (7/12 2026)
 
 - 50 facitpunkter fra testkundernes `expected_observations` er tests i `tests/test_pipeline.py`.

@@ -92,6 +92,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
                 {model.meeting.topics.join(' · ')}
                 {model.meeting.derived.length > 0 && <span className="ra-muted">{model.meeting.topics.length ? ' · ' : ''}Også relevant: {model.meeting.derived.join(', ').toLowerCase()}</span>}
               </p>
+              <LlmReading model={model} />
               {model.history && (
                 <p className="ra-history" data-testid="history-reminder">
                   {model.history.reminder_da}{' '}
@@ -101,7 +102,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
                 </p>
               )}
             </section>
-            {model.byOutcome && <PlanBar state={state} onApprove={() => dispatch({ type: 'approvePlan', at: new Date().toISOString() })} />}
+            {model.byOutcome && <PlanBar brief={model.fixture.language_model?.plan_brief} state={state} onApprove={() => dispatch({ type: 'approvePlan', at: new Date().toISOString() })} />}
             <ObservationList model={model} state={state} variant={variant} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight}
               onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.title, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })}
               onMove={(group, ids, o, from, to) => dispatch({ type: 'reorder', group, ids, id: o.id, title: o.title, from, to, at: new Date().toISOString() })} />
@@ -115,19 +116,37 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
           onAdd={(a) => a.proposed_item && dispatch({ type: 'add', item: a.proposed_item })}
           onDismiss={(cardId) => dispatch({ type: 'dismiss', cardId })}
           onShow={show} />
-        <AskBox examples={model.fixture.assistant.examples} busy={!!busy} onAsk={ask} simulated={provider.simulated} />
+        <AskBox examples={model.fixture.assistant.examples} busy={!!busy} onAsk={ask} simulated={provider.simulated}
+          llm={Object.values(model.fixture.assistant.answers).some((a) => a.summary_source === 'claude') ? (model.fixture.language_model?.model ?? null) : null} />
       </footer>
     </aside>
   )
 }
 
 /** Hybrid intelligens: motoren foreslår rækkefølge og udfald; rådgiveren ændrer og godkender, før planen bruges. */
-function PlanBar({ state, onApprove }: { state: WorkState; onApprove: () => void }) {
+/** Sprogmodellens læsning af mødeønsket: en anden læsning ved siden af reglerne. Uenighed vises, men ændrer ikke planen. */
+function LlmReading({ model }: { model: CaseModel }) {
+  const m = model.fixture.language_model?.meeting_request
+  if (!m?.reading_da) return null
+  return (
+    <div className="ra-llm" data-testid="llm-reading">
+      <p><span className="ra-llm-tag">Sprogmodel</span> {m.reading_da}</p>
+      {m.differs_da && m.differs_da.length > 0 && (
+        <p className="ra-muted" data-testid="llm-differs">Læser emnerne anderledes end reglerne ({m.differs_da.join('; ')}). Planen følger reglerne; vurdér selv.</p>
+      )}
+    </div>
+  )
+}
+
+function PlanBar({ state, onApprove, brief }: { state: WorkState; onApprove: () => void; brief?: { source: string; brief_da: string | null } }) {
   const [open, setOpen] = useState(false)
   const n = state.log.length
   const ok = state.planApproved
   return (
     <section className={`ra-planbar${ok ? ' is-approved' : ''}`} aria-label="Mødeplan" data-testid="planbar">
+      {brief?.brief_da && (
+        <p className="ra-plan-brief" data-testid="plan-brief"><span className="ra-llm-tag">Sprogmodel</span> {brief.brief_da}</p>
+      )}
       <p className="ra-planbar-text" data-testid="plan-status">
         {ok
           ? <>Mødeplan godkendt {timeDa(ok.at)}{ok.changes ? ` med ${ok.changes} ${ok.changes === 1 ? 'ændring' : 'ændringer'}` : ' uden ændringer'} af motorens forslag.</>

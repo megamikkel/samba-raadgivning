@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "5bc07c6"
+  "git_sha": "7d86bce"
  },
  "case": {
   "customer_case_id": "TK-07",
@@ -433,6 +433,14 @@
       {
        "ref_type": "information",
        "ref_id": "TK-07/OPF/pos_XF-MEDICO"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-07/legal/L-006"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-07/legal/L-007"
       }
      ],
      "confidence": "sufficient",
@@ -446,7 +454,10 @@
        "version": "0.2.0"
       }
      ],
-     "legal": [],
+     "legal": [
+      "TK-07/legal/L-006",
+      "TK-07/legal/L-007"
+     ],
      "observation_kind": "risk_flag",
      "facets": [
       "INVESTERING"
@@ -577,6 +588,14 @@
       {
        "ref_type": "calculation",
        "ref_id": "TK-07/calc/inv-aktieandel-med-ask"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-07/legal/L-006"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-07/legal/L-007"
       }
      ],
      "confidence": "conditional",
@@ -600,7 +619,10 @@
        "version": "0.2.0"
       }
      ],
-     "legal": [],
+     "legal": [
+      "TK-07/legal/L-006",
+      "TK-07/legal/L-007"
+     ],
      "observation_kind": "finding",
      "facets": [
       "INVESTERING"
@@ -723,6 +745,14 @@
       {
        "ref_type": "calculation",
        "ref_id": "TK-07/calc/inv-salg"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-07/legal/L-006"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-07/legal/L-007"
       }
      ],
      "confidence": "conditional",
@@ -753,7 +783,10 @@
        "version": "0.2.0"
       }
      ],
-     "legal": [],
+     "legal": [
+      "TK-07/legal/L-006",
+      "TK-07/legal/L-007"
+     ],
      "observation_kind": "finding",
      "facets": [
       "INVESTERING",
@@ -774,6 +807,176 @@
       "basis": null
      },
      "escalation": "Investering"
+    }
+   },
+   {
+    "card_id": "TK-07/inv/INV-SAMLET",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 4,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
+    "default_selected": false,
+    "outcome_rank": 1,
+    "data_basis": {
+     "calculated": [
+      "TK-07/calc/inv-aktieandel-samlet"
+     ],
+     "documented": [
+      "TK-07/OPF/ask_value",
+      "TK-07/OPF/pos_XF-GLOBAL-UDL",
+      "TK-07/OPF/pos_XF-MEDICO",
+      "TK-07/OPF/pos_XF-OBL-DK",
+      "TK-07/OPF/pos_XF-TEK-AKK"
+     ],
+     "customer_stated": [
+      "TK-07/OPF/pension_value"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.investment_profile",
+      "investment.loss_capacity"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 5 dokumenteret, 1 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-07/inv/INV-SAMLET",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-07",
+     "meeting_id": "TK-07/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "investment",
+     "domain": "investment",
+     "created_at": "2026-12-10T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?"
+     },
+     "headline": "Samlet billede: det frie depot er 36,5 % af formuen på 5.062.000 kr.",
+     "why": "BEK 760 § 9 kræver oplysninger om kundens finansielle situation, herunder evne til at bære tab, og risikovillighed, før der rådgives.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-GLOBAL-UDL"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-MEDICO"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-TEK-AKK"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pos_XF-OBL-DK"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/ask_value"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-07/OPF/pension_value"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-07/calc/inv-aktieandel-samlet"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-07/legal/L-006"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "pension.investment_profile",
+       "description": "Investeringsprofil eller aktieandel i pensionsordningerne (PensionsInfo eller udbyder).",
+       "who_can_supply": "customer",
+       "affects": [
+        "Samlet risiko"
+       ],
+       "decisive": false
+      },
+      {
+       "field": "investment.loss_capacity",
+       "description": "Kundens evne til at bære tab set i forhold til hele formuen (BEK 760 § 9, stk. 1, nr. 2).",
+       "who_can_supply": "customer",
+       "affects": [
+        "Egnethed"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "investment.INV-SAMLET",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [
+      "TK-07/legal/L-006"
+     ],
+     "observation_kind": "finding",
+     "facets": [
+      "INVESTERING",
+      "PENSION"
+     ],
+     "customer_need": "Investeringerne skal passe til kundens samlede økonomi, tabsevne og risikovillighed.",
+     "finding": "Formuen består af frit depot 1.850.000 kr., aktiesparekonto 112.000 kr., pension 3.100.000 kr. (kundeoplyst). Samlet aktieandel mellem 30,9 % og 92,1 %, fordi fordelingen i pensionen ikke kendes. Profilen Moderat er registreret for depotet; om den dækker pension og aktiesparekonto, fremgår ikke (Q-32).",
+     "significance": "Risikoen i depotet skal ses sammen med risikoen i pensionen. Agenten anbefaler ikke køb eller salg (D-11).",
+     "first_question": "Hvordan er din pension investeret, og hvor stort et fald i hele formuen kan du leve med?",
+     "need_ids": [],
+     "amounts": [
+      "TK-07/calc/inv-aktieandel-samlet"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering",
+     "notes_for_adviser": "Lovgrundlag: BEK nr. 760 af 14/06/2024 § 9 (læst 7/12 2026). [verificeres af Compliance]"
     }
    },
    {
@@ -814,14 +1017,14 @@
      "reason": "Drøftet på mødet 12/11 2026; kunden har selv bedt om emnet igen.",
      "note_da": "Drøftet 12/11 2026, kunden spørger igen"
     },
-    "rank": 4,
+    "rank": 5,
     "depends_on": [],
     "prerequisite_for": [],
     "outcome": "include_if",
     "outcome_da": "Medtag, hvis",
     "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
     "default_selected": false,
-    "outcome_rank": 1,
+    "outcome_rank": 2,
     "data_basis": {
      "calculated": [
       "TK-07/calc/skat-marginal",
@@ -991,14 +1194,14 @@
      "status": "unknown",
      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
     },
-    "rank": 5,
+    "rank": 6,
     "depends_on": [],
     "prerequisite_for": [],
     "outcome": "include_if",
     "outcome_da": "Medtag, hvis",
     "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
     "default_selected": false,
-    "outcome_rank": 2,
+    "outcome_rank": 3,
     "data_basis": {
      "calculated": [
       "TK-07/calc/skat-ask-diff",
@@ -1146,14 +1349,14 @@
      "status": "unknown",
      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
     },
-    "rank": 6,
+    "rank": 7,
     "depends_on": [],
     "prerequisite_for": [],
     "outcome": "include_if",
     "outcome_da": "Medtag, hvis",
     "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
     "default_selected": false,
-    "outcome_rank": 3,
+    "outcome_rank": 4,
     "data_basis": {
      "calculated": [
       "TK-07/calc/skat-realisering"
@@ -1292,14 +1495,14 @@
      "reason": "Drøftet på mødet 12/11 2026; kunden har selv bedt om emnet igen.",
      "note_da": "Drøftet 12/11 2026, kunden spørger igen"
     },
-    "rank": 7,
+    "rank": 8,
     "depends_on": [],
     "prerequisite_for": [],
     "outcome": "include_if",
     "outcome_da": "Medtag, hvis",
     "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
     "default_selected": false,
-    "outcome_rank": 4,
+    "outcome_rank": 5,
     "data_basis": {
      "calculated": [],
      "documented": [],
@@ -1426,7 +1629,7 @@
      "status": "unknown",
      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
     },
-    "rank": 8,
+    "rank": 9,
     "depends_on": [],
     "prerequisite_for": [],
     "outcome": "omit",
@@ -1553,7 +1756,7 @@
      "status": "unknown",
      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
     },
-    "rank": 9,
+    "rank": 10,
     "depends_on": [],
     "prerequisite_for": [],
     "outcome": "omit",
@@ -1915,6 +2118,10 @@
       {
        "ref_type": "information",
        "ref_id": "TK-07/OPF/investment_goal"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-07/legal/L-006"
       }
      ],
      "confidence": "unresolved",
@@ -1947,7 +2154,9 @@
        "version": "0.2.0"
       }
      ],
-     "legal": [],
+     "legal": [
+      "TK-07/legal/L-006"
+     ],
      "observation_kind": "data_gap",
      "facets": [
       "INVESTERING",
@@ -2107,6 +2316,37 @@
    },
    "result_status": "calculated",
    "expression": "620.000 × 100 % + 540.000 × 100 % + 290.000 × 100 % + 400.000 × 0 % + 112.000 × 100 % = 1.562.000 DKK. Ud af 1.962.000 DKK er det 79,6 %."
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-07/calc/inv-aktieandel-samlet",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "engine": "investment.look_through",
+   "engine_version": "0.3.0",
+   "formula_ref": "INV §6 ANDEL / BEK 760 § 9",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-07/OPF/pos_XF-GLOBAL-UDL",
+    "TK-07/OPF/pos_XF-MEDICO",
+    "TK-07/OPF/pos_XF-TEK-AKK",
+    "TK-07/OPF/pos_XF-OBL-DK",
+    "TK-07/OPF/ask_value",
+    "TK-07/OPF/pension_value"
+   ],
+   "parameters": [],
+   "result": {
+    "value": null,
+    "unit": "percent",
+    "interval": {
+     "low": 30.857368629000394,
+     "high": 92.09798498617147
+    }
+   },
+   "result_status": "interval_only",
+   "expression": "620.000 × 100 % + 540.000 × 100 % + 290.000 × 100 % + 400.000 × 0 % + 112.000 × 100 % + 3.100.000 × ?: aktieandel mellem 30,9 % og 92,1 %.",
+   "quality": "unresolved"
   },
   {
    "record_type": "calculation",
@@ -2364,6 +2604,70 @@
      "decisive": true
     }
    ]
+  },
+  {
+   "record_type": "legal_instance",
+   "contract_version": "2.0",
+   "legal_instance_id": "TK-07/legal/L-006",
+   "rule_id": "L-006",
+   "rule_version": "0.1",
+   "catalogue_version": "0.1-udkast-ikke-godkendt",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "status": "current",
+   "trigger_evidence": [
+    {
+     "ref_type": "card",
+     "ref_id": "TK-07/inv/INV-ANDEL"
+    },
+    {
+     "ref_type": "card",
+     "ref_id": "TK-07/inv/INV-SAMLET"
+    },
+    {
+     "ref_type": "card",
+     "ref_id": "TK-07/inv/INV-KONC-XF-MEDICO"
+    },
+    {
+     "ref_type": "card",
+     "ref_id": "TK-07/inv/INV-SALG"
+    },
+    {
+     "ref_type": "card",
+     "ref_id": "TK-07/inv/INV-EGNET"
+    }
+   ],
+   "deadline": null,
+   "action": "I god tid før rådgivning: oplys om rådgivningen er uafhængig, hvor bred analysen er, om der gives periodisk egnethedsvurdering, samt risici og alle omkostninger og gebyrer.",
+   "display": "show"
+  },
+  {
+   "record_type": "legal_instance",
+   "contract_version": "2.0",
+   "legal_instance_id": "TK-07/legal/L-007",
+   "rule_id": "L-007",
+   "rule_version": "0.1",
+   "catalogue_version": "0.1-udkast-ikke-godkendt",
+   "customer_case_id": "TK-07",
+   "fictional": true,
+   "status": "current",
+   "trigger_evidence": [
+    {
+     "ref_type": "card",
+     "ref_id": "TK-07/inv/INV-ANDEL"
+    },
+    {
+     "ref_type": "card",
+     "ref_id": "TK-07/inv/INV-KONC-XF-MEDICO"
+    },
+    {
+     "ref_type": "card",
+     "ref_id": "TK-07/inv/INV-SALG"
+    }
+   ],
+   "deadline": null,
+   "action": "Før transaktionen: giv kunden en erklæring om egnethed på et varigt medium med den ydede rådgivning og hvordan den passer til kundens præferencer, mål og forhold.",
+   "display": "show"
   }
  ],
  "product_screening": [],
@@ -2418,7 +2722,7 @@
   {
    "step": "agent.investment",
    "version": "0.2.0",
-   "cards": 4,
+   "cards": 5,
    "needs": 0
   },
   {
@@ -2434,7 +2738,7 @@
   {
    "step": "lovkontrol",
    "catalogue": "0.1-udkast-ikke-godkendt",
-   "instances": 1
+   "instances": 3
   },
   {
    "step": "moedehistorik",
@@ -2445,8 +2749,8 @@
   {
    "step": "kvalitetsport",
    "version": "0.1.0",
-   "in": 12,
-   "out": 12,
+   "in": 13,
+   "out": 13,
    "withheld": 0
   },
   {
@@ -2455,5 +2759,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "3eb8962ce4b6ad2d"
+ "content_hash": "eb8bc1c5183b4aa7"
 }

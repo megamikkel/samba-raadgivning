@@ -35,7 +35,7 @@ export function PrototypeApp() {
     <>
       <div className="proto-bar" role="region" aria-label="Prototypevisning">
         <strong>Prototype</strong>
-        <span className="proto-fict">Fiktive testkunder · simuleret sprogmodel · ikke godkendt af banken</span>
+        <span className="proto-fict">Fiktive testkunder · sprogmodel: Claude Sonnet 5.5, forudberegnet · ikke godkendt af banken</span>
         <span className="proto-spacer" />
         <div className="proto-seg" role="radiogroup" aria-label="Variant">
           {VARIANTS.map((x) => (
