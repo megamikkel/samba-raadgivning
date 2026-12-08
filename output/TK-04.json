@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "6d05b8d"
+  "git_sha": "a674882"
  },
  "case": {
   "customer_case_id": "TK-04",
@@ -379,6 +379,10 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": true,
+     "prerequisite_da": {
+      "title": "Afklar før ny afdragsfrihed",
+      "detail": "Kan kunden klare et fastforrentet lån med afdrag"
+     },
      "basis": null
     }
    },
@@ -515,6 +519,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -667,6 +672,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -805,6 +811,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -945,6 +952,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -1115,6 +1123,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -1238,7 +1247,7 @@
     },
     "task": {
      "task_id": "TK-04/inv/INV-KONC-DK0062498333",
-     "title_da": "Drøft koncentrationen i Novo Nordisk B",
+     "title_da": "Drøft Novo Nordisk B",
      "subtitle_da": "51,0 % af depotet",
      "area": "investment",
      "areas_related": [],
@@ -1246,6 +1255,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -1422,6 +1432,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -1610,6 +1621,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": true,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -1794,6 +1806,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    }
@@ -1947,6 +1960,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": true,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -2105,6 +2119,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": true,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -2241,6 +2256,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": true,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -2413,6 +2429,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": true,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -2566,6 +2583,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": true,
+     "prerequisite_da": null,
      "basis": null
     }
    }
@@ -3458,7 +3476,7 @@
   "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
  },
  "task_overview": {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "basis": "A-062 (foreløbig)",
   "total": 15,
   "areas": [
@@ -3633,9 +3651,9 @@
   },
   {
    "step": "opgaver",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "merged": 0
   }
  ],
- "content_hash": "9f8365ad264250ac"
+ "content_hash": "2c5e8e2438089fb4"
 }

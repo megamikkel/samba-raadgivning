@@ -12,30 +12,38 @@ async function open(page: Page, v = 'B', tk = 'TK-07') {
 /** Variant B viser overskrifter; fold et punkt ud, før indholdet testes. */
 async function unfold(page: Page, id: string) {
   const b = page.getByTestId(`fold-${id}`)
+  if (!(await b.count())) await showOther(page)
   if (await b.count() && (await b.getAttribute('aria-expanded')) === 'false') await b.click()
 }
 
 const TID = { med: 'prioritize', maaske: 'include_if', ikke: 'omit' } as const
 type St = keyof typeof TID
 
-/** Status pr. punkt: variant B har én statusvælger (UX-iteration 2), A og C knapperne Prioritér · Måske · Ikke relevant. */
+/** Variant B (DD-35): kategorierne er foldet ind; fold alle kategorier og "Ikke relevant" ud. */
+async function showOther(page: Page) {
+  const closed = page.locator('[data-testid^="grp-"][aria-expanded="false"]')
+  while (await closed.count()) await closed.first().click()
+  const o = page.getByTestId('omit-toggle')
+  if (await o.count() && (await o.getAttribute('aria-expanded')) === 'false') await o.click()
+}
+const isB = async (page: Page, id: string) => (await page.getByTestId(`item-${id}`).getAttribute('data-outcome')) !== null
+
+/** Status pr. punkt: variant B har ét flueben og Med på mødet · Måske · Ikke relevant i detaljen; A og C knapperne. */
 async function setStatus(page: Page, id: string, to: St) {
-  const sel = page.getByTestId(`status-${id}`)
-  if (await sel.count()) await sel.selectOption(TID[to])
-  else await page.getByTestId(`choice-${to}-${id}`).click()
+  await showOther(page)
+  if (await isB(page, id)) {
+    await unfold(page, id)
+    await page.getByTestId(`status-${id}-${TID[to]}`).click()
+  } else await page.getByTestId(`choice-${to}-${id}`).click()
 }
 async function expectStatus(page: Page, id: string, to: St, on = true) {
-  const sel = page.getByTestId(`status-${id}`)
-  if (await sel.count()) {
-    if (on) await expect(sel).toHaveValue(TID[to])
-    else await expect(sel).not.toHaveValue(TID[to])
+  await showOther(page)
+  const it = page.getByTestId(`item-${id}`)
+  if (await isB(page, id)) {
+    if (on) await expect(it).toHaveAttribute('data-outcome', TID[to])
+    else await expect(it).not.toHaveAttribute('data-outcome', TID[to])
   } else if (on) await expect(page.getByTestId(`choice-${to}-${id}`)).toBeChecked()
   else await expect(page.getByTestId(`choice-${to}-${id}`)).not.toBeChecked()
-}
-/** Variant B: "Øvrige rådgivningsmuligheder" er sammenfoldet som standard. */
-async function showOther(page: Page) {
-  const b = page.getByTestId('other-toggle')
-  if (await b.count() && (await b.getAttribute('aria-expanded')) === 'false') await b.click()
 }
 
 for (const v of ['A', 'B', 'C']) {
@@ -85,6 +93,7 @@ test('assistenten: nyt punkt kan godkendes til listen uden at blive valgt', asyn
   await expect(page.getByTestId('outcome')).toHaveText('Potentielt relevant')
   await expect(page.getByTestId('answer-llm')).toBeVisible()
   await page.getByTestId('add-proposal').click()
+  await showOther(page)
   const item = page.getByTestId('item-TK-07/assistent/MAAL-BIL')
   await expect(item).toContainText('Tilføjet fra assistenten')
   await expectStatus(page, 'TK-07/assistent/MAAL-BIL', 'med', false)
@@ -155,7 +164,6 @@ test('potentiel indtjening: mærket og under Medtag, hvis – ikke udeladt (TK-0
   await showOther(page)
   await expect(page.getByTestId('opp-TK-02/inv/INV-SAMLET')).toHaveText('Potentiel indtjening')
   await expect(page.getByTestId('opp-count')).toContainText('med potentiel indtjening')
-  await expect(page.locator('.ra-section-other').getByTestId('item-TK-02/inv/INV-SAMLET')).toHaveCount(1)
   await expectStatus(page, 'TK-02/inv/INV-SAMLET', 'maaske')
   await unfold(page, 'TK-02/inv/INV-SAMLET')
   await expect(page.getByTestId('oppline-TK-02/inv/INV-SAMLET')).toContainText('Kundens behov går først')
@@ -163,6 +171,7 @@ test('potentiel indtjening: mærket og under Medtag, hvis – ikke udeladt (TK-0
 
 test('pensionens aldre: tidligste udbetaling 60 eller 65 år mod ønsket stop (TK-08, A-061)', async ({ page }) => {
   await open(page, 'B', 'TK-08')
+  await showOther(page)
   await expect(page.getByTestId('pt-tag')).toHaveCount(1)
   await expect(page.getByTestId('pt-tag')).toHaveText('Tidligste udbetaling: 60 eller 65 år')
   await unfold(page, 'TK-08/pension/PEN-UDBET')
@@ -188,8 +197,8 @@ test('nøgletal til mødet: forslag, søgning og med i mødematerialet (TK-04, A
 
 test('disposition sag 3 (TK-08): fælden fanges, rådgiveren retter og godkender mødeplanen', async ({ page }) => {
   await open(page, 'B', 'TK-08')
-  const pri = page.locator('.ra-section-prioritize .ra-item')
-  await expect(pri.first()).toHaveAttribute('data-testid', 'item-TK-08/pension/PEN-VILKAAR')         // indhent først
+  await showOther(page)
+  await expect(page.getByTestId('cat-pension').locator('.ra-item').first()).toHaveAttribute('data-testid', 'item-TK-08/pension/PEN-VILKAAR')         // indhent først
   await unfold(page, 'TK-08/pension/PEN-VILKAAR')
   await unfold(page, 'TK-08/pension/PEN-UDBET')
   await expect(page.getByTestId('prep-TK-08/pension/PEN-VILKAAR')).toContainText('indhent før mødet')
@@ -246,6 +255,7 @@ test('disposition sag 3 (TK-08): fælden fanges, rådgiveren retter og godkender
 
 test('oplysningspligter står på kortet og samles i mødematerialet (TK-07)', async ({ page }) => {
   await open(page, 'B', 'TK-07')
+  await showOther(page)
   await expect(page.getByTestId('item-TK-07/inv/INV-SALG')).toContainText('Beregn skat ved salg')   // kort opgavetitel
   await unfold(page, 'TK-07/inv/INV-SALG')                                                         // pligten står i detaljen
   await unfold(page, 'TK-07/lov/L-004')
@@ -269,10 +279,12 @@ test('samlet opstilling: mødeforberedelsen står i sagens indholdsfelt, ingen v
   expect(Math.abs(pb.y - boxes.y)).toBeLessThan(4)                                  // på linje med Advisor/Sag II
   expect(pb.width).toBeGreaterThanOrEqual(460)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
-  // Punkterne er overskrifter: foldes kun ud på klik
-  await expect(page.getByTestId('fold-TK-07/inv/INV-SALG')).toHaveAttribute('aria-expanded', 'false')
+  // Kategorierne er foldet ind fra start og foldes ud på klik (DD-35)
+  await expect(page.getByTestId('grp-tax')).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByTestId('item-TK-07/inv/INV-SALG')).toHaveCount(0)
   await page.getByTestId('toggle-all').click()
-  await expect(page.getByTestId('fold-TK-07/inv/INV-SALG')).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByTestId('grp-tax')).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByTestId('fold-TK-07/inv/INV-SALG')).toHaveAttribute('aria-expanded', 'false')
 })
 
 test('egen kolonne (til sammenligning): to områder og ingen vandret rulning i 1366×768', async ({ page }) => {
@@ -413,29 +425,30 @@ test('KREN-skøn: spænd pr. mulighed, fiktive satser, intet skøn uden kendt be
   await expect(page.getByTestId('kf-opp')).not.toContainText('kr.')
 })
 
-test('én statusvælger pr. punkt: Prioritér · Måske · Ikke relevant flytter punktet og styrer mødematerialet (TK-07, UX-iteration 2)', async ({ page }) => {
+test('ét flueben pr. punkt: afkrydset = med på mødet; Måske og Ikke relevant i detaljen (TK-07, DD-35)', async ({ page }) => {
   await open(page, 'B', 'TK-07')
   const id = 'TK-07/skat/OPT-02'
   await showOther(page)
   await expectStatus(page, id, 'maaske')                                          // motorens forslag er forvalgt
-  await expect(page.locator('.ra-items .ra-choice')).toHaveCount(0)                // ikke tre knapper pr. række
+  await expect(page.getByTestId(`incl-${id}`)).not.toBeChecked()
+  await expect(page.locator('.ra-items select')).toHaveCount(0)                    // ingen rullemenu
   await expect(page.locator('.ra-items .ra-move')).toHaveCount(0)                  // ingen pile i listen
-  await expect(page.locator('.ra-items .ra-check')).toHaveCount(0)                 // intet separat flueben
   const n = Number(await page.getByTestId('material-count').innerText())
-  await setStatus(page, id, 'med')
-  await expect(page.locator('.ra-section-prioritize').getByTestId(`item-${id}`)).toHaveCount(1)
+  await page.getByTestId(`incl-${id}`).check()
+  await expectStatus(page, id, 'med')
   await expect(page.getByTestId('material-count')).toHaveText(String(n + 1))
-  await setStatus(page, id, 'ikke')
+  await page.getByTestId(`incl-${id}`).uncheck()                                   // fjern flueben = Måske
+  await expectStatus(page, id, 'maaske')
   await expect(page.getByTestId('material-count')).toHaveText(String(n))
-  await expect(page.locator('.ra-section-prioritize').getByTestId(`item-${id}`)).toHaveCount(0)
-  await page.getByTestId('omit-toggle').click()
-  await expect(page.getByTestId(`item-${id}`)).toBeVisible()                       // ikke relevante kan genfindes
-  // Lovkrav kan ikke sættes til Ikke relevant her
-  await expect(page.getByTestId('status-TK-07/lov/L-004').locator('option[value="omit"]')).toBeDisabled()
+  await setStatus(page, id, 'ikke')
+  await expect(page.getByTestId('cat-tax').getByTestId(`item-${id}`)).toHaveCount(0)
+  await expect(page.locator('.ra-omit').getByTestId(`item-${id}`)).toBeVisible()  // ikke relevante kan genfindes
+  // Lovkrav står i boksen over kategorierne og kan ikke sættes til Ikke relevant her
+  await expect(page.getByTestId('legal-box').getByTestId('item-TK-07/lov/L-004')).toBeVisible()
+  await unfold(page, 'TK-07/lov/L-004')
+  await expect(page.getByTestId('status-TK-07/lov/L-004-omit')).toBeDisabled()
   // status bevares ved genindlæsning (eksisterende lagring)
   await page.reload()
-  await showOther(page)
-  await page.getByTestId('omit-toggle').click()
   await expectStatus(page, id, 'ikke')
 })
 
@@ -451,89 +464,75 @@ test('dagsordenen rykkes ved træk i Mit mødeark og logges (TK-04, DD-31)', asy
   await expect(page.getByTestId('plan-log')).toContainText(`nr. ${ids.indexOf(af) + 1} → nr. 1`)
 })
 
-// UX-iteration 2 (design/UX-iteration-2.md, accepttest) – DD-34
-test('UX2: mødeønske og fagligt overblik ses uden udfoldning; AI-tekst gentages ikke (TK-07)', async ({ page }) => {
+// Mødets faglige indhold (DD-35): kategorier foldet ind, mærker i overskriften, lovkrav over kategorierne
+test('kategorier: foldet ind fra start; mødeønske, lovkrav og mærker ses uden udfoldning; AI-tekst gentages ikke (TK-07)', async ({ page }) => {
   await open(page, 'B', 'TK-07')
   await expect(page.getByTestId('meeting-request')).toBeInViewport()
-  const ov = page.getByTestId('area-overview')
-  await expect(ov).toBeInViewport()
-  await expect(ov).toContainText('Investering (primært)')
-  await expect(ov).toContainText('Pension (relateret)')
-  await expect(ov).toContainText('Skat (afledt)')
-  await expect(ov).toContainText('Formue (muligt)')
-  await expect(page.getByTestId('area-investment')).toHaveClass(/is-primary/)
+  const names = await page.locator('[data-testid^="grp-"]').evaluateAll((els) => els.map((e) => e.querySelector('.ra-cat-name')!.textContent))
+  expect(names).toEqual(['Investering', 'Pension', 'Skat', 'Formue'])             // mødeønskets område først
+  for (const g of await page.locator('[data-testid^="grp-"]').all()) await expect(g).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByTestId('cat-opp-tax')).toContainText('Potentiel indtjening · 3')
+  await expect(page.getByTestId('cat-gap-pension')).toHaveText('Afgørende mangel')
+  await expect(page.getByTestId('cat-n-investment')).toContainText('2 punkter')
+  await expect(page.getByTestId('legal-box')).toBeInViewport()
+  await expect(page.getByTestId('item-TK-07/lov/L-004')).toContainText('Afklar før investeringsrådgivning')
   await expect(page.getByTestId('llm-reading')).toHaveCount(0)
   await expect(page.getByTestId('plan-brief')).toHaveCount(0)
   await expect(page.getByTestId('history-reminder')).toContainText('1 uafsluttet opgave')
-})
-
-test('UX2: filter på fagområde ændrer ikke status, og kritiske forhold vises altid (TK-07)', async ({ page }) => {
-  await open(page, 'B', 'TK-07')
+  // fold ud og ind igen ændrer hverken status eller valg
   const n = await page.getByTestId('material-count').innerText()
-  const st = async () => page.locator('.ra-section-prioritize select').evaluateAll((els) => els.map((e) => (e as HTMLSelectElement).value))
-  const before = await st()
-  await page.getByTestId('area-tax').click()
-  await expect(page.getByTestId('area-note')).toContainText('Viser skat')
-  await expect(page.getByTestId('area-tax')).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByTestId('item-TK-07/inv/INV-SALG')).toBeVisible()            // skat ved salg (relateret område)
-  await expect(page.getByTestId('item-TK-07/lov/L-004')).toBeVisible()               // lovkrav: vises trods filter
-  await expect(page.getByTestId('item-TK-07/pension/PEN-STOP')).toBeVisible()        // afgørende mangel: vises trods filter
-  await expect(page.getByTestId('item-TK-07/inv/INV-KONC-XF-MEDICO')).toHaveCount(0)   // ikke skat
+  await page.getByTestId('grp-tax').click()
+  await expect(page.getByTestId('item-TK-07/inv/INV-SALG')).toBeVisible()
+  await page.getByTestId('grp-tax').click()
+  await expect(page.getByTestId('item-TK-07/inv/INV-SALG')).toHaveCount(0)
   await expect(page.getByTestId('material-count')).toHaveText(n)
-  await page.getByTestId('area-all').click()
-  await expect(page.getByTestId('area-note')).toHaveCount(0)
-  expect(await st()).toEqual(before)
-  // samme opgave bevarer id og status på tværs af filtre
-  await setStatus(page, 'TK-07/inv/INV-SALG', 'maaske')
-  await page.getByTestId('area-tax').click()
-  await showOther(page)
-  await expectStatus(page, 'TK-07/inv/INV-SALG', 'maaske')
-  await page.getByTestId('area-clear').click()
-  await expectStatus(page, 'TK-07/inv/INV-SALG', 'maaske')
 })
 
-test('UX2: overlappende egnethedsobservationer er én opgave med begge observationer i detaljen; ingen dubletter (TK-07)', async ({ page }) => {
+test('overlappende egnethedsobservationer er én opgave med begge observationer i detaljen; ingen dubletter (TK-07)', async ({ page }) => {
   await open(page, 'B', 'TK-07')
   await showOther(page)
-  await page.getByTestId('omit-toggle').click()
   const ids = await page.locator('.ra-item').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')))
   expect(new Set(ids).size).toBe(ids.length)
   await expect(page.getByTestId('item-TK-07/inv/INV-EGNET')).toHaveCount(0)
   const t = page.getByTestId('item-TK-07/lov/L-004')
-  await expect(t).toContainText('Afklar kundens ændrede investeringsmål')
-  await expect(t).toContainText('egnethedsvurdering fra 2023')
+  await expect(t).toContainText('Afklar kundens investeringsmål')
   await unfold(page, 'TK-07/lov/L-004')
-  await expect(page.getByTestId('body-TK-07/lov/L-004')).toContainText('Egnethedsvurderingen skal opdateres før investeringsrådgivning')   // lovkravet
-  await expect(page.getByTestId('merged-item-TK-07/inv/INV-EGNET')).toContainText('Egnethedsvurderingen er fra 2023')                    // observationen
+  await expect(page.getByTestId('body-TK-07/lov/L-004')).toContainText('Kundens investeringsmål og egnethedsoplysninger')
+  await expect(page.getByTestId('body-TK-07/lov/L-004')).toContainText('Egnethedsvurderingen skal opdateres før investeringsrådgivning')
+  await expect(page.getByTestId('merged-item-TK-07/inv/INV-EGNET')).toContainText('Egnethedsvurderingen er fra 2023')
   await expect(page.getByTestId('q-TK-07/lov/L-004')).toContainText('Hvad er dit mål med pengene nu')
   await page.getByRole('button', { name: /^Se hvorfor: Egnethedsvurderingen er fra 2023/ }).click()
   await expect(page.getByTestId('why-view')).toBeVisible()
 })
 
-test('UX2: områderne beregnes dynamisk – boligcasen viser bolig, ikke investering (TK-06), pension (TK-08)', async ({ page }) => {
+test('kategorierne følger sagen – boligcasen viser bolig, ikke investering (TK-06); fælden i TK-08 ses i overskriften', async ({ page }) => {
   await open(page, 'B', 'TK-06')
-  const ov = page.getByTestId('area-overview')
-  await expect(ov).toContainText('Bolig (primært)')
-  await expect(ov).not.toContainText('Investering')
+  await expect(page.locator('[data-testid^="grp-"]').first()).toHaveAttribute('data-testid', 'grp-housing')
+  await expect(page.getByTestId('grp-investment')).toHaveCount(0)
+  await expect(page.getByTestId('grp-housing')).toContainText('Frist')               // fristen ses i overskriften
   await open(page, 'B', 'TK-08')
-  await expect(page.getByTestId('area-overview')).toContainText('Pension (primært)')
-  // fælden: den afgørende mangel under Måske står fremme, selv om øvrige muligheder er sammenfoldet
-  await expect(page.getByTestId('other-toggle')).toHaveAttribute('aria-expanded', 'false')
-  await expect(page.getByTestId('item-TK-08/pension/PEN-UDBET')).toBeVisible()
+  await expect(page.locator('[data-testid^="grp-"]').first()).toHaveAttribute('data-testid', 'grp-pension')
+  await expect(page.getByTestId('cat-gap-pension')).toBeVisible()                 // afgørende mangel uden udfoldning
+  await page.getByTestId('grp-pension').click()
   await expect(page.getByTestId('item-TK-08/pension/PEN-UDBET')).toContainText('Afgørende mangel')
 })
 
-test('UX2: tastatur – filter og statusvælger kan bruges uden mus; status står som tekst (TK-07)', async ({ page }) => {
+test('tastatur: kategori, flueben og status kan bruges uden mus (TK-07)', async ({ page }) => {
   await open(page, 'B', 'TK-07')
-  await page.getByTestId('area-pension').focus()
+  await page.getByTestId('grp-pension').focus()
   await page.keyboard.press('Enter')
-  await expect(page.getByTestId('area-note')).toContainText('Viser pension')
+  await expect(page.getByTestId('grp-pension')).toHaveAttribute('aria-expanded', 'true')
+  const cb = page.getByTestId('incl-TK-07/pension/PEN-STOP')
+  await cb.focus()
+  await expect(cb).toBeChecked()
+  await page.keyboard.press('Space')
+  await expect(cb).not.toBeChecked()
+  await expect(page.getByTestId('item-TK-07/pension/PEN-STOP')).toHaveAttribute('data-outcome', 'include_if')
+  await page.getByTestId('fold-TK-07/pension/PEN-STOP').focus()
   await page.keyboard.press('Enter')
-  await expect(page.getByTestId('area-note')).toHaveCount(0)
-  const sel = page.getByTestId('status-TK-07/inv/INV-ANDEL')
-  await sel.focus()
-  await expect(sel).toBeFocused()
-  await expect(sel.locator('option:checked')).toHaveText('Prioritér')
+  await page.getByTestId('status-TK-07/pension/PEN-STOP-prioritize').focus()
+  await page.keyboard.press('Enter')
+  await expect(cb).toBeChecked()
   const r = await new AxeBuilder({ page }).include('.ra-panel').analyze()
   expect(r.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => x.id)).toEqual([])
 })

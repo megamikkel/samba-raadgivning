@@ -248,7 +248,8 @@ describe('UX-iteration 2 (format 1.5, A-062)', () => {
     expect(ids).not.toContain('TK-07/inv/INV-EGNET')
     expect(new Set(ids).size).toBe(ids.length)
     const l4 = m.byId['TK-07/lov/L-004']
-    expect(l4.short).toBe('Afklar kundens ændrede investeringsmål')
+    expect(l4.short).toBe('Afklar kundens investeringsmål')
+    expect(l4.prereq?.title).toBe('Afklar før investeringsrådgivning')
     expect(l4.merged.map((x) => x.id)).toEqual(['TK-07/inv/INV-EGNET'])
     expect(m.byId['TK-07/inv/INV-EGNET'].title).toContain('2023')      // Se hvorfor virker for det samlede kort
     expect(m.cardIndex['TK-07/inv/INV-EGNET']).toBe(l4)

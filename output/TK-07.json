@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "6d05b8d"
+  "git_sha": "a674882"
  },
  "case": {
   "customer_case_id": "TK-07",
@@ -359,8 +359,8 @@
     },
     "task": {
      "task_id": "TK-07/lov/L-004",
-     "title_da": "Afklar kundens ændrede investeringsmål",
-     "subtitle_da": "Ændrede mål · egnethedsvurdering fra 2023",
+     "title_da": "Afklar kundens investeringsmål",
+     "subtitle_da": "Ændrede mål · profil fra 2023",
      "area": "investment",
      "areas_related": [],
      "first_question_da": "Hvad er dit mål med pengene nu, og hvor store udsving kan du leve med?",
@@ -369,6 +369,10 @@
      ],
      "merged_into": null,
      "critical": true,
+     "prerequisite_da": {
+      "title": "Afklar før investeringsrådgivning",
+      "detail": "Kundens investeringsmål og egnethedsoplysninger"
+     },
      "basis": "A-062"
     }
    }
@@ -495,14 +499,15 @@
     },
     "task": {
      "task_id": "TK-07/inv/INV-KONC-XF-MEDICO",
-     "title_da": "Drøft koncentrationen i Fiktiv Medico A/S",
-     "subtitle_da": "29,2 % af depotet · enkeltaktie",
+     "title_da": "Drøft Medico-aktien",
+     "subtitle_da": "29,2 % af depotet",
      "area": "investment",
      "areas_related": [],
      "first_question_da": "Hvor stor en del af formuen ønsker du at have i Fiktiv Medico A/S (enkeltaktie)?",
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -682,6 +687,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -850,15 +856,16 @@
     "task": {
      "task_id": "TK-07/inv/INV-SALG",
      "title_da": "Beregn skat ved salg",
-     "subtitle_da": "Skat 232.740 kr. af gevinst på 570.000 kr. ved salg i 2026",
-     "area": "investment",
+     "subtitle_da": "Skat 232.740 kr. ved salg i 2026",
+     "area": "tax",
      "areas_related": [
-      "tax"
+      "investment"
      ],
      "first_question_da": "Har du realiseret andre gevinster eller tab i år, også i andre banker?",
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -1050,6 +1057,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -1254,6 +1262,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -1428,6 +1437,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -1580,6 +1590,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -1742,6 +1753,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -1916,6 +1928,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -2060,6 +2073,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": false,
+     "prerequisite_da": null,
      "basis": null
     }
    }
@@ -2245,6 +2259,7 @@
      "merged_card_ids": [],
      "merged_into": null,
      "critical": true,
+     "prerequisite_da": null,
      "basis": null
     }
    },
@@ -2395,14 +2410,15 @@
     },
     "task": {
      "task_id": "TK-07/inv/INV-EGNET",
-     "title_da": "Afklar kundens ændrede investeringsmål",
-     "subtitle_da": "Egnethedsvurdering fra 2023",
+     "title_da": "Afklar kundens investeringsmål",
+     "subtitle_da": "Ændrede mål · profil fra 2023",
      "area": "investment",
      "areas_related": [],
      "first_question_da": "Hvad er dit mål med pengene nu, og hvor store udsving kan du leve med?",
      "merged_card_ids": [],
      "merged_into": "TK-07/lov/L-004",
      "critical": false,
+     "prerequisite_da": null,
      "basis": "A-062"
     }
    }
@@ -3318,7 +3334,7 @@
   "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
  },
  "task_overview": {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "basis": "A-062 (foreløbig)",
   "total": 11,
   "areas": [
@@ -3598,9 +3614,9 @@
   },
   {
    "step": "opgaver",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "merged": 1
   }
  ],
- "content_hash": "4f9e2a70efce1339"
+ "content_hash": "5320f136a5ca1480"
 }

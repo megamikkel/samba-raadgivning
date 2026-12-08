@@ -421,3 +421,47 @@
 .ra-basis p { margin: 0 0 6px; }
 .ra-tasks ~ .ra-planbar { margin-top: 12px; }
 .ra-tasks .ra-item-B.has-marker { padding-left: 10px; }
+
+/* Mødets faglige indhold (DD-35): kategorier pr. fagområde, foldet ind; ét flueben pr. punkt. Sambas farver, ingen nye. */
+.ra-cats .ra-colhead { align-items: baseline; }
+.ra-legalbox { margin: 8px 0 10px; padding: 2px 10px 2px 10px; border: 1px solid var(--s-line); border-left: 3px solid var(--s-legal); border-radius: var(--s-radius); background: #fff; }
+.ra-legalbox-h { margin: 6px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--s-legal); }
+.ra-legalbox .ra-items > li:last-child { border-bottom: 0; }
+.ra-catlist { border-top: 1px solid var(--s-line); }
+.ra-cat { border-bottom: 1px solid var(--s-line); }
+.ra-cat-h { margin: 0; }
+.ra-cat-btn { width: 100%; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 11px 4px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: var(--s-text); }
+.ra-cat-btn:hover { background: #f4f7f6; }
+.ra-cat-btn:focus-visible, .ra-crow-btn:focus-visible, .ra-seg-b:focus-visible { outline: 2px solid var(--s-teal); outline-offset: 2px; }
+.ra-cat-icon { flex: none; color: var(--s-label); }
+.ra-cat-name { font-size: 13.5px; font-weight: 700; color: #1f1f1f; }
+.ra-cat-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto; }
+.ra-cat-n { margin-left: auto; font-size: 11.5px; color: var(--s-text-muted); white-space: nowrap; }
+.ra-cat-med { color: var(--s-teal); font-weight: 700; }
+.ra-cat-chev { flex: none; width: 14px; text-align: center; color: var(--s-text-muted); font-size: 14px; line-height: 1; }
+.ra-pill { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: var(--s-radius-pill); border: 1px solid currentColor; white-space: nowrap; line-height: 1.5; }
+.ra-pill-opp { color: var(--s-teal); }
+.ra-pill-gap { color: var(--s-gap); background: var(--s-gap-bg); }
+.ra-pill-legal { color: var(--s-legal); }
+.ra-cat.is-open > .ra-items { padding: 0 0 6px 32px; }
+.ra-cats .ra-crow { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; }
+.ra-cats .ra-crow .ra-incl { margin-top: 1px; }
+.ra-cats .ra-crow .ra-main { flex: 1 1 auto; min-width: 0; }
+.ra-crow-btn { width: 100%; display: flex; align-items: flex-start; gap: 8px; padding: 0; }
+.ra-crow-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ra-crow-text .ra-title { font-size: 13px; font-weight: 700; color: #1f1f1f; }
+.ra-crow.is-include_if .ra-crow-text .ra-title { font-weight: 400; color: var(--s-text); }
+.ra-crow-text .ra-subtext { font-size: 11.5px; color: var(--s-text-muted); }
+.ra-crow-chev { flex: none; width: 14px; text-align: center; color: var(--s-text-muted); font-size: 15px; line-height: 1.1; }
+.ra-cats .ra-subline { margin: 3px 0 0; }
+.ra-cats .ra-b-body { margin-left: 0; }
+.ra-cats .ra-item-B.has-marker { padding-left: 0; }
+.ra-seg { display: inline-flex; margin: 6px 0 4px; border: 1px solid var(--s-line-strong); border-radius: var(--s-radius); overflow: hidden; }
+.ra-seg-b { border: 0; border-right: 1px solid var(--s-line-strong); background: #fff; padding: 3px 10px; font: inherit; font-size: 11.5px; color: var(--s-text); cursor: pointer; }
+.ra-seg-b:last-child { border-right: 0; }
+.ra-seg-b.is-on { background: var(--s-teal); color: #fff; font-weight: 700; }
+.ra-seg-b:disabled { color: #b5bcbb; cursor: not-allowed; }
+.ra-cats .ra-omit { margin-top: 10px; }
+.ra-crow.is-omit .ra-title { color: var(--s-text-muted); font-weight: 400; }
+.ra-incl input { z-index: 1; }
+.ra-incl .ra-check-box { pointer-events: none; }
