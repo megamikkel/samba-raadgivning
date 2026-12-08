@@ -56,7 +56,10 @@ export function KeyFigureStrip({ model, state, dispatch, onOpenAll, pinned = [],
   const commonSrc = common && common[1] >= 2 ? common[0] : null
   const remove = (f: KeyFigure) => dispatch({ type: 'figure', id: f.id, value: false })
   // DD-27: ny forretning i mødet (A-058). Antal, ikke beløb: indtjeningssatser kræver banken [LSB leverer]
-  const nOpp = arrange(model, state).flatMap((s) => s.items).filter((o) => o.opportunity).length
+  const opps = arrange(model, state).flatMap((s) => s.items).filter((o) => o.opportunity)
+  const nOpp = opps.length
+  // A-060: samlet skøn (fiktive satser) for de muligheder, hvor volumen er kendt
+  const krenHigh = opps.reduce((n, o) => n + (o.kren?.annual_high ?? 0), 0)
   return (
     <section className="kf" aria-label="Nøgletal til mødet" data-testid="key-figures">
       <div className="kf-head">
@@ -100,8 +103,8 @@ export function KeyFigureStrip({ model, state, dispatch, onOpenAll, pinned = [],
           ))}
           {nOpp > 0 && (
             <button type="button" className={`kf-opp${oppFocus ? ' is-on' : ''}`} aria-pressed={oppFocus} onClick={() => onOppFocus?.(!oppFocus)} data-testid="kf-opp"
-              title="Punkter i mødeplanen, hvor der er mulighed for ny forretning, som kan øge KREN. Intet beløb, før banken leverer indtjeningssatser. Rækkefølgen ændres ikke.">
-              {oppFocus ? 'Vis alle punkter igen' : `↑ ${nOpp} ${nOpp === 1 ? 'mulighed' : 'muligheder'} for ny forretning i mødet`}
+              title="Punkter i mødeplanen med mulighed for ny forretning, der kan øge KREN. Skønnet er bankens regnemåde (volumen × årlig sats) med fiktive satser (A-060). Rækkefølgen ændres ikke.">
+              {oppFocus ? 'Vis alle punkter igen' : `↑ ${nOpp} ${nOpp === 1 ? 'mulighed' : 'muligheder'} for ny forretning i mødet${krenHigh > 0 ? ` · op til ca. ${krenHigh.toLocaleString('da-DK')} kr./år` : ''}`}
             </button>
           )}
           <span className="kf-bank-note">Vises ikke for kunden.</span>

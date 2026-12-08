@@ -103,7 +103,7 @@ export interface PipelineItem {
   condition_da?: string
   omit_reason_da?: string
   /** A-058 (foreløbig): konkret mulighed for ny forretning for banken. Mærke, ingen score; flytter ikke punktet op. */
-  business_opportunity?: { category: string; category_da: string; label_da: string; basis: string }
+  business_opportunity?: { category: string; category_da: string; label_da: string; basis: string; kren_estimate?: KrenEstimate }
   prepare_da?: string
   depends_on?: string[]
   prerequisite_for?: string[]
@@ -182,6 +182,7 @@ export interface Pipeline {
   calculations: Calculation[]
   /** Fra v1.3 (A-059): nøgletal til mødet. */
   key_figures?: KeyFigures
+  kren_estimates?: KrenSummary
   legal_instances: LegalInstance[]
   quality_log: { card_id: string; check: string; action: string; reason?: string }[]
 }
@@ -310,3 +311,18 @@ export interface FigureCompare {
 }
 
 export interface KeyFigures { version: string; assumption: string; note: string; items: KeyFigure[]; suggested: string[] }
+
+/** A-060: KREN-skøn for en forretningsmulighed (bankens regnemåde, fiktive satser). Spænd over mulige produkter. */
+export interface KrenEstimate {
+  annual_low: number
+  annual_high: number
+  volume: number
+  volume_da: string
+  products: { product_da: string; annual: number; one_off: number; expression: string }[]
+  display_da: string
+  refs: string[]
+  assumption: string
+  rates: string
+}
+
+export interface KrenSummary { version: string; assumption: string; rates: string; count: number; annual_low: number; annual_high: number; note_da: string }

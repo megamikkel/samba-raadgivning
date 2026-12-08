@@ -42,7 +42,15 @@ export function HistoryLine({ item }: { item: ObsItem }) {
 /** A-058: forretningsmulighed for banken. Neutral linje; flytter ikke punktet op (kunden først, F-036). */
 export function OpportunityLine({ item }: { item: ObsItem }) {
   if (!item.opportunity) return null
-  return <p className="ra-histline" data-testid={`oppline-${item.id}`}><strong className="ra-tag-opp">Potentiel indtjening for banken:</strong> {item.opportunity}. Beløb i kr. kræver bankens indtjeningssatser [LSB leverer]. Kundens behov går først.</p>
+  const k = item.kren
+  return (
+    <p className="ra-histline" data-testid={`oppline-${item.id}`}>
+      <strong className="ra-tag-opp">Potentiel indtjening for banken:</strong> {item.opportunity}.{' '}
+      {k ? <>Skøn for KREN: <b>{k.display_da}</b> ({k.products.map((p) => p.expression).join('; ')}). Bankens regnemåde med fiktive satser ({k.assumption}). </>
+        : 'Intet skøn i kr., fordi beløbet ikke er kendt. '}
+      Kundens behov går først.
+    </p>
+  )
 }
 
 /** Oplysningspligter på kortet. Neutral linje: pligten er en handling i mødet, ikke en mangel (UX P6). */

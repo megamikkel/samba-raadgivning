@@ -323,6 +323,7 @@ test('ny forretning: KREN-linjen fremhæver punkterne uden at flytte dem (TK-02,
   const before = await page.locator('.ra-item').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')))
   const btn = page.getByTestId('kf-opp')
   await expect(btn).toContainText('4 muligheder for ny forretning')
+  await expect(btn).toContainText('op til ca. 14.200 kr./år')   // A-060: fiktive satser i bankens regnemåde
   await btn.click()
   await expect(page.locator('.ra-list.is-oppfocus')).toHaveCount(1)
   await expect(page.locator('.ra-item.is-opp')).toHaveCount(4)
@@ -332,4 +333,12 @@ test('ny forretning: KREN-linjen fremhæver punkterne uden at flytte dem (TK-02,
   await expect(btn).toHaveText('Vis alle punkter igen')
   await page.getByTestId('opp-count').click()
   await expect(page.locator('.ra-list.is-oppfocus')).toHaveCount(0)
+})
+
+test('KREN-skøn: spænd pr. mulighed, fiktive satser, intet skøn uden kendt beløb (A-060)', async ({ page }) => {
+  await open(page, 'B', 'TK-08')
+  await expect(page.getByTestId('kf-opp')).toContainText('op til ca. 18.500 kr./år')
+  await expect(page.locator('.ra-item', { hasText: 'Overførsel af ratepension' }).first()).toContainText('Potentiel indtjening op til ca. 18.500 kr./år')
+  await open(page, 'B', 'TK-06')
+  await expect(page.getByTestId('kf-opp')).not.toContainText('kr.')
 })

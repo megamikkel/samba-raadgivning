@@ -4,7 +4,7 @@
 
 export type GroupKey = SectionKey | PlanOutcome
 
-import type { Calculation, CaseFixture, InfoRecord, LegalInstance, MeetingHistory, PipelineItem, PlanOutcome, SectionKey } from './types'
+import type { Calculation, CaseFixture, InfoRecord, KrenEstimate, LegalInstance, MeetingHistory, PipelineItem, PlanOutcome, SectionKey } from './types'
 import { DUTY_DA, OUTCOME_DA, SECTION_DA } from './labels'
 import { shortDate, stripInvented } from './format'
 
@@ -22,6 +22,8 @@ export interface ObsItem {
   omitReason: string | null
   /** A-058: mulighed for banken (fx "samling af pensionsordninger hos banken"). */
   opportunity: string | null
+  /** A-060: KREN-skøn (fiktive satser) for forretningsmuligheden, hvis volumen er kendt. */
+  kren: KrenEstimate | null
   /** card_id'er, punktet afhænger af / som afhænger af punktet. */
   dependsOn: string[]
   prerequisiteFor: string[]
@@ -92,6 +94,7 @@ export function toObsItem(it: PipelineItem, origin: 'agent' | 'assistant' = it.o
     prepare: it.prepare_da ?? null,
     omitReason: it.omit_reason_da ?? null,
     opportunity: it.business_opportunity?.label_da ?? null,
+    kren: it.business_opportunity?.kren_estimate ?? null,
     dependsOn: it.depends_on ?? [],
     prerequisiteFor: it.prerequisite_for ?? [],
     rank: it.rank,
@@ -119,9 +122,11 @@ function groupProducts(items: PipelineItem[]): ObsItem[] {
       const g = groups.get(c.need_id)
       if (g) {
         g.items.push(it)
+        g.kren = g.kren ?? it.business_opportunity?.kren_estimate ?? null   // A-060: skønnet hører til behovet, ikke ét alternativ
         const names = g.items.map((x) => productTitle(x.card.headline))
         g.title = `Produktmuligheder: ${c.need_description ?? 'behov'}`
         g.observation = `${names.length} alternativer: ${names.join(', ')}.`
+        if (g.opportunity) g.opportunity = `produktforslag: ${names.join(' eller ')}`
         continue
       }
       const o = toObsItem(it)

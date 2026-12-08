@@ -114,7 +114,7 @@
  },
  "pipeline": {
   "format": "samba.cue_cards",
-  "format_version": "1.3",
+  "format_version": "1.4",
   "fictional": true,
   "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
   "generated_at": "2026-12-14T07:00:00+01:00",
@@ -561,7 +561,33 @@
       "category": "investment",
       "category_da": "investering",
       "label_da": "investeringsrådgivning om den samlede formue",
-      "basis": "A-058"
+      "basis": "A-058",
+      "kren_estimate": {
+       "annual_low": 1000.0,
+       "annual_high": 1500.0,
+       "volume": 101840.0,
+       "volume_da": "depot i andre banker 101.840 kr.",
+       "products": [
+        {
+         "product_da": "egne investeringsbeviser, aktier",
+         "annual": 1000.0,
+         "one_off": 300.0,
+         "expression": "egne investeringsbeviser, aktier: 101.840 kr. × 1 % = 1.000 kr. pr. år + 300 kr. én gang"
+        },
+        {
+         "product_da": "bankens investeringspulje",
+         "annual": 1500.0,
+         "one_off": 0.0,
+         "expression": "bankens investeringspulje: 101.840 kr. × 1,5 % = 1.500 kr. pr. år"
+        }
+       ],
+       "display_da": "ca. 1.000–1.500 kr. pr. år",
+       "refs": [
+        "ext.depot"
+       ],
+       "assumption": "A-060",
+       "rates": "fiktive"
+      }
      },
      "rank": 2,
      "depends_on": [],
@@ -2695,6 +2721,15 @@
     "bank.kren"
    ]
   },
+  "kren_estimates": {
+   "version": "0.1.0",
+   "assumption": "A-060",
+   "rates": "fiktive",
+   "count": 1,
+   "annual_low": 1000.0,
+   "annual_high": 1500.0,
+   "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
+  },
   "legal_instances": [
    {
     "record_type": "legal_instance",
@@ -2839,7 +2874,7 @@
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "fe39187df005b6bd"
+  "content_hash": "c80904f07972baf3"
  },
  "information": {
   "TK-03/birth_year": {
@@ -3740,7 +3775,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -3867,7 +3902,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -3994,7 +4029,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -4224,7 +4259,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -4361,7 +4396,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -4479,7 +4514,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -4582,7 +4617,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -4692,7 +4727,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -5013,7 +5048,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -5331,7 +5366,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -5649,7 +5684,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -5967,7 +6002,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -6285,7 +6320,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -6603,7 +6638,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -6921,7 +6956,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -7239,7 +7274,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -7557,7 +7592,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -7875,7 +7910,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -8193,7 +8228,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -8315,7 +8350,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -8432,7 +8467,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -8684,7 +8719,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -8806,7 +8841,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",
@@ -8926,7 +8961,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "fe39187df005b6bd"
+      "pipeline_hash": "c80904f07972baf3"
      },
      {
       "step": "5 dokumentation",

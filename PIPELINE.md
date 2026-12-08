@@ -108,3 +108,8 @@ v1.1 (7/12 2026) er additiv i forhold til v1.0: `meeting_history` og `items[].hi
   - Børneopsparing (TK-03, TK-04) er `conditional`, ikke `sufficient`: antal børn er kundeoplyst (F-012).
   - TK-06's produktforslag (brofinansiering) dannes ikke: produktregistret har ingen behovstype for boligfinansiering (P-21 omfatter ikke bolig). Behovet står på boligkortene.
   - TK-07 "folkepensionsalder mangler" er `conditional` (skatteagentens OPT-09), ikke `unresolved`.
+
+## Format 1.4: KREN-skøn (A-060, 8/12 2026)
+- `business_opportunity.kren_estimate` (kun når volumen er kendt): `annual_low`, `annual_high`, `volume`, `volume_da`, `products[]` (`product_da`, `annual`, `one_off`, `expression`), `display_da`, `refs`, `assumption` = "A-060", `rates` = "fiktive".
+- `kren_estimates` på topniveau: `count`, `annual_low`, `annual_high`, `note_da`.
+- Regnemåde fra bankens indtjeningsark: volumen × årlig sats; udlån = (rente − mellemregningsrente) × udnyttelse; gebyr/kurtage/indskud én gang. Satserne i A-060 er fiktive. Skønnet ændrer ikke udfald, rækkefølge eller forvalg.

@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.3",
+ "format_version": "1.4",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-09T07:00:00+01:00",
@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "fc3f466"
+  "git_sha": "39b12a7"
  },
  "case": {
   "customer_case_id": "TK-06",
@@ -2873,6 +2873,15 @@
    "bank.kren"
   ]
  },
+ "kren_estimates": {
+  "version": "0.1.0",
+  "assumption": "A-060",
+  "rates": "fiktive",
+  "count": 0,
+  "annual_low": 0.0,
+  "annual_high": 0.0,
+  "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
+ },
  "legal_instances": [
   {
    "record_type": "legal_instance",
@@ -3008,5 +3017,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "df3f5964e4ac97ce"
+ "content_hash": "42e6037e1bd52ea7"
 }

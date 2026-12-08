@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.3",
+ "format_version": "1.4",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-14T07:00:00+01:00",
@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "fc3f466"
+  "git_sha": "39b12a7"
  },
  "case": {
   "customer_case_id": "TK-02",
@@ -1572,7 +1572,33 @@
      "category": "loans_credit",
      "category_da": "lån og kredit",
      "label_da": "produktforslag: PrivatLån",
-     "basis": "A-058"
+     "basis": "A-058",
+     "kren_estimate": {
+      "annual_low": 4300.0,
+      "annual_high": 11300.0,
+      "volume": 141700.0,
+      "volume_da": "gæld uden for banken 141.700 kr.",
+      "products": [
+       {
+        "product_da": "billån",
+        "annual": 4300.0,
+        "one_off": 4000.0,
+        "expression": "billån: 141.700 kr. × (4 % − 1 %) = 4.300 kr. pr. år + 4.000 kr. én gang"
+       },
+       {
+        "product_da": "privatlån",
+        "annual": 11300.0,
+        "one_off": 2000.0,
+        "expression": "privatlån: 141.700 kr. × (9 % − 1 %) = 11.300 kr. pr. år + 2.000 kr. én gang"
+       }
+      ],
+      "display_da": "ca. 4.300–11.300 kr. pr. år",
+      "refs": [
+       "ext.gaeld"
+      ],
+      "assumption": "A-060",
+      "rates": "fiktive"
+     }
     },
     "rank": 4,
     "depends_on": [],
@@ -1742,7 +1768,33 @@
      "category": "pension",
      "category_da": "pension",
      "label_da": "samling af pensionsordninger hos banken",
-     "basis": "A-058"
+     "basis": "A-058",
+     "kren_estimate": {
+      "annual_low": 0.0,
+      "annual_high": 2900.0,
+      "volume": 289300.0,
+      "volume_da": "pension i alt 289.300 kr.",
+      "products": [
+       {
+        "product_da": "indlån pension",
+        "annual": 0.0,
+        "one_off": 0.0,
+        "expression": "indlån pension: 289.300 kr. × 0 % = 0 kr. pr. år"
+       },
+       {
+        "product_da": "livrente (overført)",
+        "annual": 2900.0,
+        "one_off": 0.0,
+        "expression": "livrente (overført): 289.300 kr. × 1 % = 2.900 kr. pr. år"
+       }
+      ],
+      "display_da": "op til ca. 2.900 kr. pr. år",
+      "refs": [
+       "eng.pension"
+      ],
+      "assumption": "A-060",
+      "rates": "fiktive"
+     }
     },
     "rank": 5,
     "depends_on": [],
@@ -2618,6 +2670,15 @@
    "bank.kren"
   ]
  },
+ "kren_estimates": {
+  "version": "0.1.0",
+  "assumption": "A-060",
+  "rates": "fiktive",
+  "count": 2,
+  "annual_low": 4300.0,
+  "annual_high": 14200.0,
+  "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
+ },
  "legal_instances": [
   {
    "record_type": "legal_instance",
@@ -2773,5 +2834,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "1af5c0d992b52f25"
+ "content_hash": "57d0380dad3aad16"
 }

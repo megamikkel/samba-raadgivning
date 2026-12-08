@@ -110,7 +110,10 @@ function tags(o: ObsItem, plan?: PlanProps): { text: string; kind?: 'gap' | 'opp
   if (plan?.outcome === 'include_if' && o.condition) t.push({ text: o.dependsOn.length ? 'Afhænger af et andet punkt' : 'Betinget' })
   if (o.duties.length) t.push({ text: 'Oplysningspligt' })
   if (o.historyNote) t.push({ text: 'Drøftet for nylig' })
-  if (o.opportunity) t.push({ text: 'Potentiel indtjening', kind: 'opp', title: `Potentiel indtjening for banken: ${o.opportunity} (A-058, flytter ikke punktet op)` })
+  if (o.opportunity) t.push({
+    text: o.kren ? `Potentiel indtjening ${o.kren.display_da.replace(' pr. år', '/år')}` : 'Potentiel indtjening', kind: 'opp',
+    title: `Potentiel indtjening for banken: ${o.opportunity}${o.kren ? `. Skøn for KREN (fiktive satser, ${o.kren.assumption}): ${o.kren.products.map((p) => p.expression).join('; ')}` : ''} (A-058, flytter ikke punktet op)`,
+  })
   if (o.origin === 'assistant') t.push({ text: 'Tilføjet fra assistenten' })
   return t
 }
