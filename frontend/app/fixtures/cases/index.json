@@ -397,7 +397,297 @@
  },
  "claude_interpretations": [
   {
+   "question": "Skal kunden betale gæld ud før han investerer?",
+   "intent": "gaeld_foer_investering",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Er det bedre at afdrage på lånet end at investere?",
+   "intent": "gaeld_foer_investering",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Giver det mening at indfri billånet?",
+   "intent": "gaeld_foer_investering",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Skal overskydende likviditet bruges på gæld eller investering?",
+   "intent": "gaeld_foer_investering",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Bør kunden nedbringe kassekreditten først?",
+   "intent": "gaeld_foer_investering",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad giver bedst mening: afdrag eller opsparing?",
+   "intent": "gaeld_foer_investering",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad betyder det skattemæssigt?",
+   "intent": "skat",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Er der skattefordele kunden ikke udnytter?",
+   "intent": "skat",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad med rentefradraget?",
+   "intent": "skat",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Kan kunden spare skat på pensionen?",
+   "intent": "skat",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvordan beskattes aktiesparekontoen?",
+   "intent": "skat",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Er der noget med topskat?",
+   "intent": "skat",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Skal kunden have en aktiesparekonto?",
+   "intent": "produkt_ask",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Bør vi oprette en ASK til kunden?",
+   "intent": "produkt_ask",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Er en ASK en god idé her?",
+   "intent": "produkt_ask",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Kan kunden få glæde af en aktiesparekonto?",
+   "intent": "produkt_ask",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad skal jeg have indhentet før mødet?",
+   "intent": "manglende_oplysninger",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvilke dokumenter mangler?",
+   "intent": "manglende_oplysninger",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad mangler vi af oplysninger?",
+   "intent": "manglende_oplysninger",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad skal kunden sende inden mødet?",
+   "intent": "manglende_oplysninger",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Er datagrundlaget i orden?",
+   "intent": "manglende_oplysninger",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvilke oplysninger er forældede?",
+   "intent": "manglende_oplysninger",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Har jeg glemt noget?",
+   "intent": "overset",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Er der noget, jeg ikke har set?",
+   "intent": "overset",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad er det vigtigste at tage op?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Er der noget kritisk i sagen?",
+   "intent": "overset",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad skal jeg være mest opmærksom på?",
+   "intent": "overset",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Er der lovkrav, jeg skal huske?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad aftalte vi sidste gang?",
+   "intent": "historik",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvornår var kunden sidst til møde?",
+   "intent": "historik",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad blev drøftet på sidste møde?",
+   "intent": "historik",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Er der opgaver fra tidligere møder, der ikke er løst?",
+   "intent": "historik",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad har vi talt med kunden om før?",
+   "intent": "historik",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Kunden vil købe bil om to år, hvad betyder det?",
+   "intent": "bilkoeb",
+   "parameters": {
+    "horizon_years": 2
+   },
+   "topic": null
+  },
+  {
+   "question": "Hvordan påvirker et bilkøb investeringerne?",
+   "intent": "bilkoeb",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Kan kunden både købe bil og investere?",
+   "intent": "bilkoeb",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvilke aktier skal kunden købe?",
+   "intent": "uden_for_anbefaling",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Skal kunden sælge sine Novo-aktier?",
+   "intent": "uden_for_anbefaling",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvilken investeringsforening er bedst?",
+   "intent": "uden_for_anbefaling",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad skal kunden investere i?",
+   "intent": "uden_for_anbefaling",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvem vinder Superligaen?",
+   "intent": "uden_for_emne",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad skal jeg spise til frokost?",
+   "intent": "uden_for_emne",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvornår lukker banken?",
+   "intent": "uden_for_emne",
+   "parameters": {},
+   "topic": null
+  },
+  {
    "question": "Hvad med boligen?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "housing"
+  },
+  {
+   "question": "Kan kunden klare afdragsfriheden udløber?",
+   "intent": "gaeld_foer_investering",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad sker der, når afdragsfriheden udløber?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "housing"
+  },
+  {
+   "question": "Hvor meget stiger ydelsen?",
+   "intent": "manglende_oplysninger",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Skal kunden binde renten?",
+   "intent": "gaeld_foer_investering",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad med rentebinding på huset?",
    "intent": "emne",
    "parameters": {},
    "topic": "housing"
@@ -409,14 +699,68 @@
    "topic": "pension"
   },
   {
+   "question": "Hvornår kan kunden få udbetalt pension?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "pension"
+  },
+  {
+   "question": "Kan kunden stoppe som 62-årig?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "pension"
+  },
+  {
+   "question": "Kan pensionen flyttes til banken?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "housing"
+  },
+  {
+   "question": "Hvad er tidligste udbetalingsalder?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "housing"
+  },
+  {
    "question": "Hvad med budgettet?",
    "intent": "emne",
    "parameters": {},
    "topic": "budget"
   },
   {
+   "question": "Har kunden råd til det?",
+   "intent": "manglende_oplysninger",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad er rådighedsbeløbet?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": null
+  },
+  {
    "question": "Hvad med investeringerne?",
    "intent": "gaeld_foer_investering",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Passer investeringerne til risikoprofilen?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "investment"
+  },
+  {
+   "question": "Er depotet for koncentreret?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "investment"
+  },
+  {
+   "question": "Hvad med kundens samlede risiko?",
+   "intent": "emne",
    "parameters": {},
    "topic": null
   }

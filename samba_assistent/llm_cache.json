@@ -32,10 +32,28 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "010ae152e4b283ec7ab28f1d": {
+   "task": "fortolk",
+   "output": {
+    "intent": "gaeld_foer_investering",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "016e46c2625d295dd907695f": {
    "task": "formuler",
    "output": {
     "summary": "Et bilkøb om ca. 4 år er ikke med i investeringsgrundlaget og er hverken oplyst af kunden eller dokumenteret. Det kan ikke beregnes, hvor meget der kan investeres, da bilens pris, øvrigt forbrug og kundens reserve mangler."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "030bdb551a415e4c67b647ee": {
+   "task": "fortolk",
+   "output": {
+    "intent": "manglende_oplysninger",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -74,6 +92,15 @@
    "task": "formuler",
    "output": {
     "summary": "Bilkøbet om ca. 8 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så effekten kan ikke beregnes endnu. Det mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 61.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0602d0281b90f2f1ded9f0c5": {
+   "task": "fortolk",
+   "output": {
+    "intent": "produkt_ask",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -202,11 +229,29 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "10d5b9d37d5bb3f096d88280": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "112152a937ff85ee3a93e342": {
    "task": "fortolk",
    "output": {
     "intent": "bilkoeb",
     "horizon_years": 7,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "113278a073a6e833f36f1f0d": {
+   "task": "fortolk",
+   "output": {
+    "intent": "manglende_oplysninger",
+    "horizon_years": null,
     "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
@@ -222,6 +267,15 @@
    "task": "fortolk",
    "output": {
     "intent": "gaeld_foer_investering",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "11f2d3845b36f5ba45f83af7": {
+   "task": "fortolk",
+   "output": {
+    "intent": "skat",
     "horizon_years": null,
     "amount_dkk": null
    },
@@ -248,6 +302,24 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "13d102134cd0e7fc4971c535": {
+   "task": "fortolk",
+   "output": {
+    "intent": "historik",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "14c65be8fc333556567bd850": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "160efa22735edae107160c18": {
    "task": "formuler",
    "output": {
@@ -266,6 +338,15 @@
    "task": "formuler",
    "output": {
     "summary": "Assistenten finder ingen nye punkter ud over det, der allerede er identificeret. Dog er 1 punkt med risiko, lovkrav eller direkte relation endnu ikke foreslået til mødematerialet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "1994990b30d525fc6c9b614a": {
+   "task": "fortolk",
+   "output": {
+    "intent": "manglende_oplysninger",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -383,6 +464,24 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "269f34d28c5225fcfa774a74": {
+   "task": "fortolk",
+   "output": {
+    "intent": "skat",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "26f3d9fa8422b25b7b11a4e7": {
+   "task": "fortolk",
+   "output": {
+    "intent": "produkt_ask",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "294fc176cb54d76ad067ae72": {
    "task": "formuler",
    "output": {
@@ -418,6 +517,33 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "2ec9f214e7c2a057fff9ff04": {
+   "task": "fortolk",
+   "output": {
+    "intent": "manglende_oplysninger",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "2f8ba6d2f26b32f5077a2d6b": {
+   "task": "fortolk",
+   "output": {
+    "intent": "manglende_oplysninger",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "3033a4bb851d0b63d2f22386": {
+   "task": "fortolk",
+   "output": {
+    "intent": "uden_for_anbefaling",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "306da3edf4a5dcbe4a0f6c89": {
    "task": "formuler",
    "output": {
@@ -429,6 +555,24 @@
    "task": "formuler",
    "output": {
     "summary": "Bilkøbet om ca. 9 år er hverken oplyst af kunden eller dokumenteret, og det er ikke med i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, før øvrigt forbrug og bilens pris kendes; registreret opsparing er 310.000 kr., heraf 100.000 kr. reserve."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "31b4a35ca498f13ad9e059cc": {
+   "task": "fortolk",
+   "output": {
+    "intent": "skat",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "32e0ad805695730870ce70ed": {
+   "task": "fortolk",
+   "output": {
+    "intent": "uden_for_anbefaling",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -452,6 +596,15 @@
    "task": "formuler",
    "output": {
     "summary": "Systemet giver ikke købs- eller salgsanbefalinger (D-11), så den faglige vurdering er din som rådgiver. Assistenten kan belyse grundlaget for samtalen: kundens profil, koncentration samt gevinst og skat ved salg."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "3637f8fb954e1a20d4086a5b": {
+   "task": "fortolk",
+   "output": {
+    "intent": "uden_for_emne",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -552,6 +705,15 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "3f8b4db80cc648f3a43b747e": {
+   "task": "fortolk",
+   "output": {
+    "intent": "produkt_ask",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "422b094835915c5349354c14": {
    "task": "sammenfat_plan",
    "output": {
@@ -573,10 +735,28 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "4589518af3a7c46ff45986dc": {
+   "task": "fortolk",
+   "output": {
+    "intent": "historik",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "460a70cb81d725fa6499d697": {
    "task": "formuler",
    "output": {
     "summary": "Skatteagenten har allerede identificeret 2 skattepunkter på listen. Ingen af de 2 er foreslået til mødematerialet, så du bør overveje, om de skal med."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "4b9c5fef0eb47d19c44ba4a6": {
+   "task": "fortolk",
+   "output": {
+    "intent": "gaeld_foer_investering",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -615,6 +795,33 @@
    "task": "formuler",
    "output": {
     "summary": "Der mangler 6 afgørende og 5 øvrige oplysninger. Afgørende er bl.a. opdeling af faste udgifter, gældsoversigt fra andre banker, legitimation, pensionsordningernes detaljer, aftale om frigørelse af medlåntager og afklaring af behovet internt."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "51e00bd01395768f003dbd0b": {
+   "task": "fortolk",
+   "output": {
+    "intent": "manglende_oplysninger",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "52f565fc6457f90ff156158c": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "52fefdcd98a9c85b44ed530f": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": 2,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -660,6 +867,15 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "594680f083da1027c936c5a2": {
+   "task": "fortolk",
+   "output": {
+    "intent": "historik",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "5a7213b8cf2918022a9010e7": {
    "task": "formuler",
    "output": {
@@ -683,6 +899,15 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "6045113be51969238182f54b": {
+   "task": "fortolk",
+   "output": {
+    "intent": "gaeld_foer_investering",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "60d66768f06dc9d2a6a2985b": {
    "task": "fortolk",
    "output": {
@@ -699,10 +924,28 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "6364056c8e3e2425515fd047": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "642ab51257e69add535642cf": {
    "task": "sammenfat_plan",
    "output": {
     "brief_da": "Mødet skal først og fremmest handle om, at aktieandelen er 100,0 % mod profil Høj, dernæst om det frie depot, der er 24,7 % af formuen på 675.940 kr. Tredje punkt er, at rentefradraget er mindre værd, end mange tror. Før mødet skal der ikke indhentes noget til disse punkter."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "644ac4450a564d45d9f9a758": {
+   "task": "fortolk",
+   "output": {
+    "intent": "uden_for_emne",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -713,10 +956,37 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "65ee74cf548f0a5c22cae03a": {
+   "task": "fortolk",
+   "output": {
+    "intent": "overset",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "668e3d9a307ac1e5211ea7f6": {
    "task": "formuler",
    "output": {
     "summary": "Materialet kan ikke afgøre, om gælden bør afvikles før investering, da renten på billånet i Lån & Spar (239.000 kr.) ikke er registreret. Realkreditlånet på 1.073.000 kr. har en rente på 4 %, men en sammenligning kræver billånets rente."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "67c0492faef2e33da5dc77a8": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "682a4d0db56f128808a489d1": {
+   "task": "fortolk",
+   "output": {
+    "intent": "overset",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -731,6 +1001,15 @@
    "task": "formuler",
    "output": {
     "summary": "Bilkøbet om ca. 6 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så det kan ikke beregnes, hvad der kan investeres. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 77.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "6e1a3b994fade2ff7a106587": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -770,6 +1049,24 @@
    "task": "formuler",
    "output": {
     "summary": "Et bilkøb om ca. 3 år kan påvirke, hvor meget der kan investeres, men det er ikke dokumenteret, og loftet kan ikke beregnes endnu. Der mangler oplysninger om bilens pris, øvrigt forbrug og kundens reserve; registreret opsparing er 77.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "71ec0dd8b24df9f73b74d2e9": {
+   "task": "fortolk",
+   "output": {
+    "intent": "gaeld_foer_investering",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "729ccf265076046cd71b6304": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -826,6 +1123,15 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "7b0a8dd443a7364c66ae8f1a": {
+   "task": "fortolk",
+   "output": {
+    "intent": "gaeld_foer_investering",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "7b3975d8474faa1bb70a262e": {
    "task": "sammenfat_plan",
    "output": {
@@ -847,6 +1153,15 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "7e0824d90a6ba8d5524b0284": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "7f4757be70b8ceb59c361cad": {
    "task": "formuler",
    "output": {
@@ -858,6 +1173,15 @@
    "task": "fortolk",
    "output": {
     "intent": "manglende_oplysninger",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "8203d99c7f6aa04df89f7005": {
+   "task": "fortolk",
+   "output": {
+    "intent": "historik",
     "horizon_years": null,
     "amount_dkk": null
    },
@@ -898,10 +1222,28 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "84150ea308c66c20459b69cb": {
+   "task": "fortolk",
+   "output": {
+    "intent": "gaeld_foer_investering",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "85569c6af4026f9f2d6557c7": {
    "task": "formuler",
    "output": {
     "summary": "Spørgsmålet om vejret ligger uden for rådgivningens fagområde og kan ikke besvares af assistenten. Den kan hjælpe med emner som gæld, skat, pension, bolig, investering eller manglende oplysninger."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "8605fea3eb74ab59cfc7766a": {
+   "task": "fortolk",
+   "output": {
+    "intent": "overset",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -925,6 +1267,15 @@
    "task": "formuler",
    "output": {
     "summary": "Bilkøbet om ca. 7 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget; hvor meget der kan investeres, kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 18.500 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "888fd4a3555cde456ebd88f5": {
+   "task": "fortolk",
+   "output": {
+    "intent": "overset",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -967,6 +1318,15 @@
    "task": "fortolk",
    "output": {
     "intent": "historik",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "8fc2d90f6af5d7336bdea961": {
+   "task": "fortolk",
+   "output": {
+    "intent": "produkt_ask",
     "horizon_years": null,
     "amount_dkk": null
    },
@@ -1030,6 +1390,15 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "9c534cc45893c4d866b4844b": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "9dcda67a5e10e7ceb6e157eb": {
    "task": "formuler",
    "output": {
@@ -1055,6 +1424,15 @@
    "task": "formuler",
    "output": {
     "summary": "Bilkøbet om ca. 8 år er hverken oplyst af kunden eller dokumenteret og indgår ikke i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, før øvrigt forbrug, kundens reserve og bilens pris kendes."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "a26e610ba2915ae1f36d9eff": {
+   "task": "fortolk",
+   "output": {
+    "intent": "uden_for_anbefaling",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -1144,6 +1522,24 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "accac193540a152351f79103": {
+   "task": "fortolk",
+   "output": {
+    "intent": "gaeld_foer_investering",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ad119db78c5015fc3094cc13": {
+   "task": "fortolk",
+   "output": {
+    "intent": "skat",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "ad312324f930371b2875b47f": {
    "task": "formuler",
    "output": {
@@ -1206,6 +1602,15 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "b0d1922a2e5da5c78c800722": {
+   "task": "fortolk",
+   "output": {
+    "intent": "manglende_oplysninger",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "b0d9140c29434f3d531672a1": {
    "task": "formuler",
    "output": {
@@ -1259,6 +1664,15 @@
    "task": "formuler",
    "output": {
     "summary": "Bilkøbet om ca. 6 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så effekten kan ikke beregnes. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b6ce8676c3386e86f67c6a72": {
+   "task": "fortolk",
+   "output": {
+    "intent": "uden_for_anbefaling",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -1325,6 +1739,15 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "c28a0f109f1c1cbb0fb3808e": {
+   "task": "fortolk",
+   "output": {
+    "intent": "historik",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "c2b673dead79b7e1b3e83bd2": {
    "task": "formuler",
    "output": {
@@ -1346,6 +1769,15 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "c596159aaef74a314d6e556f": {
+   "task": "fortolk",
+   "output": {
+    "intent": "gaeld_foer_investering",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "c60a4d0746609e599cf832e8": {
    "task": "formuler",
    "output": {
@@ -1357,6 +1789,15 @@
    "task": "formuler",
    "output": {
     "summary": "Bilkøbet om ca. 9 år er ikke oplyst af kunden eller dokumenteret, og det kan derfor ikke beregnes, hvor meget der kan investeres. Budgetmotoren mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "c7cb2797919a6de081ebf8f2": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -1381,10 +1822,28 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "cc57396351a732a7986c177d": {
+   "task": "fortolk",
+   "output": {
+    "intent": "skat",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "cc5a0f73a523e3898b43b38e": {
    "task": "formuler",
    "output": {
     "summary": "Assistenten finder ingen nye punkter ud over det, der allerede er identificeret. Dog er 2 punkter med risiko, lovkrav eller direkte relation endnu ikke foreslået til mødematerialet, og der er ingen fund inden for Bolig."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "cccd4dcd3e1e063cabd66652": {
+   "task": "fortolk",
+   "output": {
+    "intent": "manglende_oplysninger",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -1399,6 +1858,15 @@
    "task": "formuler",
    "output": {
     "summary": "Bilkøbet om ca. 2 år er ikke dokumenteret og ikke med i investeringsgrundlaget; hvor meget der kan investeres, kan ikke beregnes, da øvrigt forbrug og bilens pris mangler. Registreret opsparing er 310.000 kr., heraf 100.000 kr. i reserve."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ce6ac5104eea49d6fce996df": {
+   "task": "fortolk",
+   "output": {
+    "intent": "uden_for_emne",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -1434,6 +1902,24 @@
    "task": "formuler",
    "output": {
     "summary": "Bilkøbet om ca. 9 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget; hvor meget der kan investeres, kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 8.700 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "d54119b63c9e4cfade023b80": {
+   "task": "fortolk",
+   "output": {
+    "intent": "skat",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "d87d7d7f8c58893d940f4e51": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -1486,6 +1972,15 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "e2709315f3ac055bbf833e43": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "e32faf92ee0f6f4bdbf769d2": {
    "task": "formuler",
    "output": {
@@ -1504,6 +1999,15 @@
    "task": "formuler",
    "output": {
     "summary": "Bilkøbet om ca. 10 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så det kan ikke beregnes, hvor meget der kan investeres. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 61.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "e5265104f53f4172961d0853": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -1611,6 +2115,15 @@
    "output": {
     "intent": "bilkoeb",
     "horizon_years": 9,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "f69756f17c5cff74d5ccf45c": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
     "amount_dkk": null
    },
    "served_by": "claude-sonnet-5-5"
