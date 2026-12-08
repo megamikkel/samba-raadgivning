@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "dd98bcf"
+  "git_sha": "fc3f466"
  },
  "case": {
   "customer_case_id": "TK-05",
@@ -2084,6 +2084,50 @@
    "bank.kren"
   ]
  },
+ "pension_timeline": {
+  "version": "0.1.0",
+  "assumption": "A-061",
+  "basis": "PBL § 1 a og § 42 A, stk. 1-2 (LBK 1243/2024)",
+  "age_now": 61,
+  "planned_stop": 64,
+  "state_pension_age": 68,
+  "years_without_state_pension": 4,
+  "earliest_payout": {
+   "status": "unknown",
+   "low": null,
+   "high": null,
+   "display": "Ukendt",
+   "condition_da": "Ordningernes aftalevilkår mangler; en prognose dokumenterer ikke retten til udbetaling.",
+   "basis": "D-14",
+   "refs": []
+  },
+  "markers": [
+   {
+    "id": "now",
+    "age": 61,
+    "label": "I dag 61 år",
+    "source_da": "beregnet ud fra fødselsår"
+   },
+   {
+    "id": "stop",
+    "age": 64,
+    "label": "Ønsker at stoppe 64 år",
+    "source_da": "kundeoplyst"
+   },
+   {
+    "id": "state",
+    "age": 68,
+    "label": "Folkepension 68 år",
+    "source_da": "kundeoplyst"
+   }
+  ],
+  "attention_da": "Kunden vil stoppe som 64-årig. Om pensionen kan udbetales fra den alder, kendes ikke, før vilkårene er indhentet.",
+  "refs": [
+   "TK-05/birth_year",
+   "TK-05/OPF/planned_retirement_age",
+   "TK-05/OPF/state_pension_age"
+  ]
+ },
  "legal_instances": [
   {
    "record_type": "legal_instance",
@@ -2214,5 +2258,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "c7ba6c4bf9b9dc45"
+ "content_hash": "f1bd6c0ab1b6b5b1"
 }

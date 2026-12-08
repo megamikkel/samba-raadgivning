@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "dd98bcf"
+  "git_sha": "fc3f466"
  },
  "case": {
   "customer_case_id": "TK-04",
@@ -3216,6 +3216,7 @@
    "bank.kren"
   ]
  },
+ "pension_timeline": null,
  "legal_instances": [
   {
    "record_type": "legal_instance",
@@ -3340,5 +3341,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "aa2c3db0a3b8114b"
+ "content_hash": "f645b9e5a3d93180"
 }
