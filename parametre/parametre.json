@@ -298,5 +298,91 @@
       },
       "product_proposals": "Alle produktforslag fra produktforslagslaget er forretningsmuligheder i deres produktkategori."
     }
+  },
+  "A-060": {
+    "title": "KREN-skøn for forretningsmuligheder: bankens regnemåde med fiktive satser",
+    "source": "Regnemåden er bankens eget indtjeningsark (Indtjeningsdata_input, pr. 12/12 2024), som projektejeren uploadede 8/12 2026: KREN-bidrag pr. år = volumen × årlig sats; udlån: (kunderente − KREN-mellemregningsrente) × udnyttelse; investering/pension: løbende provision; gebyr, kurtage og indskudsomkostning én gang. Satserne her er FIKTIVE, runde testværdier valgt af Claude; bankens egne satser er fortrolige og indgår ikke.",
+    "status": "foreløbig – fiktive satser; skal erstattes af bankens aktuelle satser [LSB leverer]",
+    "values": {
+      "funding_rate": 0.01,
+      "products": {
+        "privatlaan": {
+          "name_da": "privatlån",
+          "kind": "loan",
+          "rate": 0.09,
+          "utilisation": 1,
+          "fee": 2000
+        },
+        "billaan": {
+          "name_da": "billån",
+          "kind": "loan",
+          "rate": 0.04,
+          "utilisation": 1,
+          "fee": 4000
+        },
+        "livrente": {
+          "name_da": "livrente (overført)",
+          "kind": "commission",
+          "rate": 0.01,
+          "one_off_rate": 0
+        },
+        "indlaan_pension": {
+          "name_da": "indlån pension",
+          "kind": "commission",
+          "rate": 0,
+          "one_off_rate": 0
+        },
+        "formuepleje": {
+          "name_da": "bankens investeringspulje",
+          "kind": "commission",
+          "rate": 0.015,
+          "one_off_rate": 0
+        },
+        "egne_beviser_aktier": {
+          "name_da": "egne investeringsbeviser, aktier",
+          "kind": "commission",
+          "rate": 0.01,
+          "one_off_rate": 0.0025
+        }
+      },
+      "mapping": {
+        "pension/PEN-FLERE": {
+          "volume": "eng.pension",
+          "products": [
+            "indlaan_pension",
+            "livrente"
+          ]
+        },
+        "pension/PEN-OVERF": {
+          "volume": "eng.pension",
+          "products": [
+            "indlaan_pension",
+            "livrente"
+          ]
+        },
+        "inv/INV-SAMLET": {
+          "volume": "ext.depot",
+          "products": [
+            "egne_beviser_aktier",
+            "formuepleje"
+          ]
+        },
+        "budget/BUD-OPSP": {
+          "volume": "amounts_difference",
+          "products": [
+            "egne_beviser_aktier",
+            "formuepleje"
+          ]
+        },
+        "pf/LSB.LAAN.PRIVAT": {
+          "volume": "ext.gaeld",
+          "products": [
+            "billaan",
+            "privatlaan"
+          ]
+        }
+      },
+      "rule": "Skønnet vises som et spænd over de mulige produkter, ikke som et tal for kunden. Det ændrer ikke rækkefølge, udfald eller forvalg (F-036, A-058). Muligheder uden kendt volumen får intet skøn."
+    }
   }
 }

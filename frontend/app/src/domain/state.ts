@@ -36,6 +36,8 @@ export interface WorkState {
   conversation: Conversation[]
   /** A-059: nøgletal med i mødeforberedelsen og mødematerialet (forvalg = motorens forslag). */
   figures: Record<string, boolean>
+  /** Plancher til kunden: rådgiverens til/fra og rækkefølge (forslaget dannes af domain/slides.ts). */
+  slides?: { on: Record<string, boolean>; order: string[] }
 }
 
 export type Action =
@@ -52,6 +54,9 @@ export type Action =
   | { type: 'reorder'; group: string; ids: string[]; id: string; title: string; from: number; to: number; at: string }
   | { type: 'approvePlan'; at: string }
   | { type: 'figure'; id: string; value: boolean }
+  | { type: 'slideOn'; id: string; value: boolean }
+  | { type: 'slideOrder'; ids: string[] }
+  | { type: 'slideReset' }
 
 export function initialState(m: CaseModel): WorkState {
   const selection: Record<string, Selection> = {}
@@ -106,6 +111,15 @@ export function reducer(s: WorkState, a: Action): WorkState {
       return { ...s, planApproved: { at: a.at, changes: s.log.length } }
     case 'figure':
       return { ...s, figures: { ...s.figures, [a.id]: a.value } }
+    case 'slideOn':
+      return { ...s, slides: { on: { ...(s.slides?.on ?? {}), [a.id]: a.value }, order: s.slides?.order ?? [] } }
+    case 'slideOrder':
+      return { ...s, slides: { on: s.slides?.on ?? {}, order: a.ids } }
+    case 'slideReset': {
+      const { slides: _drop, ...rest } = s
+      void _drop
+      return rest
+    }
   }
 }
 
@@ -132,15 +146,33 @@ export function arrange(m: CaseModel, s: WorkState): { key: GroupKey; label: str
   })
 }
 
-/** Nøgletal med i mødeforberedelsen, i katalogets rækkefølge med motorens forslag først. */
-export function selectedFigures(m: CaseModel, s: WorkState): KeyFigure[] {
+/** Nøgletal med i mødeforberedelsen: motorens forslag først, så rådgiverens fastgjorte, så øvrige tilvalg.
+ *  Et fastgjort nøgletal er med på alle sager, medmindre rådgiveren har fjernet det fra netop denne sag. */
+export function selectedFigures(m: CaseModel, s: WorkState, pinned: string[] = []): KeyFigure[] {
   const kf = m.fixture.pipeline.key_figures
   if (!kf) return []
-  const on = (id: string) => s.figures?.[id] ?? false
+  const on = (id: string) => s.figures?.[id] ?? pinned.includes(id)
   const sug = kf.suggested.filter(on)
-  const rest = kf.items.filter((f) => on(f.id) && !sug.includes(f.id)).map((f) => f.id)
+  const pin = pinned.filter((id) => on(id) && !sug.includes(id))
+  const rest = kf.items.filter((f) => on(f.id) && !sug.includes(f.id) && !pin.includes(f.id)).map((f) => f.id)
   const by = Object.fromEntries(kf.items.map((f) => [f.id, f]))
-  return [...sug, ...rest].map((id) => by[id]).filter(Boolean)
+  return [...sug, ...pin, ...rest].map((id) => by[id]).filter(Boolean)
+}
+
+/** Rådgiverens personlige, fastgjorte nøgletal (på tværs af sager). Gemmes i browseren, ikke i Samba (DD-O4). */
+const PIN_KEY = 'samba.noegletal.fastgjort.v1'
+
+export function loadPinned(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(PIN_KEY) ?? '[]')
+    return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+export function savePinned(ids: string[]): void {
+  try { localStorage.setItem(PIN_KEY, JSON.stringify(ids)) } catch { /* privat tilstand */ }
 }
 
 export function selectedItems(m: CaseModel, s: WorkState): ObsItem[] {

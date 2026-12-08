@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.3",
+ "format_version": "1.4",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-14T07:00:00+01:00",
@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "fc3f466"
+  "git_sha": "d10eb0b"
  },
  "case": {
   "customer_case_id": "TK-02",
@@ -1572,7 +1572,33 @@
      "category": "loans_credit",
      "category_da": "lån og kredit",
      "label_da": "produktforslag: PrivatLån",
-     "basis": "A-058"
+     "basis": "A-058",
+     "kren_estimate": {
+      "annual_low": 4300.0,
+      "annual_high": 11300.0,
+      "volume": 141700.0,
+      "volume_da": "gæld uden for banken 141.700 kr.",
+      "products": [
+       {
+        "product_da": "billån",
+        "annual": 4300.0,
+        "one_off": 4000.0,
+        "expression": "billån: 141.700 kr. × (4 % − 1 %) = 4.300 kr. pr. år + 4.000 kr. én gang"
+       },
+       {
+        "product_da": "privatlån",
+        "annual": 11300.0,
+        "one_off": 2000.0,
+        "expression": "privatlån: 141.700 kr. × (9 % − 1 %) = 11.300 kr. pr. år + 2.000 kr. én gang"
+       }
+      ],
+      "display_da": "ca. 4.300–11.300 kr. pr. år",
+      "refs": [
+       "ext.gaeld"
+      ],
+      "assumption": "A-060",
+      "rates": "fiktive"
+     }
     },
     "rank": 4,
     "depends_on": [],
@@ -1742,7 +1768,33 @@
      "category": "pension",
      "category_da": "pension",
      "label_da": "samling af pensionsordninger hos banken",
-     "basis": "A-058"
+     "basis": "A-058",
+     "kren_estimate": {
+      "annual_low": 0.0,
+      "annual_high": 2900.0,
+      "volume": 289300.0,
+      "volume_da": "pension i alt 289.300 kr.",
+      "products": [
+       {
+        "product_da": "indlån pension",
+        "annual": 0.0,
+        "one_off": 0.0,
+        "expression": "indlån pension: 289.300 kr. × 0 % = 0 kr. pr. år"
+       },
+       {
+        "product_da": "livrente (overført)",
+        "annual": 2900.0,
+        "one_off": 0.0,
+        "expression": "livrente (overført): 289.300 kr. × 1 % = 2.900 kr. pr. år"
+       }
+      ],
+      "display_da": "op til ca. 2.900 kr. pr. år",
+      "refs": [
+       "eng.pension"
+      ],
+      "assumption": "A-060",
+      "rates": "fiktive"
+     }
     },
     "rank": 5,
     "depends_on": [],
@@ -2063,7 +2115,7 @@
   }
  ],
  "key_figures": {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "assumption": "A-059",
   "note": "Nøgletal fra kundeoplysninger og beregninger. KREN og HRG er opfundet til demo; øvrige bankinterne tal (fx score) findes ikke i testdata.",
   "items": [
@@ -2440,7 +2492,24 @@
     "refs": [
      "TK-02/calc/inv-aktieandel"
     ],
-    "expression": "14.700 × 0 % = 0 DKK. Ud af 14.700 DKK er det 0 %."
+    "expression": "14.700 × 0 % = 0 DKK. Ud af 14.700 DKK er det 0 %.",
+    "compare": {
+     "kind": "range",
+     "profile": "Lav",
+     "low": 0.0,
+     "high": 30.0,
+     "actual": 0.0,
+     "gap_pp": 0.0,
+     "position": "inden for",
+     "parameter": "A-052",
+     "parameter_status": "fiktiv testværdi – Q-53 ikke besluttet af projektejer [LSB leverer: faktiske profiler]",
+     "range_da": "Lav 0–30 %",
+     "gap_da": "inden for rammen",
+     "refs": [
+      "TK-02/calc/inv-profilafvigelse"
+     ],
+     "expression": "0 % mod Lav 0–30 %: 0 procentpoint inden for rammen."
+    }
    },
    {
     "id": "inv.profil",
@@ -2601,6 +2670,15 @@
    "bank.kren"
   ]
  },
+ "kren_estimates": {
+  "version": "0.1.0",
+  "assumption": "A-060",
+  "rates": "fiktive",
+  "count": 2,
+  "annual_low": 4300.0,
+  "annual_high": 14200.0,
+  "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
+ },
  "pension_timeline": null,
  "legal_instances": [
   {
@@ -2757,5 +2835,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "3e3efd3efd32878b"
+ "content_hash": "9118790bb1f138c3"
 }

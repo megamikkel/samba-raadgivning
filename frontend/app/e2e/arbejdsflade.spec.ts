@@ -187,7 +187,7 @@ test('disposition sag 3 (TK-08): fælden fanges, rådgiveren retter og godkender
   await expect(page.getByTestId('plan-status')).toContainText('Mødeplan godkendt')
   await expect(page.getByTestId('plan-status')).toContainText('med 2 ændringer')
   await page.getByTestId('plan-log-toggle').click()
-  await expect(page.getByTestId('plan-log')).toContainText('udfald Medtag, hvis … → Prioritér til mødet')
+  await expect(page.getByTestId('plan-log')).toContainText('udfald Medtag, hvis → Prioritér til mødet')
   await page.getByTestId('open-material').click()
   await expect(page.getByTestId('material-plan')).toContainText('godkendt af rådgiveren (2 ændringer')
   await expect(page.getByTestId('mm-TK-08/pension/PEN-UDBET')).toBeVisible()
@@ -249,4 +249,107 @@ test('tilgængelighed (axe): ingen alvorlige fejl', async ({ page }) => {
     const bad = r.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical')
     expect(bad.map((x) => `${x.id}: ${x.nodes.length}`)).toEqual([])
   }
+})
+
+
+// --- UX-overdragelse 8/12 (DD-24): nøgletal --------------------------------------------------------------
+
+test('UX: aktieandel mod profil på én skala; rammen er mærket som antagelse; KREN står adskilt', async ({ page }) => {
+  await open(page, 'B', 'TK-07')
+  const kf = page.getByTestId('key-figures')
+  await expect(kf.getByTestId('kf-compare')).toContainText('18,4 procentpoint over rammen')
+  await expect(kf.getByTestId('kf-compare')).toContainText('Ramme antaget (A-040)')
+  await expect(kf.getByTestId('kf-scale')).toHaveAttribute('aria-label', /antagelse \(A-040\)/)
+  await expect(kf.getByTestId('kf-inv.profil')).toHaveCount(0)                            // profilen står i sammenligningen
+  await expect(kf.getByTestId('kf-bank').getByTestId('kf-bank.kren')).toContainText('21.000 kr. pr. år')
+  await expect(kf.locator('.kf-grid').getByTestId('kf-bank.kren')).toHaveCount(0)
+  await kf.getByTestId('kf-open-eng.depot').click()
+  await expect(kf.getByTestId('kf-detail-eng.depot')).toContainText('Foreslået')
+})
+
+test('UX: fastgjort nøgletal følger med til boligcasen uden at skjule dens bolignøgletal', async ({ page }) => {
+  await open(page, 'B', 'TK-07')
+  await page.getByTestId('open-figures').click()
+  await page.getByTestId('pin-pen.tilbagetraek').click()
+  await expect(page.getByTestId('pin-pen.tilbagetraek')).toHaveAttribute('aria-pressed', 'true')
+  await page.getByTestId('case-select').selectOption('TK-04')
+  const kf = page.getByTestId('key-figures')
+  await expect(kf.getByTestId('kf-bol.afdragsfrihed')).toContainText('1/10 2027')       // boligcase: bolignøgletal
+  await expect(kf.getByTestId('kf-compare')).toHaveCount(0)                               // ingen investeringsskala
+  await expect(kf.getByTestId('kf-pen.tilbagetraek')).toBeVisible()                       // fastgjort, oven i forslaget
+})
+
+test('mødemateriale: før mødet, dagsorden og nøgletal; ændringsloggen er skjult', async ({ page }) => {
+  await open(page, 'B', 'TK-07')
+  await page.getByTestId('open-material').click()
+  await expect(page.getByTestId('material-before')).toContainText('Opdateret egnethedsvurdering')
+  await expect(page.getByTestId('mm-TK-07/lov/L-004')).toContainText('Spørg kunden')
+  await expect(page.getByTestId('material-figures')).toContainText('18,4 procentpoint over rammen')
+  await expect(page.getByTestId('plan-log')).toHaveCount(0)
+})
+
+test('plancher til kunden: slå fra, flyt og hent som PowerPoint (TK-07)', async ({ page }) => {
+  await open(page, 'B', 'TK-07')
+  await page.getByTestId('open-material').click()
+  await page.getByTestId('tab-slides').click()
+  const view = page.getByTestId('slides-view')
+  await expect(view).toBeVisible()
+  await expect(view.locator('.sl-list')).not.toContainText('KREN')
+  const btn = page.getByTestId('download-pptx')
+  const n0 = Number(/\((\d+)\)/.exec((await btn.textContent()) ?? '')![1])
+  expect(n0).toBeGreaterThan(3)
+  // slå forsiden fra og flyt mødeønsket øverst
+  await page.getByTestId('slide-on-forside').uncheck()
+  await expect(btn).toContainText(`(${n0 - 1})`)
+  await page.getByTestId('slide-up-oensket').click()
+  await expect(page.locator('[data-testid^="slide-"][data-testid$="oensket"]').first()).toBeVisible()
+  const first = page.locator('.sl-list li').first()
+  await expect(first).toHaveAttribute('data-testid', 'slide-oensket')
+  // forhåndsvisning af aktieandelen viser skalaen
+  await view.locator('.sl-name', { hasText: 'Risikoen i dit depot' }).click()
+  await expect(page.getByTestId('slide-preview').locator('.sl-scale')).toBeVisible()
+  // valget huskes, når rådgiveren går tilbage til sagen og ind igen
+  await page.getByRole('button', { name: 'Tilbage til sagen' }).click()
+  await page.getByTestId('open-material').click()
+  await page.getByTestId('tab-slides').click()
+  expect(await page.evaluate(() => Object.keys(localStorage).some((k) => (localStorage.getItem(k) ?? '').includes('"slides"')))).toBe(true)
+  await expect(page.getByTestId('slide-on-forside')).not.toBeChecked()
+  // hent filen og tæl plancher
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('download-pptx').click()])
+  expect(dl.suggestedFilename()).toMatch(/\.pptx$/)
+  const path = await dl.path()
+  const JSZip = (await import('jszip')).default
+  const fs = await import('node:fs/promises')
+  const zip = await JSZip.loadAsync(await fs.readFile(path!))
+  const slides = Object.keys(zip.files).filter((f) => /^ppt\/slides\/slide\d+\.xml$/.test(f))
+  expect(slides).toHaveLength(n0 - 1)
+  const s1 = await zip.file('ppt/slides/slide1.xml')!.async('string')
+  expect(s1).toContain('Det vil du gerne tale om')
+  const all = (await Promise.all(slides.map((f) => zip.file(f)!.async('string')))).join('')
+  expect(all).not.toMatch(/KREN|HRG/)
+})
+
+test('ny forretning: KREN-linjen fremhæver punkterne uden at flytte dem (TK-02, DD-27)', async ({ page }) => {
+  await open(page, 'B', 'TK-02')
+  const before = await page.locator('.ra-item').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')))
+  const btn = page.getByTestId('kf-opp')
+  await expect(btn).toContainText('4 muligheder for ny forretning')
+  await expect(btn).toContainText('op til ca. 14.200 kr./år')   // A-060: fiktive satser i bankens regnemåde
+  await btn.click()
+  await expect(page.locator('.ra-list.is-oppfocus')).toHaveCount(1)
+  await expect(page.locator('.ra-item.is-opp')).toHaveCount(4)
+  await expect(page.locator('.ra-item.is-opp').first()).toBeInViewport()
+  const after = await page.locator('.ra-item').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')))
+  expect(after.filter((x) => before.includes(x))).toEqual(before)   // rækkefølgen er uændret
+  await expect(btn).toHaveText('Vis alle punkter igen')
+  await page.getByTestId('opp-count').click()
+  await expect(page.locator('.ra-list.is-oppfocus')).toHaveCount(0)
+})
+
+test('KREN-skøn: spænd pr. mulighed, fiktive satser, intet skøn uden kendt beløb (A-060)', async ({ page }) => {
+  await open(page, 'B', 'TK-08')
+  await expect(page.getByTestId('kf-opp')).toContainText('op til ca. 18.500 kr./år')
+  await expect(page.locator('.ra-item', { hasText: 'Overførsel af ratepension' }).first()).toContainText('Potentiel indtjening op til ca. 18.500 kr./år')
+  await open(page, 'B', 'TK-06')
+  await expect(page.getByTestId('kf-opp')).not.toContainText('kr.')
 })

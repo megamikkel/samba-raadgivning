@@ -136,3 +136,94 @@ describe('hybrid intelligens: rådgiveren ændrer og godkender mødeplanen', () 
     expect(selectedItems(m, s).map((x) => x.id)).not.toContain(o.id)
   })
 })
+
+import { loadPinned, savePinned, selectedFigures } from './state'
+
+describe('nøgletal: fastgørelse og adskillelse (DD-24)', () => {
+  it('fastgjort nøgletal kommer oven i forslaget og kan fjernes fra én sag', () => {
+    const m = buildCase(CASES['TK-04'])
+    let s = initialState(m)
+    const sug = selectedFigures(m, s).map((f) => f.id)
+    const withPin = selectedFigures(m, s, ['pen.ordninger']).map((f) => f.id)
+    expect(withPin).toEqual([...sug, 'pen.ordninger'])
+    s = reducer(s, { type: 'figure', id: 'pen.ordninger', value: false })
+    expect(selectedFigures(m, s, ['pen.ordninger']).map((f) => f.id)).toEqual(sug)
+  })
+  it('fastgørelse gemmes på tværs af sager', () => {
+    const mem: Record<string, string> = {}
+    ;(globalThis as { localStorage?: unknown }).localStorage ??= { getItem: (k: string) => mem[k] ?? null, setItem: (k: string, v: string) => { mem[k] = v } }
+    savePinned(['eng.pension'])
+    expect(loadPinned()).toEqual(['eng.pension'])
+    savePinned([])
+  })
+  it('aktieandel har ramme fra motorens antagelse; boligsagen foreslår ikke investeringstal', () => {
+    const f7 = CASES['TK-07'].pipeline.key_figures!.items.find((f) => f.id === 'inv.aktieandel')!
+    expect(f7.compare?.parameter).toBe('A-040')
+    expect(CASES['TK-04'].pipeline.key_figures!.suggested.some((id) => id.startsWith('inv.'))).toBe(false)
+  })
+})
+
+// Plancher til kunden (8/12): kundevendt indhold, til/fra og rækkefølge, PowerPoint
+import { arrangeSlides, buildSlides } from './slides'
+import { slidesToPptx } from './pptx'
+
+describe('plancher til kunden', () => {
+  const ids = Object.keys(CASES)
+  it('indeholder aldrig interne tal, lovkrav, mangler eller antagelses-ID i brødtekst', () => {
+    for (const id of ids) {
+      const m = buildCase(CASES[id])
+      const all = buildSlides(m, initialState(m))
+      const text = JSON.stringify(all.map((s) => ({ ...s, id: '', footer: '', why: '', name: '' })))
+      expect(text, id).not.toMatch(/KREN|HRG|bonitet|indtjening/i)
+      expect(text, id).not.toMatch(/\bA-0\d\d\b|\bL-0\d\d\b|\bK\d\b/)
+      for (const s of all.filter((x) => x.kind === 'point')) {
+        const o = m.sections.flatMap((x) => x.items).find((x) => `punkt:${x.id}` === s.id)!
+        expect(['legal_requirement', 'data_gap', 'conflict']).not.toContain(o.items[0].card.observation_kind)
+      }
+      expect(all.every((s) => /Udkast/.test(s.footer))).toBe(true)
+    }
+  })
+  it('forvalg følger mødeplanen: valgte punkter er med, udeladte punkter findes ikke', () => {
+    for (const id of ids) {
+      const m = buildCase(CASES[id])
+      const s = initialState(m)
+      const all = buildSlides(m, s)
+      for (const o of m.sections.flatMap((x) => x.items)) {
+        const sl = all.find((x) => x.id === `punkt:${o.id}`)
+        if (sl) expect(sl.defaultOn, `${id} ${o.id}`).toBe(!!s.selection[o.id]?.selected)
+        if ((s.outcome[o.id] ?? o.outcome) === 'omit') expect(sl).toBeUndefined()
+      }
+    }
+  })
+  it('TK-07: aktieandel vises på skala mod profilrammen', () => {
+    const m = buildCase(CASES['TK-07'])
+    const sl = buildSlides(m, initialState(m)).find((x) => x.id.endsWith('INV-ANDEL') || x.title === 'Risikoen i dit depot')
+    expect(sl?.scale).toBeTruthy()
+    expect(sl!.scale!.actual).toBeGreaterThan(sl!.scale!.high)
+  })
+  it('rådgiveren kan slå fra, flytte og nulstille', () => {
+    const m = buildCase(CASES['TK-04'])
+    let s = initialState(m)
+    const all = buildSlides(m, s)
+    s = reducer(s, { type: 'slideOn', id: 'forside', value: false })
+    s = reducer(s, { type: 'slideOrder', ids: [all[1].id, all[0].id] })
+    const a = arrangeSlides(all, s)
+    expect(a[0].slide.id).toBe(all[1].id)
+    expect(a.find((x) => x.slide.id === 'forside')!.on).toBe(false)
+    expect(a).toHaveLength(all.length)
+    s = reducer(s, { type: 'slideReset' })
+    expect(arrangeSlides(all, s).map((x) => x.slide.id)).toEqual(all.map((x) => x.id))
+  })
+  it('danner en PowerPoint med de valgte plancher', async () => {
+    const m = buildCase(CASES['TK-07'])
+    const all = buildSlides(m, initialState(m)).filter((x) => x.defaultOn)
+    const blob = await slidesToPptx(all, 'test.pptx', false)
+    expect(blob).toBeTruthy()
+    const JSZip = (await import('jszip')).default
+    const zip = await JSZip.loadAsync(await (blob as Blob).arrayBuffer())
+    const n = Object.keys(zip.files).filter((f) => /^ppt\/slides\/slide\d+\.xml$/.test(f)).length
+    expect(n).toBe(all.length)
+    // metadata skal være gyldig XML (pptxgenjs escaper ikke '&' i firmanavn/titel)
+    for (const f of ['docProps/app.xml', 'docProps/core.xml']) expect(await zip.file(f)!.async('string')).not.toMatch(/&(?![a-z]+;|#\d+;)/)
+  })
+})

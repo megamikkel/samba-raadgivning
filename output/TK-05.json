@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.3",
+ "format_version": "1.4",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-14T07:00:00+01:00",
@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "fc3f466"
+  "git_sha": "d10eb0b"
  },
  "case": {
   "customer_case_id": "TK-05",
@@ -584,7 +584,33 @@
      "category": "investment",
      "category_da": "investering",
      "label_da": "investeringsrådgivning om den samlede formue",
-     "basis": "A-058"
+     "basis": "A-058",
+     "kren_estimate": {
+      "annual_low": 4100.0,
+      "annual_high": 6100.0,
+      "volume": 407360.0,
+      "volume_da": "depot i andre banker 407.360 kr.",
+      "products": [
+       {
+        "product_da": "egne investeringsbeviser, aktier",
+        "annual": 4100.0,
+        "one_off": 1000.0,
+        "expression": "egne investeringsbeviser, aktier: 407.360 kr. × 1 % = 4.100 kr. pr. år + 1.000 kr. én gang"
+       },
+       {
+        "product_da": "bankens investeringspulje",
+        "annual": 6100.0,
+        "one_off": 0.0,
+        "expression": "bankens investeringspulje: 407.360 kr. × 1,5 % = 6.100 kr. pr. år"
+       }
+      ],
+      "display_da": "ca. 4.100–6.100 kr. pr. år",
+      "refs": [
+       "ext.depot"
+      ],
+      "assumption": "A-060",
+      "rates": "fiktive"
+     }
     },
     "rank": 3,
     "depends_on": [],
@@ -1529,7 +1555,7 @@
   }
  ],
  "key_figures": {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "assumption": "A-059",
   "note": "Nøgletal fra kundeoplysninger og beregninger. KREN og HRG er opfundet til demo; øvrige bankinterne tal (fx score) findes ikke i testdata.",
   "items": [
@@ -1914,6 +1940,23 @@
      "TK-05/calc/inv-aktieandel"
     ],
     "expression": "29.000 × 100 % + 328.815 × 100 % + 78.545 × 100 % = 436.360 DKK. Ud af 436.360 DKK er det 100 %.",
+    "compare": {
+     "kind": "range",
+     "profile": "Middel",
+     "low": 30.0,
+     "high": 70.0,
+     "actual": 100.0,
+     "gap_pp": 30.0,
+     "position": "over",
+     "parameter": "A-052",
+     "parameter_status": "fiktiv testværdi – Q-53 ikke besluttet af projektejer [LSB leverer: faktiske profiler]",
+     "range_da": "Middel 30–70 %",
+     "gap_da": "30 procentpoint over rammen",
+     "refs": [
+      "TK-05/calc/inv-profilafvigelse"
+     ],
+     "expression": "100 % mod Middel 30–70 %: 30 procentpoint over rammen."
+    },
     "suggested_reason": "Relevant, fordi kunden beder selv om investering."
    },
    {
@@ -2083,6 +2126,15 @@
    "inv.profil",
    "bank.kren"
   ]
+ },
+ "kren_estimates": {
+  "version": "0.1.0",
+  "assumption": "A-060",
+  "rates": "fiktive",
+  "count": 1,
+  "annual_low": 4100.0,
+  "annual_high": 6100.0,
+  "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
  },
  "pension_timeline": {
   "version": "0.1.0",
@@ -2258,5 +2310,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "f1bd6c0ab1b6b5b1"
+ "content_hash": "e20bc98e59e1d7ab"
 }

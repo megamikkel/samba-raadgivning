@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.3",
+ "format_version": "1.4",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-14T07:00:00+01:00",
@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "fc3f466"
+  "git_sha": "d10eb0b"
  },
  "case": {
   "customer_case_id": "TK-01",
@@ -1757,7 +1757,7 @@
   }
  ],
  "key_figures": {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "assumption": "A-059",
   "note": "Nøgletal fra kundeoplysninger og beregninger. KREN og HRG er opfundet til demo; øvrige bankinterne tal (fx score) findes ikke i testdata.",
   "items": [
@@ -2136,7 +2136,24 @@
     "refs": [
      "TK-01/calc/inv-aktieandel"
     ],
-    "expression": "3.500 × 100 % = 3.500 DKK. Ud af 3.500 DKK er det 100 %."
+    "expression": "3.500 × 100 % = 3.500 DKK. Ud af 3.500 DKK er det 100 %.",
+    "compare": {
+     "kind": "range",
+     "profile": "Høj",
+     "low": 70.0,
+     "high": 100.0,
+     "actual": 100.0,
+     "gap_pp": 0.0,
+     "position": "inden for",
+     "parameter": "A-052",
+     "parameter_status": "fiktiv testværdi – Q-53 ikke besluttet af projektejer [LSB leverer: faktiske profiler]",
+     "range_da": "Høj 70–100 %",
+     "gap_da": "inden for rammen",
+     "refs": [
+      "TK-01/calc/inv-profilafvigelse"
+     ],
+     "expression": "100 % mod Høj 70–100 %: 0 procentpoint inden for rammen."
+    }
    },
    {
     "id": "inv.profil",
@@ -2297,6 +2314,15 @@
    "bank.kren"
   ]
  },
+ "kren_estimates": {
+  "version": "0.1.0",
+  "assumption": "A-060",
+  "rates": "fiktive",
+  "count": 0,
+  "annual_low": 0.0,
+  "annual_high": 0.0,
+  "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
+ },
  "pension_timeline": null,
  "legal_instances": [
   {
@@ -2425,5 +2451,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "cbe635d585be1205"
+ "content_hash": "75ef19c34b48c91b"
 }
