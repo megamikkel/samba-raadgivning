@@ -8,7 +8,7 @@ import { shortDate } from '../../domain/format'
 import { ObservationList, type Variant } from './ObservationList'
 import { WhyView } from './WhyView'
 import { HistoryView } from './HistoryView'
-import { FiguresView, KeyFigureStrip } from './KeyFigures'
+import { FiguresView } from './KeyFigures'
 import { AnswerDock, AskBox } from './Ask'
 
 interface Props {
@@ -20,12 +20,17 @@ interface Props {
   onOpenMaterial: () => void
   /** Står i Sambas indholdsfelt (samlet layout) i stedet for som egen kolonne. */
   embedded?: boolean
+  /** 'Alle nøgletal' (A-059): åbnes fra nøgletallene i Samba-sagen og vises her. */
+  figsOpen?: boolean
+  onFigsOpen?: (v: boolean) => void
 }
 
-export function AssistantPanel({ model, state, dispatch, variant, provider, onOpenMaterial, embedded }: Props) {
+export function AssistantPanel({ model, state, dispatch, variant, provider, onOpenMaterial, embedded, figsOpen, onFigsOpen }: Props) {
   const [why, setWhy] = useState<string | null>(null)
   const [hist, setHist] = useState(false)
-  const [figs, setFigs] = useState(false)
+  const [figsLocal, setFigsLocal] = useState(false)
+  const figs = figsOpen ?? figsLocal
+  const setFigs = onFigsOpen ?? setFigsLocal
   const [busy, setBusy] = useState<string | null>(null)
   const [highlight, setHighlight] = useState<string | null>(null)
   const [openRows, setOpenRows] = useState<Record<string, boolean>>({})   // foldede punkter bevares ved Se hvorfor
@@ -34,7 +39,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
   const n = selectedItems(model, state).length
   const whyItem = why ? model.byId[why] : null
 
-  useEffect(() => { setWhy(null); setHist(false); setFigs(false) }, [model.id])
+  useEffect(() => { setWhy(null); setHist(false); setFigs(false) }, [model.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const openWhy = (id: string) => {
     listScroll.current = scroller.current?.scrollTop ?? 0
@@ -46,11 +51,9 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
     setHist(true)
     requestAnimationFrame(() => scroller.current?.scrollTo({ top: 0 }))
   }
-  const openFigs = () => {
-    listScroll.current = scroller.current?.scrollTop ?? 0
-    setFigs(true)
-    requestAnimationFrame(() => scroller.current?.scrollTo({ top: 0 }))
-  }
+  useEffect(() => {
+    if (figs) { setWhy(null); setHist(false); requestAnimationFrame(() => scroller.current?.scrollTo({ top: 0 })) }
+  }, [figs])
   const back = () => {
     setWhy(null)
     setHist(false)
@@ -115,7 +118,6 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
                 </p>
               )}
             </section>
-            <KeyFigureStrip model={model} state={state} dispatch={dispatch} onOpenAll={openFigs} />
             {model.byOutcome && <PlanBar brief={model.fixture.language_model?.plan_brief} state={state} onApprove={() => dispatch({ type: 'approvePlan', at: new Date().toISOString() })} />}
             <ObservationList model={model} state={state} variant={variant} openRows={openRows} setOpenRows={setOpenRows} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight}
               onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.title, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })}
