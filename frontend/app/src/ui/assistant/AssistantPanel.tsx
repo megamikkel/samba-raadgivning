@@ -171,7 +171,7 @@ function PlanBar({ state, onApprove, brief }: { state: WorkState; onApprove: () 
       <p className="ra-planbar-text" data-testid="plan-status">
         {ok
           ? <>Mødeplan godkendt {timeDa(ok.at)}{ok.changes ? ` med ${ok.changes} ${ok.changes === 1 ? 'ændring' : 'ændringer'}` : ' uden ændringer'} af motorens forslag.</>
-          : <>Motorens forslag til mødeplan{n ? ` · ${n} ${n === 1 ? 'ændring' : 'ændringer'} af dig` : ''}. Vælg Prioritér, Hvis tid eller Udelad ved punkterne, ret rækkefølgen i mødematerialet, og godkend.</>}
+          : <>Motorens forslag til mødeplan{n ? ` · ${n} ${n === 1 ? 'ændring' : 'ændringer'} af dig` : ''}. Vælg Prioritér, Måske eller Ikke relevant ved punkterne, ret rækkefølgen i mødematerialet, og godkend.</>}
         {n > 0 && <button type="button" className="ra-why" onClick={() => setOpen(!open)} data-testid="plan-log-toggle">{open ? 'Skjul log' : 'Vis log'}</button>}
       </p>
       {!ok && <button type="button" className="ra-btn-primary" onClick={onApprove} data-testid="approve-plan">Godkend mødeplan</button>}
