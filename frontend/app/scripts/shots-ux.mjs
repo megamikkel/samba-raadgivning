@@ -1,4 +1,4 @@
-// Før/efter-skærmbilleder til UX-overdragelsen 8/12 (DD-22–DD-24). Kræver to servere:
+// Før/efter-skærmbilleder til UX-overdragelsen 8/12 (nøgletal, DD-24). Kræver to servere:
 //   efter: npm run build && npm run preview           (port 4183)
 //   før:   bygget fra main før ændringen, fx vite preview --outDir <før-dist> --port 4184
 // node scripts/shots-ux.mjs <udmappe> [scale]
@@ -30,23 +30,12 @@ for (const tk of ['TK-07', 'TK-04', 'TK-03', 'TK-06']) {
 // Interaktioner (efter)
 {
   const p = await open('http://localhost:4183/', 'TK-07')
-  await p.getByTestId('fold-TK-07/lov/L-004').click()
-  await shot(p, 'TK-07-efter-samlet-handling')
-  await p.getByTestId('area-tax').click()
-  await shot(p, 'TK-07-efter-filter-skat')
-  await p.getByTestId('area-alle').click()
   await p.getByTestId('kf-compare').locator('.kf-tile-btn').click()
   await p.getByTestId('key-figures').scrollIntoViewIfNeeded()
   await shot(p, 'TK-07-efter-noegletal-detalje')
   await p.getByTestId('open-figures').click()
   await p.getByTestId('pin-pen.tilbagetraek').click()
   await shot(p, 'TK-07-efter-fastgoer')
-  await p.close()
-}
-{
-  const p = await open('http://localhost:4183/', 'TK-03')
-  await p.getByTestId('fold-TK-03/skat/OPT-02').click()
-  await shot(p, 'TK-03-efter-samlet-handling')
   await p.close()
 }
 await browser.close()

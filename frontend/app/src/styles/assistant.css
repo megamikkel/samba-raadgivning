@@ -246,30 +246,7 @@
 .mm-figs th { text-align: left; font-weight: 400; padding: 4px 0; border-bottom: 1px solid var(--s-line); }
 .mm-figs td { text-align: right; font-weight: 700; padding: 4px 0 4px 8px; border-bottom: 1px solid var(--s-line); white-space: nowrap; }
 
-/* --- UX-overdragelse 8/12 (DD-22–DD-24) ------------------------------------------------------------------------ */
-/* Mødets faglige overblik: kompakte tekstknapper i Sambas pille-stil. Rollen står som tekst; ingen farvekode. */
-.ra-areas { margin: 10px 0 0; }
-.ra-areas .ra-label { margin-bottom: 4px; }
-.ra-area-row { display: flex; flex-wrap: wrap; gap: 4px 6px; }
-.ra-area { border: 1px solid var(--s-line-strong); border-radius: var(--s-radius-pill); background: var(--s-surface); color: var(--s-text); font: inherit; font-size: 11.5px; line-height: 1; padding: 4px 9px; cursor: pointer; display: inline-flex; align-items: baseline; gap: 5px; }
-.ra-area:hover { border-color: var(--s-teal); }
-.ra-area:focus-visible { outline: none; box-shadow: var(--s-focus); }
-.ra-area[aria-pressed='true'] { background: var(--s-teal); border-color: var(--s-teal); color: #fff; }
-.ra-area-primary { font-weight: 700; }
-.ra-area-role { font-size: 10.5px; font-weight: 400; color: var(--s-text-muted); }
-.ra-area-n { font-size: 10.5px; font-weight: 700; }
-.ra-area[aria-pressed='true'] .ra-area-role { color: #e6efed; }
-.ra-area-note { margin: 4px 0 0; font-size: 11px; color: var(--s-text-muted); }
-
-/* Sammenlagte observationer, type og første spørgsmål i det udfoldede punkt */
-.ra-merged { margin: 2px 0 0; font-size: 12px; }
-.ra-merged-h { margin: 0 0 2px; color: var(--s-text-muted); font-size: 11.5px; }
-.ra-merged ul { margin: 0; padding-left: 16px; }
-.ra-merged li { margin: 2px 0; line-height: 1.4; }
-.ra-kindline, .ra-qline { margin: 4px 0 0; font-size: 11.5px; color: var(--s-text); }
-.mm-merged { margin: 0 0 6px; padding-left: 16px; font-size: 12px; color: var(--s-text-muted); }
-.mm-figs-sub { font-size: 11px; color: var(--s-text-muted); padding-top: 10px !important; }
-
+/* --- UX-overdragelse 8/12 (DD-24) ------------------------------------------------------------------------ */
 /* Nøgletal: klik viser kilde og beregning; fælles kilde én gang; aktieandel mod ramme på én skala */
 .kf-tile-btn { all: unset; display: flex; flex-direction: column; gap: 2px; cursor: pointer; min-width: 0; }
 .kf-tile-btn:focus-visible { box-shadow: var(--s-focus); }
@@ -292,17 +269,4 @@
 .kf-pin[aria-pressed='true'] { background: var(--s-teal); border-color: var(--s-teal); color: #fff; }
 .kf-pin:focus-visible { outline: none; box-shadow: var(--s-focus); }
 
-/* Fagområdets mærke (DD-25): symbol + dæmpet farve + tekst. Ingen rød, brun eller teal (de bærer faglig betydning). */
-.ra-mark { --mark: #6f6f6f; display: inline-flex; align-items: center; gap: 4px; color: var(--s-text); font-size: 11px; }
-.ra-mark-sym { display: inline-block; width: 8px; height: 8px; background: var(--mark); flex: none; }
-.ra-mark-investment { --mark: #3b6ea5; } .ra-mark-investment .ra-mark-sym { transform: rotate(45deg) scale(.85); }        /* ◆ */
-.ra-mark-pension { --mark: #7a5a9e; }    .ra-mark-pension .ra-mark-sym { border-radius: 50%; }                              /* ● */
-.ra-mark-housing { --mark: #5f7a2b; }                                                                                          /* ■ */
-.ra-mark-budget { --mark: #56616b; }     .ra-mark-budget .ra-mark-sym { width: 9px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }  /* ▲ */
-.ra-mark-tax { --mark: #a0527a; }        .ra-mark-tax .ra-mark-sym { width: 10px; height: 4px; border-radius: 2px; }          /* ▬ */
-.ra-mark-products { --mark: #6f6f6f; }   .ra-mark-products .ra-mark-sym { background: none; border: 2px solid var(--mark); border-radius: 50%; width: 5px; height: 5px; } /* ○ */
-.ra-marks { display: inline-flex; flex-wrap: wrap; gap: 2px 8px; margin-right: 4px; }
-.ra-tags .ra-mark { color: var(--s-text-muted); }
-.ra-area .ra-mark { margin-right: 1px; }
-.ra-area[aria-pressed='true'] .ra-mark-sym { outline: 1.5px solid #fff; outline-offset: 1px; }
-.ra-area[aria-pressed='true'] .ra-mark-products .ra-mark-sym { border-color: #fff; }
+.mm-figs-sub { font-size: 11px; color: var(--s-text-muted); padding-top: 10px !important; }

@@ -82,12 +82,11 @@ test('mødemateriale: valgt, fagligt vurderet og færdigbehandlet er adskilte ti
   await open(page)
   await page.getByTestId('open-material').click()
   const status = page.getByTestId('material-status')
-  // 5 valgt: egnethed (L-004 + INV-EGNET) er lagt sammen til én handling (DD-22)
-  await expect(status).toHaveText('5 valgt · 0 fagligt vurderet · 0 færdigbehandlet')
+  await expect(status).toHaveText('6 valgt · 0 fagligt vurderet · 0 færdigbehandlet')
   await page.getByTestId('approve-TK-07/lov/L-004').check()
-  await expect(status).toHaveText('5 valgt · 1 fagligt vurderet · 0 færdigbehandlet')
+  await expect(status).toHaveText('6 valgt · 1 fagligt vurderet · 0 færdigbehandlet')
   await page.getByTestId('done-TK-07/inv/INV-ANDEL').check()
-  await expect(status).toHaveText('5 valgt · 1 fagligt vurderet · 1 færdigbehandlet')
+  await expect(status).toHaveText('6 valgt · 1 fagligt vurderet · 1 færdigbehandlet')
   await expect(page.getByText('Afkrydsning er ikke en faglig godkendelse', { exact: false })).toBeVisible()
   await page.getByRole('button', { name: 'Tilbage til sagen' }).click()
   await expect(page.getByTestId('material-view')).toHaveCount(0)                // AK-05: ingen permanent gentagelse
@@ -192,9 +191,7 @@ test('oplysningspligter står på kortet og samles i mødematerialet (TK-07)', a
   await unfold(page, 'TK-07/lov/L-004')
   await expect(page.getByTestId('duties-TK-07/inv/INV-SALG')).toContainText('art. 25, stk. 6')
   await expect(page.getByTestId('duties-TK-07/inv/INV-SALG')).toContainText('art. 24, stk. 4')
-  // Lovkravet selv har ingen pligt; den sammenlagte observation INV-EGNET bærer art. 24, stk. 4 (DD-22)
-  await expect(page.getByTestId('duties-TK-07/lov/L-004')).toContainText('art. 24, stk. 4')
-  await expect(page.getByTestId('duties-TK-07/lov/L-004')).not.toContainText('art. 25')
+  await expect(page.getByTestId('duties-TK-07/lov/L-004')).toHaveCount(0)
   await expect(page.getByTestId('item-TK-07/inv/INV-SAMLET')).toContainText('Samlet billede')
   await page.getByTestId('open-material').click()
   await expect(page.getByTestId('material-duties')).toContainText('Før rådgivning')
@@ -244,48 +241,7 @@ test('tilgængelighed (axe): ingen alvorlige fejl', async ({ page }) => {
 })
 
 
-// --- UX-overdragelse 8/12 (DD-22–DD-24): accepttest fra Arbejdsflow-og-accepttest.md --------------------------
-
-test('UX: Hanne-casen viser mødeønske og primære fagområder uden udfoldning', async ({ page }) => {
-  await open(page, 'B', 'TK-07')
-  const ov = page.getByTestId('area-overview')
-  await expect(ov).toBeVisible()
-  await expect(page.getByTestId('area-investment')).toContainText('primært')
-  await expect(page.getByTestId('area-pension')).toContainText('primært')
-  await expect(page.getByTestId('area-tax')).toContainText('afledt')
-  await expect(page.getByTestId('area-alle')).toHaveAttribute('aria-pressed', 'true')     // standard: samlet, intet skjult filter
-})
-
-test('UX: klik Skat filtrerer uden at ændre afkrydsninger; Alle viser planen uden dubletter', async ({ page }) => {
-  await open(page, 'B', 'TK-07')
-  const n = await page.getByTestId('material-count').textContent()
-  await page.getByTestId('area-tax').click()
-  await expect(page.getByTestId('item-TK-07/inv/INV-KONC-XF-MEDICO')).toHaveCount(0)
-  await expect(page.getByTestId('item-TK-07/inv/INV-SALG')).toBeVisible()
-  await expect(page.getByTestId('item-TK-07/lov/L-004')).toContainText('Obligatorisk forudsætning')
-  await expect(page.getByTestId('material-count')).toHaveText(n!)
-  // Tværgående punkt: samme id og status under begge filtre
-  await page.getByTestId('check-TK-07/inv/INV-SALG').uncheck({ force: true })
-  await page.getByTestId('area-investment').click()
-  await expect(page.getByTestId('check-TK-07/inv/INV-SALG')).not.toBeChecked()
-  await page.getByTestId('area-alle').click()
-  const ids = await page.locator('[data-testid^="item-"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')))
-  expect(new Set(ids).size).toBe(ids.length)
-  await expect(page.getByTestId('item-TK-07/inv/INV-EGNET')).toHaveCount(0)
-})
-
-test('UX: egnethedsobservationerne er én handling med begge observationer i detaljer', async ({ page }) => {
-  await open(page, 'B', 'TK-07')
-  const it = page.getByTestId('item-TK-07/lov/L-004')
-  await expect(it).toContainText('Samler 2 observationer')
-  await unfold(page, 'TK-07/lov/L-004')
-  const merged = page.getByTestId('merged-TK-07/lov/L-004')
-  await expect(merged).toContainText('Lovkrav:')
-  await expect(merged).toContainText('Datamangel: Egnethedsvurderingen er fra 2023')
-  await expect(page.getByTestId('question-TK-07/lov/L-004')).toContainText('Skal vi opdatere din investeringsprofil')
-  await page.getByRole('button', { name: /^Se hvorfor: Egnethedsvurderingen skal opdateres/ }).click()
-  await expect(page.getByTestId('why-reason')).toContainText('Egnethedsvurderingen er fra 2023')
-})
+// --- UX-overdragelse 8/12 (DD-24): nøgletal --------------------------------------------------------------
 
 test('UX: aktieandel mod profil på én skala; rammen er mærket som antagelse; KREN står adskilt', async ({ page }) => {
   await open(page, 'B', 'TK-07')
@@ -310,12 +266,4 @@ test('UX: fastgjort nøgletal følger med til boligcasen uden at skjule dens bol
   await expect(kf.getByTestId('kf-bol.afdragsfrihed')).toContainText('1/10 2027')       // boligcase: bolignøgletal
   await expect(kf.getByTestId('kf-compare')).toHaveCount(0)                               // ingen investeringsskala
   await expect(kf.getByTestId('kf-pen.tilbagetraek')).toBeVisible()                       // fastgjort, oven i forslaget
-})
-
-test('UX: hvert punkt og hvert område har fagområdets symbol med tekst (DD-25)', async ({ page }) => {
-  await open(page, 'B', 'TK-07')
-  await expect(page.getByTestId('area-tax').locator('.ra-mark-tax')).toHaveCount(1)
-  const tags = page.getByTestId('tags-TK-07/inv/INV-SALG')
-  await expect(tags.locator('.ra-mark-investment')).toContainText('Investering')
-  await expect(tags.locator('.ra-mark-tax')).toContainText('Skat')
 })

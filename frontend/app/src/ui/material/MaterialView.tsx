@@ -55,11 +55,6 @@ export function MaterialView({ model, state, dispatch, onBack, pinned = [] }: { 
                 <li key={o.id} className={`mm-item${state.done[o.id] ? ' is-done' : ''}`} data-testid={`mm-${o.id}`}>
                   <h3><MarkerText item={o} />{o.title}</h3>
                   <p>{o.observation}</p>
-                  {o.merged.length > 0 && (
-                    <ul className="mm-merged" data-testid={`mm-merged-${o.id}`}>
-                      {o.items.slice(1).map((it) => <li key={it.card.card_id}>Samlet med: {it.card.headline}</li>)}
-                    </ul>
-                  )}
                   {c.significance && o.items.length === 1 && <p className="ra-muted">{c.significance}</p>}
                   {c.first_question && <p className="mm-q">Spørg kunden: {c.first_question}</p>}
                   <div className="mm-controls">

@@ -21,9 +21,7 @@ describe('adapter', () => {
     const m = buildCase(CASES['TK-07'])
     expect(m.byId['TK-07/inv/INV-SALG'].duties).toEqual(['L-006', 'L-007'])
     expect(m.byId['TK-07/inv/INV-SAMLET'].duties).toEqual(['L-006'])
-    // L-004 har ingen pligt selv; INV-EGNET (lagt sammen med L-004, DD-22) bærer art. 24, stk. 4
-    expect(m.byId['TK-07/lov/L-004'].duties).toEqual(['L-006'])
-    expect(m.byId['TK-07/lov/L-004'].items[0].card.legal).toEqual(['TK-07/legal/L-004'])
+    expect(m.byId['TK-07/lov/L-004'].duties).toEqual([])
     const tk04 = buildCase(CASES['TK-04'])
     expect(Object.values(tk04.byId).every((o) => o.duties.length === 0)).toBe(true)
   })
@@ -139,70 +137,7 @@ describe('hybrid intelligens: rådgiveren ændrer og godkender mødeplanen', () 
   })
 })
 
-import { buildOverview, filterIds } from './overview'
-import { mergePlan } from './adapter'
 import { loadPinned, savePinned, selectedFigures } from './state'
-
-describe('sammenlægning af relaterede observationer (DD-22)', () => {
-  it('TK-07: egnethed fra 2023 og ændret mål lægges ind under lovkravet; begge kort bevares', () => {
-    const m = buildCase(CASES['TK-07'])
-    const o = m.byId['TK-07/lov/L-004']
-    expect(o.merged).toEqual(['TK-07/inv/INV-EGNET'])
-    expect(o.items.map((i) => i.card.card_id)).toEqual(['TK-07/lov/L-004', 'TK-07/inv/INV-EGNET'])
-    expect(m.byId['TK-07/inv/INV-EGNET']).toBeUndefined()
-    expect(m.cardIndex['TK-07/inv/INV-EGNET']).toBe(o)                        // sporbarhed: kortet findes stadig
-    expect(o.firstQuestion).toBe('Skal vi opdatere din investeringsprofil på mødet?')
-  })
-  it('kun eksplicitte koblinger til datamangel, modstrid eller lovkrav i samme område', () => {
-    const plans = Object.fromEntries(Object.keys(CASES).map((id) => [id, mergePlan(CASES[id].pipeline.section_order.flatMap((k) => CASES[id].pipeline.sections[k]))]))
-    expect(plans['TK-07']).toEqual({ 'TK-07/inv/INV-EGNET': 'TK-07/lov/L-004' })
-    expect(plans['TK-03']).toEqual({ 'TK-03/skat/DQ-01': 'TK-03/skat/OPT-02' })
-    expect(plans['TK-01']).toEqual({ 'TK-01/budget/BUD-DOK': 'TK-01/budget/BUD-KREDIT' })
-    expect(plans['TK-06']).toEqual({})                                          // provenuberegning er input, ikke en dublet
-    for (const id of ['TK-02', 'TK-04', 'TK-05', 'TK-08']) expect(plans[id]).toEqual({})
-  })
-  it('ingen punkter forsvinder: alle kort findes præcis én gang', () => {
-    for (const id of Object.keys(CASES)) {
-      const m = buildCase(CASES[id])
-      const p = CASES[id].pipeline
-      const cards = p.section_order.flatMap((k) => p.sections[k]).map((i) => i.card.card_id).sort()
-      const shown = m.sections.flatMap((s) => s.items.flatMap((o) => o.items.map((i) => i.card.card_id))).sort()
-      expect(shown).toEqual(cards)
-    }
-  })
-})
-
-describe('mødets faglige overblik (DD-23)', () => {
-  it('TK-07: investering og pension primært, skat afledt, privatøkonomi muligt', () => {
-    const ov = buildOverview(buildCase(CASES['TK-07']))
-    expect(ov.areas.map((a) => [a.key, a.role])).toEqual([['investment', 'primary'], ['pension', 'primary'], ['tax', 'derived'], ['budget', 'possible']])
-    expect(ov.total).toBe(11)
-  })
-  it('TK-03: skat er relateret, fordi motoren prioriterer et skattepunkt', () => {
-    const ov = buildOverview(buildCase(CASES['TK-03']))
-    expect(ov.areas.find((a) => a.key === 'tax')?.role).toBe('related')
-  })
-  it('tværgående punkt tæller under flere områder, men "Alle" tæller det én gang', () => {
-    const m = buildCase(CASES['TK-07'])
-    const ov = buildOverview(m)
-    const inv = ov.areas.find((a) => a.key === 'investment')!, tax = ov.areas.find((a) => a.key === 'tax')!
-    expect(inv.ids).toContain('TK-07/inv/INV-SALG')
-    expect(tax.ids).toContain('TK-07/inv/INV-SALG')
-    expect(ov.total).toBeLessThan(ov.areas.reduce((n, a) => n + a.count, 0))
-  })
-  it('filter beholder obligatoriske forudsætninger og ændrer ikke arbejdstilstanden', () => {
-    const m = buildCase(CASES['TK-07'])
-    const ov = buildOverview(m)
-    const ids = filterIds(m, ov, 'tax')!
-    expect(ids.has('TK-07/lov/L-004')).toBe(true)                               // lovkrav vises under alle filtre
-    expect(ids.has('TK-07/inv/INV-KONC-XF-MEDICO')).toBe(false)
-    expect(filterIds(m, ov, null)).toBeNull()                                    // standard: samlet overblik
-  })
-  it('kun relevante områder vises (TK-08: pension og skat)', () => {
-    const ov = buildOverview(buildCase(CASES['TK-08']))
-    expect(ov.areas.map((a) => a.key)).toEqual(['pension', 'tax'])
-  })
-})
 
 describe('nøgletal: fastgørelse og adskillelse (DD-24)', () => {
   it('fastgjort nøgletal kommer oven i forslaget og kan fjernes fra én sag', () => {
