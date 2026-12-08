@@ -74,6 +74,8 @@ class SimuleretSprogmodel:
         n_eks = len(r.get("existing_card_ids") or [])
         ny = r.get("proposed_item")
         o = r["outcome"]
+        if r.get("history_summary"):
+            return r["history_summary"]
         if o in ("relevant", "potentielt_relevant") and ny:
             c = ny["card"]
             tekst = "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen."

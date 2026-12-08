@@ -2867,7 +2867,8 @@
    "Kunne en aktiesparekonto være relevant?",
    "Hvad betyder et bilkøb om tre år for kundens investeringsmuligheder?",
    "Hvilke oplysninger mangler jeg inden mødet?",
-   "Har jeg overset noget?"
+   "Har jeg overset noget?",
+   "Hvad talte vi om på de seneste møder, og er der uløste opgaver?"
   ],
   "answers": {
    "gaeld_foer_investering": {
@@ -3829,6 +3830,123 @@
      {
       "step": "8 svar",
       "outcome": "uden_for_omraade"
+     }
+    ]
+   },
+   "historik": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-02",
+    "question": "Hvad talte vi om på de seneste møder, og er der uløste opgaver?",
+    "intent": {
+     "id": "historik",
+     "label": "Kundens historik og tidligere møder",
+     "matched_terms": [
+      "seneste møde",
+      "uløst",
+      "talte vi om"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "ingen",
+     "meeting_request": "Jeg vil gerne samle mit billån og min anden gæld hos jer. Billånet står stadig i både mit og min tidligere ægtefælles navn.",
+     "question_topics_da": []
+    },
+    "agents_consulted": [],
+    "outcome": "allerede_identificeret",
+    "outcome_da": "Allerede identificeret",
+    "points": [
+     "Seneste møde 15/9 2026 (90 dage siden, rådgivningsmøde). Skilsmisse: fælles gæld gennemgået. Billånet står i begge navne; kunden ønsker at overtage det alene.",
+     "Uløst opgave fra mødet 15/9 2026: Sende skilsmisseaftale med fordeling af billånet (ansvarlig: kunden).",
+     "Uløst opgave fra mødet 15/9 2026: Sende kopi af gyldigt pas eller kørekort (ansvarlig: kunden).",
+     "Uløst opgave fra mødet 3/11 2025: Sende oversigt fra PensionsInfo (ansvarlig: kunden).",
+     "Tidligere møde 3/11 2025: Gennemgang af kundens pensionsordninger efter jobskifte."
+    ],
+    "existing_card_ids": [
+     "TK-02/lov/L-003",
+     "TK-02/budget/BUD-MEDL",
+     "TK-02/pension/PEN-FLERE"
+    ],
+    "proposed_item": null,
+    "missing": [],
+    "history_summary": "Seneste møde var 15/9 2026 (90 dage siden) om privatøkonomi og kredit. 3 opgaver fra tidligere møder er ikke løst.",
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Seneste møde var 15/9 2026 (90 dage siden) om privatøkonomi og kredit. 3 opgaver fra tidligere møder er ikke løst.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "historik",
+      "matched_terms": [
+       "seneste møde",
+       "uløst",
+       "talte vi om"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [],
+      "relation": "ingen"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": []
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "f44e050e55985e4c"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 3
+     },
+     {
+      "step": "8 svar",
+      "outcome": "allerede_identificeret"
      }
     ]
    },

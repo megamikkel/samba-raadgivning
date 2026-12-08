@@ -12,6 +12,13 @@
       "topics": ["investment"]
     },
     {
+      "id": "historik",
+      "label": "Kundens historik og tidligere møder",
+      "patterns": ["historik", "\\bsidst\\b", "sidste møde", "seneste møde", "tidligere møde", "forrige møde", "uløst", "åbne opgaver", "talte vi om", "drøftede vi", "aftalte vi", "hvad blev aftalt"],
+      "agents": [],
+      "topics": []
+    },
+    {
       "id": "gaeld_foer_investering",
       "label": "Gæld eller investering",
       "patterns": ["gæld.*invest", "invest.*gæld", "afvikl\\w* (på )?(gæld|lån)", "indfri", "nedbring\\w* (gæld|lån)", "betale (gæld|lån) (af|ud)"],

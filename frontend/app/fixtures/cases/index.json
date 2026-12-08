@@ -89,6 +89,12 @@
    "topic": null
   },
   {
+   "question": "Hvad talte vi om på de seneste møder, og er der uløste opgaver?",
+   "intent": "historik",
+   "parameters": {},
+   "topic": null
+  },
+  {
    "question": "Skal kunden sælge Medico-aktien?",
    "intent": "uden_for_anbefaling",
    "parameters": {},
@@ -176,6 +182,24 @@
    "intent": "emne",
    "parameters": {},
    "topic": "budget"
+  },
+  {
+   "question": "Hvad talte vi om sidst?",
+   "intent": "historik",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Er der uløste opgaver?",
+   "intent": "historik",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Vis kundens historik",
+   "intent": "historik",
+   "parameters": {},
+   "topic": null
   }
  ],
  "intents": {
@@ -199,6 +223,26 @@
     "topics": [
      "investment"
     ]
+   },
+   {
+    "id": "historik",
+    "label": "Kundens historik og tidligere møder",
+    "patterns": [
+     "historik",
+     "\\bsidst\\b",
+     "sidste møde",
+     "seneste møde",
+     "tidligere møde",
+     "forrige møde",
+     "uløst",
+     "åbne opgaver",
+     "talte vi om",
+     "drøftede vi",
+     "aftalte vi",
+     "hvad blev aftalt"
+    ],
+    "agents": [],
+    "topics": []
    },
    {
     "id": "gaeld_foer_investering",

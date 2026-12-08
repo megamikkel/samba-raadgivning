@@ -1,6 +1,6 @@
 // Observationslisten i tre varianter inden for samme framework (UI_COMPONENTS.md §3):
 //   A  Klassiske kompakte Cue Cards   (hver observation i sin egen lette boks)
-//   B  Samlet observationsliste        (én liste, diskrete skillelinjer)
+//   B  Samlet observationsliste        (én liste, overskrifter der foldes ud; brugerens ønske 8/12)
 //   C  Kompakt fold-ud-liste            (én linje pr. observation, fold ud for observation og "Se hvorfor")
 
 import { useState } from 'react'
@@ -22,6 +22,9 @@ interface Props {
   onOutcome?: (o: ObsItem, to: PlanOutcome) => void
   onMove?: (group: string, ids: string[], o: ObsItem, from: number, to: number) => void
   highlight?: string | null
+  /** Foldede punkter (variant B); ejes af panelet, så de bevares ved Se hvorfor. */
+  openRows?: Record<string, boolean>
+  setOpenRows?: (r: Record<string, boolean>) => void
 }
 
 interface PlanProps { outcome: PlanOutcome; changed: boolean; canUp: boolean; canDown: boolean; onOutcome: (o: PlanOutcome) => void; onMove: (d: -1 | 1) => void }
@@ -31,14 +34,24 @@ function mustShow(o: ObsItem): boolean {
   return !!o.marker || o.decisiveMissing.length > 0 || o.origin === 'assistant'
 }
 
-export function ObservationList({ model, state, variant, onToggle, onWhy, onOutcome, onMove, highlight }: Props) {
+export function ObservationList({ model, state, variant, onToggle, onWhy, onOutcome, onMove, highlight, openRows: or, setOpenRows: sor }: Props) {
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({})
+  const [localOpen, setLocalOpen] = useState<Record<string, boolean>>({})
+  const openRows = or ?? localOpen
+  const setOpenRows = sor ?? setLocalOpen
   const groups = arrange(model, state)
   const plan = model.byOutcome && onOutcome && onMove
+  const shown = groups.flatMap((g) => g.items.map((o) => o.id))
+  const anyOpen = shown.some((id) => openRows[id])
   return (
     <div className={`ra-list ra-list-${variant}`} data-variant={variant}>
       {variant === 'B' && (
-        <div className="ra-colhead" aria-hidden="true"><span>Opmærksomhedspunkter</span><span>Til møde</span></div>
+        <div className="ra-colhead">
+          <span>Opmærksomhedspunkter · <button type="button" className="ra-why" onClick={() => setOpenRows(anyOpen ? {} : Object.fromEntries(shown.map((id) => [id, true])))} data-testid="toggle-all">
+            {anyOpen ? 'Fold alle sammen' : 'Fold alle ud'}
+          </button></span>
+          <span aria-hidden="true">Til møde</span>
+        </div>
       )}
       {groups.filter((s) => s.items.length).map((sec) => {
         const all = expandedSections[sec.key]
@@ -65,7 +78,8 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
                     onMove!(sec.key, n, o, idx + 1, j + 1)
                   },
                 } : undefined
-                return <Row key={o.id} o={o} variant={variant} checked={isSelected(state, o.id)} onToggle={() => onToggle(o.id)} onWhy={onWhy} highlight={highlight === o.id} plan={pp} />
+                return <Row key={o.id} o={o} variant={variant} checked={isSelected(state, o.id)} onToggle={() => onToggle(o.id)} onWhy={onWhy} highlight={highlight === o.id} plan={pp}
+                  open={!!openRows[o.id] || highlight === o.id} onOpen={(v) => setOpenRows({ ...openRows, [o.id]: v })} />
               })}
             </ul>
             {hidden > 0 && (
@@ -80,7 +94,18 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
   )
 }
 
-function Row({ o, variant, checked, onToggle, onWhy, highlight, plan }: { o: ObsItem; variant: Variant; checked: boolean; onToggle: () => void; onWhy: (id: string) => void; highlight: boolean; plan?: PlanProps }) {
+/** Korte mærker til den foldede linje: kun det, rådgiveren skal se uden at folde ud. */
+function tags(o: ObsItem, plan?: PlanProps): { text: string; kind?: 'gap' }[] {
+  const t: { text: string; kind?: 'gap' }[] = []
+  if ((plan?.outcome === 'prioritize' && o.prepare) || (!plan && o.decisiveMissing.length)) t.push({ text: 'Afgørende mangel', kind: 'gap' })
+  if (plan?.outcome === 'include_if' && o.condition) t.push({ text: o.dependsOn.length ? 'Afhænger af et andet punkt' : 'Betinget' })
+  if (o.duties.length) t.push({ text: 'Oplysningspligt' })
+  if (o.historyNote) t.push({ text: 'Drøftet for nylig' })
+  if (o.origin === 'assistant') t.push({ text: 'Tilføjet fra assistenten' })
+  return t
+}
+
+function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: openB, onOpen }: { o: ObsItem; variant: Variant; checked: boolean; onToggle: () => void; onWhy: (id: string) => void; highlight: boolean; plan?: PlanProps; open?: boolean; onOpen?: (v: boolean) => void }) {
   const [open, setOpen] = useState(mustShow(o))
   const gap = plan && (plan.outcome === 'include_if' ? !!o.condition : plan.outcome === 'prioritize' ? !!o.prepare : false)
     ? <PlanLine item={o} outcome={plan!.outcome} /> : plan?.outcome === 'omit' ? <PlanLine item={o} outcome="omit" /> : <DecisiveLine item={o} />
@@ -105,6 +130,33 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan }: { o: Obs
             <div className="ra-actions"><WhyLink item={o} onWhy={onWhy} /><AddedNote item={o} />{ctl}</div>
           </div>
         )}
+      </li>
+    )
+  }
+  if (variant === 'B') {
+    const isOpen = !!openB
+    const tg = tags(o, plan)
+    return (
+      <li className={`${cls}${isOpen ? ' is-open' : ''}`} data-testid={`item-${o.id}`}>
+        <div className="ra-main">
+          <button type="button" className="ra-b-toggle" aria-expanded={isOpen} onClick={() => onOpen?.(!isOpen)} data-testid={`fold-${o.id}`}>
+            <span className="ra-chev" aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
+            <Title item={o} />
+          </button>
+          {!isOpen && tg.length > 0 && (
+            <p className="ra-tags">{tg.map((x) => <span key={x.text} className={x.kind ? `ra-tag ra-tag-${x.kind}` : 'ra-tag'}>{x.text}</span>)}</p>
+          )}
+          {isOpen && (
+            <div className="ra-b-body">
+              <Observation item={o} clamp={false} />
+              {gap}
+              <DutyLine item={o} />
+              <HistoryLine item={o} />
+              <div className="ra-actions"><WhyLink item={o} onWhy={onWhy} /><AddedNote item={o} />{ctl}</div>
+            </div>
+          )}
+        </div>
+        <SelectBox item={o} checked={checked} onToggle={onToggle} />
       </li>
     )
   }

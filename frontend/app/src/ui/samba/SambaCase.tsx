@@ -1,6 +1,7 @@
 // Venstre side: det eksisterende Samba-sagsbillede, genskabt så tæt på skærmbilledet som muligt.
 // Indhold er fiktivt (testkunder). Knapperne er attrapper uden funktion i prototypen.
 
+import type { ReactNode } from 'react'
 import type { CaseFixture } from '../../domain/types'
 import { sambaDate, shortDate } from '../../domain/format'
 
@@ -22,7 +23,7 @@ const Star = () => (
   <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" fill="#6f6f6f"><path d="M6 1l1.5 3.2 3.4.4-2.5 2.3.7 3.4L6 8.6 2.9 10.3l.7-3.4L1.1 4.6l3.4-.4z" /></svg>
 )
 
-export function SambaCase({ fx, tab, onTab }: { fx: CaseFixture; tab: 'beskeder' | 'opgaver'; onTab: (t: 'beskeder' | 'opgaver') => void }) {
+export function SambaCase({ fx, tab, onTab, side }: { fx: CaseFixture; tab: 'beskeder' | 'opgaver'; onTab: (t: 'beskeder' | 'opgaver') => void; side?: ReactNode }) {
   const s = fx.samba
   const kunde = `${s.customer_name} (${s.customer_no})`
   return (
@@ -31,6 +32,8 @@ export function SambaCase({ fx, tab, onTab }: { fx: CaseFixture; tab: 'beskeder'
       <h1 className="samba-title">{s.subject} <Edit /></h1>
       <div className="samba-customer"><b>Kunde:</b> {kunde} <Star /> <Edit red /></div>
 
+      <div className={side ? 'samba-body' : undefined}>
+      <div className={side ? 'samba-body-main' : undefined}>
       <div className="samba-boxes">
         <section className="samba-box" aria-label="Advisor">
           <div className="samba-box-head"><b>Advisor</b><span>{s.advisor_status}</span></div>
@@ -88,6 +91,9 @@ export function SambaCase({ fx, tab, onTab }: { fx: CaseFixture; tab: 'beskeder'
       <div className="samba-footer">
         <button className="samba-btn-ghost" type="button">Annullér</button>
         <button className="samba-btn-red" type="button">Gem sag og luk</button>
+      </div>
+      </div>
+      {side && <div className="samba-body-side">{side}</div>}
       </div>
     </main>
   )

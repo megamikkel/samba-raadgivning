@@ -22,7 +22,7 @@ from datetime import date
 from decimal import Decimal
 
 from samba_agenter import kvalitet, moedeindgang
-from samba_agenter.boligagent import _rente_pct
+from samba_agenter.boligagent import _dmy, _rente_pct
 from samba_agenter.kort import Builder, dk
 from samba_agenter.opslag import Kundedata
 from samba_motor import budget
@@ -311,6 +311,36 @@ def h_mangler(kx: Kontekst, f: dict) -> dict:
                          "decisive": True} for d in dl] + list(ikke_afg.values())}
 
 
+def h_historik(kx: Kontekst, f: dict) -> dict:
+    """Mødehistorik (A-055, opfundet til demo): seneste møde, uløste opgaver og nedtonede punkter."""
+    mh = kx.po.get("meeting_history") or {}
+    sidst = mh.get("last_meeting")
+    if not sidst:
+        return {"outcome": "begraenset_relevans", "history_summary": "Der er ingen tidligere møder registreret.",
+                "points": ["Der er ingen tidligere møder registreret på kunden."]}
+    pts = [f"Seneste møde {_dmy(sidst['date'])} ({sidst['days_before']} dage siden, {sidst['kind'].lower()}). "
+           f"{sidst['summary']}"]
+    aabne = mh.get("unresolved_tasks") or []
+    for t in aabne:
+        pts.append(f"Uløst opgave fra mødet {_dmy(t['meeting_date'])}: {t['text']} "
+                   f"(ansvarlig: {'kunden' if t['owner'] == 'customer' else 'banken'}).")
+    if not aabne:
+        pts.append("Der er ingen uløste opgaver fra tidligere møder.")
+    ned = [e["card_id"] for e in mh.get("effects", []) if e["effect"] == "demoted"]
+    loft = [e["card_id"] for e in mh.get("effects", []) if e["effect"] == "lifted"]
+    if ned:
+        pts.append(f"{len(ned)} punkt{'er' if len(ned) != 1 else ''} er nedtonet på listen, fordi "
+                   f"{'de' if len(ned) != 1 else 'det'} blev drøftet for nylig.")
+    for m in (mh.get("meetings") or [])[1:3]:
+        pts.append(f"Tidligere møde {_dmy(m['date'])}: {m['summary']}")
+    emner = " og ".join(e.lower() for e in sidst.get("topics_da") or []) or "ikke angivet"
+    kort = (f"Seneste møde var {_dmy(sidst['date'])} ({sidst['days_before']} dage siden) om {emner}. "
+            + (f"{len(aabne)} opgave{'r' if len(aabne) != 1 else ''} fra tidligere møder er ikke løst."
+               if aabne else "Der er ingen uløste opgaver."))
+    return {"outcome": "allerede_identificeret", "existing_card_ids": loft + ned, "points": pts,
+            "history_summary": kort}
+
+
 def h_overset(kx: Kontekst, f: dict) -> dict:
     vigtige = [it for it in kx.items if not it["default_selected"] and
                (it["section"] == "handle_first" or it["customer_value_class"] in ("K1", "K2")
@@ -345,7 +375,8 @@ def h_emne(kx: Kontekst, f: dict) -> dict:
 
 HANDLERS = {"uden_for_anbefaling": h_uden_for_anbefaling, "gaeld_foer_investering": h_gaeld, "bilkoeb": h_bilkoeb,
             "produkt_ask": h_ask, "skat": h_skat, "manglende_oplysninger": h_mangler, "overset": h_overset,
-            "uden_for_emne": h_uden_for_emne, "emne": h_emne}
+            "uden_for_emne": h_uden_for_emne, "emne": h_emne,
+            "historik": h_historik}
 EMNE_AGENT = {"housing": "housing", "budget": "budget", "investment": "investment", "pension": "pension", "tax": "tax"}
 
 
@@ -412,6 +443,7 @@ def spoerg(sag: dict, spoergsmaal: str, po: dict | None = None, model: Sprogmode
         "existing_card_ids": r.get("existing_card_ids", []),
         "proposed_item": r.get("proposed_item"),
         "missing": r.get("missing", []),
+        **({"history_summary": r["history_summary"]} if r.get("history_summary") else {}),
         "calc_ids": r.get("calc_ids", []),
         "quality_log": r.get("quality_log", []),
     }

@@ -199,3 +199,20 @@
 .ra-llm p { margin: 2px 0 0; }
 .ra-llm-tag { display: inline-block; margin-right: 4px; padding: 0 4px; border: 1px solid var(--s-border, #ccc); border-radius: 2px; font-size: 10.5px; color: var(--s-text-muted); }
 .ra-plan-brief { margin: 0 0 6px; font-size: 12px; }
+
+/* B – overskrifter der foldes ud (8/12) */
+.ra-list-B .ra-colhead { align-items: baseline; }
+.ra-b-toggle { display: flex; gap: 6px; align-items: baseline; width: 100%; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.ra-b-toggle .ra-chev { width: 10px; }
+.ra-b-toggle:hover .ra-title { text-decoration: underline; text-decoration-color: var(--s-line-strong); }
+.ra-item-B { padding: 8px 0; }
+.ra-b-body { padding: 2px 0 2px 16px; }
+.ra-tags { margin: 3px 0 0 16px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--s-text-muted); }
+.ra-tag-gap { color: var(--s-gap); }
+
+/* Samlet layout (8/12): mødeforberedelsen står i Sambas indholdsfelt ved siden af sagen */
+.ws-int { max-width: 1480px; margin: 0 auto; padding: 0 24px; }
+.samba-body { display: grid; grid-template-columns: minmax(520px, 721px) minmax(460px, 1fr); column-gap: 24px; align-items: start; }
+.samba-body-main { min-width: 0; }
+.samba-body-side { min-width: 0; }
+.ra-panel.ra-embedded { top: calc(var(--proto-bar-h, 0px) + 12px); height: calc(100vh - var(--proto-bar-h, 0px) - 24px); border: 0; box-shadow: 0 0 0 1px var(--s-line); }
