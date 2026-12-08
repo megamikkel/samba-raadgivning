@@ -78,6 +78,14 @@
     {
       "info_id": "TK-02/OPF/child_savings_total",
       "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-02/OPF/kren",
+      "why": "[OPFUNDET] KREN = bankens årlige indtjening på kunden (projektejeren 8/12). Fiktiv værdi til demo af nøgletal (A-059)."
+    },
+    {
+      "info_id": "TK-02/OPF/hrg",
+      "why": "[OPFUNDET] HRG = kundens bonitet 1-10, 10 er bedst (projektejeren 8/12). Fiktiv værdi til demo af nøgletal (A-059)."
     }
   ],
   "information": [
@@ -1299,6 +1307,46 @@
         "document_date": "2026-12-07"
       },
       "received_at": "2026-12-02T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-02/OPF/kren",
+      "customer_case_id": "TK-02",
+      "fictional": true,
+      "concept": "bank.kren_yearly",
+      "subject": "person:kunde",
+      "value": 4200,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-11-30"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_type": "[OPFUNDET] Samba Salgsoverblik – findes ikke i datasættet (A-059)"
+      },
+      "received_at": "2026-12-01T06:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-02/OPF/hrg",
+      "customer_case_id": "TK-02",
+      "fictional": true,
+      "concept": "bank.hrg",
+      "subject": "person:kunde",
+      "value": 4,
+      "unit": "score_1_10",
+      "valid": {
+        "as_of": "2026-11-30"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_type": "[OPFUNDET] Samba Salgsoverblik – findes ikke i datasættet (A-059)"
+      },
+      "received_at": "2026-12-01T06:00:00+01:00",
       "status": "documented"
     }
   ],

@@ -38,7 +38,7 @@ def pos(out, key):
 def test_format_og_udfald_paa_alle_items():
     for tk in ("TK-03", "TK-04", "TK-08"):
         out = kør(tk)
-        assert out["format_version"] == "1.2"
+        assert out["format_version"] == "1.3"
         for it in items(out).values():
             assert it["outcome"] in ("prioritize", "include_if", "omit")
             assert it["default_selected"] == (it["outcome"] == "prioritize")

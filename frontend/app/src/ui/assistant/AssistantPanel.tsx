@@ -8,6 +8,7 @@ import { shortDate } from '../../domain/format'
 import { ObservationList, type Variant } from './ObservationList'
 import { WhyView } from './WhyView'
 import { HistoryView } from './HistoryView'
+import { FiguresView, KeyFigureStrip } from './KeyFigures'
 import { AnswerDock, AskBox } from './Ask'
 
 interface Props {
@@ -24,6 +25,7 @@ interface Props {
 export function AssistantPanel({ model, state, dispatch, variant, provider, onOpenMaterial, embedded }: Props) {
   const [why, setWhy] = useState<string | null>(null)
   const [hist, setHist] = useState(false)
+  const [figs, setFigs] = useState(false)
   const [busy, setBusy] = useState<string | null>(null)
   const [highlight, setHighlight] = useState<string | null>(null)
   const [openRows, setOpenRows] = useState<Record<string, boolean>>({})   // foldede punkter bevares ved Se hvorfor
@@ -32,7 +34,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
   const n = selectedItems(model, state).length
   const whyItem = why ? model.byId[why] : null
 
-  useEffect(() => { setWhy(null); setHist(false) }, [model.id])
+  useEffect(() => { setWhy(null); setHist(false); setFigs(false) }, [model.id])
 
   const openWhy = (id: string) => {
     listScroll.current = scroller.current?.scrollTop ?? 0
@@ -44,9 +46,15 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
     setHist(true)
     requestAnimationFrame(() => scroller.current?.scrollTo({ top: 0 }))
   }
+  const openFigs = () => {
+    listScroll.current = scroller.current?.scrollTop ?? 0
+    setFigs(true)
+    requestAnimationFrame(() => scroller.current?.scrollTo({ top: 0 }))
+  }
   const back = () => {
     setWhy(null)
     setHist(false)
+    setFigs(false)
     requestAnimationFrame(() => scroller.current?.scrollTo({ top: listScroll.current }))
   }
   const show = (cardOrItemId: string) => {
@@ -86,6 +94,8 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
           <WhyView model={model} item={whyItem} checked={isSelected(state, whyItem.id)} onToggle={() => dispatch({ type: 'toggle', id: whyItem.id })} onBack={back} />
         ) : hist ? (
           <HistoryView model={model} onBack={back} onShow={show} />
+        ) : figs ? (
+          <FiguresView model={model} state={state} dispatch={dispatch} onBack={back} />
         ) : (
           <>
             <section className="ra-request" aria-label="Kundens mødeønske">
@@ -105,6 +115,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
                 </p>
               )}
             </section>
+            <KeyFigureStrip model={model} state={state} dispatch={dispatch} onOpenAll={openFigs} />
             {model.byOutcome && <PlanBar brief={model.fixture.language_model?.plan_brief} state={state} onApprove={() => dispatch({ type: 'approvePlan', at: new Date().toISOString() })} />}
             <ObservationList model={model} state={state} variant={variant} openRows={openRows} setOpenRows={setOpenRows} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight}
               onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.title, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })}
