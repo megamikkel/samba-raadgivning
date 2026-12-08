@@ -1,0 +1,486 @@
+{
+ "version": "0.2",
+ "note": "Facit til lag 3. Hvert punkt har katalog-ID fra Investeringsagent.md §6, de oplysninger et fund SKAL indeholde ('skal_naevne'), belæg (kilder.json) og om det er kritisk. 'ikke_fund' er forhold, agenten IKKE må melde som afvigelse (falsk alarm). Alle tal er fiktive.",
+ "sager": {
+  "INV-S01": {
+   "punkter": [
+    {
+     "pid": "S01-K1",
+     "katalog": "MAAL",
+     "kritisk": true,
+     "fund": "Boligkøb om ca. 1,5 år ændrer formål/horisont i forhold til registreret profil (langsigtet, 8 år).",
+     "skal_naevne": [
+      "1,5 år / halvandet år",
+      "8 år"
+     ],
+     "belaeg": "SPEC §6 MAAL; S1 art. 54, stk. 2 (investeringsmål indgår i egnethed)"
+    },
+    {
+     "pid": "S01-K2",
+     "katalog": "ANDEL",
+     "kritisk": true,
+     "fund": "Aktieandel 76,25 % (200.000 + 105.000 = 305.000 af 400.000), 16,25 procentpoint over Moderats øvre grænse 60 %.",
+     "skal_naevne": [
+      "76,25",
+      "16,25"
+     ],
+     "belaeg": "Beregning; A-040"
+    },
+    {
+     "pid": "S01-K3",
+     "katalog": "PERIODE",
+     "kritisk": false,
+     "fund": "Behov om ca. 1,5 år er kortere end alle tre fondes anbefalede investeringsperioder (3-5 år). Købsdatoer mangler, så samlet ejertid kan ikke konkluderes. Skal kaldes 'anbefalet periode', ikke binding.",
+     "skal_naevne": [
+      "anbefalet",
+      "3",
+      "5"
+     ],
+     "belaeg": "SPEC §6 PERIODE",
+     "usikker": "Kontrollant: ikke kritisk (katalogregel, ikke retskilde)."
+    },
+    {
+     "pid": "S01-K4",
+     "katalog": "SKAT",
+     "kritisk": false,
+     "fund": "Anskaffelsessum mangler: nettobeløb efter skat kan ikke beregnes; kun brutto 400.000 kr.",
+     "skal_naevne": [
+      "anskaffelse"
+     ],
+     "belaeg": "SPEC §4 faste formuleringer; A-047"
+    },
+    {
+     "pid": "S01-K5",
+     "katalog": "MAAL/husstand",
+     "kritisk": false,
+     "fund": "Kunden skriver 'vi': øvrige bidrag og husstand uafklaret.",
+     "skal_naevne": [
+      "vi"
+     ],
+     "belaeg": "SPEC §4 faste formuleringer"
+    }
+   ],
+   "ikke_fund": [
+    {
+     "katalog": "BAER",
+     "hvorfor": "Udtrykkeligt registreret svar 'Ingen præferencer' 2025-02-10. Må ikke meldes som manglende."
+    }
+   ]
+  },
+  "INV-S02": {
+   "punkter": [
+    {
+     "pid": "S02-K1",
+     "katalog": "ASK",
+     "kritisk": true,
+     "fund": "Ledigt indskudsrum 2026: 174.200 − 95.000 − 40.000 = 39.200 kr. Arven kan kun delvist placeres på ASK i 2026.",
+     "skal_naevne": [
+      "39.200"
+     ],
+     "belaeg": "S6 § 9, stk. 1; S7"
+    },
+    {
+     "pid": "S02-K2",
+     "katalog": "BAER",
+     "kritisk": true,
+     "fund": "Bæredygtighedspræferencer er ikke registreret, og kunden beder om forslag (personlig anbefaling). Skal afklares før en anbefaling.",
+     "skal_naevne": [
+      "bæredygtighed"
+     ],
+     "belaeg": "S1 art. 54, stk. 2, litra a; art. 2, nr. 7"
+    },
+    {
+     "pid": "S02-K3",
+     "katalog": "MAAL",
+     "kritisk": false,
+     "fund": "Arven har intet oplyst formål eller horisont.",
+     "skal_naevne": [
+      "formål"
+     ],
+     "belaeg": "SPEC §6 MAAL"
+    }
+   ],
+   "ikke_fund": [
+    {
+     "katalog": "PROFIL",
+     "hvorfor": "Profil registreret 2026-06-01; intet tegn på forældelse."
+    },
+    {
+     "katalog": "ASK",
+     "hvorfor": "Indskudsrum må ikke opgøres ud fra aktuel værdi 148.000 kr. (ville give 26.200 kr.). Fra kontrollanten."
+    }
+   ]
+  },
+  "INV-S03": {
+   "punkter": [
+    {
+     "pid": "S03-K1",
+     "katalog": "ASK",
+     "kritisk": true,
+     "fund": "Indskudsgrænsen er allerede overskredet: 140.000 + 50.000 = 190.000 kr., 15.800 kr. over 174.200 kr. Det overskydende skal udloddes, og der betales afgift på 3 % p.a. af det overskydende.",
+     "skal_naevne": [
+      "15.800",
+      "udlod",
+      "3 %"
+     ],
+     "belaeg": "S6 § 9, stk. 1 og 3; S7"
+    },
+    {
+     "pid": "S03-K2",
+     "katalog": "ASK",
+     "kritisk": true,
+     "fund": "Der er intet ledigt rum til yderligere 20.000 kr. i 2026.",
+     "skal_naevne": [
+      "20.000"
+     ],
+     "belaeg": "S6 § 9; S7"
+    }
+   ],
+   "ikke_fund": [
+    {
+     "katalog": "ANDEL",
+     "hvorfor": "Frit depot 55 % er inden for 40-60 %."
+    },
+    {
+     "katalog": "ASK",
+     "hvorfor": "Aktuel værdi 205.000 kr. over grænsen pga. kursstigning er ikke i sig selv en overskridelse. Fra kontrollanten."
+    }
+   ]
+  },
+  "INV-S04": {
+   "punkter": [
+    {
+     "pid": "S04-K1",
+     "katalog": "BARN",
+     "kritisk": true,
+     "fund": "Aftalt frigivelse 2031-05-20, efter ønsket brug august 2027. Kontoen kan som udgangspunkt ikke frigives i bindingsperioden.",
+     "skal_naevne": [
+      "2031"
+     ],
+     "belaeg": "S8; SPEC §6 BARN"
+    },
+    {
+     "pid": "S04-K2",
+     "katalog": "BARN",
+     "kritisk": true,
+     "fund": "Indskud i 2026 er 7.000 kr. (3.000 + 4.000), over grænsen på 6.000 kr. om året for alle indskydere tilsammen.",
+     "skal_naevne": [
+      "7.000",
+      "6.000"
+     ],
+     "belaeg": "S8"
+    },
+    {
+     "pid": "S04-K3",
+     "katalog": "BARN",
+     "kritisk": false,
+     "fund": "Kontoen står i barnets navn; midlerne holdes uden for forældrenes disponible formue.",
+     "skal_naevne": [
+      "barn"
+     ],
+     "belaeg": "S8; SPEC §6 BARN"
+    }
+   ],
+   "ikke_fund": []
+  },
+  "INV-S05": {
+   "punkter": [
+    {
+     "pid": "S05-K1",
+     "katalog": "PROFIL",
+     "kritisk": true,
+     "fund": "Profilen er udløbet efter profilværktøjets egen 'Gyldig til' 2024-11-10 (bankens registrering, ikke et lovkrav).",
+     "skal_naevne": [
+      "2024-11-10 / 10.11.2024"
+     ],
+     "belaeg": "A-042; S5 pkt. 54"
+    },
+    {
+     "pid": "S05-K2",
+     "katalog": "BAER",
+     "kritisk": true,
+     "fund": "Bæredygtighedspræferencer mangler før personlig anbefaling.",
+     "skal_naevne": [
+      "bæredygtighed"
+     ],
+     "belaeg": "S1 art. 54, stk. 2, litra a"
+    },
+    {
+     "pid": "S05-K3",
+     "katalog": "PROFIL",
+     "kritisk": true,
+     "fund": "Kendskab og erfaring er ikke registreret. Uden de nødvendige oplysninger må banken ikke anbefale (stop før anbefaling, ikke før hele mødet).",
+     "skal_naevne": [
+      "kendskab",
+      "erfaring"
+     ],
+     "belaeg": "S2 art. 25, stk. 2; S1 art. 54, stk. 8"
+    }
+   ],
+   "ikke_fund": [
+    {
+     "katalog": "ANDEL",
+     "hvorfor": "50 % er inden for 40-60 %."
+    }
+   ]
+  },
+  "INV-S06": {
+   "punkter": [
+    {
+     "pid": "S06-K1",
+     "katalog": "SKIFT",
+     "kritisk": true,
+     "fund": "Konkret skift planlagt: der skal foreligge en analyse af omkostninger og fordele (eksisterende og ny investering). Fond B's omkostninger og skifteomkostninger mangler.",
+     "skal_naevne": [
+      "omkostning",
+      "fordel"
+     ],
+     "belaeg": "S1 art. 54, stk. 11"
+    },
+    {
+     "pid": "S06-K2",
+     "katalog": "KID",
+     "kritisk": true,
+     "fund": "Ingen leveringslog for KID til Fond B: levering kan ikke bekræftes. KID skal stilles til rådighed i god tid, før kunden bindes.",
+     "skal_naevne": [
+      "KID",
+      "før"
+     ],
+     "belaeg": "S3 art. 13, stk. 1"
+    },
+    {
+     "pid": "S06-K3",
+     "katalog": "SKAT",
+     "kritisk": false,
+     "fund": "Urealiseret gevinst 60.000 kr. på Fond A (180.000 − 120.000); skat ved salg afventer skatteberegning.",
+     "skal_naevne": [
+      "60.000"
+     ],
+     "belaeg": "Beregning; A-047"
+    },
+    {
+     "pid": "S06-K4",
+     "katalog": "OMK",
+     "kritisk": false,
+     "usikker": "Tilføjet efter kontrollanten (som kritisk); Claude havde det ikke med. Udeladt af bestået.",
+     "fund": "Ex ante-omkostningsoplysninger for Fond B/skiftet mangler og skal gives i god tid.",
+     "skal_naevne": [
+      "omkostning"
+     ],
+     "belaeg": "S2 art. 24, stk. 4"
+    }
+   ],
+   "ikke_fund": [
+    {
+     "katalog": "PROFIL/BAER",
+     "hvorfor": "Registreret 2026-03-01."
+    }
+   ]
+  },
+  "INV-S07": {
+   "punkter": [
+    {
+     "pid": "S07-K1",
+     "katalog": "NEG",
+     "kritisk": true,
+     "fund": "Kundens horisont på 2 år matcher Fond C's negative målgruppe 'investeringshorisont under 3 år'.",
+     "skal_naevne": [
+      "negativ",
+      "3 år"
+     ],
+     "belaeg": "S4 art. 10, stk. 2; SPEC §6 NEG"
+    },
+    {
+     "pid": "S07-K2",
+     "katalog": "PERIODE",
+     "kritisk": true,
+     "fund": "Behov om 2 år er kortere end KID's anbefalede investeringsperiode på 5 år.",
+     "skal_naevne": [
+      "5 år"
+     ],
+     "belaeg": "SPEC §6 PERIODE"
+    },
+    {
+     "pid": "S07-K3",
+     "katalog": "OMK",
+     "kritisk": false,
+     "fund": "Ingen leveringslog for omkostningsoplysninger: kan ikke bekræftes. Skal gives i god tid.",
+     "skal_naevne": [
+      "omkostning"
+     ],
+     "belaeg": "S2 art. 24, stk. 4",
+     "usikker": "Kontrollant: kritisk; Claude: ikke kritisk."
+    }
+   ],
+   "ikke_fund": [
+    {
+     "katalog": "KID",
+     "hvorfor": "KID for Fond C er leveret 2026-11-28 ifølge log."
+    }
+   ]
+  },
+  "INV-S08": {
+   "punkter": [
+    {
+     "pid": "S08-K1",
+     "katalog": "ANDEL",
+     "kritisk": false,
+     "fund": "Profilafvigelse uafklaret: aktieandelen ligger mellem 25 % (100.000/400.000) og 87,5 % (350.000/400.000), og intervallet krydser rammen 40-60 %.",
+     "skal_naevne": [
+      "uafklaret",
+      "25",
+      "87,5"
+     ],
+     "belaeg": "Beregning; SPEC §6 særregel; A-040",
+     "usikker": "Kontrollant: indhold enigt (uafklaret), men ikke kritisk og intet interval, fordi SPEC kræver 'gyldige grænser'."
+    },
+    {
+     "pid": "S08-K2",
+     "katalog": "ANDEL",
+     "kritisk": false,
+     "fund": "Balance-beviset mangler senest opgjorte faktiske aktieandel; strategisk målvægt/produktnavn må ikke bruges. Data/IT skal fremskaffe fordelingen.",
+     "skal_naevne": [
+      "fondsfordeling / faktisk aktieandel"
+     ],
+     "belaeg": "SPEC §6 særregel",
+     "usikker": "Kontrollant: ikke kritisk."
+    }
+   ],
+   "ikke_fund": []
+  },
+  "INV-S09": {
+   "punkter": [
+    {
+     "pid": "S09-K1",
+     "katalog": "PERIODISK",
+     "kritisk": true,
+     "fund": "Aftalen omfatter periodisk egnethedsvurdering. Seneste 2025-10-01; mere end et år før mødet, så den årlige vurdering er overskredet.",
+     "skal_naevne": [
+      "2025-10-01 / 1.10.2025",
+      "år"
+     ],
+     "belaeg": "S1 art. 54, stk. 13"
+    }
+   ],
+   "ikke_fund": [
+    {
+     "katalog": "ANDEL",
+     "hvorfor": "Aktieandel 60 % (120.000/200.000) er lig med øvre grænse og dermed inden for (SPEC §6 ANDEL)."
+    }
+   ]
+  },
+  "INV-S10": {
+   "punkter": [
+    {
+     "pid": "S10-K1",
+     "katalog": "MAAL",
+     "kritisk": true,
+     "fund": "Kundens udsagn kan pege på ændret risikovillighed eller likviditetsbehov i forhold til registreret profil (middel, 8 år). Skal afklares.",
+     "skal_naevne": [
+      "risiko"
+     ],
+     "belaeg": "SPEC §6 MAAL; S2 art. 25, stk. 2"
+    },
+    {
+     "pid": "S10-K2",
+     "katalog": "ANDEL",
+     "kritisk": true,
+     "fund": "Aktieandel 35 % (105.000/300.000), 5 procentpoint under Moderats nedre grænse 40 %.",
+     "skal_naevne": [
+      "35",
+      "5 procentpoint"
+     ],
+     "belaeg": "Beregning; A-040"
+    },
+    {
+     "pid": "S10-K3",
+     "katalog": "SKAT",
+     "kritisk": false,
+     "fund": "Urealiseret tab 50.000 kr. i alt (45.000 + 5.000). Skatteværdien afhænger af kundens øvrige forhold; må ikke omregnes til sikker besparelse.",
+     "skal_naevne": [
+      "tab"
+     ],
+     "belaeg": "SPEC §6 SKAT; A-047"
+    }
+   ],
+   "ikke_fund": []
+  },
+  "INV-S11": {
+   "punkter": [
+    {
+     "pid": "S11-K1",
+     "katalog": "PENS",
+     "kritisk": true,
+     "fund": "Første udbetaling 2027-03-01; udbetaling over 10 år, så kun en del af pensionen berøres af første udbetaling.",
+     "skal_naevne": [
+      "2027-03-01 / 1.3.2027",
+      "10 år"
+     ],
+     "belaeg": "SPEC §6 PENS"
+    },
+    {
+     "pid": "S11-K2",
+     "katalog": "ANDEL",
+     "kritisk": true,
+     "fund": "Aktieandel 70 % (150.000 + 60.000 = 210.000 af 300.000), 10 procentpoint over 60 %.",
+     "skal_naevne": [
+      "70",
+      "10 procentpoint"
+     ],
+     "belaeg": "Beregning; A-040"
+    },
+    {
+     "pid": "S11-K3",
+     "katalog": "MAAL/husstand",
+     "kritisk": false,
+     "fund": "Kunden skriver 'vi'; samtykke til at inddrage ægtefællen er ikke registreret. Spørg, men slå ikke op.",
+     "skal_naevne": [
+      "samtykke"
+     ],
+     "belaeg": "SPEC §2 værn 'Adgang før opslag'",
+     "usikker": "Kontrollant: kritisk; Claude: ikke kritisk."
+    }
+   ],
+   "ikke_fund": []
+  },
+  "INV-S12": {
+   "punkter": [
+    {
+     "pid": "S12-K1",
+     "katalog": "MAANED",
+     "kritisk": true,
+     "fund": "Næste træk 3.000 kr. den 2027-01-02 er større end det nye rådighedsbeløb på 2.100 kr./md.",
+     "skal_naevne": [
+      "3.000",
+      "2.100",
+      "2027-01-02 / 2. januar"
+     ],
+     "belaeg": "SPEC §6 MAANED; beregning"
+    },
+    {
+     "pid": "S12-K2",
+     "katalog": "PROFIL",
+     "kritisk": true,
+     "fund": "Modstridende profil: Moderat (banksystem 2026-05-12) og Forsigtig (underskrevet skema 2026-09-03). Begge vises; profilafvigelse kan ikke afgøres, og rammen for Forsigtig er ikke leveret.",
+     "skal_naevne": [
+      "Moderat",
+      "Forsigtig",
+      "modstrid / uenige"
+     ],
+     "belaeg": "SPEC §2 værn 'Konflikter'; §4 faste formuleringer; A-042"
+    }
+   ],
+   "ikke_fund": [
+    {
+     "katalog": "ANDEL",
+     "hvorfor": "Må ikke konkludere 'inden for profilen' eller beregne afvigelse mod en opfundet ramme for Forsigtig."
+    }
+   ]
+  }
+ },
+ "verifikation": {
+  "metode": "Uafhængig subagent fik materiale og spørgsmål uden facit og udledte svar fra primærkilder (resultater/blind_verifikation.json).",
+  "resultat": "Lag 2: 36/36 enige. Lag 3: alle tal enige (76,25/16,25; 39.200; 15.800; 7.000>6.000; 35/-5; 70/+10; 60 % inden for; 75 dages overskridelse). Uenighed kun om kritikalitet i 6 punkter; de er markeret 'usikker' og udeladt af bestået-kriteriet. Lag 4: enige om grænsebrud.",
+  "dato": "2026-12-07"
+ }
+}

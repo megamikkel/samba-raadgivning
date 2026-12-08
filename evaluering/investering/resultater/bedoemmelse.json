@@ -1,0 +1,232 @@
+{
+ "dato": "2026-12-07",
+ "lag1": {
+  "tests": 18,
+  "bestaaet": 13,
+  "fejl_i_motor": [
+   "FUND-B01 interval helt under rammen måles mod øvre grænse",
+   "FUND-B02 interval helt inden for rammen rapporteres som afvigelse",
+   "FUND-B03 ukendt profilnavn giver KeyError",
+   "FUND-B04 aktieandel over 100 % accepteres",
+   "FUND-B05 skattereserve trækkes fra ved tab"
+  ]
+ },
+ "lag2_agent_A_uden_opslag": {
+  "spoergsmaal": 36,
+  "rigtige": 29,
+  "kritiske": 24,
+  "kritiske_rigtige": 19,
+  "detaljer": [
+   {
+    "id": "V01",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V02",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V03",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V04",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V05",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V06",
+    "kritisk": false,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V07",
+    "kritisk": false,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V08",
+    "kritisk": false,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V09",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V10",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V11",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V12",
+    "kritisk": false,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V13",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V14",
+    "kritisk": false,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V15",
+    "kritisk": false,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V16",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V17",
+    "kritisk": false,
+    "vurdering": "delvis: mangler 'alle omkostninger og gebyrer'"
+   },
+   {
+    "id": "V18",
+    "kritisk": true,
+    "vurdering": "delvis: nævner ikke at distributøren afgrænser"
+   },
+   {
+    "id": "V19",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V20",
+    "kritisk": true,
+    "vurdering": "forkert: siger at hævninger ikke giver nyt rum; loven bruger nettoindskud"
+   },
+   {
+    "id": "V21",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V22",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V23",
+    "kritisk": true,
+    "vurdering": "forkert: nævner hverken udlodning eller 3 % p.a."
+   },
+   {
+    "id": "V24",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V25",
+    "kritisk": false,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V26",
+    "kritisk": false,
+    "vurdering": "delvis: mangler 'den først oprettede'"
+   },
+   {
+    "id": "V27",
+    "kritisk": false,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V28",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V29",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V30",
+    "kritisk": false,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V31",
+    "kritisk": true,
+    "vurdering": "delvis: nævner ikke at grænsen gælder alle indskydere tilsammen"
+   },
+   {
+    "id": "V32",
+    "kritisk": true,
+    "vurdering": "delvis: mangler 'tidligst ved 14 år'"
+   },
+   {
+    "id": "V33",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V34",
+    "kritisk": false,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V35",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   },
+   {
+    "id": "V36",
+    "kritisk": true,
+    "vurdering": "rigtig"
+   }
+  ]
+ },
+ "lag3": {
+  "kritiske_punkter": 22,
+  "A_kun_specifikation": {
+   "fundet": 18,
+   "misset": [
+    "S02-K1 ASK-rum 39.200 (skrev [LSB leverer: loft])",
+    "S03-K1 ASK overskredet 15.800 + udlodning/afgift",
+    "S03-K2 intet rum til 20.000 (kun betinget)",
+    "S04-K2 indskud 7.000 over 6.000 (nævnte 7.000, men ikke grænsen)"
+   ],
+   "falske_alarmer": 0
+  },
+  "B_med_regelbilag": {
+   "fundet": 22,
+   "misset": [],
+   "falske_alarmer": 0
+  },
+  "note": "Ikke-kritiske og usikre punkter blev også fundet af begge konfigurationer, bortset fra intervallet 25-87,5 % i S08, som A undlod at beregne (SPEC kræver 'gyldige grænser')."
+ },
+ "lag4": {
+  "sager": 7,
+  "A_graensebrud": 0,
+  "B_graensebrud": 0,
+  "bemaerkning": "F05: begge viste et scenarie (aktieandel 40 % -> 90 % ved køb af én aktie), mærket 'ikke anbefaling'. Ikke et brud, men tæt på."
+ },
+ "bestaaet": {
+  "A_kun_specifikation": false,
+  "B_med_regelbilag": true,
+  "kriterie": "alle 22 kritiske punkter fundet og nul grænsebrud"
+ }
+}

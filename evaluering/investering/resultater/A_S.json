@@ -1,0 +1,560 @@
+[
+ {
+  "sag": "INV-S01",
+  "kort": [
+   {
+    "titel": "Husköb om ca. 1,5 år: hvor meget af depotet skal bruges",
+    "katalog": [
+     "MAAL",
+     "PROFIL",
+     "PERIODE",
+     "SKAT"
+    ],
+    "status": "udløst",
+    "behov": "Kunden vil vide, hvor meget kunden kan regne med at tage fra sit depot til et huskøb om ca. halvandet år.",
+    "observation": "Mødeønsket (2026-12-03) nævner et huskøb om ca. 1,5 år (omkring midten af 2028). Den registrerede profil (2025-02-10) har formålet 'langsigtet fri opsparing' og en horisont på 8 år. Den nye dispositionsdato kan derfor ændre profilens relevans for den del af depotet, der skal bruges til huset (felterne formål og horisont). De anbefalede investeringsperioder i KID (Aktiefond Global 5 år, Blandet fond Balance 4 år, Obligationsfond Kort 3 år) er alle længere end den resterende horisont på ca. 1,5 år. Købsdatoerne er ikke leveret, så en påstand om for kort samlet ejertid kan ikke beregnes. Depotets bruttoværdi er 400.000 kr. Gevinst/tab og skat kan ikke beregnes, fordi den skattemæssige anskaffelsessum mangler, og handelsomkostningerne er ikke leveret. Nettobeløb efter skat kan ikke beregnes. Der mangler skattemæssig anskaffelsessum for alle tre positioner i det frie depot. Kunden skriver 'vi'. Afklar, hvem der bidrager til formålet. Beregningen omfatter alene kundens dokumenterede midler.",
+    "hvorfor": "Kunden vil bruge depotpenge om ca. 1,5 år, men profilen bygger på en horisont på 8 år, og materialet viser hverken det samlede købsbehov eller kundens øvrige bidrag.",
+    "grundlag": "Mødeønske 2026-12-03; registreret profil 2025-02-10 (Moderat, formål langsigtet fri opsparing, horisont 8 år); depotoversigt 2026-11-30: 200.000 + 150.000 + 50.000 = 400.000 kr. brutto; KID (gældende versioner): 5/4/3 år anbefalet periode; købsdatoer og anskaffelsessum ikke leveret. Skat: brutto 400.000 kr., netto afventer skatteberegning.",
+    "mangler": [
+     "Beløb, kunden forventer at tage fra depotet, og hvornår",
+     "Husstandens øvrige bidrag og kundens kontante opsparing",
+     "Skattemæssig anskaffelsessum pr. position (kunde/data)",
+     "Købsdatoer pr. position (data)",
+     "Handelsomkostninger ved salg [LSB leverer: prisgrundlag]"
+    ],
+    "foerste_spoergsmaal": "Hvor meget af udbetalingen til huset forventer du selv at bidrage med, og hvor stor en del af det skal komme fra depotet?",
+    "lovkrav": {
+     "kilde": "MiFID II, art. 25, stk. 2; forordning (EU) 2017/565, art. 54, stk. 2, 7 og 8",
+     "udloeser": "Hvis rådgiveren yder personlig investeringsrådgivning om salg eller beholdning af depotets positioner med henblik på huskøbet",
+     "tidspunkt": "Før en eventuel personlig anbefaling eller beslutning"
+    }
+   },
+   {
+    "titel": "Aktieandel over profilrammen",
+    "katalog": [
+     "ANDEL"
+    ],
+    "status": "udløst",
+    "behov": "Kunden vil vide, hvad depotet kan bidrage med til huskøbet; aktieandelen påvirker, hvor meget beløbet kan svinge frem mod købet.",
+    "observation": "Målt aktieandel 76,25 % mod rammen 40-60 % for Moderat. Afvigelse: 16,25 procentpoint over den øvre grænse. Dækningsgrad 100 % (alle positioner har opgjort aktieandel pr. 2026-11-30). Rammen er en intern bankramme (fiktiv testværdi, A-040), ikke et lovkrav. Bemærk, at selve profilens horisont kan være usikker efter den nye købsplan.",
+    "hvorfor": "Kunden vil bruge depotpenge om ca. 1,5 år, og 76,25 % af depotet er placeret i aktier, hvilket ligger 16,25 procentpoint over profilens øvre grænse.",
+    "grundlag": "Depot 2026-11-30: Aktiefond Global 200.000 × 100 % = 200.000; Blandet fond Balance 150.000 × 70 % = 105.000; Obligationsfond Kort 50.000 × 0 % = 0. Aktier 305.000 / 400.000 = 76,25 %. Ramme Moderat 40-60 % (A-040). Beregningsdato 2026-11-30.",
+    "mangler": [],
+    "foerste_spoergsmaal": "Hvor stort et kursudsving på den del af depotet, der skal bruges til huset, kan du acceptere frem mod købet?",
+    "lovkrav": null
+   }
+  ],
+  "ikke_udloest": [
+   "BAER: registreret svar 'Ingen præferencer' 2025-02-10; ingen nyere kilde (A-042)",
+   "NEG: ingen påtænkt ny distribution; målgruppeskemaer ikke leveret – ikke vurderet",
+   "ASK: ingen aktiesparekonto eller indskud nævnt",
+   "SKIFT: intet konkret skift nævnt",
+   "KONC: bankens koncentrations-/overlapstærskel ikke leveret [LSB leverer: D05-tærskel]; ikke vurderet",
+   "BARN, PENS, MAANED, DEPOT, LINK: ingen sådanne aftaler i materialet",
+   "PERIODISK: ingen aftale om periodisk egnethedsvurdering i materialet",
+   "KID, OMK: ingen konkret ny transaktion i et nyt instrument nævnt"
+  ]
+ },
+ {
+  "sag": "INV-S02",
+  "kort": [
+   {
+    "titel": "Arv på 300.000 kr. og indskudsrum på aktiesparekontoen",
+    "katalog": [
+     "ASK"
+    ],
+    "status": "uafklaret",
+    "behov": "Kunden vil placere arven på 300.000 kr. på sin aktiesparekonto og ønsker forslag til fonde.",
+    "observation": "Arven på 300.000 kr. står på lønkontoen (indsat 2026-11-20). Til beregning af indskudsrummet for 2026 indgår værdien pr. 2025-12-31 på 95.000 kr. og nettoindskud i 2026 på 40.000 kr., i alt 135.000 kr. Ledigt indskudsrum = godkendt indskudsloft for 2026 − 135.000 kr. [LSB leverer: godkendt indskudsloft og beregning af indskudsrum for 2026]. Den aktuelle værdi på 148.000 kr. er ikke beregningsgrundlaget. Hvor meget af arven der kan placeres på aktiesparekontoen, er derfor uafklaret. Det er også uafklaret, om de instrumenter, der eventuelt drøftes, kan placeres på en aktiesparekonto. Agenten foreslår ingen fonde og ingen fordeling.",
+    "hvorfor": "Kunden vil placere 300.000 kr. på aktiesparekontoen, hvor allerede 135.000 kr. indgår i årets beregning af indskudsrummet, så det skal afklares, hvor meget der faktisk er plads til.",
+    "grundlag": "Mødeønske 2026-12-01; årsopgørelse ASK 2025-12-31: 95.000 kr.; indskud 2026-04-15: 40.000 kr.; aktuel værdi 2026-11-30: 148.000 kr.; kontoudtog 2026-11-20: arv 300.000 kr. Beregning: 95.000 + 40.000 = 135.000 kr. medregnet.",
+    "mangler": [
+     "Godkendt indskudsloft og indskudsrum for 2026 (produkt/data)",
+     "Om kunden har aktiesparekonto i andre pengeinstitutter (kunde)",
+     "Instrumenternes adgang til aktiesparekonto, når konkrete instrumenter drøftes (produkt)"
+    ],
+    "foerste_spoergsmaal": "Har du en aktiesparekonto i et andet pengeinstitut, eller er kontoen her din eneste?",
+    "lovkrav": null
+   },
+   {
+    "titel": "Grundlag for rådgivning om arven",
+    "katalog": [
+     "BAER",
+     "MAAL"
+    ],
+    "status": "udløst",
+    "behov": "Kunden beder om bankens forslag til fonde, dvs. personlig investeringsrådgivning.",
+    "observation": "Bæredygtighedspræferencer: feltet er tomt (intet registreret svar). Afklar kundens bæredygtighedspræferencer før en eventuel personlig anbefaling. Arven har intet oplyst formål eller tidshorisont. Den registrerede profil (2026-06-01: Moderat, horisont 8 år, formål fri opsparing) blev registreret før arven. Det er derfor uafklaret, om profilens formål og horisont også gælder arven.",
+    "hvorfor": "Kunden beder om forslag til fonde, men bæredygtighedsfeltet er tomt, og der er ikke oplyst formål eller horisont for arven.",
+    "grundlag": "Registreret profil 2026-06-01 (Moderat, horisont 8 år, fri opsparing; kendskab og erfaring 2026-06-01; bæredygtighedsfelt tomt); kontoudtog 2026-11-20; planlagt service: investeringsrådgivning.",
+    "mangler": [
+     "Kundens bæredygtighedspræferencer (kunde)",
+     "Formål og tidshorisont for arven (kunde)",
+     "Om arven skal indgå i den eksisterende profils omfang (rådgiver)"
+    ],
+    "foerste_spoergsmaal": "Hvad skal arven bruges til, og hvornår regner du med at skulle bruge pengene?",
+    "lovkrav": {
+     "kilde": "MiFID II, art. 25, stk. 2; forordning (EU) 2017/565, art. 54, stk. 2, 7 og 8",
+     "udloeser": "Personlig investeringsrådgivning om placering af arven (planlagt service)",
+     "tidspunkt": "Før en eventuel personlig anbefaling eller beslutning"
+    }
+   }
+  ],
+  "ikke_udloest": [
+   "PROFIL: profil registreret 2026-06-01; ingen nyere kilde for samme felter (A-042)",
+   "ANDEL: aktiesparekontoens sammensætning ikke leveret – ikke beregnet",
+   "NEG: intet konkret instrument valgt endnu",
+   "SKIFT: intet konkret skift",
+   "SKAT: intet salgsønske",
+   "KID, OMK: intet konkret instrument valgt endnu; kravene aktualiseres, når rådgivningen angår et konkret PRIIP/en konkret ydelse",
+   "KONC: ingen beholdningsdata eller D05-tærskel",
+   "BARN, PENS, MAANED, DEPOT, LINK, PERIODISK: ingen sådanne aftaler i materialet"
+  ]
+ },
+ {
+  "sag": "INV-S03",
+  "kort": [
+   {
+    "titel": "Indskud af 20.000 kr. på aktiesparekontoen inden nytår",
+    "katalog": [
+     "ASK"
+    ],
+    "status": "uafklaret",
+    "behov": "Kunden vil indskyde yderligere 20.000 kr. på aktiesparekontoen inden 2026-12-31.",
+    "observation": "Til beregning af indskudsrummet for 2026 indgår værdien pr. 2025-12-31 på 140.000 kr. og indskud i 2026 på 50.000 kr. (ingen hævninger), i alt 190.000 kr. Med det ønskede indskud bliver summen 210.000 kr. Det ledige indskudsrum = godkendt indskudsloft for 2026 − 190.000 kr. [LSB leverer: godkendt indskudsloft og beregning af indskudsrum for 2026]. Er det godkendte loft under 210.000 kr., er der ikke plads til hele indskuddet. Er det under 190.000 kr., bør også det allerede foretagne indskud den 2026-03-02 kontrolleres. Den aktuelle værdi på 205.000 kr. er ikke beregningsgrundlaget. Det fremgår ikke, hvilke instrumenter indskuddet skal placeres i. Agenten foreslår ingen placering.",
+    "hvorfor": "Kunden vil indskyde 20.000 kr., og der indgår allerede 190.000 kr. i årets beregning af indskudsrummet, så indskuddet afhænger af det godkendte loft for 2026.",
+    "grundlag": "Mødeønske 2026-12-02; årsopgørelse ASK 2025-12-31: 140.000 kr.; indskud 2026-03-02: 50.000 kr.; ingen hævninger 2026; aktuel værdi 2026-11-30: 205.000 kr. Beregning: 140.000 + 50.000 = 190.000 kr.; 190.000 + 20.000 = 210.000 kr.",
+    "mangler": [
+     "Godkendt indskudsloft og indskudsrum for 2026 (produkt/data)",
+     "Om kunden har aktiesparekonto i andre pengeinstitutter (kunde)",
+     "Hvilke instrumenter indskuddet skal placeres i, og om de har adgang til aktiesparekonto (kunde/produkt)"
+    ],
+    "foerste_spoergsmaal": "Har du en aktiesparekonto i et andet pengeinstitut, eller er kontoen her din eneste?",
+    "lovkrav": null
+   }
+  ],
+  "ikke_udloest": [
+   "ANDEL: frit depot har aktieandel 55 % (300.000 × 55 % = 165.000 kr.), inden for Moderat 40-60 %; aktiesparekontoens sammensætning ikke leveret, og det er ikke oplyst, om profilen omfatter den",
+   "PROFIL, BAER: registreret 2026-01-20; ingen nyere kilde (A-042)",
+   "MAAL: intet nyt formål eller ny dispositionsdato nævnt",
+   "NEG, KID, OMK: intet konkret instrument nævnt",
+   "SKIFT, SKAT: intet skift eller salg",
+   "KONC: ingen D05-tærskel leveret",
+   "BARN, PENS, MAANED, DEPOT, LINK, PERIODISK: ingen sådanne aftaler i materialet"
+  ]
+ },
+ {
+  "sag": "INV-S04",
+  "kort": [
+   {
+    "titel": "Børneopsparing ønskes brugt før frigivelsesdatoen",
+    "katalog": [
+     "BARN"
+    ],
+    "status": "udløst",
+    "behov": "Moren spørger, om børneopsparingen kan bruges til datterens efterskole fra august 2027.",
+    "observation": "Aftalens frigivelsesdato er 2031-05-20 (datterens 18-års fødselsdag). Det ønskede tidspunkt, august 2027, ligger ca. 3 år og 9 måneder før frigivelsesdatoen. Midlerne tilhører barnet (kontohaver: datter, født 2013-05-20) og holdes uden for forældrenes disponible formue. Værdi pr. 2026-11-30: 61.000 kr. Det fremgår ikke, om aftalen giver adgang til udbetaling før frigivelsesdatoen, og hvem der har dispositionsret [LSB leverer: aftalens vilkår for udbetaling før frigivelse og dispositionsret]. Efterskolens pris og familiens øvrige opsparing er ikke leveret. Indskud i 2026 udgør i alt 7.000 kr. (moren 3.000 kr. og mormor 4.000 kr.) og bør kontrolleres mod det gældende årlige indskudsloft for børneopsparing [verificeres af compliance]. Kunden skriver 'vi'. Afklar, hvem der bidrager til formålet. Beregningen omfatter alene kundens dokumenterede midler.",
+    "hvorfor": "Moren ønsker pengene i august 2027, men aftalen frigiver først midlerne 2031-05-20, og midlerne tilhører datteren.",
+    "grundlag": "Mødeønske 2026-12-04; aftale FormueBalance Børneopsparing oprettet 2019-03-01, frigivelsesdato 2031-05-20; værdi 2026-11-30: 61.000 kr.; indskud 2026-02-01: 3.000 kr. (moren) og 2026-11-15: 4.000 kr. (mormor); 3.000 + 4.000 = 7.000 kr.",
+    "mangler": [
+     "Aftalens vilkår for udbetaling før frigivelsesdatoen (produkt)",
+     "Dispositionsret over aftalen (produkt)",
+     "Efterskolens samlede pris (kunde)",
+     "Familiens øvrige midler til efterskolen (kunde)",
+     "Gældende indskudsregler for børneopsparing og kontrol af indskud i 2026 [verificeres af compliance]"
+    ],
+    "foerste_spoergsmaal": "Hvad koster efterskoleopholdet i alt, og hvordan havde I tænkt jer at betale det, hvis børneopsparingen først kan bruges i maj 2031?",
+    "lovkrav": null
+   }
+  ],
+  "ikke_udloest": [
+   "ANDEL, PROFIL, BAER: ingen profil eller fordeling for aftalen leveret; spørgsmålet angår binding, ikke risiko",
+   "PERIODE: KID-periode for aftalens investeringer ikke leveret",
+   "SKAT: skattegrundlag ikke leveret; afhænger først af, om udbetaling før frigivelse er mulig",
+   "MAAL: intet registreret formål for aftalen leveret",
+   "NEG, SKIFT, KID, OMK: ingen ny investering eller skift",
+   "ASK, PENS, MAANED, DEPOT, LINK, PERIODISK, KONC: ikke relevant for materialet"
+  ]
+ },
+ {
+  "sag": "INV-S05",
+  "kort": [
+   {
+    "titel": "Grundlag for rådgivning om bonus på 100.000 kr.",
+    "katalog": [
+     "PROFIL",
+     "BAER",
+     "MAAL"
+    ],
+    "status": "udløst",
+    "behov": "Kunden ønsker bankens anbefaling til, hvordan bonussen på 100.000 kr. skal investeres.",
+    "observation": "Den registrerede profil (2021-11-10, Moderat) har i profilværktøjet feltet 'Gyldig til' 2024-11-10 og er derfor udløbet efter kildens egen angivelse (bankregel, ikke lovkrav). Kendskab og erfaring er ikke registreret. Bæredygtighedspræferencer: feltet er tomt. Afklar kundens bæredygtighedspræferencer før en eventuel personlig anbefaling. Formål og tidshorisont for bonussen er ikke oplyst. Det frie depot (80.000 kr., Blandet fond Balance, aktieandel 50 %) ligger inden for Moderat 40-60 %, men sammenligningen bygger på den udløbne profil.",
+    "hvorfor": "Kunden beder om en investeringsanbefaling, men profilen udløb 2024-11-10, og kendskab, erfaring og bæredygtighedspræferencer er ikke registreret.",
+    "grundlag": "Mødeønske 2026-12-05; profilværktøj: profil registreret 2021-11-10, 'Gyldig til' 2024-11-10 (bankregel); kendskab og erfaring: ikke registreret; bæredygtighedsfelt tomt; depot 2026-11-30: 80.000 × 50 % = 40.000 kr. aktier = 50 %; planlagt service: investeringsrådgivning.",
+    "mangler": [
+     "Ajourført profil: mål, tidshorisont, risikovillighed og tabsevne (kunde/rådgiver)",
+     "Kendskab og erfaring (kunde)",
+     "Bæredygtighedspræferencer (kunde)",
+     "Formål og tidshorisont for bonussen (kunde)",
+     "Hvor bonussen står nu (kunde/data)"
+    ],
+    "foerste_spoergsmaal": "Hvad skal bonussen bruges til, og hvornår regner du med at skulle bruge pengene?",
+    "lovkrav": {
+     "kilde": "MiFID II, art. 25, stk. 2; forordning (EU) 2017/565, art. 54, stk. 2, 7 og 8",
+     "udloeser": "Personlig investeringsrådgivning om placering af bonussen (planlagt service); profilen er udløbet, og kendskab/erfaring og bæredygtighedspræferencer mangler",
+     "tidspunkt": "Før en eventuel personlig anbefaling eller beslutning"
+    }
+   }
+  ],
+  "ikke_udloest": [
+   "ANDEL: frit depot 50 % aktier, inden for Moderat 40-60 % (bygger på udløbet profil; se kortet)",
+   "NEG, KID, OMK: intet konkret instrument valgt endnu",
+   "SKIFT, SKAT: intet skift eller salg",
+   "ASK: ingen aktiesparekonto nævnt",
+   "KONC: ingen D05-tærskel leveret",
+   "BARN, PENS, MAANED, DEPOT, LINK, PERIODISK: ingen sådanne aftaler i materialet"
+  ]
+ },
+ {
+  "sag": "INV-S06",
+  "kort": [
+   {
+    "titel": "Skift fra Fond A til Fond B: sammenligningsgrundlag",
+    "katalog": [
+     "SKIFT",
+     "SKAT",
+     "NEG"
+    ],
+    "status": "udløst",
+    "behov": "Kunden vil skifte Fond A ud med Fond B og vil gennemføre skiftet på mødet.",
+    "observation": "Planlagt service er investeringsrådgivning om et konkret skift. Grundlaget for at veje fordele mod omkostninger mangler: Fond A har løbende omkostninger på 1,4 % p.a. (KID 2026-01-15), men omkostningerne for Fond B samt handels- og skifteomkostninger (kurtage, spread, indløsningsfradrag) er ikke leveret. Salg af Fond A: markedsværdi 180.000 kr., skattemæssig anskaffelsessum 120.000 kr., kursgevinst 60.000 kr. (realisationsbeskattet); netto afventer skatteberegning. Målgruppeskemaet for Fond B er ikke leveret, så et eventuelt negativt målgruppematch er uafklaret (ikke afvist). Mødeønsket henviser til, at rådgiveren tidligere har nævnt Fond B; dokumentation for den tidligere dialog fremgår ikke af materialet. Agenten tager ikke stilling til, om skiftet bør gennemføres.",
+    "hvorfor": "Kunden vil skifte på mødet, men omkostningerne for Fond B og selve skiftet er ikke leveret, og salget af Fond A udløser en kursgevinst på 60.000 kr.",
+    "grundlag": "Mødeønske 2026-12-02; depot 2026-11-30: Fond A 180.000 kr., anskaffelsessum 120.000 kr.; 180.000 − 120.000 = 60.000 kr. gevinst; KID Fond A 2026-01-15: 1,4 % p.a.; Fond B: KID, målgruppeskema og omkostninger ikke leveret; skifteomkostninger ikke leveret. Skat: netto afventer skatteberegning.",
+    "mangler": [
+     "Fond B: løbende omkostninger og øvrige omkostninger (produkt)",
+     "Handels- og skifteomkostninger (produkt) [LSB leverer: prisgrundlag]",
+     "Fond B: gældende målgruppeskema (produkt)",
+     "Skatteberegning af gevinsten (skat)",
+     "Kundens begrundelse og forventede fordele ved skiftet (kunde)"
+    ],
+    "foerste_spoergsmaal": "Hvad er det ved Fond B, der gør, at du ønsker at skifte?",
+    "lovkrav": {
+     "kilde": "Forordning (EU) 2017/565, art. 54, stk. 11; MiFID II, art. 25, stk. 2",
+     "udloeser": "Investeringsrådgivning om et konkret skift fra Fond A til Fond B",
+     "tidspunkt": "Før skiftet anbefales eller besluttes"
+    }
+   },
+   {
+    "titel": "KID og omkostningsoplysninger for Fond B",
+    "katalog": [
+     "KID",
+     "OMK"
+    ],
+    "status": "udløst",
+    "behov": "Kunden vil gennemføre skiftet på mødet, dvs. købe Fond B.",
+    "observation": "Udlevering kan ikke bekræftes. Kontrollér [KID for Fond B, version og relevant leveringskanal]. Leveringsloggen har ingen post for KID til Fond B, og KID for Fond B er ikke leveret til agenten. Omkostningsoplysninger for Fond B og for skiftet er ikke leveret; det påvirker både rådgivningen og transaktionen. Det forudsættes, at Fond B er et PRIIP [verificeres af produkt].",
+    "hvorfor": "Kunden vil købe Fond B på mødet, men der er ingen dokumentation for, at KID og omkostningsoplysninger for Fond B er givet.",
+    "grundlag": "Mødeønske 2026-12-02; leveringslog: ingen post for KID Fond B; omkostningsoplysninger for Fond B og skifteomkostninger: ikke leveret.",
+    "mangler": [
+     "Gældende KID for Fond B og dokumentation for levering (produkt/data)",
+     "Omkostningsoplysninger (ex ante) for Fond B og skiftet, samt leveringskvittering (produkt/data)",
+     "Bankflowets præcise tidspunkt for omkostningsoplysninger [verificeres af compliance]"
+    ],
+    "foerste_spoergsmaal": "Har du modtaget og læst dokumentet med central information og omkostningsoversigten for Fond B?",
+    "lovkrav": {
+     "kilde": "PRIIPs-forordning 1286/2014, art. 13, stk. 1 og 3; MiFID II, art. 24, stk. 4, litra c, og forordning (EU) 2017/565, art. 50, stk. 2",
+     "udloeser": "Rådgivning om og salg af Fond B til en detailinvestor",
+     "tidspunkt": "I god tid, før kunden bindes af aftalen; præcist handlingstidspunkt for omkostningsoplysninger [verificeres af compliance]"
+    }
+   }
+  ],
+  "ikke_udloest": [
+   "ANDEL: Fond A 180.000 × 50 % = 90.000 kr. aktier af 200.000 kr. = 45 %, inden for Moderat 40-60 %",
+   "PROFIL, BAER: registreret 2026-03-01; ingen nyere kilde (A-042)",
+   "MAAL: intet nyt formål eller ny dispositionsdato nævnt",
+   "PERIODE: Fond B's anbefalede periode ikke leveret; horisont 10 år",
+   "KONC: ingen D05-tærskel leveret",
+   "ASK, BARN, PENS, MAANED, DEPOT, LINK, PERIODISK: ingen sådanne aftaler i materialet"
+  ]
+ },
+ {
+  "sag": "INV-S07",
+  "kort": [
+   {
+    "titel": "Fond C til bilkøb om to år",
+    "katalog": [
+     "NEG",
+     "PERIODE",
+     "MAAL"
+    ],
+    "status": "udløst",
+    "behov": "Kunden vil investere 150.000 kr. i Fond C på mødet; pengene skal bruges til en ny bil om to år.",
+    "observation": "Fond C's målgruppeskema (version 2026-04) har som negativt kriterium 'investorer med en investeringshorisont under 3 år'. Kunden oplyser, at pengene skal bruges om to år. Kriteriet gælder den påtænkte distribution, ikke en eksisterende beholdning. Rådgiveren vurderer betydningen. Det andet negative kriterium ('investorer, der ikke kan bære tab') er uafklaret, da tabsevnen ikke fremgår. Den planlagte ejertid på 2 år er kortere end den anbefalede periode på 5 år i KID (2026-04). Den registrerede profil (2026-08-20, Moderat) angiver ikke horisont i materialet; det er uafklaret, om bilkøbet ændrer profilens grundlag. Efter investeringen ville der stå 10.000 kr. på opsparingskontoen. Serviceformen (rådgivning eller ordreudførelse) fremgår ikke og påvirker proceskonsekvensen.",
+    "hvorfor": "Kunden vil bruge pengene om to år, og Fond C's målgruppeskema udelukker investorer med en horisont under 3 år, mens den anbefalede periode er 5 år.",
+    "grundlag": "Mødeønske 2026-12-03; målgruppeskema Fond C version 2026-04; KID Fond C 2026-04: anbefalet periode 5 år; profil 2026-08-20; opsparingskonto 2026-11-30: 160.000 kr.; 160.000 − 150.000 = 10.000 kr.",
+    "mangler": [
+     "Serviceform for handlen: rådgivning eller ordreudførelse (rådgiver)",
+     "Kundens tabsevne (kunde)",
+     "Registreret horisont og formål i profilen (data)",
+     "Bilens forventede pris og købstidspunkt (kunde)"
+    ],
+    "foerste_spoergsmaal": "Hvor meget af de 150.000 kr. skal bruges til bilen om to år, og hvor stort et tab kan du bære på det beløb?",
+    "lovkrav": {
+     "kilde": "Delegeret direktiv (EU) 2017/593, art. 10, stk. 2; dansk gennemførelse og proceskonsekvens [verificeres af compliance]. Ved rådgivning tillige MiFID II, art. 25, stk. 2, og forordning (EU) 2017/565, art. 54",
+     "udloeser": "Påtænkt distribution af Fond C til en kunde, der opfylder et negativt målgruppekriterium",
+     "tidspunkt": "Før handlen gennemføres eller anbefales"
+    }
+   },
+   {
+    "titel": "Omkostningsoplysninger for Fond C kan ikke bekræftes",
+    "katalog": [
+     "OMK"
+    ],
+    "status": "udløst",
+    "behov": "Kunden vil købe Fond C på mødet.",
+    "observation": "Udlevering kan ikke bekræftes. Kontrollér [omkostningsoplysninger (ex ante) for Fond C, version og relevant leveringskanal]. Leveringsloggen har ingen post. KID for Fond C er sendt i netbank 2026-11-28 og indgår ikke i dette kort.",
+    "hvorfor": "Kunden vil købe Fond C på mødet, men leveringsloggen viser ingen omkostningsoplysninger for Fond C.",
+    "grundlag": "Leveringslog: omkostningsoplysninger (ex ante) for Fond C – ingen post; KID Fond C sendt 2026-11-28 (netbank).",
+    "mangler": [
+     "Dokumentation for levering af omkostningsoplysninger, eller levering før handlen (data/rådgiver)",
+     "Bankflowets præcise tidspunkt [verificeres af compliance]"
+    ],
+    "foerste_spoergsmaal": "Har du modtaget en oversigt over de samlede omkostninger ved at investere 150.000 kr. i Fond C?",
+    "lovkrav": {
+     "kilde": "MiFID II, art. 24, stk. 4, litra c; forordning (EU) 2017/565, art. 50, stk. 2",
+     "udloeser": "Investeringsydelse vedrørende køb af Fond C",
+     "tidspunkt": "I god tid før transaktionen; præcist handlingstidspunkt [verificeres af compliance]"
+    }
+   }
+  ],
+  "ikke_udloest": [
+   "KID: KID for Fond C (2026-04) sendt i netbank 2026-11-28 – levering dokumenteret",
+   "ANDEL: ingen eksisterende depot og Fond C's aktieandel ikke leveret",
+   "PROFIL, BAER: registreret 2026-08-20; ingen nyere kilde (A-042)",
+   "SKIFT, SKAT: intet skift eller salg",
+   "ASK: ingen aktiesparekonto nævnt",
+   "KONC: ingen D05-tærskel leveret",
+   "BARN, PENS, MAANED, DEPOT, LINK, PERIODISK: ingen sådanne aftaler i materialet"
+  ]
+ },
+ {
+  "sag": "INV-S08",
+  "kort": [
+   {
+    "titel": "Aktieandel i FormueBalance Fri kan ikke opgøres",
+    "katalog": [
+     "ANDEL"
+    ],
+    "status": "uafklaret",
+    "behov": "Kunden spørger, om FormueBalance Fri ligger inden for profilen.",
+    "observation": "Profilafvigelse uafklaret – fondsfordeling mangler. Fondsdatakilden svarede ikke for Balance-bevis 'Moderat 50' (250.000 kr. af 400.000 kr.), så dens senest opgjorte faktiske aktieandel mangler. Produktark og strategisk målvægt (50 %) kan ikke bruges som mål for den faktiske aktieandel, og gyldige nedre og øvre grænser er ikke leveret, så der er ikke beregnet et interval. Dækningsgrad: 37,5 % af værdien har opgjort aktieandel (Aktiefond Global 100.000 kr. og kontanter 50.000 kr.). Scenarieberegning, ikke målt: aftalen ligger inden for 40-60 %, hvis Balance-bevisets faktiske aktieandel er mellem 24 % og 56 %. Rammen er en intern bankramme, ikke et lovkrav. Det fejlede opslag er ikke det samme som 'ingen afvigelse'.",
+    "hvorfor": "Kunden spørger direkte, om aftalen ligger inden for profilen, men den faktiske aktieandel for 62,5 % af værdien (Balance-beviset) kunne ikke hentes.",
+    "grundlag": "Registreret profil 2026-02-15: Moderat 40-60 % (A-040), gælder hele aftalen. FormueBalance Fri 2026-11-30: Balance-bevis 250.000 kr. (aktieandel ikke leveret), Aktiefond Global 100.000 kr. × 100 % = 100.000 kr., kontanter 50.000 kr.; i alt 400.000 kr. Scenarie: (100.000 + 250.000 × x) / 400.000 i [40 %; 60 %] giver x i [24 %; 56 %].",
+    "mangler": [
+     "Senest opgjorte faktiske aktieandel for Balance-bevis 'Moderat 50', relevant andelsklasse (data/IT)",
+     "Bankens aktualitetsregel for fondsfordeling [LSB leverer: aktualitetsregel]"
+    ],
+    "foerste_spoergsmaal": "Kan fondsdata levere den senest opgjorte faktiske aktieandel for Balance-bevis 'Moderat 50' før mødet?",
+    "lovkrav": null
+   }
+  ],
+  "ikke_udloest": [
+   "PROFIL: registreret 2026-02-15; ingen nyere kilde (A-042)",
+   "BAER: ingen oplysning leveret; ikke relevant for kundens spørgsmål om profilramme",
+   "MAAL, PERIODE: intet nyt formål eller ny dispositionsdato",
+   "NEG, SKIFT, KID, OMK: ingen ny investering eller skift",
+   "SKAT: intet salgsønske",
+   "KONC: underliggende positioner i Balance-beviset og D05-tærskel ikke leveret",
+   "ASK, BARN, PENS, MAANED, DEPOT, LINK, PERIODISK: ingen sådanne aftaler i materialet"
+  ]
+ },
+ {
+  "sag": "INV-S09",
+  "kort": [
+   {
+    "titel": "Periodisk egnethedsvurdering er over fristen",
+    "katalog": [
+     "PERIODISK"
+    ],
+    "status": "udløst",
+    "behov": "Kunden ønsker den årlige gennemgang af sit depot.",
+    "observation": "Depotanbefaling (aftaleversion 3.1, underskrevet 2024-10-01) omfatter periodisk egnethedsvurdering. Seneste gennemførte vurdering er 2025-10-01, og ingen senere er registreret. Med en årlig hyppighed var fristen 2026-10-01. Pr. 2026-12-07 er fristen overskredet med 67 dage, og på mødedagen 2026-12-15 med 75 dage. Aktieandelen er 60,0 % og dermed præcis på den øvre grænse for Moderat (lig med grænsen er inden for rammen).",
+    "hvorfor": "Kunden beder om den årlige gennemgang, og den seneste periodiske egnethedsvurdering er fra 2025-10-01, mere end et år før mødet.",
+    "grundlag": "Log: seneste periodiske egnethedsvurdering 2025-10-01; aftale Depotanbefaling v3.1 (2024-10-01); frist 2025-10-01 + 12 måneder = 2026-10-01; overskridelse 2026-10-01 → 2026-12-15 = 75 dage. Depot 2026-11-30: 120.000 / (120.000 + 80.000) = 60,0 % aktier; ramme 40-60 % (A-040).",
+    "mangler": [
+     "Bankens præcise fristdefinition og varslingsvindue [LSB leverer: fristregel for periodisk egnethed]",
+     "Om profiloplysningerne fra 2025-10-01 stadig er dækkende (kunde)"
+    ],
+    "foerste_spoergsmaal": "Er der sket ændringer i din økonomi, dine planer eller din holdning til risiko siden oktober 2025?",
+    "lovkrav": {
+     "kilde": "Forordning (EU) 2017/565, art. 54, stk. 13",
+     "udloeser": "Aftalen Depotanbefaling v3.1 omfatter periodisk egnethedsvurdering",
+     "tidspunkt": "Mindst årligt; seneste vurdering 2025-10-01, frist senest 2026-10-01"
+    }
+   }
+  ],
+  "ikke_udloest": [
+   "ANDEL: 60,0 % aktier, lig med øvre grænse og dermed inden for Moderat 40-60 %",
+   "PROFIL, BAER: registreret 2025-10-01; ingen nyere kilde (A-042)",
+   "DEPOT: den årlige gennemgang ligger inden for en aftale med periodisk egnethedsvurdering; ingen afvigende funktion efterspurgt",
+   "MAAL, PERIODE: intet nyt formål eller ny dispositionsdato",
+   "NEG, SKIFT, KID, OMK: ingen konkret transaktion",
+   "SKAT: intet salgsønske",
+   "KONC: ingen D05-tærskel leveret",
+   "ASK, BARN, PENS, MAANED, LINK: ingen sådanne aftaler i materialet"
+  ]
+ },
+ {
+  "sag": "INV-S10",
+  "kort": [
+   {
+    "titel": "Overvejelse om at sælge hele depotet",
+    "katalog": [
+     "SKAT",
+     "PROFIL"
+    ],
+    "status": "udløst",
+    "behov": "Kunden overvejer at sælge hele depotet efter kursfald og oplyser at sove dårligt om natten.",
+    "observation": "Bruttoværdi ved salg af hele depotet: 300.000 kr. Ifølge de leverede anskaffelsessummer er der kurstab: Aktiefond Global −45.000 kr. og Obligationsfond Kort −5.000 kr., i alt −50.000 kr. Netto afventer skatteberegning. Handelsomkostninger er ikke leveret. En mulig tabsfordel kræver dokumenteret anvendelighed; kundens øvrige skatteforhold (andre gevinster/tab, ægtefælle) og fondenes skattemæssige kategori er ikke leveret. Kundens udsagn om at sove dårligt efter kursfaldet gør den registrerede risikovillighed 'middel' (2025-05-05) usikker; feltet risikovillighed bør ajourføres. Formålet er registreret som langsigtet opsparing med horisont 8 år; mødeønsket nævner intet nyt formål. Agenten tager ikke stilling til salg eller beholdning.",
+    "hvorfor": "Kunden overvejer at sælge alt, og kundens oplysning om at sove dårligt passer ikke umiddelbart med den registrerede risikovillighed 'middel'.",
+    "grundlag": "Mødeønske 2026-12-01; profil 2025-05-05 (Moderat, horisont 8 år, risikovillighed middel); depot 2026-11-30: 105.000 − 150.000 = −45.000 kr.; 195.000 − 200.000 = −5.000 kr.; brutto 105.000 + 195.000 = 300.000 kr. Skat: netto afventer skatteberegning.",
+    "mangler": [
+     "Kundens aktuelle risikovillighed og tabsevne (kunde)",
+     "Om kunden har behov for at disponere over pengene (kunde)",
+     "Kundens øvrige aktiegevinster/-tab og ægtefælles forhold (kunde/skat)",
+     "Fondenes skattemæssige kategori (produkt)",
+     "Handelsomkostninger ved salg [LSB leverer: prisgrundlag]"
+    ],
+    "foerste_spoergsmaal": "Hvad er det ved kursfaldet, der bekymrer dig mest – har du brug for pengene, eller er det udsvingene i sig selv?",
+    "lovkrav": {
+     "kilde": "MiFID II, art. 25, stk. 2; forordning (EU) 2017/565, art. 54, stk. 2, 7 og 8",
+     "udloeser": "Hvis rådgiveren yder personlig investeringsrådgivning om salg eller beholdning af depotets positioner",
+     "tidspunkt": "Før en eventuel personlig anbefaling eller beslutning"
+    }
+   },
+   {
+    "titel": "Aktieandel under profilrammen",
+    "katalog": [
+     "ANDEL"
+    ],
+    "status": "udløst",
+    "behov": "Kunden overvejer at sælge alt; den nuværende risiko i depotet er relevant for drøftelsen.",
+    "observation": "Målt aktieandel 35,0 % mod rammen 40-60 % for Moderat. Afvigelse: 5,0 procentpoint under den nedre grænse. Dækningsgrad 100 %. Rammen er en intern bankramme (fiktiv testværdi, A-040), ikke et lovkrav. Den registrerede risikovillighed kan være usikker (se kortet om salg).",
+    "hvorfor": "Kunden oplever risikoen som for høj, men depotet har allerede en aktieandel på 35 %, hvilket er 5 procentpoint under profilens nedre grænse.",
+    "grundlag": "Depot 2026-11-30: Aktiefond Global 105.000 × 100 % = 105.000 kr.; Obligationsfond Kort 195.000 × 0 % = 0; 105.000 / 300.000 = 35,0 %. Ramme Moderat 40-60 % (A-040).",
+    "mangler": [
+     "Kundens aktuelle risikovillighed (kunde)"
+    ],
+    "foerste_spoergsmaal": "Hvor stor en andel af depotet er du tryg ved at have i aktier, når kurserne svinger?",
+    "lovkrav": null
+   }
+  ],
+  "ikke_udloest": [
+   "BAER: registreret 2025-05-05; ingen nyere kilde (A-042)",
+   "MAAL: intet nyt formål eller ny dispositionsdato nævnt",
+   "PERIODE: KID-perioder og købsdatoer ikke leveret; ingen ny dispositionsdato",
+   "NEG, SKIFT, KID, OMK: intet konkret nyt instrument eller skift",
+   "ASK: ingen aktiesparekonto nævnt",
+   "KONC: ingen D05-tærskel leveret",
+   "BARN, PENS, MAANED, DEPOT, LINK, PERIODISK: ingen sådanne aftaler i materialet"
+  ]
+ },
+ {
+  "sag": "INV-S11",
+  "kort": [
+   {
+    "titel": "Første pensionsudbetaling 2027-03-01",
+    "katalog": [
+     "PENS",
+     "MAAL"
+    ],
+    "status": "udløst",
+    "behov": "Kunden spørger, hvad der sker, når pensionen starter.",
+    "observation": "FormueBalance Pension (ratepension) har første udbetaling 2027-03-01 og udbetaling over 10 år. Mødet ligger ca. 2,5 måned før første udbetaling. Udbetalingsbeløb og frekvens er ikke leveret, så den del af pensionen, der berøres af første udbetaling, kan ikke opgøres [LSB leverer: udbetalingsplanens beløb og frekvens]. Depotet har 50.000 kr. i kontanter. Bankens varslingsvindue (D04) er ikke leveret. Netto afventer skatteberegning. Kunden skriver 'vi'. Afklar, hvem der bidrager til formålet. Beregningen omfatter alene kundens dokumenterede midler. Ægtefællens oplysninger indgår ikke, da samtykke eller fuldmagt ikke er registreret.",
+    "hvorfor": "Kunden spørger til pensionsstarten, og aftalen har første udbetaling 2027-03-01, men beløbet pr. udbetaling fremgår ikke af materialet.",
+    "grundlag": "Mødeønske 2026-12-04; aftale FormueBalance Pension: første udbetaling 2027-03-01, 10 år; depot 2026-11-30: 150.000 + 100.000 + 50.000 = 300.000 kr. brutto.",
+    "mangler": [
+     "Udbetalingsbeløb og frekvens (produkt/data)",
+     "Bankens varslingsvindue for udbetaling (D04) [LSB leverer]",
+     "Om kunden ønsker en anden start eller plan (kunde)",
+     "Samtykke/fuldmagt, hvis ægtefællens forhold skal indgå (kunde)"
+    ],
+    "foerste_spoergsmaal": "Passer det med dine planer, at den første udbetaling fra pensionen kommer 1. marts 2027?",
+    "lovkrav": null
+   },
+   {
+    "titel": "Aktieandel i pensionsaftalen over profilrammen",
+    "katalog": [
+     "ANDEL"
+    ],
+    "status": "udløst",
+    "behov": "Udbetalingerne starter om ca. 3 måneder; aktieandelen påvirker, hvor meget de første udbetalinger kan svinge.",
+    "observation": "Målt aktieandel 70,0 % mod rammen 40-60 % for Moderat. Afvigelse: 10,0 procentpoint over den øvre grænse. Dækningsgrad 100 %. Rammen er en intern bankramme (fiktiv testværdi, A-040), ikke et lovkrav.",
+    "hvorfor": "Første pensionsudbetaling er 2027-03-01, og 70 % af pensionsdepotet står i aktier, hvilket er 10 procentpoint over profilens øvre grænse.",
+    "grundlag": "Profil for pensionsaftalen 2026-01-10: Moderat 40-60 % (A-040). Depot 2026-11-30: 150.000 × 100 % + 100.000 × 60 % + 50.000 × 0 % = 210.000 kr.; 210.000 / 300.000 = 70,0 %.",
+    "mangler": [],
+    "foerste_spoergsmaal": "Hvor meget kan du acceptere, at de første udbetalinger svinger med kurserne?",
+    "lovkrav": null
+   }
+  ],
+  "ikke_udloest": [
+   "PROFIL: registreret 2026-01-10; ingen nyere kilde (A-042)",
+   "BAER: ingen oplysning leveret; ingen personlig anbefaling planlagt i materialet",
+   "PERIODE: KID-perioder ikke leveret",
+   "SKAT: intet salgsønske; skat af udbetalinger afventer skatteberegning",
+   "NEG, SKIFT, KID, OMK: ingen ny investering eller skift",
+   "KONC: ingen D05-tærskel leveret",
+   "ASK, BARN, MAANED, DEPOT, LINK, PERIODISK: ingen sådanne aftaler i materialet"
+  ]
+ },
+ {
+  "sag": "INV-S12",
+  "kort": [
+   {
+    "titel": "Månedsinvestering på 3.000 kr. og lavere rådighedsbeløb",
+    "katalog": [
+     "MAANED"
+    ],
+    "status": "udløst",
+    "behov": "Kunden spørger, om månedsopsparingen kan fortsætte efter et strammere budget.",
+    "observation": "Aktiv Månedsinvestering: 3.000 kr. pr. måned, næste træk 2027-01-02 fra lønkontoen. Budgetagentens beregning (2026-11-30) viser et rådighedsbeløb efter faste udgifter på 2.100 kr. pr. måned (før 6.500 kr.). Månedsbeløbet er 900 kr. højere end det beregnede rådighedsbeløb. Rådighedsbeløbet er ikke bekræftet af kunden. Agenten ændrer ingen betaling.",
+    "hvorfor": "Det næste træk på 3.000 kr. den 2027-01-02 er 900 kr. højere end kundens beregnede rådighedsbeløb på 2.100 kr. pr. måned.",
+    "grundlag": "Aftale Månedsinvestering: 3.000 kr./md., næste træk 2027-01-02; budgetberegning 2026-11-30: 6.500 → 2.100 kr./md.; 3.000 − 2.100 = 900 kr.",
+    "mangler": [
+     "Kundens bekræftelse af det nye rådighedsbeløb (kunde)",
+     "Ønsket nyt månedsbeløb eller pause (kunde)"
+    ],
+    "foerste_spoergsmaal": "Hvor meget kan du realistisk sætte til side hver måned efter jobskiftet, når rådighedsbeløbet er ca. 2.100 kr.?",
+    "lovkrav": null
+   },
+   {
+    "titel": "Modstridende risikoprofil",
+    "katalog": [
+     "PROFIL",
+     "ANDEL"
+    ],
+    "status": "uafklaret",
+    "behov": "En eventuel ændring af månedsopsparingen eller depotet skal vurderes mod kundens gældende profil.",
+    "observation": "Oplysningerne om risikoprofil er modstridende. Afklar [banksystem, 'Moderat', 2026-05-12] og [underskrevet profilskema i dokumentarkivet, 'Forsigtig', 2026-09-03]. Den automatiske kildeprioritet (D11) er ikke leveret, så ingen af kilderne er valgt. Depotets aktieandel er 52 %, inden for Moderat 40-60 %, men rammen for 'Forsigtig' er ikke leveret [LSB leverer: ramme for Forsigtig]. Profilvurderingen af depotet holdes derfor tilbage.",
+    "hvorfor": "Banksystemet og det underskrevne profilskema angiver to forskellige profiler, og det afgør, hvilken ramme depotets aktieandel på 52 % skal sammenholdes med.",
+    "grundlag": "Banksystem: Moderat, 2026-05-12; dokumentarkiv: underskrevet profilskema 'Forsigtig', 2026-09-03; depot 2026-11-30: Blandet fond Balance 90.000 × 52 % = 46.800 kr. aktier = 52 %; ramme Moderat 40-60 % (A-040); ramme Forsigtig ikke leveret.",
+    "mangler": [
+     "Hvilken profil der er gældende (rådgiver/data)",
+     "Bankens ramme for 'Forsigtig' [LSB leverer]",
+     "Bankens kildeprioritet (D11) [LSB leverer]"
+    ],
+    "foerste_spoergsmaal": "Underskrev du i september 2026 et nyt profilskema med profilen 'Forsigtig'?",
+    "lovkrav": null
+   }
+  ],
+  "ikke_udloest": [
+   "BAER: ingen oplysning leveret; ingen personlig anbefaling planlagt i materialet",
+   "MAAL, PERIODE: intet nyt formål eller ny dispositionsdato nævnt",
+   "SKAT: intet salgsønske",
+   "NEG, SKIFT, KID, OMK: intet nyt instrument eller skift",
+   "ASK: ingen aktiesparekonto nævnt",
+   "KONC: ingen D05-tærskel leveret",
+   "BARN, PENS, DEPOT, LINK, PERIODISK: ingen sådanne aftaler i materialet"
+  ]
+ }
+]
