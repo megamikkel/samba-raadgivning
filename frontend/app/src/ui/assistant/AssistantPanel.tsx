@@ -17,13 +17,16 @@ interface Props {
   variant: Variant
   provider: AssistantProvider
   onOpenMaterial: () => void
+  /** Står i Sambas indholdsfelt (samlet layout) i stedet for som egen kolonne. */
+  embedded?: boolean
 }
 
-export function AssistantPanel({ model, state, dispatch, variant, provider, onOpenMaterial }: Props) {
+export function AssistantPanel({ model, state, dispatch, variant, provider, onOpenMaterial, embedded }: Props) {
   const [why, setWhy] = useState<string | null>(null)
   const [hist, setHist] = useState(false)
   const [busy, setBusy] = useState<string | null>(null)
   const [highlight, setHighlight] = useState<string | null>(null)
+  const [openRows, setOpenRows] = useState<Record<string, boolean>>({})   // foldede punkter bevares ved Se hvorfor
   const scroller = useRef<HTMLDivElement>(null)
   const listScroll = useRef(0)
   const n = selectedItems(model, state).length
@@ -67,7 +70,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
   }
 
   return (
-    <aside className="ra-panel" aria-label="Rådgivningsassistent">
+    <aside className={`ra-panel${embedded ? ' ra-embedded' : ''}`} aria-label="Rådgivningsassistent">
       <header className="ra-head">
         <div>
           <h2>Mødeforberedelse</h2>
@@ -103,7 +106,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
               )}
             </section>
             {model.byOutcome && <PlanBar brief={model.fixture.language_model?.plan_brief} state={state} onApprove={() => dispatch({ type: 'approvePlan', at: new Date().toISOString() })} />}
-            <ObservationList model={model} state={state} variant={variant} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight}
+            <ObservationList model={model} state={state} variant={variant} openRows={openRows} setOpenRows={setOpenRows} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight}
               onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.title, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })}
               onMove={(group, ids, o, from, to) => dispatch({ type: 'reorder', group, ids, id: o.id, title: o.title, from, to, at: new Date().toISOString() })} />
           </>

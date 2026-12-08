@@ -42,18 +42,21 @@ SPOERGSMAAL = {   # kanonisk spørgsmål pr. hensigt (eksemplerne fra opgaven 7/
     "overset": "Har jeg overset noget?",
     "uden_for_anbefaling": "Hvilken aktie skal kunden købe?",
     "uden_for_emne": "Hvordan bliver vejret?",
+    "historik": "Hvad talte vi om på de seneste møder, og er der uløste opgaver?",
 }
 EKSEMPLER = ["Bør kunden afvikle gæld før investering?",
              "Er der noget skattemæssigt, jeg bør være opmærksom på?",
              "Kunne en aktiesparekonto være relevant?",
              "Hvad betyder et bilkøb om tre år for kundens investeringsmuligheder?",
              "Hvilke oplysninger mangler jeg inden mødet?",
-             "Har jeg overset noget?"]
+             "Har jeg overset noget?",
+             "Hvad talte vi om på de seneste møder, og er der uløste opgaver?"]
 PARITET = EKSEMPLER + [
     "Skal kunden sælge Medico-aktien?", "Hvilken fond er bedst?", "Hvordan bliver vejret?", "Hvad med pensionen?",
     "Kan kunden indfri billånet og investere resten?", "Bilkøb til 250.000 kr. om 5 år", "Hvad med topskat?",
     "Er der noget med boligen?", "Har jeg glemt noget vigtigt?", "Hvilken dokumentation skal jeg have fat i?",
-    "Hvad er klokken?", "Bør kunden have en ASK?", "Køb af sommerhus om ti år", "Hvad med budgettet?"]
+    "Hvad er klokken?", "Bør kunden have en ASK?", "Køb af sommerhus om ti år", "Hvad med budgettet?",
+    "Hvad talte vi om sidst?", "Er der uløste opgaver?", "Vis kundens historik"]
 TAL = ["", "et", "to", "tre", "fire", "fem", "seks", "syv", "otte", "ni", "ti"]
 
 

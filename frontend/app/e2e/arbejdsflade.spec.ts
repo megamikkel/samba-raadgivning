@@ -8,12 +8,19 @@ async function open(page: Page, v = 'B', tk = 'TK-07') {
   await expect(page.getByTestId('meeting-request')).toBeVisible()
 }
 
+/** Variant B viser overskrifter; fold et punkt ud, før indholdet testes. */
+async function unfold(page: Page, id: string) {
+  const b = page.getByTestId(`fold-${id}`)
+  if (await b.count() && (await b.getAttribute('aria-expanded')) === 'false') await b.click()
+}
+
 for (const v of ['A', 'B', 'C']) {
   test.describe(`variant ${v}`, () => {
     test('mødeønske, lovkrav og afgørende mangel er synlige uden handling', async ({ page }) => {
       await open(page, v)
       const req = page.getByTestId('meeting-request')
-      expect((await req.boundingBox())!.y).toBeLessThan(200)                    // AK-01: øverst i panelet
+      const top = (await page.getByRole('complementary', { name: 'Rådgivningsassistent' }).boundingBox())!.y
+      expect((await req.boundingBox())!.y - top).toBeLessThan(120)              // AK-01: øverst i panelet
       const lov = page.getByTestId('item-TK-07/lov/L-004')
       await expect(lov).toContainText('Lovkrav')
       await expect(lov).toContainText('Afgørende mangel')                       // AK-07: ikke skjult
@@ -30,6 +37,7 @@ for (const v of ['A', 'B', 'C']) {
     test('Se hvorfor viser baggrunden og vender tilbage', async ({ page }) => {
       await open(page, v)
       if (v === 'C') await page.getByTestId('item-TK-07/inv/INV-ANDEL').getByRole('button', { expanded: false }).click()
+      await unfold(page, 'TK-07/inv/INV-ANDEL')
       await page.getByRole('button', { name: /^Se hvorfor: Aktieandel/ }).click()
       const why = page.getByTestId('why-view')
       for (const id of ['why-reason', 'why-docs', 'why-calcs', 'why-quality', 'why-sources', 'why-questions']) await expect(why.getByTestId(id)).toBeVisible()
@@ -89,6 +97,8 @@ test('mødehistorik: påmindelse, nedtonet punkt og historikvisning', async ({ p
   await expect(page.getByTestId('history-reminder')).toContainText('Seneste møde 8/10 2026')
   const more = page.locator('.ra-section-include_if').getByRole('button', { name: /^Vis \d+ mere$/ })
   if (await more.count()) await more.click()
+  await expect(page.getByTestId('item-TK-04/inv/INV-ANDEL')).toContainText('Drøftet for nylig')   // synlig foldet
+  await unfold(page, 'TK-04/inv/INV-ANDEL')
   await expect(page.getByTestId('history-TK-04/inv/INV-ANDEL')).toHaveText(/Drøftet 8\/10 2026/)
   await expect(page.getByTestId('cond-TK-04/inv/INV-ANDEL')).toContainText('kunden selv spørger')   // nedtonet: Medtag, hvis
   await expect(page.getByTestId('check-TK-04/inv/INV-ANDEL')).not.toBeChecked()
@@ -102,10 +112,22 @@ test('mødehistorik: påmindelse, nedtonet punkt og historikvisning', async ({ p
   await expect(page.getByTestId('item-TK-04/budget/BUD-SELVST')).toBeVisible()
 })
 
+test('assistenten svarer på kundens historik ud fra mødehistorikken (TK-04)', async ({ page }) => {
+  await open(page, 'B', 'TK-04')
+  await page.getByTestId('ask-input').fill('Hvad talte vi om sidst?')
+  await page.keyboard.press('Enter')
+  const a = page.getByTestId('answer')
+  await expect(page.getByTestId('outcome')).toHaveText('Allerede identificeret')
+  await expect(a).toContainText('Seneste møde 8/10 2026')
+  await expect(a).toContainText('årsrapport 2025')
+})
+
 test('disposition sag 3 (TK-08): fælden fanges, rådgiveren retter og godkender mødeplanen', async ({ page }) => {
   await open(page, 'B', 'TK-08')
   const pri = page.locator('.ra-section-prioritize .ra-item')
   await expect(pri.first()).toHaveAttribute('data-testid', 'item-TK-08/pension/PEN-VILKAAR')         // indhent først
+  await unfold(page, 'TK-08/pension/PEN-VILKAAR')
+  await unfold(page, 'TK-08/pension/PEN-UDBET')
   await expect(page.getByTestId('prep-TK-08/pension/PEN-VILKAAR')).toContainText('indhent før mødet')
   await expect(page.getByTestId('cond-TK-08/pension/PEN-UDBET')).toContainText('når dette er afklaret')
   // Se hvorfor: mødeønske, kilder og begrundelse for placeringen
@@ -140,6 +162,9 @@ test('disposition sag 3 (TK-08): fælden fanges, rådgiveren retter og godkender
 
 test('oplysningspligter står på kortet og samles i mødematerialet (TK-07)', async ({ page }) => {
   await open(page, 'B', 'TK-07')
+  await expect(page.getByTestId('item-TK-07/inv/INV-SALG')).toContainText('Oplysningspligt')   // synlig foldet
+  await unfold(page, 'TK-07/inv/INV-SALG')
+  await unfold(page, 'TK-07/lov/L-004')
   await expect(page.getByTestId('duties-TK-07/inv/INV-SALG')).toContainText('art. 25, stk. 6')
   await expect(page.getByTestId('duties-TK-07/inv/INV-SALG')).toContainText('art. 24, stk. 4')
   await expect(page.getByTestId('duties-TK-07/lov/L-004')).toHaveCount(0)
@@ -149,9 +174,26 @@ test('oplysningspligter står på kortet og samles i mødematerialet (TK-07)', a
   await expect(page.getByTestId('material-duties')).toContainText('Før handel')
 })
 
-test('to områder og ingen vandret rulning i 1366×768', async ({ page }) => {
+test('samlet opstilling: mødeforberedelsen står i sagens indholdsfelt, ingen vandret rulning i 1366×768', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 })
   await open(page)
+  const panel = page.locator('.samba-body-side').getByRole('complementary', { name: 'Rådgivningsassistent' })
+  await expect(panel).toBeVisible()
+  const pb = (await panel.boundingBox())!
+  const boxes = (await page.locator('.samba-boxes').boundingBox())!
+  expect(Math.abs(pb.y - boxes.y)).toBeLessThan(4)                                  // på linje med Advisor/Sag II
+  expect(pb.width).toBeGreaterThanOrEqual(460)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  // Punkterne er overskrifter: foldes kun ud på klik
+  await expect(page.getByTestId('fold-TK-07/inv/INV-SALG')).toHaveAttribute('aria-expanded', 'false')
+  await page.getByTestId('toggle-all').click()
+  await expect(page.getByTestId('fold-TK-07/inv/INV-SALG')).toHaveAttribute('aria-expanded', 'true')
+})
+
+test('egen kolonne (til sammenligning): to områder og ingen vandret rulning i 1366×768', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.addInitScript(() => localStorage.clear())
+  await page.goto('/#/?v=B&tk=TK-07&l=kolonne')
   const panel = await page.getByRole('complementary', { name: 'Rådgivningsassistent' }).boundingBox()
   expect(panel!.width).toBeLessThanOrEqual(460)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)

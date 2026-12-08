@@ -179,3 +179,40 @@ def test_historikken_aendrer_ikke_kortene(tk):
 
 def test_deterministisk():
     assert koer(sag("TK-05"), include_git_sha=False)["content_hash"] == kør("TK-05")["content_hash"]
+
+
+# ---------------------------------------------------------------- assistenten kan svare på historik (8/12)
+from samba_assistent.orkestrator import spoerg  # noqa: E402
+from samba_assistent.sprogmodel import SimuleretSprogmodel, Vagt  # noqa: E402
+
+
+def _sag(tk):
+    import glob
+    import json
+    return json.load(open(glob.glob(f"testdata/testkunder/{tk}_*.json")[0], encoding="utf-8"))
+
+
+def test_assistent_forstaar_historikspoergsmaal():
+    sim = SimuleretSprogmodel()
+    for q in ["Hvad talte vi om sidst?", "Er der uløste opgaver?", "Vis kundens historik",
+              "Hvad aftalte vi på det seneste møde?"]:
+        assert sim.fortolk(q, {})["intent"] == "historik", q
+
+
+def test_historiksvar_tk04_bygger_paa_moedehistorikken():
+    r = spoerg(_sag("TK-04"), "Hvad talte vi om sidst?", model=SimuleretSprogmodel())
+    assert r["intent"]["id"] == "historik"
+    assert r["outcome"] == "allerede_identificeret"
+    assert r["points"][0].startswith("Seneste møde 8/10 2026 (67 dage siden")
+    assert any("årsrapport 2025" in p and "kunden" in p for p in r["points"])
+    assert "TK-04/budget/BUD-SELVST" in r["existing_card_ids"]
+    assert "TK-04/inv/INV-ANDEL" in r["existing_card_ids"]
+    assert r["summary"] == ("Seneste møde var 8/10 2026 (67 dage siden) om investering. "
+                            "1 opgave fra tidligere møder er ikke løst.")
+    assert not Vagt().tjek_tekst(r["summary"], r)
+
+
+def test_historiksvar_uden_uloeste_opgaver():
+    r = spoerg(_sag("TK-08"), "Er der uløste opgaver?", model=SimuleretSprogmodel())
+    assert "Der er ingen uløste opgaver fra tidligere møder." in r["points"]
+    assert r["summary"].endswith("Der er ingen uløste opgaver.")

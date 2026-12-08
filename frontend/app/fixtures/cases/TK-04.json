@@ -3416,7 +3416,8 @@
    "Kunne en aktiesparekonto være relevant?",
    "Hvad betyder et bilkøb om tre år for kundens investeringsmuligheder?",
    "Hvilke oplysninger mangler jeg inden mødet?",
-   "Har jeg overset noget?"
+   "Har jeg overset noget?",
+   "Hvad talte vi om på de seneste møder, og er der uløste opgaver?"
   ],
   "answers": {
    "gaeld_foer_investering": {
@@ -4516,6 +4517,124 @@
      {
       "step": "8 svar",
       "outcome": "uden_for_omraade"
+     }
+    ]
+   },
+   "historik": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-04",
+    "question": "Hvad talte vi om på de seneste møder, og er der uløste opgaver?",
+    "intent": {
+     "id": "historik",
+     "label": "Kundens historik og tidligere møder",
+     "matched_terms": [
+      "seneste møde",
+      "uløst",
+      "talte vi om"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "ingen",
+     "meeting_request": "Min afdragsfrihed udløber næste år. Hvad betyder det for os?",
+     "question_topics_da": []
+    },
+    "agents_consulted": [],
+    "outcome": "allerede_identificeret",
+    "outcome_da": "Allerede identificeret",
+    "points": [
+     "Seneste møde 8/10 2026 (67 dage siden, rådgivningsmøde). Depotgennemgang: koncentrationen i Novo Nordisk B og aktieandelen over profilen drøftet. Kunden ønskede at beholde depotet uændret indtil videre.",
+     "Uløst opgave fra mødet 8/10 2026: Sende årsrapport 2025 for virksomheden (ansvarlig: kunden).",
+     "4 punkter er nedtonet på listen, fordi de blev drøftet for nylig.",
+     "Tidligere møde 20/6 2025: Omlægning af realkreditlånet drøftet; kunderne ønskede at vente."
+    ],
+    "existing_card_ids": [
+     "TK-04/budget/BUD-SELVST",
+     "TK-04/inv/INV-KONC-DK0062498333",
+     "TK-04/inv/INV-ANDEL",
+     "TK-04/skat/OPT-02",
+     "TK-04/inv/INV-SAMLET"
+    ],
+    "proposed_item": null,
+    "missing": [],
+    "history_summary": "Seneste møde var 8/10 2026 (67 dage siden) om investering. 1 opgave fra tidligere møder er ikke løst.",
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Seneste møde var 8/10 2026 (67 dage siden) om investering. 1 opgave fra tidligere møder er ikke løst.",
+    "language_model_calls": [
+     {
+      "task": "fortolk",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     },
+     {
+      "task": "formuler",
+      "source": "simuleret",
+      "reason": "mangler i cache"
+     }
+    ],
+    "summary_source": "simuleret",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "historik",
+      "matched_terms": [
+       "seneste møde",
+       "uløst",
+       "talte vi om"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [],
+      "relation": "ingen"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": []
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "7790e90ddc4b0d95"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 5
+     },
+     {
+      "step": "8 svar",
+      "outcome": "allerede_identificeret"
      }
     ]
    },
