@@ -16,11 +16,11 @@ from samba_agenter import (boligagent, budgetagent, investeringsagent, kren, kva
 from samba_agenter.kort import AGENT_VERSION, Builder
 from samba_agenter.opslag import Kundedata
 from samba_motor.core import ENGINE_VERSION
-from samba_prioritering import motor
+from samba_prioritering import motor, opgaver
 from samba_produkt.agent import propose
 from samba_produkt.register import ProductRegister
 
-FORMAT_VERSION = "1.4"   # 1.1: meeting_history og items[].history (A-055); 1.2: udfald, afhængigheder, aktualitet (A-056, A-057); 1.3: key_figures (A-059), pension_timeline (A-061, valgfri); 1.4: kren_estimates + business_opportunity.kren_estimate (A-060)
+FORMAT_VERSION = "1.5"   # 1.5: items[].task + task_overview (UX-iteration 2, A-062); 1.1: meeting_history og items[].history (A-055); 1.2: udfald, afhængigheder, aktualitet (A-056, A-057); 1.3: key_figures (A-059), pension_timeline (A-061, valgfri); 1.4: kren_estimates + business_opportunity.kren_estimate (A-060)
 
 
 def _git_sha() -> str | None:
@@ -141,6 +141,9 @@ def koer(sag: dict, created_at: str | None = None, include_git_sha: bool = True)
     kf = noegletal.beregn(sag["information"], calcs, moede, alle)
     # A-060: KREN-skøn pr. forretningsmulighed (fiktive satser i bankens regnemåde); ændrer ikke planen
     kren_sum = kren.skoen(alle, {it["card_id"]: it["card"] for it in alle}, kf, sag["information"])
+    # UX-iteration 2: korte arbejdsopgaver, fagområder og sammenlægning af overlappende kort (A-062); planen er uændret
+    task_overview = opgaver.byg(alle, moede)
+    trace.append({"step": "opgaver", "version": opgaver.VERSION, "merged": len(task_overview["merged"])})
     out = {
         "format": "samba.cue_cards", "format_version": FORMAT_VERSION, "fictional": True,
         "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
@@ -164,6 +167,7 @@ def koer(sag: dict, created_at: str | None = None, include_git_sha: bool = True)
         "calculations": sorted(calcs, key=lambda c: c["calc_id"]),
         "key_figures": kf,
         "kren_estimates": kren_sum,
+        "task_overview": task_overview,
         "pension_timeline": pensionsalder.beregn(sag["information"], calcs, meeting["date"]),
         "legal_instances": lk.instances,
         "product_screening": screening,

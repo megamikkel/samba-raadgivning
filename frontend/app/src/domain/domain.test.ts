@@ -240,3 +240,28 @@ describe('plancher til kunden', () => {
     for (const f of ['docProps/app.xml', 'docProps/core.xml']) expect(await zip.file(f)!.async('string')).not.toMatch(/&(?![a-z]+;|#\d+;)/)
   })
 })
+
+describe('UX-iteration 2 (format 1.5, A-062)', () => {
+  it('egnethedsobservationen hænger under lovkravet og er ikke en egen række eller et dobbelt valg', () => {
+    const m = buildCase(CASES['TK-07'])
+    const ids = m.sections.flatMap((s) => s.items.map((o) => o.id))
+    expect(ids).not.toContain('TK-07/inv/INV-EGNET')
+    expect(new Set(ids).size).toBe(ids.length)
+    const l4 = m.byId['TK-07/lov/L-004']
+    expect(l4.short).toBe('Afklar kundens ændrede investeringsmål')
+    expect(l4.merged.map((x) => x.id)).toEqual(['TK-07/inv/INV-EGNET'])
+    expect(m.byId['TK-07/inv/INV-EGNET'].title).toContain('2023')      // Se hvorfor virker for det samlede kort
+    expect(m.cardIndex['TK-07/inv/INV-EGNET']).toBe(l4)
+    expect(selectedItems(m, initialState(m)).map((o) => o.id)).not.toContain('TK-07/inv/INV-EGNET')
+  })
+  it('kort titel, undertekst og område på alle punkter; kortets overskrift bevares', () => {
+    for (const fx of Object.values(CASES)) {
+      const m = buildCase(fx)
+      for (const o of m.sections.flatMap((s) => s.items)) {
+        expect(o.short.length).toBeGreaterThan(0)
+        expect(o.title.length).toBeGreaterThan(0)
+        expect(o.area).not.toBeNull()
+      }
+    }
+  })
+})

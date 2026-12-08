@@ -107,6 +107,31 @@ export interface PipelineItem {
   prepare_da?: string
   depends_on?: string[]
   prerequisite_for?: string[]
+  /** Fra v1.5 (UX-iteration 2, A-062): kort arbejdsopgave oven på kortet. Kortets egne tekster er uændrede. */
+  task?: TaskInfo
+}
+
+export type AreaKey = 'investment' | 'pension' | 'tax' | 'budget' | 'housing' | 'wealth'
+
+export interface TaskInfo {
+  task_id: string
+  title_da: string
+  subtitle_da: string | null
+  area: AreaKey
+  areas_related: AreaKey[]
+  first_question_da: string | null
+  merged_card_ids: string[]
+  merged_into: string | null
+  critical: boolean
+  basis: string | null
+}
+
+export interface TaskOverview {
+  version: string
+  basis: string
+  total: number
+  areas: { area: AreaKey; area_da: string; role: 'primary' | 'related' | 'derived' | 'possible'; role_da: string; count: number }[]
+  merged: { card_id: string; merged_into: string }[]
 }
 
 export interface ItemHistory {
@@ -183,6 +208,7 @@ export interface Pipeline {
   /** Fra v1.3 (A-059): nøgletal til mødet. */
   key_figures?: KeyFigures
   kren_estimates?: KrenSummary
+  task_overview?: TaskOverview
   /** A-061 (valgfri): pensionens aldre som tidslinje. null når sagen ikke har pensionsalder. */
   pension_timeline?: PensionTimeline | null
   legal_instances: LegalInstance[]

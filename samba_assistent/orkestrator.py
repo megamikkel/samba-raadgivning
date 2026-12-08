@@ -28,7 +28,7 @@ from samba_agenter.opslag import Kundedata
 from samba_motor import budget
 from samba_motor.core import pct
 from samba_pipeline import orkestrator as pipeline
-from samba_prioritering import motor
+from samba_prioritering import motor, opgaver
 
 from .sprogmodel import SimuleretSprogmodel, Sprogmodel, Vagt, katalog
 
@@ -111,6 +111,7 @@ def _nyt_kort(kx: Kontekst, b: _AssistentBuilder) -> tuple[dict | None, list[dic
             if it["card_id"] == ny["card_id"]:
                 item = {**it, "default_selected": False, "data_basis": basis[ny["card_id"]], "card": ny,
                         "origin": "assistant", "calculations": b.calcs}
+                opgaver.byg([item], kx.moede)   # format 1.5: samme opgavefelt som agentkædens punkter
                 return item, log
     return None, log
 

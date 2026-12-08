@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.4",
+ "format_version": "1.5",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-09T07:00:00+01:00",
@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "1ba938d"
+  "git_sha": "6d05b8d"
  },
  "case": {
   "customer_case_id": "TK-06",
@@ -303,6 +303,18 @@
      },
      "escalation": null,
      "notes_for_adviser": "Regel L-001 (Lov om forbrugerbeskyttelse ved erhvervelse af fast ejendom §§ 8 og 13) er ikke godkendt af Compliance (regelkatalog 0.1-udkast-ikke-godkendt)."
+    },
+    "task": {
+     "task_id": "TK-06/lov/L-001",
+     "title_da": "Afklar fortrydelsesretten",
+     "subtitle_da": "Fristen udløber fredag 11/12 2026",
+     "area": "housing",
+     "areas_related": [],
+     "first_question_da": "Ønsker I at fastholde købet, når fortrydelsesfristen udløber?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -423,6 +435,18 @@
       "basis": "Dokumenteret frist i købsaftalen"
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-06/bolig/BOL-DEPON",
+     "title_da": "Klargør deponering",
+     "subtitle_da": "212.500 kr. senest 18/12 2026",
+     "area": "housing",
+     "areas_related": [],
+     "first_question_da": "Hvilke midler skal bruges til deponeringen, eller skal der stilles bankgaranti?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -562,6 +586,18 @@
       "basis": "Frist, der muligvis løber"
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-06/bolig/BOL-FORBEH",
+     "title_da": "Afklar købers finansieringsforbehold",
+     "subtitle_da": "Fristen kan være i gang",
+     "area": "housing",
+     "areas_related": [],
+     "first_question_da": "Hvornår underskrev køber salgsaftalen?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    }
   ],
@@ -700,6 +736,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-06/bolig/BOL-PROVENU",
+     "title_da": "Afklar provenuet fra salget",
+     "subtitle_da": "1.045.000 kr., betinget og ikke disponibelt",
+     "area": "housing",
+     "areas_related": [],
+     "first_question_da": "Hvornår forventer køber at løfte sit finansieringsforbehold?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -831,6 +879,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-06/bolig/BOL-STRESS",
+     "title_da": "Stresstest salget",
+     "subtitle_da": "Provenu 541.000 kr. ved lavere salgspris",
+     "area": "housing",
+     "areas_related": [],
+     "first_question_da": "Hvad sker der med jeres økonomi, hvis salget falder bort, og lejligheden skal sælges igen?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -961,6 +1021,20 @@
       "basis": null
      },
      "escalation": "Kredit"
+    },
+    "task": {
+     "task_id": "TK-06/bolig/BOL-UDB",
+     "title_da": "Find finansiering af udbetalingen",
+     "subtitle_da": "Mangler 32.500 kr. ud over den frie opsparing",
+     "area": "housing",
+     "areas_related": [
+      "budget"
+     ],
+     "first_question_da": "Kommer der andre midler, fx den planlagte gave, inden deponeringsfristen?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -1098,6 +1172,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-06/budget/BUD-RAAD",
+     "title_da": "Gennemgå husstandens rådighedsbeløb",
+     "subtitle_da": "29.700 kr. pr. måned",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -1233,6 +1319,20 @@
      },
      "escalation": null,
      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-06/skat/OPT-05",
+     "title_da": "Forklar rentefradragets værdi",
+     "subtitle_da": "Mindre værd end mange tror",
+     "area": "tax",
+     "areas_related": [
+      "housing"
+     ],
+     "first_question_da": "Hvilken kommune bor du i, og er du medlem af folkekirken?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -1391,6 +1491,18 @@
      },
      "escalation": null,
      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-06/skat/OPT-07",
+     "title_da": "Overvej børneopsparing",
+     "subtitle_da": "Skattefrit afkast og årligt indskudsrum",
+     "area": "tax",
+     "areas_related": [],
+     "first_question_da": "Har børnene en børneopsparing, og er der indbetalt i år?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -1535,6 +1647,18 @@
      },
      "escalation": null,
      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-06/skat/OPT-06",
+     "title_da": "Afklar afgift på gave",
+     "subtitle_da": "Afhænger af, hvem der giver",
+     "area": "tax",
+     "areas_related": [],
+     "first_question_da": "Hvem giver beløbet, og fra hvilken konto overføres det?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    }
   ],
@@ -1670,6 +1794,20 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-06/budget/BUD-DOBB",
+     "title_da": "Beregn perioden med to boliger",
+     "subtitle_da": "31 dage med dobbelt boligøkonomi",
+     "area": "budget",
+     "areas_related": [
+      "housing"
+     ],
+     "first_question_da": "Hvad bliver jeres månedlige udgift i det nye hus?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -1794,6 +1932,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-06/budget/BUD-DOK",
+     "title_da": "Dokumentér udgifterne",
+     "subtitle_da": "Kundeoplyste; kræves før en kreditvurdering",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": "Kan du sende et kontoudtog eller din Betalingsservice-oversigt for de seneste tre måneder?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -2010,6 +2160,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-06/bolig/BOL-DOK",
+     "title_da": "Indhent dokumenter til bolighandlen",
+     "subtitle_da": "7 dokumenter mangler",
+     "area": "housing",
+     "areas_related": [],
+     "first_question_da": "Kan I sende de manglende dokumenter inden mødet?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    }
   ]
@@ -2882,6 +3044,35 @@
   "annual_high": 0.0,
   "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
  },
+ "task_overview": {
+  "version": "0.1.0",
+  "basis": "A-062 (foreløbig)",
+  "total": 12,
+  "areas": [
+   {
+    "area": "housing",
+    "area_da": "Bolig",
+    "role": "primary",
+    "role_da": "primært",
+    "count": 9
+   },
+   {
+    "area": "budget",
+    "area_da": "Privatøkonomi",
+    "role": "related",
+    "role_da": "relateret",
+    "count": 4
+   },
+   {
+    "area": "tax",
+    "area_da": "Skat",
+    "role": "derived",
+    "role_da": "afledt",
+    "count": 2
+   }
+  ],
+  "merged": []
+ },
  "pension_timeline": null,
  "legal_instances": [
   {
@@ -3016,7 +3207,12 @@
    "step": "prioritering",
    "version": "0.3.0",
    "parameters": "A-053 (foreløbig)"
+  },
+  {
+   "step": "opgaver",
+   "version": "0.1.0",
+   "merged": 0
   }
  ],
- "content_hash": "d34079f3663b25cb"
+ "content_hash": "1ccf6a1963cdf1ab"
 }

@@ -4,7 +4,7 @@
 
 export type GroupKey = SectionKey | PlanOutcome
 
-import type { Calculation, CaseFixture, InfoRecord, KrenEstimate, LegalInstance, MeetingHistory, PipelineItem, PlanOutcome, SectionKey } from './types'
+import type { AreaKey, Calculation, CaseFixture, InfoRecord, KrenEstimate, LegalInstance, MeetingHistory, PipelineItem, PlanOutcome, SectionKey } from './types'
 import { DUTY_DA, OUTCOME_DA, SECTION_DA } from './labels'
 import { shortDate, stripInvented } from './format'
 
@@ -42,6 +42,16 @@ export interface ObsItem {
   origin: 'agent' | 'assistant'
   /** Ét kort, eller flere produktforslag til samme behov (alternativer) samlet i én linje. */
   items: PipelineItem[]
+  /** UX-iteration 2 (format 1.5): kort handlingstitel og undertekst. Faldback: kortets overskrift. */
+  short: string
+  sub: string | null
+  area: AreaKey | null
+  areas: AreaKey[]
+  firstQuestion: string | null
+  /** Lovkrav, kritisk forhold eller afgørende mangel: skjules aldrig af filter eller sammenfoldning. */
+  critical: boolean
+  /** Kort, som opgaven samler (A-062). De vises under opgaven, ikke som egne rækker. */
+  merged: ObsItem[]
 }
 
 export interface CaseModel {
@@ -109,6 +119,13 @@ export function toObsItem(it: PipelineItem, origin: 'agent' | 'assistant' = it.o
     defaultSelected: it.default_selected,
     origin,
     items: [it],
+    short: it.task?.title_da ?? (isProduct ? productTitle(c.headline) : c.headline),
+    sub: it.task?.subtitle_da ?? null,
+    area: it.task?.area ?? null,
+    areas: it.task ? [it.task.area, ...it.task.areas_related] : [],
+    firstQuestion: it.task?.first_question_da ?? c.first_question ?? null,
+    critical: it.task?.critical ?? (c.observation_kind === 'legal_requirement' || !!c.critical_flag?.is_critical || decisive(it).length > 0),
+    merged: [],
   }
 }
 
@@ -126,6 +143,9 @@ function groupProducts(items: PipelineItem[]): ObsItem[] {
         const names = g.items.map((x) => productTitle(x.card.headline))
         g.title = `Produktmuligheder: ${c.need_description ?? 'behov'}`
         g.observation = `${names.length} alternativer: ${names.join(', ')}.`
+        g.short = 'Vælg produkt til behovet'
+        g.sub = `${c.need_description ?? 'Behov'} · ${names.length} alternativer`
+        g.critical = g.critical || !!it.task?.critical
         if (g.opportunity) g.opportunity = `produktforslag: ${names.join(' eller ')}`
         continue
       }
@@ -144,8 +164,12 @@ export function buildCase(fx: CaseFixture, added: PipelineItem[] = []): CaseMode
   const p = fx.pipeline
   const byOutcome = !!p.outcome_order
   let sections: CaseModel['sections']
+  const mergedAway = new Set<string>()
   if (byOutcome) {
-    const all = p.section_order.flatMap((k) => p.sections[k])
+    const raw = p.section_order.flatMap((k) => p.sections[k])
+    // A-062: kort, der er lagt ind under en anden opgave, er ikke egne rækker; de hænges på forælderen nedenfor
+    for (const it of raw) if (it.task?.merged_into) mergedAway.add(it.card_id)
+    const all = raw.filter((it) => !mergedAway.has(it.card_id))
     sections = p.outcome_order!.map((key) => {
       const its = all.filter((it) => it.outcome === key).sort((a, b) => (a.outcome_rank ?? 0) - (b.outcome_rank ?? 0))
       const base = groupProducts(its)
@@ -171,6 +195,18 @@ export function buildCase(fx: CaseFixture, added: PipelineItem[] = []): CaseMode
   for (const s of sections) for (const o of s.items) {
     byId[o.id] = o
     for (const it of o.items) cardIndex[it.card.card_id] = o
+  }
+  if (mergedAway.size) {
+    const raw = p.section_order.flatMap((k) => p.sections[k])
+    for (const it of raw) {
+      if (!mergedAway.has(it.card_id)) continue
+      const parent = byId[it.task!.merged_into!]
+      if (!parent) continue
+      const child = toObsItem(it)
+      parent.merged.push(child)
+      byId[child.id] = child          // "Se hvorfor" virker også for det samlede kort
+      cardIndex[it.card_id] = parent  // henvisninger (assistent, historik) peger på opgaven
+    }
   }
   const calcs: Record<string, Calculation> = {}
   for (const c of p.calculations) calcs[c.calc_id] = c
