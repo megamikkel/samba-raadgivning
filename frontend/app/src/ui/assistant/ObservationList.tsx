@@ -7,7 +7,7 @@ import { useState } from 'react'
 import type { CaseModel, ObsItem } from '../../domain/adapter'
 import { arrange, effectiveOutcome, isSelected, planChanged, type WorkState } from '../../domain/state'
 import type { PlanOutcome } from '../../domain/types'
-import { AddedNote, DecisiveLine, DutyLine, HistoryLine, Observation, PlanControls, PlanLine, SelectBox, Title, WhyLink } from './parts'
+import { AddedNote, DecisiveLine, DutyLine, HistoryLine, OpportunityLine, Observation, PlanControls, PlanLine, SelectBox, Title, WhyLink } from './parts'
 
 export type Variant = 'A' | 'B' | 'C'
 const SHOW_FIRST = 5
@@ -95,12 +95,13 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
 }
 
 /** Korte mærker til den foldede linje: kun det, rådgiveren skal se uden at folde ud. */
-function tags(o: ObsItem, plan?: PlanProps): { text: string; kind?: 'gap' }[] {
-  const t: { text: string; kind?: 'gap' }[] = []
+function tags(o: ObsItem, plan?: PlanProps): { text: string; kind?: 'gap'; title?: string }[] {
+  const t: { text: string; kind?: 'gap'; title?: string }[] = []
   if ((plan?.outcome === 'prioritize' && o.prepare) || (!plan && o.decisiveMissing.length)) t.push({ text: 'Afgørende mangel', kind: 'gap' })
   if (plan?.outcome === 'include_if' && o.condition) t.push({ text: o.dependsOn.length ? 'Afhænger af et andet punkt' : 'Betinget' })
   if (o.duties.length) t.push({ text: 'Oplysningspligt' })
   if (o.historyNote) t.push({ text: 'Drøftet for nylig' })
+  if (o.opportunity) t.push({ text: 'Forretningsmulighed', title: `Mulighed for banken: ${o.opportunity} (A-058, flytter ikke punktet op)` })
   if (o.origin === 'assistant') t.push({ text: 'Tilføjet fra assistenten' })
   return t
 }
@@ -144,7 +145,7 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: open
             <Title item={o} />
           </button>
           {!isOpen && tg.length > 0 && (
-            <p className="ra-tags">{tg.map((x) => <span key={x.text} className={x.kind ? `ra-tag ra-tag-${x.kind}` : 'ra-tag'}>{x.text}</span>)}</p>
+            <p className="ra-tags">{tg.map((x) => <span key={x.text} title={x.title} data-testid={x.text === 'Forretningsmulighed' ? `opp-${o.id}` : undefined} className={x.kind ? `ra-tag ra-tag-${x.kind}` : 'ra-tag'}>{x.text}</span>)}</p>
           )}
           {isOpen && (
             <div className="ra-b-body">
@@ -152,6 +153,7 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: open
               {gap}
               <DutyLine item={o} />
               <HistoryLine item={o} />
+              <OpportunityLine item={o} />
               <div className="ra-actions"><WhyLink item={o} onWhy={onWhy} /><AddedNote item={o} />{ctl}</div>
             </div>
           )}

@@ -102,6 +102,8 @@ export interface PipelineItem {
   outcome_rank?: number
   condition_da?: string
   omit_reason_da?: string
+  /** A-058 (foreløbig): konkret mulighed for ny forretning for banken. Mærke, ingen score; flytter ikke punktet op. */
+  business_opportunity?: { category: string; category_da: string; label_da: string; basis: string }
   prepare_da?: string
   depends_on?: string[]
   prerequisite_for?: string[]

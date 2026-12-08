@@ -273,7 +273,7 @@
   "prioritization": {
    "engine": "samba_prioritering",
    "version": "0.3.0",
-   "parameters": "A-053, A-057",
+   "parameters": "A-053, A-057, A-058",
    "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
    "rule_order": [
     "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
@@ -285,12 +285,13 @@
     "Tidspres (frist)",
     "Korttype (frist, lovkrav, risiko, fund)",
     "Antal beregnede tal",
-    "Forretningsværdi kun som tie-breaker"
+    "Forretningsværdi kun som tie-breaker",
+    "Forretningsmulighed (A-058): mærkes og udelades aldrig, men flytter ikke punktet op"
    ],
    "outcome_rules": [
     "Prioritér: Håndtér først; det, som en vurdering i klasse K1 afhænger af (indhent før vurdering); uafklarede kort i klasse K1 med direkte relation (det manglende indhentes før mødet); de højst 3 første prioriterede forslag i klasse K1/K2 (A-053, A-057)",
-    "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger)",
-    "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt eller afhængighed"
+    "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger); forretningsmuligheder for banken, der ellers ville være udeladt (hvis der er tid, A-058)",
+    "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt, afhængighed eller forretningsmulighed"
    ]
   },
   "sections": {
@@ -588,6 +589,12 @@
       "days_before": 54,
       "reason": "Drøftet på mødet 21/10 2026 (54 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
       "note_da": "Drøftet 21/10 2026: tag kun op, hvis kunden spørger"
+     },
+     "business_opportunity": {
+      "category": "investment",
+      "category_da": "investering",
+      "label_da": "aktiesparekonto",
+      "basis": "A-058"
      },
      "rank": 3,
      "depends_on": [],
@@ -1014,6 +1021,12 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
+     "business_opportunity": {
+      "category": "loans_credit",
+      "category_da": "lån og kredit",
+      "label_da": "produktforslag: Lønkonto med kredit (kassekredit)",
+      "basis": "A-058"
+     },
      "rank": 3,
      "depends_on": [],
      "prerequisite_for": [],
@@ -1174,6 +1187,12 @@
       "score": null,
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "business_opportunity": {
+      "category": "loans_credit",
+      "category_da": "lån og kredit",
+      "label_da": "produktforslag: LSBung® med kredit",
+      "basis": "A-058"
      },
      "rank": 4,
      "depends_on": [],
@@ -1337,6 +1356,12 @@
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
      },
+     "business_opportunity": {
+      "category": "loans_credit",
+      "category_da": "lån og kredit",
+      "label_da": "produktforslag: Lån & Spar Mastercard (Standard, kreditkort)",
+      "basis": "A-058"
+     },
      "rank": 5,
      "depends_on": [],
      "prerequisite_for": [],
@@ -1498,6 +1523,12 @@
       "score": null,
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "business_opportunity": {
+      "category": "loans_credit",
+      "category_da": "lån og kredit",
+      "label_da": "produktforslag: Lønkonto StudieKunde med kredit",
+      "basis": "A-058"
      },
      "rank": 6,
      "depends_on": [],
@@ -1952,7 +1983,7 @@
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "42f2a136db5015fb"
+  "content_hash": "78effb0b1b67c648"
  },
  "information": {
   "TK-01/birth_year": {
@@ -2720,7 +2751,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -2841,7 +2872,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -2968,7 +2999,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -3153,7 +3184,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -3294,7 +3325,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -3410,7 +3441,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -3513,7 +3544,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -3627,7 +3658,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -3948,7 +3979,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -4266,7 +4297,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -4584,7 +4615,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -4902,7 +4933,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -5220,7 +5251,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -5538,7 +5569,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -5856,7 +5887,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -6174,7 +6205,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -6492,7 +6523,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -6810,7 +6841,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -7128,7 +7159,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -7247,7 +7278,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -7369,7 +7400,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -7620,7 +7651,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -7738,7 +7769,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",
@@ -7854,7 +7885,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "42f2a136db5015fb"
+      "pipeline_hash": "78effb0b1b67c648"
      },
      {
       "step": "5 dokumentation",

@@ -20,6 +20,8 @@ export interface ObsItem {
   /** "Prioritér" med afgørende mangel: hvad der skal indhentes før mødet. */
   prepare: string | null
   omitReason: string | null
+  /** A-058: mulighed for banken (fx "samling af pensionsordninger hos banken"). */
+  opportunity: string | null
   /** card_id'er, punktet afhænger af / som afhænger af punktet. */
   dependsOn: string[]
   prerequisiteFor: string[]
@@ -89,6 +91,7 @@ export function toObsItem(it: PipelineItem, origin: 'agent' | 'assistant' = it.o
     condition: it.condition_da ?? (it.outcome ? null : it.section === 'needs_clarification' ? 'Når de afgørende mangler er indhentet' : null),
     prepare: it.prepare_da ?? null,
     omitReason: it.omit_reason_da ?? null,
+    opportunity: it.business_opportunity?.label_da ?? null,
     dependsOn: it.depends_on ?? [],
     prerequisiteFor: it.prerequisite_for ?? [],
     rank: it.rank,
