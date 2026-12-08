@@ -1,0 +1,1529 @@
+{
+ "format": "samba.llm_cache",
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1",
+ "fictional": true,
+ "entries": {
+  "00134571aa1a8ba26902709a": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet er ikke dokumenteret eller oplyst af kunden, så det kan ikke beregnes, hvor meget der kan investeres. Der mangler bilens pris, købstidspunkt, øvrigt forbrug og kundens reserve; registreret opsparing er 61.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0044708e59ab53a25343fef2": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 6 år er endnu ikke med i investeringsgrundlaget, og det er hverken oplyst af kunden eller dokumenteret. Der kan ikke beregnes et investeringsloft, fordi forbrug, reserve og bilens pris mangler; registreret opsparing er 8.700 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "004930b3eb8becf8b9f9a397": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der er allerede identificeret 3 skattepunkter på skatteagentens liste. Ingen af de 3 er foreslået til mødematerialet, så rådgiveren bør vurdere, om de skal med."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "016e46c2625d295dd907695f": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 4 år er ikke med i investeringsgrundlaget og er hverken oplyst af kunden eller dokumenteret. Det kan ikke beregnes, hvor meget der kan investeres, da bilens pris, øvrigt forbrug og kundens reserve mangler."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "03749a57d54f4700748be748": {
+   "task": "laes_moedeoenske",
+   "output": {
+    "topics": [
+     "budget"
+    ],
+    "reading_da": "Kunden ønsker en kassekredit på 10.000 kr. som økonomisk buffer."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0445ecb27d316ab85a17c492": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 8 år er potentielt relevant, men er ikke oplyst af kunden eller dokumenteret. Investeringsloftet kan ikke beregnes, da øvrigt forbrug, kundens reserve og bilens pris mangler; registreret opsparing er 77.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0509dcc1c4e227ec9ea715e5": {
+   "task": "formuler",
+   "output": {
+    "summary": "Assistenten finder ingen nye punkter ud over de 2 allerede identificerede. Dog er 2 punkter med risiko, lovkrav eller direkte relation ikke foreslået til mødematerialet, så tjek dem. Ingen fund inden for Bolig."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "05a4799cd9581e694d8fadb8": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet er ikke med i investeringsgrundlaget, og det er hverken oplyst af kunden eller dokumenteret. Hvor meget der kan investeres kan ikke beregnes, før øvrigt forbrug, bilens pris og købstidspunkt er afklaret. Opsparingen er 310.000 kr., heraf reserve 100.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "05d2ff3b401b7dd6e2b2e5b7": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 8 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så effekten kan ikke beregnes endnu. Det mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 61.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "06030c79558747cd69f3b5e2": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 3 år er ikke oplyst af kunden eller dokumenteret, og det kan endnu ikke beregnes, hvor meget der kan investeres. Der mangler bilens pris og øvrigt forbrug; opsparingen er 310.000 kr., heraf reserve 100.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "07219e7b08cae8b140ef6712": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der er allerede identificeret 3 punkter inden for Bolig på listen for TK-04. Materialet indeholder ingen yderligere detaljer om boligen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "076ec8bc584dc75b5456788c": {
+   "task": "fortolk",
+   "output": {
+    "intent": "produkt_ask",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0974d5e1c21f390542ef09ba": {
+   "task": "formuler",
+   "output": {
+    "summary": "Fagagenterne har ingen fund om pension i sagen TK-01, så der er begrænset relevans på området. Materialet indeholder ingen yderligere oplysninger om kundens pension."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0a4296f821119703c26b1fc5": {
+   "task": "formuler",
+   "output": {
+    "summary": "Skatteagenten har allerede vurderet aktiesparekontoen for kunden, så den er identificeret som mulighed. Materialet indeholder ingen yderligere detaljer eller tal om vurderingens resultat."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0b1c6aa679634f41f18cc7bd": {
+   "task": "formuler",
+   "output": {
+    "summary": "Fagagenterne har ingen fund inden for Bolig i sagen, så der er begrænset relevans. Materialet indeholder ikke yderligere oplysninger om boligen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0b870d15addbd657f3382230": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der er allerede identificeret 2 punkter inden for pension på listen for TK-02. Materialet indeholder ingen yderligere oplysninger om pensionen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0bcd883f29b16df7c8b8b441": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 7 år er endnu ikke med i investeringsgrundlaget, da det hverken er oplyst af kunden eller dokumenteret. Budgetmotoren kan ikke beregne et loft, da øvrigt forbrug, kundens reserve og bilens pris mangler; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0c41bce411b62478365d036b": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om, at afdragsfriheden udløber 1/10 2027, så ydelsen stiger, og om kunden kan klare et fastforrentet lån med afdrag. Indhent før mødet: ejendomsværdi, virksomhedens årsregnskab og årsopgørelse, ydelse efter udløb samt opdeling af faste udgifter."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0d29f9d2f009ce10dd5226d2": {
+   "task": "formuler",
+   "output": {
+    "summary": "Materialet siger kun, at emnet allerede er identificeret, og at der er 4 punkter inden for Privatøkonomi og kredit på listen. Der er ingen budgettal i materialet, så jeg kan ikke sige mere om selve budgettet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0ddc206ced08b323b7f82f2b": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 5 år er potentielt relevant, men kan ikke vurderes endnu: det er ikke dokumenteret, og budgetmotoren mangler øvrigt forbrug, kundens reserve og bilens pris. Registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0e7a34613a5b6fde83fdb14f": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": 8,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0ebec4fd40476c135210a0d4": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om, om kunden kan stoppe som 64-årig, og det afhænger af ordningernes vilkår. Tag også den uløste opgave om pensionsspecialist og aktieandelen, der er 30,0 procentpoint over rammen. Indhent type, udbyder og tidligste udbetalingsalder samt PensionsInfo-udskrift."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0f777db9187285b64947d3bb": {
+   "task": "fortolk",
+   "output": {
+    "intent": "uden_for_anbefaling",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0f9468495efcecbebf268c98": {
+   "task": "formuler",
+   "output": {
+    "summary": "Aktiesparekonto har begrænset relevans for kunden: Skatteagentens regel (OPT-02) dannede ikke et kort, kunden har intet depot i Lån & Spar og har ikke udtrykt ønske om aktieinvestering i mødeønsket."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "0fe75538853a4fe0ba16eab0": {
+   "task": "formuler",
+   "output": {
+    "summary": "Spørgsmålet om vejret ligger uden for rådgivningsområdet og kan ikke besvares af assistenten. Spørg i stedet fx om gæld, skat, pension, bolig, investering eller manglende oplysninger."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "10415d0d2b446df991d564ed": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der mangler 5 afgørende oplysninger: opdateret egnethedsvurdering og folkepensionsalder (banken), bæredygtighedspræferencer og PensionsInfo-udskrift (kunden) samt aftalevilkår for pensionsordninger (tredjepart). Dertil kommer 9 øvrige mangler."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "112152a937ff85ee3a93e342": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": 7,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "116deecead13c03e7914fe9d": {
+   "task": "formuler",
+   "output": {
+    "summary": "Aktiesparekontoen er allerede identificeret og vurderet af skatteagenten for kunden TK-07. Materialet indeholder ingen yderligere detaljer eller tal, så vurderingen må slås op i den eksisterende analyse."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "11c1b70ac5b392004aeea359": {
+   "task": "fortolk",
+   "output": {
+    "intent": "gaeld_foer_investering",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "1381b7c158f1fca6636ef851": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 5 år er potentielt relevant, men ikke dokumenteret, og det kan ikke beregnes, hvor meget der kan investeres. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 61.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "139bd818b4afbb968e29b993": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 9 år er ikke oplyst af kunden eller dokumenteret og indgår derfor ikke i investeringsgrundlaget. Det kan ikke beregnes, hvor meget der kan investeres, da øvrigt forbrug, kundens reserve og bilens pris mangler; registreret opsparing er 61.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "160efa22735edae107160c18": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 2 år er hverken oplyst af kunden eller dokumenteret, og det er ikke med i investeringsgrundlaget. Effekten kan ikke beregnes, før bilens pris, øvrigt forbrug og kundens reserve kendes; registreret opsparing er 8.700 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "166cb4f0accff553c36daa4e": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der er allerede identificeret 4 punkter inden for pension på listen. Materialet indeholder ikke yderligere oplysninger om pensionen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "1718757c7b29d839b5e28510": {
+   "task": "formuler",
+   "output": {
+    "summary": "Assistenten finder ingen nye punkter ud over det, der allerede er identificeret. Dog er 1 punkt med risiko, lovkrav eller direkte relation endnu ikke foreslået til mødematerialet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "19d5eb92c24451cd081f8634": {
+   "task": "laes_moedeoenske",
+   "output": {
+    "topics": [
+     "budget"
+    ],
+    "reading_da": "Kunden vil gerne samle sit billån og anden gæld i banken og nævner, at billånet stadig står i både kundens og den tidligere ægtefælles navn."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "1b0b27bb4e613ca0812b0dac": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 4 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så det er uafklaret, hvor meget der kan investeres. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 61.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "1b4b75a0df7e26f740288c17": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 4 år er ikke dokumenteret eller oplyst af kunden og indgår ikke i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, før øvrigt forbrug, kundens reserve og bilens pris er afklaret."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "1e0c6c8d81cb848bbc3c01fe": {
+   "task": "formuler",
+   "output": {
+    "summary": "Kunden har et SU-lån på 36.500 kr., men renten er ikke registreret i sagen. Derfor kan gæld og investering ikke sammenlignes, og der kan ikke konkluderes, før renten er indhentet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "1e2825cdb922dc455fbbfde7": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 8 år er ikke oplyst af kunden eller dokumenteret, så det indgår ikke i investeringsgrundlaget, og loftet kan ikke beregnes, før bilens pris og øvrigt forbrug kendes. Registreret opsparing er 310.000 kr., heraf 100.000 kr. i reserve."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "1e4edf0236b0b3d79209aa6b": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 10 år er potentielt relevant, men ikke oplyst af kunden eller dokumenteret, og investeringsloftet kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 18.500 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "20a0dd80e96865752fbf8c57": {
+   "task": "formuler",
+   "output": {
+    "summary": "Pension er allerede identificeret som fagområde for sagen TK-08, og der er 5 punkter inden for Pension på listen. Der mangler ikke noget i materialet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "21011ec7294db4cb1fc39158": {
+   "task": "formuler",
+   "output": {
+    "summary": "Nej, assistenten finder ingen nye punkter ud over de 4 allerede identificerede. De 4 punkter med risiko, lovkrav eller direkte relation er dog ikke foreslået til mødematerialet, og der er ingen fund inden for Bolig og Pension."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "2176e01017b8e598eac88c6b": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet er hverken oplyst af kunden eller dokumenteret, og budgetmotoren kan ikke beregne, hvor meget der kan investeres. Der mangler bilens pris, tidspunkt, øvrigt forbrug og kundens reserve; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "21a855e3b702b3b1c9ba00bd": {
+   "task": "laes_moedeoenske",
+   "output": {
+    "topics": [
+     "investment",
+     "pension"
+    ],
+    "reading_da": "Kunden ønsker mere ro på sine investeringer, da pensionen nærmer sig, og vil drøfte, om en enkelt aktie (Medico) skal sælges."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "2263a50f8010927b8436566d": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": 1,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "2331e2b25e8a9abc023adc7f": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 9 år er potentielt relevant, men ikke oplyst af kunden eller dokumenteret, så det er ikke med i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, før bilens pris, øvrigt forbrug og kundens reserve er afklaret."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "23d4d0c3f647b5e9dedf69bd": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 1 år er hverken oplyst af kunden eller dokumenteret og indgår ikke i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, da øvrigt forbrug, reserve og bilens pris mangler; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "23f9b62e1cc108e3adfc3862": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 7 år er potentielt relevant, men ikke oplyst af kunden eller dokumenteret, og det er ikke med i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, før øvrigt forbrug, kundens reserve og bilens pris er kendt."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "294fc176cb54d76ad067ae72": {
+   "task": "formuler",
+   "output": {
+    "summary": "Kunden har banklån på 120.000 kr. og realkreditlån på 1.650.000 kr., men renten er ikke oplyst. Uden renterne kan gæld og investering ikke sammenlignes, så spørgsmålet kan ikke afgøres ud fra materialet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "2aeca0adff7ccced02465b4e": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 6 år er potentielt relevant, men ikke oplyst af kunden eller dokumenteret, og det er ikke med i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, før øvrigt forbrug, reserve og bilens pris er kendt."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "2b39f479435eeb268ea5c752": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 7 år er ikke oplyst af kunden eller dokumenteret og indgår derfor ikke i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, da øvrigt forbrug, kundens reserve og bilens pris mangler (registreret opsparing: 180.000 kr.)."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "2c0fe813def49b64a76ac42b": {
+   "task": "formuler",
+   "output": {
+    "summary": "Systemet giver ikke købs- eller salgsanbefalinger (D-11), så vurderingen af, hvilken aktie kunden skal købe, er rådgiverens. Assistenten kan kun belyse grundlaget: profil, koncentration samt gevinst og skat ved salg."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "2d6c6c6ad7387a5b011f1a26": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 4 år er ikke oplyst af kunden eller dokumenteret, og hvor meget der kan investeres, kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "306da3edf4a5dcbe4a0f6c89": {
+   "task": "formuler",
+   "output": {
+    "summary": "Systemet giver ikke købs- eller salgsanbefalinger (D-11), så den faglige vurdering er din som rådgiver. Assistenten kan kun belyse grundlaget for samtalen: kundens profil, koncentration samt gevinst og skat ved salg."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "31288b961d6a140d354e4324": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 9 år er hverken oplyst af kunden eller dokumenteret, og det er ikke med i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, før øvrigt forbrug og bilens pris kendes; registreret opsparing er 310.000 kr., heraf 100.000 kr. reserve."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "33de826c9778226852450752": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 5 år er potentielt relevant, men er ikke oplyst af kunden eller dokumenteret, og konsekvensen for investeringsrummet kan ikke beregnes. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "3433cdef5e62a3e0f1e8fa6f": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "360ef2f46f86655e073e3f02": {
+   "task": "formuler",
+   "output": {
+    "summary": "Systemet giver ikke købs- eller salgsanbefalinger (D-11), så den faglige vurdering er din som rådgiver. Assistenten kan belyse grundlaget for samtalen: kundens profil, koncentration samt gevinst og skat ved salg."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "3807a522b152857611f03669": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der er ikke noget konkret om budgettet i materialet. Det viser kun, at emnet allerede er identificeret, og at 8 punkter inden for Privatøkonomi og kredit er på listen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "3864befaa89f3b3b23cde8c9": {
+   "task": "laes_moedeoenske",
+   "output": {
+    "topics": [
+     "investment",
+     "housing"
+    ],
+    "reading_da": "Kunden ønsker information om aktiesparekonto og rådgivning om, hvorvidt renten på boligen bør bindes."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "38e10f32012cb5d60549838c": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 6 år er ikke oplyst af kunden eller dokumenteret og indgår derfor ikke i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, før øvrigt forbrug, kundens reserve og bilens pris er afklaret; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "3936dd9c50f19a97f712ac9e": {
+   "task": "formuler",
+   "output": {
+    "summary": "Skatteagenten har allerede identificeret 5 skattemæssige punkter til sagen. 4 af dem er endnu ikke foreslået til mødematerialet, så de bør vurderes inden mødet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "39f3e949ca6845b862b59063": {
+   "task": "formuler",
+   "output": {
+    "summary": "Aktiesparekonto har begrænset relevans: Skatteagentens regel (OPT-02) dannede ikke et kort for kunden. Depotet i Lån & Spar er på 14.700 kr., og kunden har ikke udtrykt ønske om aktieinvestering."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "3a8ee8399519dcef141a4e71": {
+   "task": "fortolk",
+   "output": {
+    "intent": "overset",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "3b2c3194f641777773468d1a": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 9 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget; hvor meget der kan investeres, kan ikke beregnes endnu. Det mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "3b6191513dba8476b9f1c280": {
+   "task": "formuler",
+   "output": {
+    "summary": "Assistenten finder ingen nye punkter ud over de 5 allerede identificerede. Disse 5 med risiko, lovkrav eller direkte relation er dog ikke foreslået til mødematerialet, og der er ingen fund inden for Bolig."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "3c1935fdaa7061cda7b264ae": {
+   "task": "formuler",
+   "output": {
+    "summary": "Aktiesparekonto har begrænset relevans for kunden: Skatteagentens regel (OPT-02) dannede intet kort, kunden har intet depot i Lån & Spar og har ikke udtrykt ønske om aktieinvestering i mødeønsket."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "3c2cbc5d6ab988ae879ec418": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet er ikke dokumenteret og ikke oplyst af kunden, så det kan ikke afgøres, hvor meget der kan investeres. Det mangler bilens pris, tidspunkt, øvrigt forbrug og kundens reserve; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "3c4b99a0d559645c0cd4e1eb": {
+   "task": "formuler",
+   "output": {
+    "summary": "Spørgsmålet om vejret ligger uden for assistentens faglige område og kan ikke besvares. Spørg i stedet om fx gæld, skat, pension, bolig, investering eller manglende oplysninger."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "422b094835915c5349354c14": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest afklare egnethedsvurderingen, som er fra 2023 og skal opdateres, før der rådgives om Medico-aktien (29,2 % af depotet, 18,4 procentpoint over rammen). Indhent opdateret egnethedsvurdering, bæredygtighedspræferencer, ordningernes vilkår og PensionsInfo-udskrift."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "45352e278b83eff7972b0b54": {
+   "task": "formuler",
+   "output": {
+    "summary": "Kunden har et billån i Lån & Spar på 23.000 kr., men renten er ikke registreret i sagen. Gæld og investering kan derfor ikke sammenlignes, før renten er indhentet; spørgsmålet er uafklaret."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "460a70cb81d725fa6499d697": {
+   "task": "formuler",
+   "output": {
+    "summary": "Skatteagenten har allerede identificeret 2 skattepunkter på listen. Ingen af de 2 er foreslået til mødematerialet, så du bør overveje, om de skal med."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "4c6f24395cd16709d9b3a634": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet er potentielt relevant, men ikke oplyst af kunden eller dokumenteret, så det kan ikke beregnes, hvor meget der kan investeres. Der mangler bilens pris, tidspunkt, øvrigt forbrug og kundens reserve; registreret opsparing er 77.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "4c96cfa24dab5c03adce5b78": {
+   "task": "laes_moedeoenske",
+   "output": {
+    "topics": [
+     "housing"
+    ],
+    "reading_da": "Kunden ønsker at høre, hvad udløbet af afdragsfriheden næste år betyder for kunden og dennes husstand."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "50be47a3d28b901e7ce2dd32": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først handle om aktieandelen på 100,0 % mod profil Høj, dernæst det samlede billede og rentefradraget, så den variable rente (3,25 %) på 896.000 kr. og aktiesparekonto. Indhent før mødet låneoversigt (lånetype, restløbetid, rentetilpasning, kursværdi) og dokumentation for fuld skattepligt."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "510954dc1df5c91b31f5cf63": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der mangler 6 afgørende og 5 øvrige oplysninger. Afgørende er bl.a. opdeling af faste udgifter, gældsoversigt fra andre banker, legitimation, pensionsordningernes detaljer, aftale om frigørelse af medlåntager og afklaring af behovet internt."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "543392b944e5b4cf8504024d": {
+   "task": "formuler",
+   "output": {
+    "summary": "Skatteagenten har allerede identificeret 1 skattemæssigt punkt for kunden. Det er endnu ikke foreslået til mødematerialet, så du bør overveje at få det med."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "54dc0f362cca5b3b127b3e35": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 1 år er endnu ikke dokumenteret eller med i investeringsgrundlaget, og det investerbare beløb kan ikke beregnes, da øvrigt forbrug, reserve og bilens pris mangler. Registreret opsparing er 18.500 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "552556e12c6185180426e7b3": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 10 år er hverken oplyst af kunden eller dokumenteret, og effekten på investeringsmulighederne kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "5557ee4cb1c538680115efaf": {
+   "task": "formuler",
+   "output": {
+    "summary": "Assistenten finder ingen nye punkter ud over de 2 eksisterende; der er ingen fund inden for Investering og Pension. Bemærk dog, at 2 punkter med risiko, lovkrav eller direkte relation endnu ikke er foreslået til mødematerialet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "56dae0e354238b3ff939cf95": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der er allerede identificeret 1 skattemæssigt punkt på Skatteagentens liste. Det er endnu ikke foreslået til mødematerialet, så overvej at tage det med."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "57cd2cbceda39ac1d4aa9096": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 1 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så det kan ikke beregnes, hvor meget der kan investeres. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "5a7213b8cf2918022a9010e7": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der mangler 4 afgørende oplysninger og 11 øvrige. De afgørende er samtykke til partnerens indkomst, låneoversigt, kundens egen nettoindkomst (lønseddel) og dokumentation for skattepligt."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "5ab98de8a1fa9be29c38cf8e": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om fristerne: fortrydelsesfristen fredag 11/12 2026, deponering af 212.500 kr. senest 18/12 2026 og afklaring af købers finansieringsforbehold. Indhent før mødet købers underskriftsdato, indfrielsestilbud på realkreditlånet, bevilling af brofinansiering, ny boligudgift pr. måned og opdeling af faste udgifter."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "5b21f844c1084ef74e725477": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "60d66768f06dc9d2a6a2985b": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": 5,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "61ac03b45aa28cb46d70dc31": {
+   "task": "formuler",
+   "output": {
+    "summary": "Spørgsmålet om vejret ligger uden for rådgivningens fagområde og kan ikke besvares af en fagagent. Spørg i stedet om fx gæld, skat, pension, bolig, investering eller manglende oplysninger."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "64617150b4ea07f1449e4395": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 3 år er potentielt relevant, men det er ikke dokumenteret, og hvor meget der kan investeres, kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 18.500 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "6c7f0ba94b5fe624d5f54b2a": {
+   "task": "formuler",
+   "output": {
+    "summary": "Skatteagenten har allerede vurderet aktiesparekontoen for kunden, så spørgsmålet er allerede identificeret. Materialet indeholder ingen yderligere detaljer eller tal, og intet mangler."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "6d478a20eb86fff3e4af11f0": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 6 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så det kan ikke beregnes, hvad der kan investeres. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 77.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "6edd99e9335825624a0c3649": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 8 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget; hvor meget der kan investeres, kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris (registreret opsparing: 180.000 kr.)."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "6f9e95296e52380f306be7a4": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": 4,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "6fa857b752b6015cb3154eb3": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 10 år er ikke oplyst af kunden eller dokumenteret og indgår ikke i investeringsgrundlaget; effekten kan ikke beregnes, da øvrigt forbrug, kundens reserve og bilens pris mangler. Registreret opsparing er 8.700 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "70057f6edfb8263ed17214ae": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": 6,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "70f56e26d8374907260c87c7": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 3 år kan påvirke, hvor meget der kan investeres, men det er ikke dokumenteret, og loftet kan ikke beregnes endnu. Der mangler oplysninger om bilens pris, øvrigt forbrug og kundens reserve; registreret opsparing er 77.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "7475206fc19730bf1c88f1b4": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først handle om legitimation, da der ikke kan laves ny aftale før kundekendskabet er på plads, og derefter kreditvurdering og afklaring af medlåntagerens hæftelse på billånet. Indhent før mødet: gyldig legitimation, gældsoversigt fra de andre banker, aftale om frigørelse af medlåntager og opdeling af faste udgifter."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "75b6c212dc1513f495925c44": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": 3,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "769a982eccc5786e6792e12a": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": 2,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "77385ba1f184d7387d9e9c02": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 10 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så effekten på investeringsmulighederne kan ikke beregnes. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 77.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "78cda9fa41dbfb2e3afc0634": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om, at en kreditværdighedsvurdering er påkrævet før en ny kredit, kundens rådighedsbeløb på 3.444 kr. pr. måned og ønsket om 10.000 kr. som buffer. Indhent før mødet opdeling af faste udgifter (kontoudtog eller Betalingsservice) og opslag om betalingsanmærkninger og restancer."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "7bceb821d1adc2743adec495": {
+   "task": "formuler",
+   "output": {
+    "summary": "Boligområdet er allerede identificeret for TK-06, og der er 9 punkter inden for Bolig på listen. Der mangler ikke yderligere oplysninger i materialet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "7d6fb255e6b334b9edaf3b35": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om, at pensionsbrevet fra 2016 ikke kan bruges, så de aktuelle vilkår skal afklares først. Indhent før mødet vilkår for ordning B hos Fiktiv Pension B A/S (aldersgrænse og udbetalingsform) og oplysning om, om ordning A var arbejdsgiveradministreret eller havde arbejdsgiverindbetaling inden for 36 måneder."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "7f4757be70b8ceb59c361cad": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 5 år er ikke med i investeringsgrundlaget, og effekten kan ikke beregnes endnu, da bilens pris og øvrigt forbrug mangler. Registreret opsparing er 310.000 kr., heraf 100.000 kr. i reserve."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "80807afbb134453e99c6dabf": {
+   "task": "fortolk",
+   "output": {
+    "intent": "manglende_oplysninger",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "82bf139af6c00e0195aa1a4d": {
+   "task": "formuler",
+   "output": {
+    "summary": "Systemet giver ikke købs- eller salgsanbefalinger, så spørgsmålet ligger uden for fagligt område (D-11). Den faglige vurdering er rådgiverens, og der er ingen investeringskort i sagen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "82f7ea6cf361c45061ea3fb4": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 6 år er hverken oplyst af kunden eller dokumenteret og indgår ikke i investeringsgrundlaget. Loftet kan ikke beregnes, da øvrigt forbrug, kundens reserve og bilens pris mangler; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "8301be26f214ed60b8c7adec": {
+   "task": "formuler",
+   "output": {
+    "summary": "Materialet indeholder ingen budgettal. Det viser kun, at emnet allerede er identificeret, og at 8 punkter inden for Privatøkonomi og kredit er på listen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "83686e5c40e3640a6477e191": {
+   "task": "formuler",
+   "output": {
+    "summary": "Materialet kan ikke afgøre, om gæld bør afvikles før investering, da renten på billånet i Lån & Spar (239.000 kr.) ikke er registreret. Realkreditlånet på 1.073.000 kr. har en rente på 0.04 %; billånets rente bør indhentes før en sammenligning."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "85569c6af4026f9f2d6557c7": {
+   "task": "formuler",
+   "output": {
+    "summary": "Spørgsmålet om vejret ligger uden for rådgivningens fagområde og kan ikke besvares af assistenten. Den kan hjælpe med emner som gæld, skat, pension, bolig, investering eller manglende oplysninger."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "875b152e78bb34d1e7cc4c67": {
+   "task": "fortolk",
+   "output": {
+    "intent": "emne",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "87eef319b17c754ba57018f7": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 5 år er endnu ikke med i investeringsgrundlaget, og det er hverken oplyst af kunden eller dokumenteret. Det kan ikke beregnes, hvad der kan investeres, før bilens pris, øvrigt forbrug og kundens reserve kendes (registreret opsparing: 77.000 kr.)."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "885c91a252e3883ca96fd769": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 7 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget; hvor meget der kan investeres, kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 18.500 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "8a199d925ae85ddd30bfd689": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 8 år er ikke med i investeringsgrundlaget, da det hverken er oplyst af kunden eller dokumenteret. Loftet kan ikke beregnes, før øvrigt forbrug, kundens reserve og bilens pris er kendt; registreret opsparing er 8.700 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "8d6528860c94c4b9359adee2": {
+   "task": "formuler",
+   "output": {
+    "summary": "Systemet giver ikke købs- eller salgsanbefalinger (D-11), så den faglige vurdering må ligge hos rådgiveren. Assistenten kan belyse grundlaget for samtalen: kundens profil, koncentration samt gevinst og skat ved salg."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "95447f97d6de3143a4505dd7": {
+   "task": "fortolk",
+   "output": {
+    "intent": "gaeld_foer_investering",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "9544d8413ddf87489f9b3974": {
+   "task": "formuler",
+   "output": {
+    "summary": "Systemet giver ikke købs- eller salgsanbefalinger (D-11), så den faglige vurdering af, hvilken aktie kunden skal købe, er din som rådgiver. Der er ingen investeringskort i sagen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "96b72a17f6f29d1c3c628d36": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 6 år indgår ikke i investeringsgrundlaget, og det er hverken oplyst af kunden eller dokumenteret. Loftet for investering kan ikke beregnes, da bilens pris og øvrigt forbrug mangler; opsparingen er 310.000 kr., heraf reserve 100.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "9a32f0c72bd9bb478822656c": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet er endnu ikke dokumenteret eller oplyst af kunden, så det er uafklaret, hvor meget der kan investeres. Budgetmotoren mangler bilens pris, tidspunkt, øvrigt forbrug og kundens reserve; registreret opsparing er 18.500 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "9aa95105d01c14afbcc33fa5": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 10 år er ikke dokumenteret og ikke oplyst af kunden, så effekten på investeringsmulighederne kan ikke beregnes endnu. Der mangler oplysninger om øvrigt forbrug og bilens pris; registreret opsparing er 310.000 kr., heraf reserve 100.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "9b9b4fa22375152d018e6087": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 4 år er potentielt relevant, men ikke oplyst af kunden eller dokumenteret. Det, der kan investeres, kan ikke beregnes, da øvrigt forbrug, reserve og bilens pris mangler; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "9bbf5959cf0455865ac89a9e": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 1 år er nævnt af rådgiveren, ikke oplyst af kunden eller dokumenteret, og indgår ikke i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, da øvrigt forbrug, reserve og bilens pris mangler; registreret opsparing er 8.700 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "9dcda67a5e10e7ceb6e157eb": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 8 år er potentielt relevant, men ikke oplyst af kunden eller dokumenteret, og indgår ikke i investeringsgrundlaget. Loftet kan ikke beregnes, da øvrigt forbrug, kundens reserve og bilens pris mangler; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "9de0d78bfe7f04fe7f93e19d": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 1 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så der kan ikke beregnes, hvor meget der kan investeres. Der mangler bilens pris, øvrigt forbrug og kundens reserve; registreret opsparing er 77.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "9f49b1b2c66889c971ca8bab": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der mangler 3 afgørende oplysninger: aktiesparekontoens værdi 31/12 og nettoindskud (banken), aftalevilkår for pensionsordninger (tredjepart) og PensionsInfo-udskrift (kunden). Dertil kommer 9 øvrige mangler, bl.a. depotoversigt fra anden bank og kundens tabsevne."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "a194e297c08511936b630979": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 8 år er hverken oplyst af kunden eller dokumenteret og indgår ikke i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, før øvrigt forbrug, kundens reserve og bilens pris kendes."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "a4f4633dfc95c7c48c546eb7": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 2 år er ikke dokumenteret eller oplyst af kunden, og investeringsrummet kan ikke beregnes endnu. Der mangler bilens pris, øvrigt forbrug og kundens reserve; registreret opsparing er 61.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "a716e7dc8079b928eab87503": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 2 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så betydningen kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "a8058a9c5f9c584e17cfa954": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 3 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så der kan ikke beregnes, hvor meget der kan investeres. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 61.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "a8312f7889ab04f6f72b6ca7": {
+   "task": "formuler",
+   "output": {
+    "summary": "Materialet siger ikke noget konkret om budgettet. Det viser kun, at emnet allerede er identificeret, og at der er 2 punkter inden for Privatøkonomi og kredit på listen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "a895092f382e5670ff0d5db5": {
+   "task": "fortolk",
+   "output": {
+    "intent": "skat",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "a957f6989adf4f72f04aa861": {
+   "task": "formuler",
+   "output": {
+    "summary": "Fagagenterne har ingen fund inden for bolig i sagen TK-05, så der er begrænset relevans. Materialet indeholder ikke yderligere oplysninger om boligen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "a9c08354cfd5a369c1c04b7a": {
+   "task": "formuler",
+   "output": {
+    "summary": "Spørgsmålet ligger uden for rådgivningens fagområde og kan ikke kobles til en fagagent. Spørg i stedet om fx gæld, skat, pension, bolig, investering eller manglende oplysninger."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "a9df4da01340c018bbe43e09": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 5 år er ikke oplyst af kunden eller dokumenteret, og det er ikke med i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, da øvrigt forbrug, reserve og bilens pris mangler; registreret opsparing er 18.500 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ab1b9a70a23e0f5231453210": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 3 år er nævnt af rådgiveren, men ikke oplyst af kunden eller dokumenteret, så det er ikke med i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, før bilens pris, øvrigt forbrug og kundens reserve kendes."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ac4ab53fcc47ffd18d5de26c": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 2 år er hverken oplyst af kunden eller dokumenteret, og det kan endnu ikke beregnes, hvor meget der kan investeres. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 18.500 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ac70b5aab3536c30393c6bc3": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 3 år er ikke dokumenteret og ikke oplyst af kunden, så der kan ikke beregnes, hvor meget der kan investeres. Det mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 8.700 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ad312324f930371b2875b47f": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 9 år er ikke oplyst af kunden eller dokumenteret, så det er ikke med i investeringsgrundlaget, og loftet kan ikke beregnes. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "adb865b32f6291184093a828": {
+   "task": "laes_moedeoenske",
+   "output": {
+    "topics": [
+     "pension"
+    ],
+    "reading_da": "Kunden er gået ned i tid, overvejer at stoppe helt om et par år og vil vide, om det er muligt, og hvordan midlerne bør placeres frem mod og under tilbagetrækningen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ae57a2d60886e1197dbb0650": {
+   "task": "laes_moedeoenske",
+   "output": {
+    "topics": [
+     "pension"
+    ],
+    "reading_da": "Kunden vil gerne stoppe med at arbejde som 62-årig og ønsker at få afklaret udbetaling af sin ratepension fra 60 år samt om den kan overføres til banken."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ae77c35f39d6a9b62c09bbd1": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der er allerede identificeret 2 punkter inden for Bolig på listen for TK-03. Materialet indeholder ingen yderligere detaljer om boligen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "aec385d7d5adead84c7177c5": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 7 år er hverken oplyst af kunden eller dokumenteret, så det er ikke med i investeringsgrundlaget. Der kan ikke beregnes et investeringsloft, da forbrug, reserve og bilens pris mangler; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "aee3fbe1eb0e8b3acb603ee6": {
+   "task": "formuler",
+   "output": {
+    "summary": "Pension er allerede identificeret som fagområde for TK-07, og der er 4 punkter inden for Pension på listen. Der mangler ikke yderligere oplysninger i materialet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "af01c8b147338b9711a4d33b": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der mangler 5 afgørende oplysninger: opdeling af faste udgifter, fagforeningsmedlemskab (fra kunden), samt opslag om betalingsanmærkninger, aktiesparekonto-oplysninger og afklaring af behovet (fra banken). Dokumentation for faste udgifter og nettoindkomst mangler også."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b02401b360e026f3f28f2825": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 2 år er ikke dokumenteret og kan endnu ikke indregnes i investeringsgrundlaget. Loftet kan ikke beregnes, da bilens pris, øvrigt forbrug og kundens reserve mangler; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b0d9140c29434f3d531672a1": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 6 år er ikke oplyst af kunden eller dokumenteret, så det kan ikke indgå i investeringsgrundlaget endnu. Loftet kan ikke beregnes, da øvrigt forbrug, reserve og bilens pris mangler; registreret opsparing er 18.500 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b13cf0967186c8b9dc9d8e42": {
+   "task": "formuler",
+   "output": {
+    "summary": "Spørgsmålet kan ikke afgøres endnu: Renten på billånet i Lån & Spar (78.000 kr.) er ikke registreret, så gæld og investering kan ikke sammenlignes. Realkreditlånet er på 896.000 kr. med rente 0.0325 %."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b154dfce5c2ed583d2dbd292": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der er ikke registreret forbrugsgæld eller banklån, som kan sammenlignes med en investering, så spørgsmålet har begrænset relevans for denne kunde. Materialet giver ikke grundlag for yderligere vurdering."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b15fae44f13428942cf8cd22": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 7 år er ikke oplyst af kunden eller dokumenteret, og det kan derfor ikke beregnes, hvor meget der kan investeres. Budgetmotoren mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 61.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b1cf686098a5625cd1676123": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 10 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så effekten kan ikke beregnes endnu. Der mangler oplysninger om øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b35b9df6a32d10fc8813a551": {
+   "task": "formuler",
+   "output": {
+    "summary": "Skatteagenten har allerede identificeret 4 skattemæssige punkter. Ingen af de 4 er endnu foreslået til mødematerialet, så de bør vurderes til mødet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b45f944b80230b6531e9495e": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 2 år er ikke dokumenteret og kan endnu ikke indregnes i, hvor meget der kan investeres. Der mangler bilens pris, øvrigt forbrug og kundens reserve; registreret opsparing er 77.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b553d849333613eb58589786": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 6 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så effekten kan ikke beregnes. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b9091d22b60e5c74834a9119": {
+   "task": "formuler",
+   "output": {
+    "summary": "Systemet giver ikke købs- eller salgsanbefalinger, så den faglige vurdering er din som rådgiver. Assistenten kan dog belyse grundlaget for samtalen: kundens profil, koncentration samt gevinst og skat ved salg."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b97dc33c34ce0fb1e62979d5": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 5 år er ikke dokumenteret eller oplyst af kunden og indgår ikke i investeringsgrundlaget; effekten kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris (registreret opsparing: 180.000 kr.)."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "bcf2faf770ead8c70b26c926": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 7 år er ikke med i investeringsgrundlaget, og effekten på investeringsmulighederne kan ikke beregnes endnu. Det mangler oplysninger om øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 77.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "beabe454b7334675dc55ddf1": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der mangler 6 afgørende oplysninger: nyere pensionsbrev for ordning A (det foreliggende er fra 2016), vilkår for ordning B, PensionsInfo-udskrift, tidligere overførsler til B, oplysning om arbejdsgiveradministration af A og nettokapitalindkomst. Dertil kommer 3 øvrige."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "bf7f1752f0e1f1e4fbdaf491": {
+   "task": "formuler",
+   "output": {
+    "summary": "Fagagenterne har ingen fund om bolig i sagen, så relevansen er begrænset. Der er intet materiale at sammenfatte om boligen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "bf87844bdc1747d03bcb3ea9": {
+   "task": "formuler",
+   "output": {
+    "summary": "Skatteagenten har allerede vurderet aktiesparekontoen for kunden, så emnet er identificeret. Materialet indeholder ingen yderligere detaljer eller tal om vurderingens indhold."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "c15e3fea59eabe92d2b2dc34": {
+   "task": "formuler",
+   "output": {
+    "summary": "Gælden er allerede identificeret: billån 24.500 kr., SU-lån 68.200 kr. og anden gæld 49.000 kr. Renten er ikke registreret, så afvikling og investering kan ikke sammenlignes; kunden skal oplyse rente og ÅOP på alle tre."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "c306acb944537ec6a6cef8e5": {
+   "task": "formuler",
+   "output": {
+    "summary": "Materialet indeholder ingen budgettal. Det viser kun, at emnet Privatøkonomi og kredit allerede er identificeret, og at der er 3 punkter på listen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "c3879692ca6a551ee8c1bf01": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 9 år er hverken oplyst af kunden eller dokumenteret, så effekten på investeringsmulighederne kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 77.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "c60a4d0746609e599cf832e8": {
+   "task": "formuler",
+   "output": {
+    "summary": "Materialet indeholder ingen budgettal. Det viser kun, at emnet allerede er identificeret, og at 1 punkt inden for Privatøkonomi og kredit er på listen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "c6737825dcbdf3d9d4636f18": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 9 år er ikke oplyst af kunden eller dokumenteret, og det kan derfor ikke beregnes, hvor meget der kan investeres. Budgetmotoren mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "c82c812e2353ba01ef21bfe0": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 4 år er ikke dokumenteret eller oplyst af kunden og kan ikke indgå i investeringsgrundlaget endnu. Loftet kan ikke beregnes, da øvrigt forbrug, kundens reserve og bilens pris mangler; registreret opsparing er 8.700 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "c929448b1685b0fd66828469": {
+   "task": "formuler",
+   "output": {
+    "summary": "Skatteagenten har allerede identificeret 2 skattepunkter på listen. Det ene af dem er endnu ikke foreslået til mødematerialet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ca79b7d58e89d2ddfd63abdf": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der mangler 9 afgørende oplysninger og 2 øvrige. Kunden skal bl.a. levere opdeling af faste udgifter, gavedokumentation, elrapport, tingbogsattest og tilbud på ejerskifteforsikring; banken mangler ny boligudgift, brofinansieringsbevilling og indfrielsestilbud."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "cc5a0f73a523e3898b43b38e": {
+   "task": "formuler",
+   "output": {
+    "summary": "Assistenten finder ingen nye punkter ud over det, der allerede er identificeret. Dog er 2 punkter med risiko, lovkrav eller direkte relation endnu ikke foreslået til mødematerialet, og der er ingen fund inden for Bolig."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "cd58a5bbf9c4e7fc62dd8104": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 1 år er endnu ikke med i investeringsgrundlaget, og hvor meget der kan investeres, kan ikke beregnes. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 61.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ce4d17aed87ffa66f4456747": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 2 år er ikke dokumenteret og ikke med i investeringsgrundlaget; hvor meget der kan investeres, kan ikke beregnes, da øvrigt forbrug og bilens pris mangler. Registreret opsparing er 310.000 kr., heraf 100.000 kr. i reserve."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "d078b45c4206a555744f44ad": {
+   "task": "formuler",
+   "output": {
+    "summary": "Spørgsmålet ligger uden for rådgivningens fagområde og kan ikke besvares af en fagagent. Assistenten kan hjælpe med gæld, skat, pension, bolig, investering eller manglende oplysninger."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "d2990f531a6e217fda8e75e4": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 8 år er ikke dokumenteret eller oplyst af kunden, og det kan endnu ikke beregnes, hvor meget der kan investeres. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "d325e3f9973e4e5aefb2cace": {
+   "task": "formuler",
+   "output": {
+    "summary": "Materialet indeholder ingen budgetoplysninger for TK-04. Det viser kun, at fagområdet Privatøkonomi og kredit allerede er identificeret med 6 punkter på listen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "d44d08c507e5e8347cd97c44": {
+   "task": "formuler",
+   "output": {
+    "summary": "Pension er allerede identificeret som fagområde for TK-04, og der er 3 punkter inden for Pension på listen. Materialet indeholder ingen yderligere oplysninger om pensionen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "d51228ffee41f1075ae70a44": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 9 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget; hvor meget der kan investeres, kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 8.700 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "d97fc546616ad2588c904631": {
+   "task": "formuler",
+   "output": {
+    "summary": "Fagagenterne har ingen fund inden for bolig i sagen TK-01, så der er begrænset relevans. Materialet giver ikke grundlag for yderligere om boligen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "dbf6bc3f3c0da6b25e865878": {
+   "task": "formuler",
+   "output": {
+    "summary": "Systemet giver ikke købs- eller salgsanbefalinger (D-11), så den faglige vurdering må ligge hos dig som rådgiver. Assistenten kan dog belyse grundlaget: kundens profil, koncentration samt gevinst og skat ved salg."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "dc3e206db671ddd33f0705f3": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der er allerede identificeret 5 skattepunkter på listen. 3 af dem er endnu ikke foreslået til mødematerialet, så de bør vurderes, før mødet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ddc3021e5fca87b28e12e15e": {
+   "task": "formuler",
+   "output": {
+    "summary": "Spørgsmålet om vejret ligger uden for rådgivningsassistentens fagområde og kan ikke besvares. Spørg i stedet om gæld, skat, pension, bolig, investering eller manglende oplysninger."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "de429803a50489b738e32d43": {
+   "task": "formuler",
+   "output": {
+    "summary": "Et bilkøb om ca. 2 år er nævnt af rådgiveren, men hverken oplyst af kunden eller dokumenteret, så det indgår ikke i investeringsgrundlaget. Hvor meget der kan investeres, kan ikke beregnes, da forbrug, reserve og bilens pris mangler; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "e15c0210f7fe790e8610813f": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet kan ikke vurderes endnu: det er ikke oplyst af kunden eller dokumenteret, og budgetmotoren mangler bilens pris, tidspunkt, øvrigt forbrug og kundens reserve. Registreret opsparing er 8.700 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "e1830ca7afbeb521426679da": {
+   "task": "formuler",
+   "output": {
+    "summary": "Fagagenterne har ingen fund om bolig i sagen, så der er begrænset relevans. Materialet indeholder ingen yderligere oplysninger om boligen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "e32faf92ee0f6f4bdbf769d2": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der er ingen fund om pension i sagen, så relevansen er begrænset. Materialet giver ikke grundlag for yderligere om pensionen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "e45422315638c157e249c6ee": {
+   "task": "formuler",
+   "output": {
+    "summary": "Skatteagenten har allerede vurderet aktiesparekontoen for kunden, så der er ikke behov for en ny vurdering. Materialet indeholder ingen yderligere detaljer eller tal."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "e4800e2e2adc527aaeaef1a5": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 10 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så det kan ikke beregnes, hvor meget der kan investeres. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 61.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "e77ec34909afb1a664b0d025": {
+   "task": "fortolk",
+   "output": {
+    "intent": "uden_for_emne",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "eb2108f49996795e29bf2199": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 3 år er ikke dokumenteret og kan ikke indregnes i investeringsgrundlaget endnu. Loftet kan ikke beregnes, da øvrigt forbrug, kundens reserve og bilens pris mangler; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "eb751ee391e80c6b5f00ed73": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 3 år er ikke dokumenteret, og hvor meget der kan investeres, kan ikke beregnes endnu. Der mangler oplysninger om øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ebfcfe9ee260d04203d51530": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der er allerede identificeret ét punkt inden for Pension, og det står på listen. Materialet indeholder ingen yderligere oplysninger om pensionen eller manglende punkter."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ec4fdb8bed1f15db7ae02e04": {
+   "task": "formuler",
+   "output": {
+    "summary": "Spørgsmålet har begrænset relevans for kunden: Der er ikke registreret forbrugsgæld eller banklån, som kan sammenlignes med en investering. Materialet rækker ikke til en yderligere vurdering af afvikling før investering."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ee047c89e3124b66619895cc": {
+   "task": "fortolk",
+   "output": {
+    "intent": "skat",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ee29d983d9fb6d5841ff0aff": {
+   "task": "formuler",
+   "output": {
+    "summary": "Assistenten finder ingen nye punkter ud over de allerede identificerede; der er ingen fund inden for Bolig og Investering. Bemærk dog, at 3 punkter med risiko, lovkrav eller direkte relation endnu ikke er foreslået til mødematerialet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ef3091941391d7651ed47104": {
+   "task": "formuler",
+   "output": {
+    "summary": "Assistenten finder ingen nye punkter ud over dem, der allerede er identificeret. Dog er 4 punkter med risiko, lovkrav eller direkte relation endnu ikke foreslået til mødematerialet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ef7a81ab272fed0144c6123b": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "f08bd08ac33fd6ad758c6ad3": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": 10,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "f2846c7e4a34546d873e7320": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 4 år er ikke oplyst af kunden eller dokumenteret, og hvor meget der kan investeres, kan ikke beregnes, da bilens pris og øvrigt forbrug mangler. Registreret opsparing er 310.000 kr., heraf 100.000 kr. i reserve."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "f552166ff4a4b2dbd194f23a": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 7 år er endnu ikke med i investeringsgrundlaget, da det ikke er oplyst af kunden eller dokumenteret. Loftet kan ikke beregnes, før bilens pris og øvrigt forbrug kendes; opsparingen er 310.000 kr., heraf 100.000 kr. i reserve."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "f5816e612d943a336f8b0b4e": {
+   "task": "fortolk",
+   "output": {
+    "intent": "bilkoeb",
+    "horizon_years": 9,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "f93164ded0431855edd873f3": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 4 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget; det investerbare beløb kan ikke beregnes, da øvrigt forbrug, reserve og bilens pris mangler. Registreret opsparing er 77.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "fa724d5f6464b020a24c2c27": {
+   "task": "formuler",
+   "output": {
+    "summary": "Materialet indeholder ingen budgettal. Det viser kun, at 1 punkt inden for Privatøkonomi og kredit allerede er identificeret og står på listen."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "faf770f9b06bc8f58714d58d": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 10 år er ikke oplyst af kunden eller dokumenteret, og investeringsrummet kan ikke beregnes, da øvrigt forbrug, kundens reserve og bilens pris mangler. Registreret opsparing er 180.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "fb0336aab234265627ced128": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 1 år er ikke dokumenteret og ikke oplyst af kunden, så det kan ikke beregnes, hvor meget der kan investeres. Der mangler bilens pris, øvrigt forbrug og kundens reserve; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "fbb3f3bda691ebe3b30c4f96": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet om ca. 5 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget; det kan ikke beregnes, hvor meget der kan investeres. Der mangler oplysninger om øvrigt forbrug, kundens reserve og bilens pris (registreret opsparing: 8.700 kr.)."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "fcae0da0bcb267d534a6c2c4": {
+   "task": "laes_moedeoenske",
+   "output": {
+    "topics": [
+     "housing"
+    ],
+    "reading_da": "Kunden har købt hus og solgt lejligheden med forbehold og ønsker hjælp til at få styr på finansiering, udbetaling og perioden med to boliger."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "fd121d43222cb88729e6f1d4": {
+   "task": "formuler",
+   "output": {
+    "summary": "Spørgsmålet ligger uden for rådgivningens fagområde og kan ikke besvares af assistenten. Den kan hjælpe med emner som gæld, skat, pension, bolig, investering eller manglende oplysninger."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "fdb5fefb30ae5cef6542ce46": {
+   "task": "formuler",
+   "output": {
+    "summary": "Der mangler 6 afgørende oplysninger og 9 øvrige. De afgørende er: opdeling af faste udgifter, ydelse efter afdragsfrihed, ejendomsværdi, virksomhedens resultat og årsopgørelse, aktiesparekonto-oplysninger samt pensionsordningernes type, udbyder, omkostninger og dækninger."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "fe1030d0af319f90b5cd9827": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøbet er potentielt relevant, men er ikke oplyst af kunden eller dokumenteret, og hvor meget der kan investeres, kan ikke beregnes endnu. Der mangler bilens pris, tidspunkt, øvrigt forbrug og kundens reserve; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "ff7f9f212b72e46de6570188": {
+   "task": "formuler",
+   "output": {
+    "summary": "Bilkøb om ca. 1 år er ikke dokumenteret og kan ikke indregistreres i investeringsgrundlaget; investeringsloftet kan ikke beregnes, da bilens pris og øvrigt forbrug mangler. Registreret opsparing er 310.000 kr., heraf reserve 100.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  }
+ }
+}
