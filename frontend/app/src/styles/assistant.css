@@ -367,3 +367,16 @@
 .pt-attn { margin: 6px 0 2px; font-size: 13px; font-weight: 700; color: var(--s-gap); }
 .pt-note { margin: 2px 0 0; font-size: 12px; color: var(--s-text-panel); }
 .ra-tag-pt { color: var(--s-gap); border-color: var(--s-gap); }
+
+/* DD-31: én beslutning pr. punkt (Med · Måske · Ikke med) og dagsordenen rykkes i Mit mødeark */
+.ra-choice { display: inline-flex; flex: none; align-self: flex-start; border: 1px solid #c9d1cf; border-radius: var(--s-radius); overflow: hidden; background: #fff; }
+.ra-choice button { border: 0; background: transparent; padding: 3px 7px; font-size: 11px; font-weight: 700; color: #5d6664; cursor: pointer; line-height: 1.3; white-space: nowrap; }
+.ra-choice button + button { border-left: 1px solid #c9d1cf; }
+.ra-choice button:hover { background: #f1f5f4; }
+.ra-choice button[aria-checked='true'] { background: var(--s-teal); color: #fff; }
+.ra-choice button:focus-visible { outline: none; box-shadow: var(--s-focus); position: relative; }
+.mm-handle { border: 1px solid transparent; background: none; padding: 0 4px; border-radius: var(--s-radius); cursor: grab; font: inherit; font-size: 14px; font-weight: 700; color: var(--s-label); align-self: start; }
+.mm-handle:hover, .mm-handle:focus-visible { border-color: #c9d1cf; background: #f1f5f4; outline: none; }
+.mm-handle:active { cursor: grabbing; }
+.mm-item.is-drag { opacity: .5; }
+.mm-hint { font-size: 11.5px; color: #6b7472; margin: 0 0 6px; }

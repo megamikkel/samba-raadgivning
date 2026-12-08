@@ -30,7 +30,7 @@ for (const v of ['A', 'B', 'C']) {
     test('afkrydsning opdaterer mødematerialet', async ({ page }) => {
       await open(page, v)
       const n = Number(await page.getByTestId('material-count').innerText())
-      await page.getByTestId('check-TK-07/skat/OPT-02').check()
+      await page.getByTestId('choice-med-TK-07/skat/OPT-02').click()
       await expect(page.getByTestId('material-count')).toHaveText(String(n + 1))
     })
 
@@ -60,7 +60,7 @@ test('assistenten: nyt punkt kan godkendes til listen uden at blive valgt', asyn
   await page.getByTestId('add-proposal').click()
   const item = page.getByTestId('item-TK-07/assistent/MAAL-BIL')
   await expect(item).toContainText('Tilføjet fra assistenten')
-  await expect(page.getByTestId('check-TK-07/assistent/MAAL-BIL')).not.toBeChecked()
+  await expect(page.getByTestId('choice-med-TK-07/assistent/MAAL-BIL')).not.toBeChecked()
   await expect(page.getByTestId('material-count')).toHaveText(n)
   await page.getByRole('button', { name: 'Luk svaret' }).click()
   await expect(page.getByTestId('answer')).toHaveCount(0)
@@ -101,7 +101,7 @@ test('mødehistorik: påmindelse, nedtonet punkt og historikvisning', async ({ p
   await unfold(page, 'TK-04/inv/INV-ANDEL')
   await expect(page.getByTestId('history-TK-04/inv/INV-ANDEL')).toHaveText(/Drøftet 8\/10 2026/)
   await expect(page.getByTestId('cond-TK-04/inv/INV-ANDEL')).toContainText('kunden selv spørger')   // nedtonet: Medtag, hvis
-  await expect(page.getByTestId('check-TK-04/inv/INV-ANDEL')).not.toBeChecked()
+  await expect(page.getByTestId('choice-med-TK-04/inv/INV-ANDEL')).not.toBeChecked()
   await page.getByTestId('open-history').click()
   const hv = page.getByTestId('history-view')
   await expect(hv.getByTestId('hmeeting-TK-04/H2')).toContainText('Investering')
@@ -127,7 +127,7 @@ test('potentiel indtjening: mærket og under Medtag, hvis – ikke udeladt (TK-0
   await expect(page.getByTestId('opp-TK-02/inv/INV-SAMLET')).toHaveText('Potentiel indtjening')
   await expect(page.getByTestId('opp-count')).toContainText('med potentiel indtjening')
   await expect(page.locator('.ra-section-include_if').getByTestId('item-TK-02/inv/INV-SAMLET')).toHaveCount(1)
-  await expect(page.getByTestId('check-TK-02/inv/INV-SAMLET')).not.toBeChecked()
+  await expect(page.getByTestId('choice-med-TK-02/inv/INV-SAMLET')).not.toBeChecked()
   await unfold(page, 'TK-02/inv/INV-SAMLET')
   await expect(page.getByTestId('oppline-TK-02/inv/INV-SAMLET')).toContainText('Kundens behov går først')
 })
@@ -178,10 +178,20 @@ test('disposition sag 3 (TK-08): fælden fanges, rådgiveren retter og godkender
   await page.getByRole('button', { name: /Tilbage til opmærksomhedspunkter/ }).click()
   // Rådgiveren ændrer udfald og rækkefølge
   await expect(page.getByTestId('plan-status')).toContainText('Motorens forslag')
-  await page.getByTestId('outcome-TK-08/pension/PEN-UDBET').selectOption('prioritize')
+  await page.getByTestId('choice-med-TK-08/pension/PEN-UDBET').click()
   await expect(page.getByTestId('changed-TK-08/pension/PEN-UDBET')).toBeVisible()
-  await expect(page.getByTestId('check-TK-08/pension/PEN-UDBET')).toBeChecked()
-  await page.getByTestId('up-TK-08/pension/PEN-UDBET').click()
+  await expect(page.getByTestId('choice-med-TK-08/pension/PEN-UDBET')).toBeChecked()
+  await expect(page.getByTestId('plan-status')).toContainText('1 ændring af dig')
+  // Rækkefølgen rettes på dagsordenen i Mit mødeark (DD-31)
+  await page.getByTestId('open-material').click()
+  const before = await page.locator('.mm-item').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')))
+  const pos = before.indexOf('mm-TK-08/pension/PEN-UDBET')
+  expect(pos).toBeGreaterThan(0)
+  await page.getByTestId('handle-TK-08/pension/PEN-UDBET').focus()
+  await page.keyboard.press('ArrowUp')
+  await expect(page.locator('.mm-item').nth(pos - 1)).toHaveAttribute('data-testid', 'mm-TK-08/pension/PEN-UDBET')
+  await expect(page.getByTestId('handle-TK-08/pension/PEN-UDBET')).toBeFocused()
+  await page.getByRole('button', { name: 'Tilbage til sagen' }).click()
   await expect(page.getByTestId('plan-status')).toContainText('2 ændringer af dig')
   await page.getByTestId('approve-plan').click()
   await expect(page.getByTestId('plan-status')).toContainText('Mødeplan godkendt')
@@ -352,4 +362,32 @@ test('KREN-skøn: spænd pr. mulighed, fiktive satser, intet skøn uden kendt be
   await expect(page.locator('.ra-item', { hasText: 'Overførsel af ratepension' }).first()).toContainText('Potentiel indtjening op til ca. 18.500 kr./år')
   await open(page, 'B', 'TK-06')
   await expect(page.getByTestId('kf-opp')).not.toContainText('kr.')
+})
+
+test('én beslutning pr. punkt: Med · Måske · Ikke med flytter punktet og styrer mødematerialet (TK-07, DD-31)', async ({ page }) => {
+  await open(page, 'B', 'TK-07')
+  const id = 'TK-07/skat/OPT-02'
+  await expect(page.getByTestId(`choice-maaske-${id}`)).toBeChecked()          // motorens forslag er forvalgt
+  await expect(page.locator('.ra-items select')).toHaveCount(0)                // ingen rullemenu
+  await expect(page.locator('.ra-items .ra-move')).toHaveCount(0)              // ingen pile i listen
+  await expect(page.locator('.ra-items .ra-check')).toHaveCount(0)             // intet separat flueben
+  const n = Number(await page.getByTestId('material-count').innerText())
+  await page.getByTestId(`choice-med-${id}`).click()
+  await expect(page.locator('.ra-section-prioritize').getByTestId(`item-${id}`)).toHaveCount(1)
+  await expect(page.getByTestId('material-count')).toHaveText(String(n + 1))
+  await page.getByTestId(`choice-ikke-${id}`).click()
+  await expect(page.getByTestId('material-count')).toHaveText(String(n))
+  await expect(page.locator('.ra-section-prioritize').getByTestId(`item-${id}`)).toHaveCount(0)
+})
+
+test('dagsordenen rykkes ved træk i Mit mødeark og logges (TK-04, DD-31)', async ({ page }) => {
+  await open(page, 'B', 'TK-04')
+  await page.getByTestId('open-material').click()
+  const ids = await page.locator('.mm-item').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')!.slice(3)))
+  const af = ids.find((x) => x.endsWith('BOL-AFDRAG'))!
+  expect(ids.indexOf(af)).toBeGreaterThan(0)
+  await page.getByTestId(`handle-${af}`).dragTo(page.getByTestId(`mm-${ids[0]}`))
+  await expect(page.locator('.mm-item').first()).toHaveAttribute('data-testid', `mm-${af}`)
+  await page.getByTestId('material-log-toggle').click()
+  await expect(page.getByTestId('plan-log')).toContainText(`nr. ${ids.indexOf(af) + 1} → nr. 1`)
 })

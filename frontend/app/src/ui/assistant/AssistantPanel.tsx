@@ -126,8 +126,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
             </section>
             {model.byOutcome && <PlanBar brief={model.fixture.language_model?.plan_brief} state={state} onApprove={() => dispatch({ type: 'approvePlan', at: new Date().toISOString() })} />}
             <ObservationList model={model} state={state} variant={variant} openRows={openRows} setOpenRows={setOpenRows} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight} oppFocus={oppFocus} onOppFocus={onOppFocus}
-              onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.title, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })}
-              onMove={(group, ids, o, from, to) => dispatch({ type: 'reorder', group, ids, id: o.id, title: o.title, from, to, at: new Date().toISOString() })} />
+              onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.title, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })} />
           </>
         )}
       </div>
@@ -152,7 +151,7 @@ function LlmReading({ model }: { model: CaseModel }) {
   if (!m?.reading_da) return null
   return (
     <div className="ra-llm" data-testid="llm-reading">
-      <p><span className="ra-llm-tag">Sprogmodel</span> {m.reading_da}</p>
+      <p><span className="ra-llm-tag" title="Skrevet af AI ud fra kundens egne ord. Det er en sammenfatning, ikke en vurdering. Mødeplanen følger bankens regler.">AI-resumé</span> {m.reading_da}</p>
       {m.differs_da && m.differs_da.length > 0 && (
         <p className="ra-muted" data-testid="llm-differs">Læser emnerne anderledes end reglerne ({m.differs_da.join('; ')}). Planen følger reglerne; vurdér selv.</p>
       )}
@@ -167,12 +166,12 @@ function PlanBar({ state, onApprove, brief }: { state: WorkState; onApprove: () 
   return (
     <section className={`ra-planbar${ok ? ' is-approved' : ''}`} aria-label="Mødeplan" data-testid="planbar">
       {brief?.brief_da && (
-        <p className="ra-plan-brief" data-testid="plan-brief"><span className="ra-llm-tag">Sprogmodel</span> {brief.brief_da}</p>
+        <p className="ra-plan-brief" data-testid="plan-brief"><span className="ra-llm-tag" title="Skrevet af AI ud fra motorens mødeplan. Rækkefølgen kommer fra bankens regler; AI formulerer kun teksten. Rådgiveren godkender.">AI-forslag</span> {brief.brief_da}</p>
       )}
       <p className="ra-planbar-text" data-testid="plan-status">
         {ok
           ? <>Mødeplan godkendt {timeDa(ok.at)}{ok.changes ? ` med ${ok.changes} ${ok.changes === 1 ? 'ændring' : 'ændringer'}` : ' uden ændringer'} af motorens forslag.</>
-          : <>Motorens forslag til mødeplan{n ? ` · ${n} ${n === 1 ? 'ændring' : 'ændringer'} af dig` : ''}. Se grundlaget, ret udfald eller rækkefølge, og godkend.</>}
+          : <>Motorens forslag til mødeplan{n ? ` · ${n} ${n === 1 ? 'ændring' : 'ændringer'} af dig` : ''}. Vælg Prioritér, Måske eller Ikke relevant ved punkterne, ret rækkefølgen i mødematerialet, og godkend.</>}
         {n > 0 && <button type="button" className="ra-why" onClick={() => setOpen(!open)} data-testid="plan-log-toggle">{open ? 'Skjul log' : 'Vis log'}</button>}
       </p>
       {!ok && <button type="button" className="ra-btn-primary" onClick={onApprove} data-testid="approve-plan">Godkend mødeplan</button>}

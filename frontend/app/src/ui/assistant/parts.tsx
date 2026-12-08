@@ -2,7 +2,7 @@
 
 import type { ObsItem } from '../../domain/adapter'
 import type { PlanOutcome } from '../../domain/types'
-import { DUTY_DA, DUTY_SHORT_DA, OUTCOME_DA } from '../../domain/labels'
+import { DUTY_DA, DUTY_SHORT_DA } from '../../domain/labels'
 
 export function SelectBox({ item, checked, onToggle, labelled }: { item: ObsItem; checked: boolean; onToggle: () => void; labelled?: boolean }) {
   return (
@@ -79,23 +79,30 @@ export function PlanLine({ item, outcome }: { item: ObsItem; outcome: PlanOutcom
 function lowerFirst(s: string) { return s.charAt(0).toLowerCase() + s.slice(1) }
 
 /** Rådgiverens styring af motorens forslag: skift udfald og flyt op/ned (hybrid intelligens). */
-export function PlanControls({ item, outcome, changed, canUp, canDown, onOutcome, onMove }: {
-  item: ObsItem; outcome: PlanOutcome; changed: boolean; canUp: boolean; canDown: boolean
-  onOutcome: (o: PlanOutcome) => void; onMove: (dir: -1 | 1) => void
-}) {
+/** Én beslutning pr. punkt (DD-31): Prioritér · Måske · Ikke relevant. Motorens forslag er forvalgt; et klik flytter punktet
+ *  til den rette gruppe og logges. "Prioritér" = på dagsordenen og med i mødematerialet; rækkefølgen rettes i Mit mødeark. */
+const CHOICES: { k: PlanOutcome; text: string; tid: string; title: string }[] = [
+  { k: 'prioritize', text: 'Prioritér', tid: 'med', title: 'Prioritér: på dagsordenen og med i mødematerialet' },
+  { k: 'include_if', text: 'Måske', tid: 'maaske', title: 'Måske: tages op, hvis der er tid, eller hvis kunden spørger' },
+  { k: 'omit', text: 'Ikke relevant', tid: 'ikke', title: 'Ikke relevant: udeladt fra overblikket (intet slettes)' },
+]
+
+export function Choice({ item, outcome, onOutcome }: { item: ObsItem; outcome: PlanOutcome; onOutcome: (o: PlanOutcome) => void }) {
   return (
-    <span className="ra-plan">
-      <label className="ra-plan-sel">
-        <span className="sr-only">Udfald for {item.title}</span>
-        <select value={outcome} onChange={(e) => onOutcome(e.target.value as PlanOutcome)} data-testid={`outcome-${item.id}`}>
-          {(['prioritize', 'include_if', 'omit'] as PlanOutcome[]).map((k) => <option key={k} value={k}>{OUTCOME_DA[k].replace(' …', '')}</option>)}
-        </select>
-      </label>
-      <button type="button" className="ra-move" disabled={!canUp} onClick={() => onMove(-1)} aria-label={`Flyt op: ${item.title}`} data-testid={`up-${item.id}`}>↑</button>
-      <button type="button" className="ra-move" disabled={!canDown} onClick={() => onMove(1)} aria-label={`Flyt ned: ${item.title}`} data-testid={`down-${item.id}`}>↓</button>
-      {changed && <span className="ra-changed" data-testid={`changed-${item.id}`}>Ændret af dig (motoren: {OUTCOME_DA[item.outcome].replace(' …', '').toLowerCase()})</span>}
+    <span className="ra-choice" role="radiogroup" aria-label={`Til mødet: ${item.title}`} data-testid={`choice-${item.id}`}>
+      {CHOICES.map((c) => (
+        <button key={c.k} type="button" role="radio" aria-checked={outcome === c.k} title={c.title}
+          className={`${outcome === c.k ? 'is-on' : ''}${item.outcome === c.k ? ' is-engine' : ''}`}
+          onClick={() => { if (outcome !== c.k) onOutcome(c.k) }} data-testid={`choice-${c.tid}-${item.id}`}>{c.text}</button>
+      ))}
     </span>
   )
+}
+
+/** Kun markeringen af, at rådgiveren har ændret motorens forslag (valget sker i Choice). */
+export function PlanControls({ item, changed }: { item: ObsItem; changed: boolean }) {
+  if (!changed) return null
+  return <span className="ra-plan"><span className="ra-changed" data-testid={`changed-${item.id}`}>Ændret af dig (motoren: {CHOICES.find((c) => c.k === item.outcome)?.text.toLowerCase()})</span></span>
 }
 
 export function DecisiveLine({ item }: { item: ObsItem }) {
