@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.4",
+ "format_version": "1.5",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-14T07:00:00+01:00",
@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "1ba938d"
+  "git_sha": "6d05b8d"
  },
  "case": {
   "customer_case_id": "TK-02",
@@ -397,6 +397,18 @@
      },
      "escalation": null,
      "notes_for_adviser": "Regel L-003 (Hvidvaskloven § 11 (kundekendskabsprocedurer)) er ikke godkendt af Compliance (regelkatalog 0.1-udkast-ikke-godkendt)."
+    },
+    "task": {
+     "task_id": "TK-02/lov/L-003",
+     "title_da": "Indhent legitimation",
+     "subtitle_da": "Ingen ny aftale før kundekendskabet er på plads",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": "Kan du tage pas eller kørekort med til mødet?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    }
   ],
@@ -513,6 +525,18 @@
      },
      "escalation": null,
      "notes_for_adviser": "Regel L-002 (Kreditaftaleloven § 7 c; VM-C 1.1.1 og 1.1.8) er ikke godkendt af Compliance (regelkatalog 0.1-udkast-ikke-godkendt)."
+    },
+    "task": {
+     "task_id": "TK-02/lov/L-002",
+     "title_da": "Vurdér kreditværdigheden",
+     "subtitle_da": "Påkrævet før en ny kredit",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": "Har vi den dokumentation, kreditvurderingen kræver?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -664,6 +688,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-02/budget/BUD-GAELD",
+     "title_da": "Kortlæg gæld og opsparing",
+     "subtitle_da": "Også i andre banker",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": "Hvilke lån har du, med hvilken rente og restgæld, og hvad er opsparingen øremærket til?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -804,6 +840,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-02/budget/BUD-RAAD",
+     "title_da": "Gennemgå rådighedsbeløbet",
+     "subtitle_da": "13.568 kr. pr. måned",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -962,6 +1010,18 @@
      },
      "escalation": null,
      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-02/skat/OPT-07",
+     "title_da": "Overvej børneopsparing",
+     "subtitle_da": "Skattefrit afkast og årligt indskudsrum",
+     "area": "tax",
+     "areas_related": [],
+     "first_question_da": "Har børnene en børneopsparing, og er der indbetalt i år?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -1112,6 +1172,21 @@
      },
      "escalation": "Investering",
      "notes_for_adviser": "Lovgrundlag: BEK nr. 760 af 14/06/2024 § 9 (læst 7/12 2026). [verificeres af Compliance]"
+    },
+    "task": {
+     "task_id": "TK-02/inv/INV-SAMLET",
+     "title_da": "Se formuen samlet",
+     "subtitle_da": "Frit depot er 4,8 % af 304.000 kr.",
+     "area": "wealth",
+     "areas_related": [
+      "investment",
+      "pension"
+     ],
+     "first_question_da": "Hvordan er din pension investeret, og hvor stort et fald i hele formuen kan du leve med?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    }
   ],
@@ -1246,6 +1321,18 @@
       "basis": null
      },
      "escalation": "Kredit"
+    },
+    "task": {
+     "task_id": "TK-02/budget/BUD-MEDL",
+     "title_da": "Afklar hæftelsen på billånet",
+     "subtitle_da": "Tidligere ægtefælle er medlåntager",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": "Er der en aftale om, hvem der overtager billånet, og vil tidligere ægtefælle medvirke?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -1376,6 +1463,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-02/budget/BUD-DOK",
+     "title_da": "Dokumentér udgifterne",
+     "subtitle_da": "Kundeoplyste; kræves før en kreditvurdering",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": "Kan du sende et kontoudtog eller din Betalingsservice-oversigt for de seneste tre måneder?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -1535,6 +1634,18 @@
       "Kreditværdighedsvurdering efter bankens regler, uanset beløb (VM-C 1.1.8). Ingen kreditafgørelse her (R-L04)."
      ],
      "notes_for_adviser": "Ukendt: Hvilket engagement giver hvilken sats inden for intervallet (bankens interne prisfastsættelse)."
+    },
+    "task": {
+     "task_id": "TK-02/need/samle-gaeld/pf/LSB.KREDIT.KASSEKREDIT",
+     "title_da": "Overvej Lønkonto med kredit (kassekredit)",
+     "subtitle_da": "Samle billån og anden gæld hos banken",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": null,
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -1721,6 +1832,18 @@
       "Kreditværdighedsvurdering efter bankens regler, uanset beløb (VM-C 1.1.8). Ingen kreditafgørelse her (R-L04)."
      ],
      "notes_for_adviser": "Uoverensstemmelser: P-21 kalder produktet 'øvrigt privat-/forbrugslån' og beder om intern bekræftelse (Q-44). lsb.dk har 'PrivatLån' med denne prisliste. Ukendt: Hvad der afgør satsen inden for intervallet."
+    },
+    "task": {
+     "task_id": "TK-02/need/samle-gaeld/pf/LSB.LAAN.PRIVAT",
+     "title_da": "Overvej PrivatLån",
+     "subtitle_da": "Samle billån og anden gæld hos banken",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": null,
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -1892,6 +2015,18 @@
       "basis": null
      },
      "escalation": "Pension"
+    },
+    "task": {
+     "task_id": "TK-02/pension/PEN-FLERE",
+     "title_da": "Vurdér samling af pensioner",
+     "subtitle_da": "3 ordninger, 289.300 kr. · kan ikke vurderes endnu",
+     "area": "pension",
+     "areas_related": [],
+     "first_question_da": "Må vi se dine pensionsordninger i PensionsInfo?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    }
   ]
@@ -2679,6 +2814,49 @@
   "annual_high": 14200.0,
   "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
  },
+ "task_overview": {
+  "version": "0.1.0",
+  "basis": "A-062 (foreløbig)",
+  "total": 11,
+  "areas": [
+   {
+    "area": "budget",
+    "area_da": "Privatøkonomi",
+    "role": "primary",
+    "role_da": "primært",
+    "count": 8
+   },
+   {
+    "area": "pension",
+    "area_da": "Pension",
+    "role": "derived",
+    "role_da": "afledt",
+    "count": 2
+   },
+   {
+    "area": "wealth",
+    "area_da": "Formue",
+    "role": "possible",
+    "role_da": "muligt",
+    "count": 1
+   },
+   {
+    "area": "investment",
+    "area_da": "Investering",
+    "role": "possible",
+    "role_da": "muligt",
+    "count": 1
+   },
+   {
+    "area": "tax",
+    "area_da": "Skat",
+    "role": "possible",
+    "role_da": "muligt",
+    "count": 1
+   }
+  ],
+  "merged": []
+ },
  "pension_timeline": null,
  "legal_instances": [
   {
@@ -2833,7 +3011,12 @@
    "step": "prioritering",
    "version": "0.3.0",
    "parameters": "A-053 (foreløbig)"
+  },
+  {
+   "step": "opgaver",
+   "version": "0.1.0",
+   "merged": 0
   }
  ],
- "content_hash": "9118790bb1f138c3"
+ "content_hash": "a577a6648d08ba6a"
 }

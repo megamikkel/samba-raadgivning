@@ -43,9 +43,9 @@ export function AskBox({ examples, busy, onAsk, simulated, llm }: AskProps) {
         </ul>
       )}
       <form onSubmit={(e) => { e.preventDefault(); submit(q) }} className="ra-ask-form">
-        <label htmlFor="ra-ask-input" className="sr-only">Mangler du et opmærksomhedspunkt?</label>
+        <label htmlFor="ra-ask-input" className="sr-only">Spørg Samba</label>
         <input id="ra-ask-input" ref={ref} value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => setFocus(true)}
-          placeholder="Mangler du et opmærksomhedspunkt?" autoComplete="off" data-testid="ask-input" />
+          placeholder="Spørg Samba: mangler du et opmærksomhedspunkt?" autoComplete="off" data-testid="ask-input" />
         <button type="submit" disabled={busy || !q.trim()} aria-label="Spørg">{busy ? '…' : 'Spørg'}</button>
       </form>
       {simulated && (llm

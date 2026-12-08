@@ -113,3 +113,9 @@ v1.1 (7/12 2026) er additiv i forhold til v1.0: `meeting_history` og `items[].hi
 - `business_opportunity.kren_estimate` (kun når volumen er kendt): `annual_low`, `annual_high`, `volume`, `volume_da`, `products[]` (`product_da`, `annual`, `one_off`, `expression`), `display_da`, `refs`, `assumption` = "A-060", `rates` = "fiktive".
 - `kren_estimates` på topniveau: `count`, `annual_low`, `annual_high`, `note_da`.
 - Regnemåde fra bankens indtjeningsark: volumen × årlig sats; udlån = (rente − mellemregningsrente) × udnyttelse; gebyr/kurtage/indskud én gang. Satserne i A-060 er fiktive. Skønnet ændrer ikke udfald, rækkefølge eller forvalg.
+
+## Format 1.5: arbejdsopgaver og fagligt overblik (UX-iteration 2, A-062, 8/12 2026)
+- Bagudkompatibelt: alle eksisterende felter er uændrede. Nyt pr. punkt: `task` = `task_id` (= card_id), `title_da` (kort handlingstitel, mål højst 50 tegn, ingen hård afkortning), `subtitle_da` (én linje, kun tal fra kortet), `area`, `areas_related`, `first_question_da`, `merged_card_ids`, `merged_into`, `critical`, `basis`.
+- Nyt på topniveau: `task_overview` = `total` (dedupliceret), `areas[]` (`area`, `area_da`, `role` primary/related/derived/possible, `role_da`, `count`), `merged[]`.
+- Sammenlægning (A-062, foreløbig): et lovkrav, hvis eneste kortbelæg er én observation i samme plan, samler observationen (TK-07: L-004 samler INV-EGNET). Begge kort står uændret i output; planen (udfald, rang, forvalg) ændres ikke. Frontend viser det samlede kort under opgaven.
+- Kode: `samba_prioritering/opgaver.py` (0.1.0), kaldt fra `samba_pipeline/orkestrator.py` og for nye kort fra assistenten. Ingen sprogmodelkald; LLM-cachen er uændret (287 svar).

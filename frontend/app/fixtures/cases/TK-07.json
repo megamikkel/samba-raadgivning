@@ -117,7 +117,7 @@
  },
  "pipeline": {
   "format": "samba.cue_cards",
-  "format_version": "1.4",
+  "format_version": "1.5",
   "fictional": true,
   "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
   "generated_at": "2026-12-10T07:00:00+01:00",
@@ -473,6 +473,20 @@
       },
       "escalation": null,
       "notes_for_adviser": "Regel L-004 (MiFID II art. 25, stk. 2 (lov om kapitalmarkeder); delegeret forordning 2017/565 art. 54) er ikke godkendt af Compliance (regelkatalog 0.1-udkast-ikke-godkendt)."
+     },
+     "task": {
+      "task_id": "TK-07/lov/L-004",
+      "title_da": "Afklar kundens ændrede investeringsmål",
+      "subtitle_da": "Ændrede mål · egnethedsvurdering fra 2023",
+      "area": "investment",
+      "areas_related": [],
+      "first_question_da": "Hvad er dit mål med pengene nu, og hvor store udsving kan du leve med?",
+      "merged_card_ids": [
+       "TK-07/inv/INV-EGNET"
+      ],
+      "merged_into": null,
+      "critical": true,
+      "basis": "A-062"
      }
     }
    ],
@@ -595,6 +609,18 @@
        "basis": null
       },
       "escalation": "Investering"
+     },
+     "task": {
+      "task_id": "TK-07/inv/INV-KONC-XF-MEDICO",
+      "title_da": "Drøft koncentrationen i Fiktiv Medico A/S",
+      "subtitle_da": "29,2 % af depotet · enkeltaktie",
+      "area": "investment",
+      "areas_related": [],
+      "first_question_da": "Hvor stor en del af formuen ønsker du at have i Fiktiv Medico A/S (enkeltaktie)?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": false,
+      "basis": null
      }
     },
     {
@@ -762,6 +788,18 @@
        "basis": null
       },
       "escalation": "Investering"
+     },
+     "task": {
+      "task_id": "TK-07/inv/INV-ANDEL",
+      "title_da": "Vurdér investeringsrisikoen",
+      "subtitle_da": "Aktieandel 18,4 procentpoint over rammen for Moderat",
+      "area": "investment",
+      "areas_related": [],
+      "first_question_da": "Passer den nuværende risiko til, hvad du ønsker, og hvornår skal du bruge pengene?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": false,
+      "basis": null
      }
     },
     {
@@ -925,6 +963,20 @@
        "basis": null
       },
       "escalation": "Investering"
+     },
+     "task": {
+      "task_id": "TK-07/inv/INV-SALG",
+      "title_da": "Beregn skat ved salg",
+      "subtitle_da": "Skat 232.740 kr. af gevinst på 570.000 kr. ved salg i 2026",
+      "area": "investment",
+      "areas_related": [
+       "tax"
+      ],
+      "first_question_da": "Har du realiseret andre gevinster eller tab i år, også i andre banker?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": false,
+      "basis": null
      }
     },
     {
@@ -1101,6 +1153,21 @@
       },
       "escalation": "Investering",
       "notes_for_adviser": "Lovgrundlag: BEK nr. 760 af 14/06/2024 § 9 (læst 7/12 2026). [verificeres af Compliance]"
+     },
+     "task": {
+      "task_id": "TK-07/inv/INV-SAMLET",
+      "title_da": "Se formuen samlet",
+      "subtitle_da": "Frit depot er 36,5 % af 5.062.000 kr.",
+      "area": "wealth",
+      "areas_related": [
+       "investment",
+       "pension"
+      ],
+      "first_question_da": "Hvordan er din pension investeret, og hvor stort et fald i hele formuen kan du leve med?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": false,
+      "basis": null
      }
     },
     {
@@ -1291,6 +1358,20 @@
       },
       "escalation": "Pension",
       "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+     },
+     "task": {
+      "task_id": "TK-07/skat/OPT-01",
+      "title_da": "Overvej pensionsfradrag",
+      "subtitle_da": "Indkomst over mellemskattegrænsen",
+      "area": "tax",
+      "areas_related": [
+       "pension"
+      ],
+      "first_question_da": "Hvor meget indbetaler du og din arbejdsgiver i dag til ratepension og livrente?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": false,
+      "basis": null
      }
     },
     {
@@ -1453,6 +1534,18 @@
       },
       "escalation": "Investering",
       "notes_for_adviser": "2027: gældende lov giver loft på 179.300 kr.; aftalen af 12/11 2026 (ikke vedtaget) 257.300 kr. Må ikke loves. Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+     },
+     "task": {
+      "task_id": "TK-07/skat/OPT-02",
+      "title_da": "Overvej aktiesparekonto",
+      "subtitle_da": "Lavere skat på aktieafkast end i frit depot",
+      "area": "tax",
+      "areas_related": [],
+      "first_question_da": "Har du allerede en aktiesparekonto, og hvor meget har du sat ind i år?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": false,
+      "basis": null
      }
     },
     {
@@ -1591,6 +1684,20 @@
       },
       "escalation": "Investering",
       "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+     },
+     "task": {
+      "task_id": "TK-07/skat/OPT-03",
+      "title_da": "Overvej salg hen over årsskiftet",
+      "subtitle_da": "Gevinst over progressionsgrænsen",
+      "area": "tax",
+      "areas_related": [
+       "investment"
+      ],
+      "first_question_da": "Har du andre aktiegevinster, udbytter eller tab i år?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": false,
+      "basis": null
      }
     },
     {
@@ -1739,6 +1846,20 @@
       },
       "escalation": "Pension",
       "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+     },
+     "task": {
+      "task_id": "TK-07/skat/OPT-09",
+      "title_da": "Overvej ekstra pensionsindbetaling",
+      "subtitle_da": "Højere lofter tæt på folkepensionsalder",
+      "area": "tax",
+      "areas_related": [
+       "pension"
+      ],
+      "first_question_da": "Hvornår når du folkepensionsalderen, og hvor meget er der indbetalt på aldersopsparing i år?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": false,
+      "basis": null
      }
     },
     {
@@ -1899,6 +2020,20 @@
        "basis": null
       },
       "escalation": null
+     },
+     "task": {
+      "task_id": "TK-07/budget/BUD-OPSP",
+      "title_da": "Drøft opsparingen",
+      "subtitle_da": "310.000 kr., heraf egen reserve 100.000 kr.",
+      "area": "wealth",
+      "areas_related": [
+       "budget"
+      ],
+      "first_question_da": "Hvad skal de 210.000 kr. ud over din reserve bruges til?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": false,
+      "basis": null
      }
     },
     {
@@ -2031,6 +2166,18 @@
        "basis": null
       },
       "escalation": null
+     },
+     "task": {
+      "task_id": "TK-07/budget/BUD-RAAD",
+      "title_da": "Gennemgå rådighedsbeløbet",
+      "subtitle_da": "20.800 kr. pr. måned",
+      "area": "budget",
+      "areas_related": [],
+      "first_question_da": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": false,
+      "basis": null
      }
     }
    ],
@@ -2204,6 +2351,18 @@
        "basis": null
       },
       "escalation": "Pension"
+     },
+     "task": {
+      "task_id": "TK-07/pension/PEN-STOP",
+      "title_da": "Afklar pensionering som 64-årig",
+      "subtitle_da": "Udbetalingsvilkår mangler",
+      "area": "pension",
+      "areas_related": [],
+      "first_question_da": "Må vi hente dine pensionsoplysninger fra PensionsInfo?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": true,
+      "basis": null
      }
     },
     {
@@ -2350,6 +2509,18 @@
        "basis": null
       },
       "escalation": "Investering"
+     },
+     "task": {
+      "task_id": "TK-07/inv/INV-EGNET",
+      "title_da": "Afklar kundens ændrede investeringsmål",
+      "subtitle_da": "Egnethedsvurdering fra 2023",
+      "area": "investment",
+      "areas_related": [],
+      "first_question_da": "Hvad er dit mål med pengene nu, og hvor store udsving kan du leve med?",
+      "merged_card_ids": [],
+      "merged_into": "TK-07/lov/L-004",
+      "critical": false,
+      "basis": "A-062"
      }
     }
    ]
@@ -3263,6 +3434,54 @@
    "annual_high": 3200.0,
    "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
   },
+  "task_overview": {
+   "version": "0.1.0",
+   "basis": "A-062 (foreløbig)",
+   "total": 11,
+   "areas": [
+    {
+     "area": "investment",
+     "area_da": "Investering",
+     "role": "primary",
+     "role_da": "primært",
+     "count": 6
+    },
+    {
+     "area": "pension",
+     "area_da": "Pension",
+     "role": "related",
+     "role_da": "relateret",
+     "count": 4
+    },
+    {
+     "area": "tax",
+     "area_da": "Skat",
+     "role": "derived",
+     "role_da": "afledt",
+     "count": 5
+    },
+    {
+     "area": "budget",
+     "area_da": "Privatøkonomi",
+     "role": "derived",
+     "role_da": "afledt",
+     "count": 1
+    },
+    {
+     "area": "wealth",
+     "area_da": "Formue",
+     "role": "possible",
+     "role_da": "muligt",
+     "count": 2
+    }
+   ],
+   "merged": [
+    {
+     "card_id": "TK-07/inv/INV-EGNET",
+     "merged_into": "TK-07/lov/L-004"
+    }
+   ]
+  },
   "pension_timeline": {
    "version": "0.1.0",
    "assumption": "A-061",
@@ -3493,9 +3712,14 @@
     "step": "prioritering",
     "version": "0.3.0",
     "parameters": "A-053 (foreløbig)"
+   },
+   {
+    "step": "opgaver",
+    "version": "0.1.0",
+    "merged": 1
    }
   ],
-  "content_hash": "bc4dae607475513f"
+  "content_hash": "4f9e2a70efce1339"
  },
  "information": {
   "TK-07/OPF/meeting_request": {
@@ -4023,7 +4247,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -4143,7 +4367,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -4270,7 +4494,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -4493,7 +4717,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -4635,7 +4859,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -4758,7 +4982,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -4861,7 +5085,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -4968,7 +5192,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -5222,7 +5446,21 @@
        "expression": "Kan ikke beregnes: mangler øvrigt forbrug, beløb: Bilkøb, betalingsdato: Bilkøb",
        "quality": "unresolved"
       }
-     ]
+     ],
+     "task": {
+      "task_id": "TK-07/assistent/MAAL-BIL",
+      "title_da": "Bilkøb på et senere tidspunkt er ikke med i investeringsgrundlaget",
+      "subtitle_da": null,
+      "area": "budget",
+      "areas_related": [
+       "investment"
+      ],
+      "first_question_da": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": true,
+      "basis": null
+     }
     },
     "missing": [],
     "calc_ids": [
@@ -5285,7 +5523,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -5537,7 +5775,21 @@
        "expression": "Kan ikke beregnes: mangler øvrigt forbrug, beløb: Bilkøb",
        "quality": "unresolved"
       }
-     ]
+     ],
+     "task": {
+      "task_id": "TK-07/assistent/MAAL-BIL",
+      "title_da": "Bilkøb om ca. 1 år er ikke med i investeringsgrundlaget",
+      "subtitle_da": null,
+      "area": "budget",
+      "areas_related": [
+       "investment"
+      ],
+      "first_question_da": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": true,
+      "basis": null
+     }
     },
     "missing": [],
     "calc_ids": [
@@ -5600,7 +5852,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -5852,7 +6104,21 @@
        "expression": "Kan ikke beregnes: mangler øvrigt forbrug, beløb: Bilkøb",
        "quality": "unresolved"
       }
-     ]
+     ],
+     "task": {
+      "task_id": "TK-07/assistent/MAAL-BIL",
+      "title_da": "Bilkøb om ca. 2 år er ikke med i investeringsgrundlaget",
+      "subtitle_da": null,
+      "area": "budget",
+      "areas_related": [
+       "investment"
+      ],
+      "first_question_da": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": true,
+      "basis": null
+     }
     },
     "missing": [],
     "calc_ids": [
@@ -5915,7 +6181,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -6167,7 +6433,21 @@
        "expression": "Kan ikke beregnes: mangler øvrigt forbrug, beløb: Bilkøb",
        "quality": "unresolved"
       }
-     ]
+     ],
+     "task": {
+      "task_id": "TK-07/assistent/MAAL-BIL",
+      "title_da": "Bilkøb om ca. 3 år er ikke med i investeringsgrundlaget",
+      "subtitle_da": null,
+      "area": "budget",
+      "areas_related": [
+       "investment"
+      ],
+      "first_question_da": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": true,
+      "basis": null
+     }
     },
     "missing": [],
     "calc_ids": [
@@ -6230,7 +6510,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -6482,7 +6762,21 @@
        "expression": "Kan ikke beregnes: mangler øvrigt forbrug, beløb: Bilkøb",
        "quality": "unresolved"
       }
-     ]
+     ],
+     "task": {
+      "task_id": "TK-07/assistent/MAAL-BIL",
+      "title_da": "Bilkøb om ca. 4 år er ikke med i investeringsgrundlaget",
+      "subtitle_da": null,
+      "area": "budget",
+      "areas_related": [
+       "investment"
+      ],
+      "first_question_da": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": true,
+      "basis": null
+     }
     },
     "missing": [],
     "calc_ids": [
@@ -6545,7 +6839,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -6797,7 +7091,21 @@
        "expression": "Kan ikke beregnes: mangler øvrigt forbrug, beløb: Bilkøb",
        "quality": "unresolved"
       }
-     ]
+     ],
+     "task": {
+      "task_id": "TK-07/assistent/MAAL-BIL",
+      "title_da": "Bilkøb om ca. 5 år er ikke med i investeringsgrundlaget",
+      "subtitle_da": null,
+      "area": "budget",
+      "areas_related": [
+       "investment"
+      ],
+      "first_question_da": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": true,
+      "basis": null
+     }
     },
     "missing": [],
     "calc_ids": [
@@ -6860,7 +7168,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -7112,7 +7420,21 @@
        "expression": "Kan ikke beregnes: mangler øvrigt forbrug, beløb: Bilkøb",
        "quality": "unresolved"
       }
-     ]
+     ],
+     "task": {
+      "task_id": "TK-07/assistent/MAAL-BIL",
+      "title_da": "Bilkøb om ca. 6 år er ikke med i investeringsgrundlaget",
+      "subtitle_da": null,
+      "area": "budget",
+      "areas_related": [
+       "investment"
+      ],
+      "first_question_da": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": true,
+      "basis": null
+     }
     },
     "missing": [],
     "calc_ids": [
@@ -7175,7 +7497,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -7427,7 +7749,21 @@
        "expression": "Kan ikke beregnes: mangler øvrigt forbrug, beløb: Bilkøb",
        "quality": "unresolved"
       }
-     ]
+     ],
+     "task": {
+      "task_id": "TK-07/assistent/MAAL-BIL",
+      "title_da": "Bilkøb om ca. 7 år er ikke med i investeringsgrundlaget",
+      "subtitle_da": null,
+      "area": "budget",
+      "areas_related": [
+       "investment"
+      ],
+      "first_question_da": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": true,
+      "basis": null
+     }
     },
     "missing": [],
     "calc_ids": [
@@ -7490,7 +7826,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -7742,7 +8078,21 @@
        "expression": "Kan ikke beregnes: mangler øvrigt forbrug, beløb: Bilkøb",
        "quality": "unresolved"
       }
-     ]
+     ],
+     "task": {
+      "task_id": "TK-07/assistent/MAAL-BIL",
+      "title_da": "Bilkøb om ca. 8 år er ikke med i investeringsgrundlaget",
+      "subtitle_da": null,
+      "area": "budget",
+      "areas_related": [
+       "investment"
+      ],
+      "first_question_da": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": true,
+      "basis": null
+     }
     },
     "missing": [],
     "calc_ids": [
@@ -7805,7 +8155,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -8057,7 +8407,21 @@
        "expression": "Kan ikke beregnes: mangler øvrigt forbrug, beløb: Bilkøb",
        "quality": "unresolved"
       }
-     ]
+     ],
+     "task": {
+      "task_id": "TK-07/assistent/MAAL-BIL",
+      "title_da": "Bilkøb om ca. 9 år er ikke med i investeringsgrundlaget",
+      "subtitle_da": null,
+      "area": "budget",
+      "areas_related": [
+       "investment"
+      ],
+      "first_question_da": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": true,
+      "basis": null
+     }
     },
     "missing": [],
     "calc_ids": [
@@ -8120,7 +8484,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -8372,7 +8736,21 @@
        "expression": "Kan ikke beregnes: mangler øvrigt forbrug, beløb: Bilkøb",
        "quality": "unresolved"
       }
-     ]
+     ],
+     "task": {
+      "task_id": "TK-07/assistent/MAAL-BIL",
+      "title_da": "Bilkøb om ca. 10 år er ikke med i investeringsgrundlaget",
+      "subtitle_da": null,
+      "area": "budget",
+      "areas_related": [
+       "investment"
+      ],
+      "first_question_da": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "merged_card_ids": [],
+      "merged_into": null,
+      "critical": true,
+      "basis": null
+     }
     },
     "missing": [],
     "calc_ids": [
@@ -8435,7 +8813,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -8555,7 +8933,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -8671,7 +9049,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -8796,7 +9174,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -8914,7 +9292,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",
@@ -9034,7 +9412,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "bc4dae607475513f"
+      "pipeline_hash": "4f9e2a70efce1339"
      },
      {
       "step": "5 dokumentation",

@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.4",
+ "format_version": "1.5",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-14T07:00:00+01:00",
@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "1ba938d"
+  "git_sha": "6d05b8d"
  },
  "case": {
   "customer_case_id": "TK-05",
@@ -362,6 +362,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-05/historik/OPF-H1-T2",
+     "title_da": "Følg op: booke møde med pensionsspecialist",
+     "subtitle_da": "Uløst fra mødet 18/6 2026",
+     "area": "pension",
+     "areas_related": [],
+     "first_question_da": "Vi nåede ikke det, vi lovede sidst. Hvornår passer det, at vi gør det færdigt?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -548,6 +560,18 @@
       "basis": null
      },
      "escalation": "Investering"
+    },
+    "task": {
+     "task_id": "TK-05/inv/INV-ANDEL",
+     "title_da": "Vurdér investeringsrisikoen",
+     "subtitle_da": "Aktieandel 30,0 procentpoint over rammen for Middel",
+     "area": "investment",
+     "areas_related": [],
+     "first_question_da": "Passer den nuværende risiko til, hvad du ønsker, og hvornår skal du bruge pengene?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -739,6 +763,21 @@
      },
      "escalation": "Investering",
      "notes_for_adviser": "Lovgrundlag: BEK nr. 760 af 14/06/2024 § 9 (læst 7/12 2026). [verificeres af Compliance]"
+    },
+    "task": {
+     "task_id": "TK-05/inv/INV-SAMLET",
+     "title_da": "Se formuen samlet",
+     "subtitle_da": "Frit depot er 17,8 % af 2.452.660 kr.",
+     "area": "wealth",
+     "areas_related": [
+      "investment",
+      "pension"
+     ],
+     "first_question_da": "Hvordan er din pension investeret, og hvor stort et fald i hele formuen kan du leve med?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -908,6 +947,18 @@
      },
      "escalation": "Investering",
      "notes_for_adviser": "2027: gældende lov giver loft på 179.300 kr.; aftalen af 12/11 2026 (ikke vedtaget) 257.300 kr. Må ikke loves. Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-05/skat/OPT-02",
+     "title_da": "Overvej aktiesparekonto",
+     "subtitle_da": "Lavere skat på aktieafkast end i frit depot",
+     "area": "tax",
+     "areas_related": [],
+     "first_question_da": "Har du allerede en aktiesparekonto, og hvor meget har du sat ind i år?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -1047,6 +1098,20 @@
      },
      "escalation": "Pension",
      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-05/skat/OPT-09",
+     "title_da": "Overvej ekstra pensionsindbetaling",
+     "subtitle_da": "Højere lofter tæt på folkepensionsalder",
+     "area": "tax",
+     "areas_related": [
+      "pension"
+     ],
+     "first_question_da": "Hvornår når du folkepensionsalderen, og hvor meget er der indbetalt på aldersopsparing i år?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -1187,6 +1252,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-05/budget/BUD-RAAD",
+     "title_da": "Gennemgå rådighedsbeløbet",
+     "subtitle_da": "13.052 kr. pr. måned",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    }
   ],
@@ -1355,6 +1432,18 @@
       "basis": null
      },
      "escalation": "Pension"
+    },
+    "task": {
+     "task_id": "TK-05/pension/PEN-STOP",
+     "title_da": "Afklar pensionering som 64-årig",
+     "subtitle_da": "Udbetalingsvilkår mangler",
+     "area": "pension",
+     "areas_related": [],
+     "first_question_da": "Må vi hente dine pensionsoplysninger fra PensionsInfo?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    }
   ]
@@ -2136,6 +2225,42 @@
   "annual_high": 6100.0,
   "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
  },
+ "task_overview": {
+  "version": "0.1.0",
+  "basis": "A-062 (foreløbig)",
+  "total": 6,
+  "areas": [
+   {
+    "area": "pension",
+    "area_da": "Pension",
+    "role": "primary",
+    "role_da": "primært",
+    "count": 4
+   },
+   {
+    "area": "investment",
+    "area_da": "Investering",
+    "role": "related",
+    "role_da": "relateret",
+    "count": 2
+   },
+   {
+    "area": "tax",
+    "area_da": "Skat",
+    "role": "derived",
+    "role_da": "afledt",
+    "count": 2
+   },
+   {
+    "area": "wealth",
+    "area_da": "Formue",
+    "role": "possible",
+    "role_da": "muligt",
+    "count": 1
+   }
+  ],
+  "merged": []
+ },
  "pension_timeline": {
   "version": "0.1.0",
   "assumption": "A-061",
@@ -2308,7 +2433,12 @@
    "step": "prioritering",
    "version": "0.3.0",
    "parameters": "A-053 (foreløbig)"
+  },
+  {
+   "step": "opgaver",
+   "version": "0.1.0",
+   "merged": 0
   }
  ],
- "content_hash": "3b28cd1da0186d51"
+ "content_hash": "b3f94f2be27b20c5"
 }

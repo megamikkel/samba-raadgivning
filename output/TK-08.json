@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.4",
+ "format_version": "1.5",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-09T07:00:00+01:00",
@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "1ba938d"
+  "git_sha": "6d05b8d"
  },
  "case": {
   "customer_case_id": "TK-08",
@@ -296,6 +296,18 @@
      "conditions": [
       "De aktuelle vilkår for kundens pensionsordning er indhentet (se kortet om vilkår)."
      ]
+    },
+    "task": {
+     "task_id": "TK-08/pension/PEN-OVERF",
+     "title_da": "Vurdér overførsel af ratepensionen",
+     "subtitle_da": "Skattefri efter reglerne; tjek aldersgrænsen",
+     "area": "pension",
+     "areas_related": [],
+     "first_question_da": "Hvad er vigtigst for dig ved en flytning: omkostninger, samling eller udbetalingen?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -435,6 +447,20 @@
      },
      "escalation": "Pension",
      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-08/skat/OPT-09",
+     "title_da": "Overvej ekstra pensionsindbetaling",
+     "subtitle_da": "Højere lofter tæt på folkepensionsalder",
+     "area": "tax",
+     "areas_related": [
+      "pension"
+     ],
+     "first_question_da": "Hvornår når du folkepensionsalderen, og hvor meget er der indbetalt på aldersopsparing i år?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -567,6 +593,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-08/budget/BUD-RAAD",
+     "title_da": "Gennemgå rådighedsbeløbet",
+     "subtitle_da": "15.000 kr. pr. måned",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    }
   ],
@@ -735,6 +773,18 @@
      "conditions": [
       "De aktuelle vilkår for kundens pensionsordning er indhentet (se kortet om vilkår)."
      ]
+    },
+    "task": {
+     "task_id": "TK-08/pension/PEN-UDBET",
+     "title_da": "Afklar tidligste udbetalingsalder",
+     "subtitle_da": "Kan være 65 år, ikke 60; afhænger af overførslen",
+     "area": "pension",
+     "areas_related": [],
+     "first_question_da": "Var din gamle ordning en arbejdsgiverordning, og har du overført andre ordninger til den nye?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -900,6 +950,18 @@
      "conditions": [
       "De aktuelle vilkår for kundens pensionsordning er indhentet (se kortet om vilkår)."
      ]
+    },
+    "task": {
+     "task_id": "TK-08/pension/PEN-STOP",
+     "title_da": "Afklar pensionering som 62-årig",
+     "subtitle_da": "Udbetalingsvilkår mangler",
+     "area": "pension",
+     "areas_related": [],
+     "first_question_da": "Må vi hente dine pensionsoplysninger fra PensionsInfo?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -1045,6 +1107,18 @@
      },
      "escalation": "Pension",
      "notes_for_adviser": "Lovgrundlag: PBL § 1 a, note 1 til § 1 a og § 42 A (LBK 1243/2024). [verificeres af Compliance]"
+    },
+    "task": {
+     "task_id": "TK-08/pension/PEN-VILKAAR",
+     "title_da": "Indhent aktuelle pensionsvilkår",
+     "subtitle_da": "Pensionsbrevet fra 2016 kan ikke bruges",
+     "area": "pension",
+     "areas_related": [],
+     "first_question_da": "Må vi indhente de aktuelle vilkår for ordning B hos Fiktiv Pension B A/S?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -1186,6 +1260,18 @@
      },
      "escalation": null,
      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-08/skat/SKAT-GRUNDLAG",
+     "title_da": "Indhent skattegrundlag",
+     "subtitle_da": "Nettokapitalindkomst mangler",
+     "area": "tax",
+     "areas_related": [],
+     "first_question_da": "Må vi se din forskudsopgørelse for i år?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    }
   ]
@@ -1857,6 +1943,28 @@
   "annual_high": 18500.0,
   "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
  },
+ "task_overview": {
+  "version": "0.1.0",
+  "basis": "A-062 (foreløbig)",
+  "total": 5,
+  "areas": [
+   {
+    "area": "pension",
+    "area_da": "Pension",
+    "role": "primary",
+    "role_da": "primært",
+    "count": 5
+   },
+   {
+    "area": "tax",
+    "area_da": "Skat",
+    "role": "derived",
+    "role_da": "afledt",
+    "count": 1
+   }
+  ],
+  "merged": []
+ },
  "pension_timeline": {
   "version": "0.1.0",
   "assumption": "A-061",
@@ -1984,7 +2092,12 @@
    "step": "prioritering",
    "version": "0.3.0",
    "parameters": "A-053 (foreløbig)"
+  },
+  {
+   "step": "opgaver",
+   "version": "0.1.0",
+   "merged": 0
   }
  ],
- "content_hash": "a2eba40993f9e0f9"
+ "content_hash": "8cc7b2981ae1d17f"
 }

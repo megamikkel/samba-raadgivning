@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.4",
+ "format_version": "1.5",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-14T07:00:00+01:00",
@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "1ba938d"
+  "git_sha": "6d05b8d"
  },
  "case": {
   "customer_case_id": "TK-03",
@@ -411,6 +411,18 @@
       "basis": null
      },
      "escalation": "Investering"
+    },
+    "task": {
+     "task_id": "TK-03/inv/INV-ANDEL",
+     "title_da": "Vurdér investeringsrisikoen",
+     "subtitle_da": "Aktieandel 100,0 % · profil Høj",
+     "area": "investment",
+     "areas_related": [],
+     "first_question_da": "Passer den nuværende risiko til, hvad du ønsker, og hvornår skal du bruge pengene?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -602,6 +614,21 @@
      },
      "escalation": "Investering",
      "notes_for_adviser": "Lovgrundlag: BEK nr. 760 af 14/06/2024 § 9 (læst 7/12 2026). [verificeres af Compliance]"
+    },
+    "task": {
+     "task_id": "TK-03/inv/INV-SAMLET",
+     "title_da": "Se formuen samlet",
+     "subtitle_da": "Frit depot er 24,7 % af 675.940 kr.",
+     "area": "wealth",
+     "areas_related": [
+      "investment",
+      "pension"
+     ],
+     "first_question_da": "Hvordan er din pension investeret, og hvor stort et fald i hele formuen kan du leve med?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -725,6 +752,20 @@
      },
      "escalation": null,
      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-03/skat/OPT-05",
+     "title_da": "Forklar rentefradragets værdi",
+     "subtitle_da": "Mindre værd end mange tror",
+     "area": "tax",
+     "areas_related": [
+      "housing"
+     ],
+     "first_question_da": "Hvilken kommune bor du i, og er du medlem af folkekirken?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -866,6 +907,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-03/budget/BUD-RAAD",
+     "title_da": "Gennemgå husstandens rådighedsbeløb",
+     "subtitle_da": "40.887 kr. pr. måned",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -1032,6 +1085,18 @@
      },
      "escalation": null,
      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-03/skat/OPT-07",
+     "title_da": "Overvej børneopsparing",
+     "subtitle_da": "Skattefrit afkast og årligt indskudsrum",
+     "area": "tax",
+     "areas_related": [],
+     "first_question_da": "Har børnene en børneopsparing, og er der indbetalt i år?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    },
    {
@@ -1199,6 +1264,18 @@
      },
      "escalation": null,
      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-03/skat/OPT-04",
+     "title_da": "Udnyt fælles skattegrænser",
+     "subtitle_da": "Ægtefæller kan dele grænser og fradrag",
+     "area": "tax",
+     "areas_related": [],
+     "first_question_da": "Står jeres depoter og lån i begges navne, eller hos den ene?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": false,
+     "basis": null
     }
    }
   ],
@@ -1345,6 +1422,20 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-03/bolig/BOL-RENTE",
+     "title_da": "Vurdér rentebinding",
+     "subtitle_da": "Variabel rente 3,25 % på 896.000 kr.",
+     "area": "housing",
+     "areas_related": [
+      "budget"
+     ],
+     "first_question_da": "Hvilken lånetype og restløbetid har I, og hvor stor en rentestigning kan budgettet bære?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -1487,6 +1578,18 @@
      },
      "escalation": null,
      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-03/skat/OPT-02",
+     "title_da": "Afklar aktiesparekonto",
+     "subtitle_da": "Kræver fuld skattepligt til Danmark",
+     "area": "tax",
+     "areas_related": [],
+     "first_question_da": "Er du fuldt skattepligtig til Danmark?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -1628,6 +1731,18 @@
      },
      "escalation": "Skattefunktion",
      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    },
+    "task": {
+     "task_id": "TK-03/skat/DQ-01",
+     "title_da": "Afklar skattemæssigt hjemsted",
+     "subtitle_da": "Uafklaret i data",
+     "area": "tax",
+     "areas_related": [],
+     "first_question_da": "Er du fuldt skattepligtig til Danmark, og har du dokumentation for det?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    },
    {
@@ -1773,6 +1888,18 @@
       "basis": null
      },
      "escalation": null
+    },
+    "task": {
+     "task_id": "TK-03/budget/BUD-NETTO",
+     "title_da": "Afklar husstandens indkomst",
+     "subtitle_da": "Kan ikke bruges som kundens egen",
+     "area": "budget",
+     "areas_related": [],
+     "first_question_da": "Hvad er din egen nettoløn, og må vi bruge din partners oplysninger?",
+     "merged_card_ids": [],
+     "merged_into": null,
+     "critical": true,
+     "basis": null
     }
    }
   ]
@@ -2616,6 +2743,56 @@
   "annual_high": 1500.0,
   "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
  },
+ "task_overview": {
+  "version": "0.1.0",
+  "basis": "A-062 (foreløbig)",
+  "total": 7,
+  "areas": [
+   {
+    "area": "housing",
+    "area_da": "Bolig",
+    "role": "primary",
+    "role_da": "primært",
+    "count": 2
+   },
+   {
+    "area": "investment",
+    "area_da": "Investering",
+    "role": "related",
+    "role_da": "relateret",
+    "count": 2
+   },
+   {
+    "area": "tax",
+    "area_da": "Skat",
+    "role": "derived",
+    "role_da": "afledt",
+    "count": 4
+   },
+   {
+    "area": "pension",
+    "area_da": "Pension",
+    "role": "derived",
+    "role_da": "afledt",
+    "count": 1
+   },
+   {
+    "area": "budget",
+    "area_da": "Privatøkonomi",
+    "role": "derived",
+    "role_da": "afledt",
+    "count": 1
+   },
+   {
+    "area": "wealth",
+    "area_da": "Formue",
+    "role": "possible",
+    "role_da": "muligt",
+    "count": 1
+   }
+  ],
+  "merged": []
+ },
  "pension_timeline": null,
  "legal_instances": [
   {
@@ -2759,7 +2936,12 @@
    "step": "prioritering",
    "version": "0.3.0",
    "parameters": "A-053 (foreløbig)"
+  },
+  {
+   "step": "opgaver",
+   "version": "0.1.0",
+   "merged": 0
   }
  ],
- "content_hash": "d9d812723717dd4c"
+ "content_hash": "9d3c4c6c79541d13"
 }
