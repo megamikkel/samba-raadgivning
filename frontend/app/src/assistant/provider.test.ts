@@ -23,11 +23,13 @@ describe('forudberegnede svar findes for alle eksempler og alle kunder', () => {
       }
     }
   })
-  it('svaret bærer spørgsmålet og simuleringsmærket', async () => {
+  it('svaret bærer spørgsmålet og kildeangivelsen (forudberegnet af Claude)', async () => {
     const prov = new SimulatedProvider(INDEX, 0)
     const a = await prov.ask(CASES['TK-07'], 'Bilkøb til 250.000 kr. om 3 år')
     expect(a.question).toBe('Bilkøb til 250.000 kr. om 3 år')
-    expect(a.simulated).toBe(true)
+    expect(a.summary_source).toBe('claude')
+    expect(a.simulated).toBe(false)
+    expect(a.language_model).toMatch(/Claude Sonnet 5\.5/)
     expect(a.simulation_note).toMatch(/ikke regnet med/)
     expect(a.proposed_item?.card.headline).toMatch(/3 år/)
     expect(JSON.stringify(a)).not.toMatch(/"score"\s*:\s*\d/)
