@@ -3,6 +3,7 @@
 
 import type { Overview } from '../../domain/overview'
 import { ROLE_DA, ROLE_LONG_DA } from '../../domain/overview'
+import { AreaMark } from './AreaMark'
 
 export function AreaOverview({ overview, area, onArea }: { overview: Overview; area: string | null; onArea: (a: string | null) => void }) {
   const cur = overview.areas.find((a) => a.key === area)
@@ -17,7 +18,7 @@ export function AreaOverview({ overview, area, onArea }: { overview: Overview; a
           <button key={a.key} type="button" className={`ra-area ra-area-${a.role}`} aria-pressed={area === a.key} title={ROLE_LONG_DA[a.role]}
             onClick={() => onArea(area === a.key ? null : a.key)} data-testid={`area-${a.key}`}
             aria-label={`${a.label}, ${ROLE_DA[a.role]}, ${a.count} ${a.count === 1 ? 'punkt' : 'punkter'}`}>
-            {a.label} <span className="ra-area-role">{ROLE_DA[a.role]}</span> <span className="ra-area-n">{a.count}</span>
+            <AreaMark area={a.key} label={false} />{a.label} <span className="ra-area-role">{ROLE_DA[a.role]}</span> <span className="ra-area-n">{a.count}</span>
           </button>
         ))}
       </div>

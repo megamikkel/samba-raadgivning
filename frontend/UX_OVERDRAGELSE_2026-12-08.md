@@ -30,6 +30,9 @@ Under kundens mødeønske: `Alle 11 · Investering primært 7 · Pension primær
 
 Et punkt tæller under sit eget område og under områderne i sine facetter; "Alle" tæller hvert punkt én gang. Klik filtrerer listen uden at ændre afkrydsning, udfald eller rækkefølge; lovkrav og frister fra andre områder står fortsat ("Obligatorisk forudsætning"). Flyt op/ned virker også under filter (byt med nærmeste synlige nabo i hele gruppen).
 
+### Symbol og farve pr. fagområde (DD-25)
+Brugerens ønske 8/12: hvert område har et fast symbol og en dæmpet farve, både i overblikkets knapper og under hvert punkts titel (fx ◆ Investering ▬ Skat ved "Gevinst og tab ved et salg"). Symbol og navn står altid sammen, så farven aldrig er eneste kendetegn.
+
 ### Sammenlægning af relaterede observationer (DD-22)
 Regel: kort A henviser i sit belæg til kort B, B er en datamangel, en modstrid eller et lovkrav (eller A er et lovkrav), og de deler fagområde → én handling under det højest placerede kort. Rammer tre sager:
 

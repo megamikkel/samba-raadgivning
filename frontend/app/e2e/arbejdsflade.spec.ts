@@ -311,3 +311,11 @@ test('UX: fastgjort nøgletal følger med til boligcasen uden at skjule dens bol
   await expect(kf.getByTestId('kf-compare')).toHaveCount(0)                               // ingen investeringsskala
   await expect(kf.getByTestId('kf-pen.tilbagetraek')).toBeVisible()                       // fastgjort, oven i forslaget
 })
+
+test('UX: hvert punkt og hvert område har fagområdets symbol med tekst (DD-25)', async ({ page }) => {
+  await open(page, 'B', 'TK-07')
+  await expect(page.getByTestId('area-tax').locator('.ra-mark-tax')).toHaveCount(1)
+  const tags = page.getByTestId('tags-TK-07/inv/INV-SALG')
+  await expect(tags.locator('.ra-mark-investment')).toContainText('Investering')
+  await expect(tags.locator('.ra-mark-tax')).toContainText('Skat')
+})

@@ -291,3 +291,18 @@
 .kf-pin { grid-column: 3; grid-row: 1; justify-self: end; background: none; border: 1px solid var(--s-line-strong); border-radius: var(--s-radius-pill); font-size: 10.5px; padding: 1px 7px; color: var(--s-label); cursor: pointer; align-self: center; }
 .kf-pin[aria-pressed='true'] { background: var(--s-teal); border-color: var(--s-teal); color: #fff; }
 .kf-pin:focus-visible { outline: none; box-shadow: var(--s-focus); }
+
+/* Fagområdets mærke (DD-25): symbol + dæmpet farve + tekst. Ingen rød, brun eller teal (de bærer faglig betydning). */
+.ra-mark { --mark: #6f6f6f; display: inline-flex; align-items: center; gap: 4px; color: var(--s-text); font-size: 11px; }
+.ra-mark-sym { display: inline-block; width: 8px; height: 8px; background: var(--mark); flex: none; }
+.ra-mark-investment { --mark: #3b6ea5; } .ra-mark-investment .ra-mark-sym { transform: rotate(45deg) scale(.85); }        /* ◆ */
+.ra-mark-pension { --mark: #7a5a9e; }    .ra-mark-pension .ra-mark-sym { border-radius: 50%; }                              /* ● */
+.ra-mark-housing { --mark: #5f7a2b; }                                                                                          /* ■ */
+.ra-mark-budget { --mark: #56616b; }     .ra-mark-budget .ra-mark-sym { width: 9px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }  /* ▲ */
+.ra-mark-tax { --mark: #a0527a; }        .ra-mark-tax .ra-mark-sym { width: 10px; height: 4px; border-radius: 2px; }          /* ▬ */
+.ra-mark-products { --mark: #6f6f6f; }   .ra-mark-products .ra-mark-sym { background: none; border: 2px solid var(--mark); border-radius: 50%; width: 5px; height: 5px; } /* ○ */
+.ra-marks { display: inline-flex; flex-wrap: wrap; gap: 2px 8px; margin-right: 4px; }
+.ra-tags .ra-mark { color: var(--s-text-muted); }
+.ra-area .ra-mark { margin-right: 1px; }
+.ra-area[aria-pressed='true'] .ra-mark-sym { outline: 1.5px solid #fff; outline-offset: 1px; }
+.ra-area[aria-pressed='true'] .ra-mark-products .ra-mark-sym { border-color: #fff; }

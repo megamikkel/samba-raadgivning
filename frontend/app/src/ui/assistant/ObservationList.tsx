@@ -7,6 +7,8 @@ import { useState } from 'react'
 import type { CaseModel, ObsItem } from '../../domain/adapter'
 import { arrange, effectiveOutcome, isSelected, planChanged, type WorkState } from '../../domain/state'
 import type { PlanOutcome } from '../../domain/types'
+import { areasOf } from '../../domain/overview'
+import { AreaMarks } from './AreaMark'
 import { AddedNote, DecisiveLine, DutyLine, HistoryLine, KindLine, MergedList, OpportunityLine, Observation, PlanControls, PlanLine, QuestionLine, SelectBox, Title, WhyLink } from './parts'
 
 export type Variant = 'A' | 'B' | 'C'
@@ -155,9 +157,7 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: open
             <span className="ra-chev" aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
             <Title item={o} />
           </button>
-          {!isOpen && tg.length > 0 && (
-            <p className="ra-tags">{tg.map((x) => <span key={x.text} title={x.title} data-testid={x.kind === 'opp' ? `opp-${o.id}` : undefined} className={x.kind ? `ra-tag ra-tag-${x.kind}` : 'ra-tag'}>{x.text}</span>)}</p>
-          )}
+          <p className="ra-tags" data-testid={`tags-${o.id}`}><AreaMarks areas={areasOf(o)} />{!isOpen && tg.map((x) => <span key={x.text} title={x.title} data-testid={x.kind === 'opp' ? `opp-${o.id}` : undefined} className={x.kind ? `ra-tag ra-tag-${x.kind}` : 'ra-tag'}>{x.text}</span>)}</p>
           {isOpen && (
             <div className="ra-b-body">
               {o.merged.length ? <MergedList item={o} /> : <Observation item={o} clamp={false} />}
