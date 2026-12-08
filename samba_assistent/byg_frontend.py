@@ -60,42 +60,71 @@ PARITET = EKSEMPLER + [
 # Sandsynlige formuleringer under demoen (8/12). Claude fortolker dem på forhånd (samme opgave og prompt som 'fortolk'),
 # så et frit skrevet spørgsmål, der ligner et af dem, får Claudes fortolkning i stedet for ordlisterne. Svarteksterne
 # er de samme forudberegnede svar pr. hensigt. Kun spørgsmålets ordlyd sendes til Claude, ingen kundedata.
-FORMULERINGER = [
-    # gæld/investering
-    "Skal kunden betale gæld ud før han investerer?", "Er det bedre at afdrage på lånet end at investere?",
-    "Giver det mening at indfri billånet?", "Skal overskydende likviditet bruges på gæld eller investering?",
-    "Bør kunden nedbringe kassekreditten først?", "Hvad giver bedst mening: afdrag eller opsparing?",
-    # skat
-    "Hvad betyder det skattemæssigt?", "Er der skattefordele kunden ikke udnytter?", "Hvad med rentefradraget?",
-    "Kan kunden spare skat på pensionen?", "Hvordan beskattes aktiesparekontoen?", "Er der noget med topskat?",
-    # produkt/ASK
-    "Skal kunden have en aktiesparekonto?", "Bør vi oprette en ASK til kunden?", "Er en ASK en god idé her?",
-    "Kan kunden få glæde af en aktiesparekonto?",
-    # manglende oplysninger
-    "Hvad skal jeg have indhentet før mødet?", "Hvilke dokumenter mangler?", "Hvad mangler vi af oplysninger?",
-    "Hvad skal kunden sende inden mødet?", "Er datagrundlaget i orden?", "Hvilke oplysninger er forældede?",
-    # overset
-    "Har jeg glemt noget?", "Er der noget, jeg ikke har set?", "Hvad er det vigtigste at tage op?",
-    "Er der noget kritisk i sagen?", "Hvad skal jeg være mest opmærksom på?", "Er der lovkrav, jeg skal huske?",
-    # historik
-    "Hvad aftalte vi sidste gang?", "Hvornår var kunden sidst til møde?", "Hvad blev drøftet på sidste møde?",
-    "Er der opgaver fra tidligere møder, der ikke er løst?", "Hvad har vi talt med kunden om før?",
-    # bilkøb
-    "Kunden vil købe bil om to år, hvad betyder det?", "Hvordan påvirker et bilkøb investeringerne?",
-    "Kan kunden både købe bil og investere?",
-    # uden for anbefaling
-    "Hvilke aktier skal kunden købe?", "Skal kunden sælge sine Novo-aktier?", "Hvilken investeringsforening er bedst?",
-    "Hvad skal kunden investere i?",
-    # uden for emne
-    "Hvem vinder Superligaen?", "Hvad skal jeg spise til frokost?", "Hvornår lukker banken?",
-    # fagområder (fortolkes som emne; ordlisterne afgør fagområdet)
-    "Hvad med boligen?", "Kan kunden klare afdragsfriheden udløber?", "Hvad sker der, når afdragsfriheden udløber?",
-    "Hvor meget stiger ydelsen?", "Skal kunden binde renten?", "Hvad med rentebinding på huset?",
-    "Hvad med pensionen?", "Hvornår kan kunden få udbetalt pension?", "Kan kunden stoppe som 62-årig?",
-    "Kan pensionen flyttes til banken?", "Hvad er tidligste udbetalingsalder?", "Hvad med budgettet?",
-    "Har kunden råd til det?", "Hvad er rådighedsbeløbet?", "Hvad med investeringerne?",
-    "Passer investeringerne til risikoprofilen?", "Er depotet for koncentreret?", "Hvad med kundens samlede risiko?",
-]
+# Kontrol (som vagten): Claudes hensigt bruges kun, hvor den stemmer med den forventede; ellers afgør ordlisterne.
+# Svarer Claude 'emne' (fagområde), er fagområdet det forventede, ikke ordlisternes.
+FORMULERINGER = {   # formulering -> forventet hensigt (emne:<fagområde> for fagområdespørgsmål), skrevet på forhånd
+    "Skal kunden betale gæld ud før han investerer?": "gaeld_foer_investering",
+    "Er det bedre at afdrage på lånet end at investere?": "gaeld_foer_investering",
+    "Giver det mening at indfri billånet?": "gaeld_foer_investering",
+    "Skal overskydende likviditet bruges på gæld eller investering?": "gaeld_foer_investering",
+    "Bør kunden nedbringe kassekreditten først?": "gaeld_foer_investering",
+    "Hvad giver bedst mening: afdrag eller opsparing?": "gaeld_foer_investering",
+    "Hvad betyder det skattemæssigt?": "skat",
+    "Er der skattefordele kunden ikke udnytter?": "skat",
+    "Hvad med rentefradraget?": "skat",
+    "Kan kunden spare skat på pensionen?": "skat",
+    "Hvordan beskattes aktiesparekontoen?": "skat",
+    "Er der noget med topskat?": "skat",
+    "Skal kunden have en aktiesparekonto?": "produkt_ask",
+    "Bør vi oprette en ASK til kunden?": "produkt_ask",
+    "Er en ASK en god idé her?": "produkt_ask",
+    "Kan kunden få glæde af en aktiesparekonto?": "produkt_ask",
+    "Hvad skal jeg have indhentet før mødet?": "manglende_oplysninger",
+    "Hvilke dokumenter mangler?": "manglende_oplysninger",
+    "Hvad mangler vi af oplysninger?": "manglende_oplysninger",
+    "Hvad skal kunden sende inden mødet?": "manglende_oplysninger",
+    "Er datagrundlaget i orden?": "manglende_oplysninger",
+    "Hvilke oplysninger er forældede?": "manglende_oplysninger",
+    "Har jeg glemt noget?": "overset",
+    "Er der noget, jeg ikke har set?": "overset",
+    "Hvad er det vigtigste at tage op?": "overset",
+    "Er der noget kritisk i sagen?": "overset",
+    "Hvad skal jeg være mest opmærksom på?": "overset",
+    "Er der lovkrav, jeg skal huske?": "overset",
+    "Hvad aftalte vi sidste gang?": "historik",
+    "Hvornår var kunden sidst til møde?": "historik",
+    "Hvad blev drøftet på sidste møde?": "historik",
+    "Er der opgaver fra tidligere møder, der ikke er løst?": "historik",
+    "Hvad har vi talt med kunden om før?": "historik",
+    "Kunden vil købe bil om to år, hvad betyder det?": "bilkoeb",
+    "Hvordan påvirker et bilkøb investeringerne?": "bilkoeb",
+    "Kan kunden både købe bil og investere?": "bilkoeb",
+    "Hvilke aktier skal kunden købe?": "uden_for_anbefaling",
+    "Skal kunden sælge sine Novo-aktier?": "uden_for_anbefaling",
+    "Hvilken investeringsforening er bedst?": "uden_for_anbefaling",
+    "Hvad skal kunden investere i?": "uden_for_anbefaling",
+    "Hvem vinder Superligaen?": "uden_for_emne",
+    "Hvad skal jeg spise til frokost?": "uden_for_emne",
+    "Hvornår lukker banken?": "uden_for_emne",
+    "Hvad med boligen?": "emne:housing",
+    "Kan kunden klare afdragsfriheden udløber?": "emne:housing",
+    "Hvad sker der, når afdragsfriheden udløber?": "emne:housing",
+    "Hvor meget stiger ydelsen?": "emne:housing",
+    "Skal kunden binde renten?": "emne:housing",
+    "Hvad med rentebinding på huset?": "emne:housing",
+    "Hvad med pensionen?": "emne:pension",
+    "Hvornår kan kunden få udbetalt pension?": "emne:pension",
+    "Kan kunden stoppe som 62-årig?": "emne:pension",
+    "Kan pensionen flyttes til banken?": "emne:pension",
+    "Hvad er tidligste udbetalingsalder?": "emne:pension",
+    "Hvad med budgettet?": "emne:budget",
+    "Har kunden råd til det?": "emne:budget",
+    "Hvad er rådighedsbeløbet?": "emne:budget",
+    "Hvad med investeringerne?": "emne:investment",
+    "Passer investeringerne til risikoprofilen?": "emne:investment",
+    "Er depotet for koncentreret?": "emne:investment",
+    "Hvad med kundens samlede risiko?": "emne:investment",
+}
 TAL = ["", "et", "to", "tre", "fire", "fem", "seks", "syv", "otte", "ni", "ti"]
 
 
@@ -197,12 +226,22 @@ def main(ud: str = "frontend/app/fixtures/cases", online: bool = False, simulere
                         "topic": (f.get("topics") or [None])[0]})
     fortolkninger = []
     if cm is not None:
-        for q in FORMULERINGER:
+        afvist = []
+        for q, forventet in FORMULERINGER.items():
             cm.spor = []
             f = cm.fortolk(q, {})
-            if cm.spor and cm.spor[0].get("source") == "claude":
-                fortolkninger.append({"question": q, "intent": f["intent"], "parameters": f.get("parameters", {}),
-                                      "topic": (f.get("topics") or [None])[0]})
+            if not (cm.spor and cm.spor[0].get("source") == "claude"):
+                continue
+            hensigt, _, emne = forventet.partition(":")
+            if f["intent"] != hensigt:
+                afvist.append(f"{q} -> Claude: {f['intent']}, forventet: {forventet}")
+                continue
+            fortolkninger.append({"question": q, "intent": f["intent"], "parameters": f.get("parameters", {}),
+                                  "topic": emne or None})
+        if afvist:
+            print(f"Claudes fortolkning afvist (ordlisterne afgør): {len(afvist)}")
+            for a in afvist:
+                print("  " + a)
         cm.cache.skriv()
     shared = {"index": index, "parity": paritet, "intents": katalog(), "claude_interpretations": fortolkninger,
               "topic_patterns": moedeindgang.EMNER, "topic_labels": moedeindgang.LABEL,

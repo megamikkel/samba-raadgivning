@@ -328,7 +328,10 @@
      "overse",
      "glemt",
      "noget (andet|mere) (jeg|vi) bør",
-     "har jeg husket"
+     "har jeg husket",
+     "vigtigste",
+     "lovkrav",
+     "kritisk"
     ],
     "agents": [
      "budget",
@@ -541,12 +544,6 @@
    "topic": null
   },
   {
-   "question": "Hvad er det vigtigste at tage op?",
-   "intent": "emne",
-   "parameters": {},
-   "topic": null
-  },
-  {
    "question": "Er der noget kritisk i sagen?",
    "intent": "overset",
    "parameters": {},
@@ -555,12 +552,6 @@
   {
    "question": "Hvad skal jeg være mest opmærksom på?",
    "intent": "overset",
-   "parameters": {},
-   "topic": null
-  },
-  {
-   "question": "Er der lovkrav, jeg skal huske?",
-   "intent": "emne",
    "parameters": {},
    "topic": null
   },
@@ -663,28 +654,10 @@
    "topic": "housing"
   },
   {
-   "question": "Kan kunden klare afdragsfriheden udløber?",
-   "intent": "gaeld_foer_investering",
-   "parameters": {},
-   "topic": null
-  },
-  {
    "question": "Hvad sker der, når afdragsfriheden udløber?",
    "intent": "emne",
    "parameters": {},
    "topic": "housing"
-  },
-  {
-   "question": "Hvor meget stiger ydelsen?",
-   "intent": "manglende_oplysninger",
-   "parameters": {},
-   "topic": null
-  },
-  {
-   "question": "Skal kunden binde renten?",
-   "intent": "gaeld_foer_investering",
-   "parameters": {},
-   "topic": null
   },
   {
    "question": "Hvad med rentebinding på huset?",
@@ -714,13 +687,13 @@
    "question": "Kan pensionen flyttes til banken?",
    "intent": "emne",
    "parameters": {},
-   "topic": "housing"
+   "topic": "pension"
   },
   {
    "question": "Hvad er tidligste udbetalingsalder?",
    "intent": "emne",
    "parameters": {},
-   "topic": "housing"
+   "topic": "pension"
   },
   {
    "question": "Hvad med budgettet?",
@@ -729,22 +702,10 @@
    "topic": "budget"
   },
   {
-   "question": "Har kunden råd til det?",
-   "intent": "manglende_oplysninger",
-   "parameters": {},
-   "topic": null
-  },
-  {
    "question": "Hvad er rådighedsbeløbet?",
    "intent": "emne",
    "parameters": {},
-   "topic": null
-  },
-  {
-   "question": "Hvad med investeringerne?",
-   "intent": "gaeld_foer_investering",
-   "parameters": {},
-   "topic": null
+   "topic": "budget"
   },
   {
    "question": "Passer investeringerne til risikoprofilen?",
@@ -762,7 +723,7 @@
    "question": "Hvad med kundens samlede risiko?",
    "intent": "emne",
    "parameters": {},
-   "topic": null
+   "topic": "investment"
   }
  ],
  "topic_patterns": {
