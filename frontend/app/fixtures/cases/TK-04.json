@@ -3423,8 +3423,8 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Bør kunden afvikle gæld før investering?",
     "intent": {
@@ -3594,7 +3594,7 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Materialet kan ikke afgøre, om gælden bør afvikles før investering, da renten på billånet i Lån & Spar (239.000 kr.) ikke er registreret. Realkreditlånet på 1.073.000 kr. har en rente på 4 %, men en sammenligning kræver billånets rente.",
     "language_model_calls": [
      {
       "task": "fortolk",
@@ -3602,11 +3602,10 @@
      },
      {
       "task": "formuler",
-      "source": "simuleret",
-      "reason": "mangler i cache"
+      "source": "claude"
      }
     ],
-    "summary_source": "simuleret",
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -8268,8 +8267,8 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-04",
     "question": "Hvad med investeringerne?",
     "intent": {
@@ -8439,7 +8438,7 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "summary": "Materialet kan ikke afgøre, om gælden bør afvikles før investering, da renten på billånet i Lån & Spar (239.000 kr.) ikke er registreret. Realkreditlånet på 1.073.000 kr. har en rente på 4 %, men en sammenligning kræver billånets rente.",
     "language_model_calls": [
      {
       "task": "fortolk",
@@ -8447,11 +8446,10 @@
      },
      {
       "task": "formuler",
-      "source": "simuleret",
-      "reason": "mangler i cache"
+      "source": "claude"
      }
     ],
-    "summary_source": "simuleret",
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -8782,9 +8780,8 @@
    ]
   },
   "plan_brief": {
-   "source": "simuleret",
-   "brief_da": null,
-   "rejected": []
+   "source": "Claude Sonnet 5.5",
+   "brief_da": "Mødet skal først og fremmest handle om, at ny afdragsfrihed kræver, at kunden kan klare et fastforrentet lån med afdrag, og at partnerens indkomst indgår i husstandens nettoindkomst. Indhent før mødet ejendomsværdien, så belåningsgrad og bidrag kan belyses."
   }
  }
 }

@@ -25,6 +25,13 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "00da8783bb11262c695f4513": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om, at fortrydelsesfristen udløber fredag 11/12 2026, og at der skal deponeres 212.500 kr. senest 18/12 2026. Dernæst skal købers finansieringsforbehold afklares straks, da fristen muligvis er i gang. Før mødet skal købers underskriftsdato indhentes."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "016e46c2625d295dd907695f": {
    "task": "formuler",
    "output": {
@@ -217,6 +224,13 @@
     "intent": "gaeld_foer_investering",
     "horizon_years": null,
     "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "137ae962eb088ebff6966541": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om, at ny afdragsfrihed kræver, at kunden kan klare et fastforrentet lån med afdrag, og at partnerens indkomst indgår i husstandens nettoindkomst. Indhent før mødet ejendomsværdien, så belåningsgrad og bidrag kan belyses."
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -434,6 +448,13 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "37004ee999a1f8c8990b487d": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først tage fat på den uløste opgave fra mødet 18/6 2026, nemlig at booke møde med en pensionsspecialist, dernæst på at aktieandelen ligger 30,0 procentpoint over rammen for profil Middel, og på det samlede billede. Der er ikke noget at indhente til de tre første punkter."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "3807a522b152857611f03669": {
    "task": "formuler",
    "output": {
@@ -463,6 +484,13 @@
    "task": "formuler",
    "output": {
     "summary": "Skatteagenten har allerede identificeret 5 skattemæssige punkter til sagen. 4 af dem er endnu ikke foreslået til mødematerialet, så de bør vurderes inden mødet."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "39c23cb3ab8606f0a9db8124": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om, at pensionsbrevet fra 2016 ikke kan bruges, så de aktuelle vilkår skal afklares. Før mødet skal du indhente aktuelle vilkår for ordning B hos Fiktiv Pension B A/S samt afklare, om ordning A var arbejdsgiveradministreret."
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -650,10 +678,24 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "642ab51257e69add535642cf": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om, at aktieandelen er 100,0 % mod profil Høj, dernæst om det frie depot, der er 24,7 % af formuen på 675.940 kr. Tredje punkt er, at rentefradraget er mindre værd, end mange tror. Før mødet skal der ikke indhentes noget til disse punkter."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "64617150b4ea07f1449e4395": {
    "task": "formuler",
    "output": {
     "summary": "Et bilkøb om ca. 3 år er potentielt relevant, men det er ikke dokumenteret, og hvor meget der kan investeres, kan ikke beregnes endnu. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 18.500 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "668e3d9a307ac1e5211ea7f6": {
+   "task": "formuler",
+   "output": {
+    "summary": "Materialet kan ikke afgøre, om gælden bør afvikles før investering, da renten på billånet i Lån & Spar (239.000 kr.) ikke er registreret. Realkreditlånet på 1.073.000 kr. har en rente på 4 %, men en sammenligning kræver billånets rente."
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -746,6 +788,20 @@
    "task": "sammenfat_plan",
    "output": {
     "brief_da": "Mødet skal først og fremmest handle om, at en kreditværdighedsvurdering er påkrævet før en ny kredit, kundens rådighedsbeløb på 3.444 kr. pr. måned og ønsket om 10.000 kr. som buffer. Indhent før mødet opdeling af faste udgifter (kontoudtog eller Betalingsservice) og opslag om betalingsanmærkninger og restancer."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "79361ca73f91cf1527edcd8e": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om at få kundekendskabet på plads, da der ikke kan laves en ny aftale uden legitimation, og dernæst om kreditværdighedsvurderingen. Indhent før mødet gyldig legitimation (pas eller kørekort) og en gældsoversigt fra de andre banker."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "7b3975d8474faa1bb70a262e": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om at opdatere egnethedsvurderingen, før der gives investeringsrådgivning. Dernæst kommer Medico A/S, som er 29,2 % af depotet. Indhent før mødet en opdateret egnethedsvurdering og kundens bæredygtighedspræferencer."
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -1009,6 +1065,13 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "ac7d29ce27af844cf7c3b7fb": {
+   "task": "formuler",
+   "output": {
+    "summary": "Kunden har et billån i Lån & Spar på 78.000 kr. og et realkreditlån på 896.000 kr. med rente 3,25 %. Billånets rente er ikke registreret, så gæld og investering kan ikke sammenlignes endnu; renten skal indhentes først."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "ad312324f930371b2875b47f": {
    "task": "formuler",
    "output": {
@@ -1124,6 +1187,13 @@
    "task": "formuler",
    "output": {
     "summary": "Bilkøbet om ca. 6 år er ikke dokumenteret og indgår ikke i investeringsgrundlaget, så effekten kan ikke beregnes. Der mangler øvrigt forbrug, kundens reserve og bilens pris; registreret opsparing er 190.000 kr."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "b793b7ef933997c4df1a1fad": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om, at en kreditværdighedsvurdering er påkrævet før en ny kredit, og om kundens faktiske rådighedsbeløb på 3.444 kr. pr. måned. Kunden ønsker en kredit på 10.000 kr. som buffer. Indhent før mødet opdeling af faste udgifter samt opslag om betalingsanmærkninger og restancer."
    },
    "served_by": "claude-sonnet-5-5"
   },
