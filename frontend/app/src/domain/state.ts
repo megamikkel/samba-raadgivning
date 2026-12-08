@@ -28,6 +28,8 @@ export interface WorkState {
   log: PlanChange[]
   /** Godkendt mødeplan. Nulstilles, når planen ændres bagefter. */
   planApproved: { at: string; changes: number } | null
+  /** Sat, når en godkendelse er ophævet (af rådgiveren eller af en ændring bagefter), så det kan ses. */
+  planReopened?: { at: string; why: 'fortrudt' | 'ændret' } | null
   selection: Record<string, Selection>
   approved: Record<string, boolean>
   done: Record<string, boolean>
@@ -53,6 +55,7 @@ export type Action =
   | { type: 'setOutcome'; id: string; title: string; from: PlanOutcome; to: PlanOutcome; at: string }
   | { type: 'reorder'; group: string; ids: string[]; id: string; title: string; from: number; to: number; at: string }
   | { type: 'approvePlan'; at: string }
+  | { type: 'unapprovePlan'; at: string }
   | { type: 'figure'; id: string; value: boolean }
   | { type: 'slideOn'; id: string; value: boolean }
   | { type: 'slideOrder'; ids: string[] }
@@ -97,18 +100,20 @@ export function reducer(s: WorkState, a: Action): WorkState {
       const outcome = { ...s.outcome, [a.id]: a.to }
       const sel = a.to === 'prioritize'   // DD-31: Med = på dagsordenen; Måske og Ikke med er ikke
       return {
-        ...s, outcome, planApproved: null,
+        ...s, outcome, planApproved: null, planReopened: reopened(s, a.at),
         selection: { ...s.selection, [a.id]: { selected: sel, by: 'rådgiver' } },
         log: [...s.log, { at: a.at, id: a.id, title: a.title, kind: 'udfald', from: OUTCOME_DA[a.from], to: OUTCOME_DA[a.to] }],
       }
     }
     case 'reorder':
       return {
-        ...s, order: { ...s.order, [a.group]: a.ids }, planApproved: null,
+        ...s, order: { ...s.order, [a.group]: a.ids }, planApproved: null, planReopened: reopened(s, a.at),
         log: [...s.log, { at: a.at, id: a.id, title: a.title, kind: 'flyttet', from: `nr. ${a.from}`, to: `nr. ${a.to}` }],
       }
     case 'approvePlan':
-      return { ...s, planApproved: { at: a.at, changes: s.log.length } }
+      return { ...s, planApproved: { at: a.at, changes: s.log.length }, planReopened: null }
+    case 'unapprovePlan':
+      return s.planApproved ? { ...s, planApproved: null, planReopened: { at: a.at, why: 'fortrudt' } } : s
     case 'figure':
       return { ...s, figures: { ...s.figures, [a.id]: a.value } }
     case 'slideOn':
@@ -121,6 +126,11 @@ export function reducer(s: WorkState, a: Action): WorkState {
       return rest
     }
   }
+}
+
+/** En ændring efter godkendelsen ophæver den synligt; ellers bevares en tidligere besked. */
+function reopened(s: WorkState, at: string): WorkState['planReopened'] {
+  return s.planApproved ? { at, why: 'ændret' } : (s.planReopened ?? null)
 }
 
 export function isSelected(s: WorkState, id: string): boolean {

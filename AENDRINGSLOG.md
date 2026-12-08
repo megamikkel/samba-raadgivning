@@ -20,3 +20,4 @@ Koden ligger i projektmappen uden versionshistorik. Hver ændring noteres her me
 | 8/12 2026 | – | Blikfang på ny forretning (DD-27): KREN-linjen viser antal muligheder og fremhæver punkterne i listen. 1 ny browsertest. Motoren er uændret. |
 | 8/12 2026 | – | KREN-skøn pr. forretningsmulighed: `samba_agenter/kren.py` 0.1.0, parameter A-060 (bankens regnemåde, fiktive satser), outputformat 1.4 (`kren_estimates`, `business_opportunity.kren_estimate`). Vises i mærket og ved KREN (DD-28). 12 nye pytest, 1 ny browsertest. Prioriteringsmotoren er uændret. |
 | 8/12 2026 | – | Arbejdsflade: AI-mærker (AI-resumé, AI-forslag, DD-30) og én beslutning pr. punkt med Prioritér · Måske · Ikke relevant; dagsordenen rykkes i Mit mødeark (DD-31). 2 nye browsertests. Motoren er uændret. |
+| 8/12 2026 | – | Arbejdsflade: godkendelsen af mødeplanen kan fortrydes, og en ændring efter godkendelsen vises som ophævet (DD-32). 1 ny enhedstest, browsertesten for TK-08 udvidet. |

@@ -124,7 +124,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
                 </p>
               )}
             </section>
-            {model.byOutcome && <PlanBar brief={model.fixture.language_model?.plan_brief} state={state} onApprove={() => dispatch({ type: 'approvePlan', at: new Date().toISOString() })} />}
+            {model.byOutcome && <PlanBar brief={model.fixture.language_model?.plan_brief} state={state} onApprove={() => dispatch({ type: 'approvePlan', at: new Date().toISOString() })} onUnapprove={() => dispatch({ type: 'unapprovePlan', at: new Date().toISOString() })} />}
             <ObservationList model={model} state={state} variant={variant} openRows={openRows} setOpenRows={setOpenRows} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight} oppFocus={oppFocus} onOppFocus={onOppFocus}
               onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.title, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })} />
           </>
@@ -159,10 +159,11 @@ function LlmReading({ model }: { model: CaseModel }) {
   )
 }
 
-function PlanBar({ state, onApprove, brief }: { state: WorkState; onApprove: () => void; brief?: { source: string; brief_da: string | null } }) {
+function PlanBar({ state, onApprove, onUnapprove, brief }: { state: WorkState; onApprove: () => void; onUnapprove: () => void; brief?: { source: string; brief_da: string | null } }) {
   const [open, setOpen] = useState(false)
   const n = state.log.length
   const ok = state.planApproved
+  const re = !ok ? state.planReopened : null
   return (
     <section className={`ra-planbar${ok ? ' is-approved' : ''}`} aria-label="Mødeplan" data-testid="planbar">
       {brief?.brief_da && (
@@ -171,10 +172,13 @@ function PlanBar({ state, onApprove, brief }: { state: WorkState; onApprove: () 
       <p className="ra-planbar-text" data-testid="plan-status">
         {ok
           ? <>Mødeplan godkendt {timeDa(ok.at)}{ok.changes ? ` med ${ok.changes} ${ok.changes === 1 ? 'ændring' : 'ændringer'}` : ' uden ændringer'} af motorens forslag.</>
+          : re
+          ? <span data-testid="plan-reopened">{re.why === 'ændret' ? 'Godkendelsen er ophævet, fordi du ændrede planen' : 'Godkendelsen er fortrudt'} {timeDa(re.at)}. Ret det, der skal rettes, og godkend igen.</span>
           : <>Motorens forslag til mødeplan{n ? ` · ${n} ${n === 1 ? 'ændring' : 'ændringer'} af dig` : ''}. Vælg Prioritér, Måske eller Ikke relevant ved punkterne, ret rækkefølgen i mødematerialet, og godkend.</>}
         {n > 0 && <button type="button" className="ra-why" onClick={() => setOpen(!open)} data-testid="plan-log-toggle">{open ? 'Skjul log' : 'Vis log'}</button>}
       </p>
-      {!ok && <button type="button" className="ra-btn-primary" onClick={onApprove} data-testid="approve-plan">Godkend mødeplan</button>}
+      {!ok && <button type="button" className="ra-btn-primary" onClick={onApprove} data-testid="approve-plan">{re ? 'Godkend mødeplan igen' : 'Godkend mødeplan'}</button>}
+      {ok && <button type="button" className="ra-btn-secondary" onClick={onUnapprove} data-testid="unapprove-plan" title="Ophæver godkendelsen. Dine valg og din rækkefølge bliver stående.">Fortryd godkendelse</button>}
       {open && n > 0 && <PlanLog state={state} />}
     </section>
   )
