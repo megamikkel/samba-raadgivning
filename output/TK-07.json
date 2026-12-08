@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "d10eb0b"
+  "git_sha": "1ba938d"
  },
  "case": {
   "customer_case_id": "TK-07",
@@ -3149,7 +3149,7 @@
  "pension_timeline": {
   "version": "0.1.0",
   "assumption": "A-061",
-  "basis": "PBL § 1 a og § 42 A, stk. 1-2 (LBK 1243/2024)",
+  "basis": "PBL § 1 a og § 42 A, stk. 1-4 (LBK 1243/2024)",
   "age_now": 57,
   "planned_stop": 64,
   "state_pension_age": null,
@@ -3378,5 +3378,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "bae8d20dbf4a8853"
+ "content_hash": "bc4dae607475513f"
 }

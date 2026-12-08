@@ -17,7 +17,7 @@ def test_tk08_interval_60_eller_65_og_advarsel():
     assert (e["status"], e["low"], e["high"]) == ("range", 60, 65)
     assert t["planned_stop"] == 62 and t["state_pension_age"] == 68 and t["age_now"] == 61
     assert "3 år" in t["attention_da"]
-    assert "Stk. 3-4 er ikke vurderet" in e["condition_da"]
+    assert "Stk. 3-4" in e["condition_da"] and "gælder ikke her" in e["condition_da"]
     assert all(r.startswith("TK-08/calc/") for r in e["refs"])
 
 

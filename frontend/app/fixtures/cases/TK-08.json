@@ -793,7 +793,7 @@
       ],
       "customer_need": "Kunden vil vide, fra hvilken alder pensionen kan udbetales.",
       "finding": "Ordning A (oprettet 1/3 2004) havde efter loven grænsen 60 år. Ordning B er oprettet 1/2 2021; dens grænse er 65 år (folkepensionsalder − 3, PBL § 1 a). Overførslen skete 15/6 2023, 28 måneder efter oprettelsen. Gælder 12-månedersfristen: 65 år. Gælder 36-månedersfristen (arbejdsgiveradministreret): 60 år, hvis der ikke tidligere er overført midler til ordningen (PBL § 42 A, stk. 2).",
-      "significance": "Grænsen afgør, om og hvordan kunden kan stoppe før folkepensionsalderen. Stk. 3–4 (pengeinstitutter, små beløb) er ikke vurderet.",
+      "significance": "Grænsen afgør, om og hvordan kunden kan stoppe før folkepensionsalderen. Stk. 3 (overførsel til pengeinstitut uden for §§ 41/41 A) og stk. 4 (små beløb fra ordning med højere grænse) gælder ikke her.",
       "first_question": "Var din gamle ordning en arbejdsgiverordning, og har du overført andre ordninger til den nye?",
       "need_ids": [],
       "amounts": [
@@ -808,7 +808,7 @@
        "basis": null
       },
       "escalation": "Pension",
-      "notes_for_adviser": "Lovgrundlag læst 7/12 2026 i LBK 1243/2024; senere ændringslove ikke gennemgået. [verificeres af Compliance]",
+      "notes_for_adviser": "Lovgrundlag: PBL § 1 a og § 42 A, stk. 1-4 (LBK 1243/2024), læst 7/12 og 8/12 2026. Ændringslove til og med LOV 615/2026 gennemgået 8/12: ingen ændrer §§ 1 a, 41, 41 A, 42 A.",
       "dependencies": [
        "TK-08/pension/PEN-VILKAAR"
       ],
@@ -1940,7 +1940,7 @@
   "pension_timeline": {
    "version": "0.1.0",
    "assumption": "A-061",
-   "basis": "PBL § 1 a og § 42 A, stk. 1-2 (LBK 1243/2024)",
+   "basis": "PBL § 1 a og § 42 A, stk. 1-4 (LBK 1243/2024)",
    "age_now": 61,
    "planned_stop": 62,
    "state_pension_age": 68,
@@ -1950,7 +1950,7 @@
     "low": 60,
     "high": 65,
     "display": "60 eller 65 år",
-    "condition_da": "Ordning B: afhænger af fristen for overførslen (PBL § 42 A, stk. 2). Stk. 3-4 er ikke vurderet.",
+    "condition_da": "Ordning B: afhænger af fristen for overførslen (PBL § 42 A, stk. 2). Stk. 3-4 (pengeinstitut uden for §§ 41/41 A, små beløb) gælder ikke her.",
     "basis": "PBL § 42 A, stk. 2",
     "refs": [
      "TK-08/calc/pension-udbetalingsalder-B",
@@ -2066,7 +2066,7 @@
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "50eeccff417b8145"
+  "content_hash": "a2eba40993f9e0f9"
  },
  "information": {
   "TK-08/meeting_request": {
@@ -2404,7 +2404,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -2521,7 +2521,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -2648,7 +2648,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -2842,7 +2842,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -2982,7 +2982,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -3096,7 +3096,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -3199,7 +3199,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -3303,7 +3303,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -3624,7 +3624,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -3942,7 +3942,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -4260,7 +4260,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -4578,7 +4578,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -4896,7 +4896,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -5214,7 +5214,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -5532,7 +5532,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -5850,7 +5850,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -6168,7 +6168,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -6486,7 +6486,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -6804,7 +6804,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -6923,7 +6923,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -7038,7 +7038,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -7163,7 +7163,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -7282,7 +7282,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",
@@ -7399,7 +7399,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "50eeccff417b8145"
+      "pipeline_hash": "a2eba40993f9e0f9"
      },
      {
       "step": "5 dokumentation",

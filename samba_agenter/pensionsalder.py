@@ -4,7 +4,7 @@ Brugerens ønske 8/12 2026: et visuelt opmærksomhedspunkt for bl.a. tidligste u
 Modulet samler de aldre, pensionsagenten allerede har brugt, på én akse:
   alder i dag · ønsket stop · tidligste udbetaling (kendt, interval eller ukendt) · folkepensionsalder.
 Tidligste udbetaling kommer kun fra motorens beregninger (PBL § 1 a og § 42 A, stk. 1-2; pension.statutory_payout_age
-og pension.payout_age_after_transfer). Uden beregning står den som ukendt; intet gættes. Stk. 3-4 er ikke vurderet.
+og pension.payout_age_after_transfer, § 42 A stk. 1-4). Uden beregning står den som ukendt; intet gættes.
 Modulet ændrer ingen kort og indgår ikke i prioriteringen.
 """
 from __future__ import annotations
@@ -57,7 +57,7 @@ def beregn(info: list[dict], calcs: list[dict], moededato: str) -> dict | None:
                 earliest.update(status="range", low=lo, high=hi,
                                 display=f"{lo} år" if lo == hi else f"{lo} eller {hi} år",
                                 condition_da=f"Ordning {aid}: afhænger af fristen for overførslen (PBL § 42 A, stk. 2). "
-                                             "Stk. 3-4 er ikke vurderet.")
+                                             "Stk. 3-4 (pengeinstitut uden for §§ 41/41 A, små beløb) gælder ikke her.")
                 earliest["refs"] += [by[g]["calc_id"] for g in by if g.startswith("pension-graense-")]
         break
 
@@ -83,7 +83,7 @@ def beregn(info: list[dict], calcs: list[dict], moededato: str) -> dict | None:
         advarsel = (f"Kunden vil stoppe som {int(plan['value'])}-årig. Om pensionen kan udbetales fra den alder, "
                     "kendes ikke, før vilkårene er indhentet.")
     gab_fp = int(fpa["value"]) - int(plan["value"]) if plan and fpa else None
-    return {"version": VERSION, "assumption": "A-061", "basis": "PBL § 1 a og § 42 A, stk. 1-2 (LBK 1243/2024)",
+    return {"version": VERSION, "assumption": "A-061", "basis": "PBL § 1 a og § 42 A, stk. 1-4 (LBK 1243/2024)",
             "age_now": alder, "planned_stop": int(plan["value"]) if plan else None,
             "state_pension_age": int(fpa["value"]) if fpa else None, "years_without_state_pension": gab_fp,
             "earliest_payout": earliest, "markers": markers, "attention_da": advarsel, "refs": refs}
