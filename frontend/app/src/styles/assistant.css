@@ -465,3 +465,7 @@
 .ra-crow.is-omit .ra-title { color: var(--s-text-muted); font-weight: 400; }
 .ra-incl input { z-index: 1; }
 .ra-incl .ra-check-box { pointer-events: none; }
+/* Brugerens ønske 8/12: panelet følger indholdet, så Spørg Samba står lige under mødeplanen i stedet for fast i bunden.
+   Bliver indholdet højere end skærmen, ruller listen som før, og Spørg Samba står nederst. */
+.ra-panel.ra-embedded { height: auto; max-height: calc(100vh - var(--proto-bar-h, 0px) - 24px); }
+.ra-panel.ra-embedded .ra-scroll { flex: 0 1 auto; }
