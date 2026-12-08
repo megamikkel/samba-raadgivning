@@ -7,7 +7,7 @@
 
 import { useMemo, useState } from 'react'
 import type { CaseModel } from '../../domain/adapter'
-import { selectedFigures, type Action, type WorkState } from '../../domain/state'
+import { arrange, selectedFigures, type Action, type WorkState } from '../../domain/state'
 import type { KeyFigure } from '../../domain/types'
 
 function dmy(iso?: string | null): string | null {
@@ -38,7 +38,7 @@ function why(f: KeyFigure, pinned: string[]): string {
 }
 
 /** Rækken af nøgletal i Samba-sagen, ved siden af "Opgaver til …". */
-export function KeyFigureStrip({ model, state, dispatch, onOpenAll, pinned = [] }: { model: CaseModel; state: WorkState; dispatch: (a: Action) => void; onOpenAll: () => void; pinned?: string[] }) {
+export function KeyFigureStrip({ model, state, dispatch, onOpenAll, pinned = [], oppFocus = false, onOppFocus }: { model: CaseModel; state: WorkState; dispatch: (a: Action) => void; onOpenAll: () => void; pinned?: string[]; oppFocus?: boolean; onOppFocus?: (v: boolean) => void }) {
   const kf = model.fixture.pipeline.key_figures
   const [open, setOpen] = useState<string | null>(null)
   if (!kf) return null
@@ -55,6 +55,8 @@ export function KeyFigureStrip({ model, state, dispatch, onOpenAll, pinned = [] 
   const common = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]
   const commonSrc = common && common[1] >= 2 ? common[0] : null
   const remove = (f: KeyFigure) => dispatch({ type: 'figure', id: f.id, value: false })
+  // DD-27: ny forretning i mødet (A-058). Antal, ikke beløb: indtjeningssatser kræver banken [LSB leverer]
+  const nOpp = arrange(model, state).flatMap((s) => s.items).filter((o) => o.opportunity).length
   return (
     <section className="kf" aria-label="Nøgletal til mødet" data-testid="key-figures">
       <div className="kf-head">
@@ -96,6 +98,12 @@ export function KeyFigureStrip({ model, state, dispatch, onOpenAll, pinned = [] 
               <button type="button" className="kf-x kf-x-inline" aria-label={`Fjern ${f.label} fra mødet`} onClick={() => remove(f)}>×</button>
             </span>
           ))}
+          {nOpp > 0 && (
+            <button type="button" className={`kf-opp${oppFocus ? ' is-on' : ''}`} aria-pressed={oppFocus} onClick={() => onOppFocus?.(!oppFocus)} data-testid="kf-opp"
+              title="Punkter i mødeplanen, hvor der er mulighed for ny forretning, som kan øge KREN. Intet beløb, før banken leverer indtjeningssatser. Rækkefølgen ændres ikke.">
+              {oppFocus ? 'Vis alle punkter igen' : `↑ ${nOpp} ${nOpp === 1 ? 'mulighed' : 'muligheder'} for ny forretning i mødet`}
+            </button>
+          )}
           <span className="kf-bank-note">Vises ikke for kunden.</span>
         </div>
       )}

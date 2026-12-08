@@ -3,7 +3,7 @@
 //   B  Samlet observationsliste        (én liste, overskrifter der foldes ud; brugerens ønske 8/12)
 //   C  Kompakt fold-ud-liste            (én linje pr. observation, fold ud for observation og "Se hvorfor")
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CaseModel, ObsItem } from '../../domain/adapter'
 import { arrange, effectiveOutcome, isSelected, planChanged, type WorkState } from '../../domain/state'
 import type { PlanOutcome } from '../../domain/types'
@@ -25,6 +25,9 @@ interface Props {
   /** Foldede punkter (variant B); ejes af panelet, så de bevares ved Se hvorfor. */
   openRows?: Record<string, boolean>
   setOpenRows?: (r: Record<string, boolean>) => void
+  /** DD-27: fremhæv punkter med ny forretning; de øvrige tones ned. Rækkefølgen ændres ikke (F-036). */
+  oppFocus?: boolean
+  onOppFocus?: (v: boolean) => void
 }
 
 interface PlanProps { outcome: PlanOutcome; changed: boolean; canUp: boolean; canDown: boolean; onOutcome: (o: PlanOutcome) => void; onMove: (d: -1 | 1) => void }
@@ -34,7 +37,7 @@ function mustShow(o: ObsItem): boolean {
   return !!o.marker || o.decisiveMissing.length > 0 || o.origin === 'assistant'
 }
 
-export function ObservationList({ model, state, variant, onToggle, onWhy, onOutcome, onMove, highlight, openRows: or, setOpenRows: sor }: Props) {
+export function ObservationList({ model, state, variant, onToggle, onWhy, onOutcome, onMove, highlight, openRows: or, setOpenRows: sor, oppFocus = false, onOppFocus }: Props) {
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({})
   const [localOpen, setLocalOpen] = useState<Record<string, boolean>>({})
   const openRows = or ?? localOpen
@@ -44,13 +47,18 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
   const shown = groups.flatMap((g) => g.items.map((o) => o.id))
   const anyOpen = shown.some((id) => openRows[id])
   const nOpp = groups.reduce((n, g) => n + g.items.filter((o) => o.opportunity).length, 0)
+  const ref = useRef<HTMLDivElement>(null)
+  // Ved tænd: rul til det første punkt med ny forretning, så fremhævningen ses med det samme
+  useEffect(() => {
+    if (oppFocus) ref.current?.querySelector('.ra-item.is-opp')?.scrollIntoView?.({ block: 'center', behavior: 'smooth' })
+  }, [oppFocus])
   return (
-    <div className={`ra-list ra-list-${variant}`} data-variant={variant}>
+    <div ref={ref} className={`ra-list ra-list-${variant}${oppFocus && nOpp ? ' is-oppfocus' : ''}`} data-variant={variant}>
       {variant === 'B' && (
         <div className="ra-colhead">
           <span>Opmærksomhedspunkter · <button type="button" className="ra-why" onClick={() => setOpenRows(anyOpen ? {} : Object.fromEntries(shown.map((id) => [id, true])))} data-testid="toggle-all">
             {anyOpen ? 'Fold alle sammen' : 'Fold alle ud'}
-          </button>{nOpp > 0 && <> · <span className="ra-tag-opp" data-testid="opp-count">{nOpp} med potentiel indtjening</span></>}</span>
+          </button>{nOpp > 0 && <> · <button type="button" className={`ra-opp-toggle${oppFocus ? ' is-on' : ''}`} aria-pressed={oppFocus} onClick={() => onOppFocus?.(!oppFocus)} data-testid="opp-count">{nOpp} med potentiel indtjening</button></>}</span>
           <span aria-hidden="true">Til møde</span>
         </div>
       )}
@@ -58,7 +66,7 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
         const all = expandedSections[sec.key]
         // "Udelad fra overblikket": skjult, indtil rådgiveren folder gruppen ud (intet er slettet)
         const collapsed = sec.key === 'omit' && !all
-        const visible = collapsed ? [] : all ? sec.items : sec.items.filter((o, i) => i < SHOW_FIRST || mustShow(o))
+        const visible = collapsed ? [] : all ? sec.items : sec.items.filter((o, i) => i < SHOW_FIRST || mustShow(o) || (oppFocus && !!o.opportunity))
         const hidden = sec.items.length - visible.length
         return (
           <section key={sec.key} className={`ra-section ra-section-${sec.key}`} aria-label={sec.label}>
@@ -112,7 +120,7 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: open
   const gap = plan && (plan.outcome === 'include_if' ? !!o.condition : plan.outcome === 'prioritize' ? !!o.prepare : false)
     ? <PlanLine item={o} outcome={plan!.outcome} /> : plan?.outcome === 'omit' ? <PlanLine item={o} outcome="omit" /> : <DecisiveLine item={o} />
   const ctl = plan ? <PlanControls item={o} {...plan} /> : null
-  const cls = `ra-item ra-item-${variant}${o.marker ? ` has-marker marker-${o.marker.kind}` : ''}${checked ? ' is-selected' : ''}${highlight ? ' is-highlight' : ''}`
+  const cls = `ra-item ra-item-${variant}${o.marker ? ` has-marker marker-${o.marker.kind}` : ''}${checked ? ' is-selected' : ''}${highlight ? ' is-highlight' : ''}${o.opportunity ? ' is-opp' : ''}`
   if (variant === 'C') {
     return (
       <li className={cls} data-testid={`item-${o.id}`}>

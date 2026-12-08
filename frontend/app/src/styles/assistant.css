@@ -332,3 +332,11 @@
 .sl-axis { display: flex; justify-content: space-between; font-size: 10.5px; color: #777; margin-top: 4px; }
 .sl-q { background: #f3f6f6; padding: 8px 10px; font-size: 13px; }
 .sl-foot { position: absolute; left: 5%; right: 5%; bottom: 3%; font-size: 10px; color: #999; border-top: 1px solid #eee; padding-top: 4px; }
+
+/* DD-27: blikfang på ny forretning (KREN). Ét sted at tænde det; punkterne flyttes ikke (F-036) */
+.kf-opp { align-self: flex-start; width: auto; display: inline-block; margin-top: 4px; border: 1px solid var(--s-teal); background: #fff; color: var(--s-teal); font-weight: 700; font-size: 11.5px; padding: 2px 8px; border-radius: 10px; cursor: pointer; }
+.kf-opp:hover, .kf-opp.is-on { background: var(--s-teal); color: #fff; }
+.ra-opp-toggle { border: 0; background: none; padding: 0; color: var(--s-teal); font-weight: 700; font-size: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 2px; }
+.ra-opp-toggle.is-on { text-decoration: none; background: var(--s-teal); color: #fff; padding: 0 6px; border-radius: 8px; }
+.ra-list.is-oppfocus .ra-item:not(.is-opp) { opacity: .45; }
+.ra-list.is-oppfocus .ra-item.is-opp { box-shadow: inset 3px 0 0 var(--s-teal); background: #f2f7f6; }

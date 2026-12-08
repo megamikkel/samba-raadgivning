@@ -317,3 +317,19 @@ test('plancher til kunden: slå fra, flyt og hent som PowerPoint (TK-07)', async
   const all = (await Promise.all(slides.map((f) => zip.file(f)!.async('string')))).join('')
   expect(all).not.toMatch(/KREN|HRG/)
 })
+
+test('ny forretning: KREN-linjen fremhæver punkterne uden at flytte dem (TK-02, DD-27)', async ({ page }) => {
+  await open(page, 'B', 'TK-02')
+  const before = await page.locator('.ra-item').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')))
+  const btn = page.getByTestId('kf-opp')
+  await expect(btn).toContainText('4 muligheder for ny forretning')
+  await btn.click()
+  await expect(page.locator('.ra-list.is-oppfocus')).toHaveCount(1)
+  await expect(page.locator('.ra-item.is-opp')).toHaveCount(4)
+  await expect(page.locator('.ra-item.is-opp').first()).toBeInViewport()
+  const after = await page.locator('.ra-item').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')))
+  expect(after.filter((x) => before.includes(x))).toEqual(before)   // rækkefølgen er uændret
+  await expect(btn).toHaveText('Vis alle punkter igen')
+  await page.getByTestId('opp-count').click()
+  await expect(page.locator('.ra-list.is-oppfocus')).toHaveCount(0)
+})

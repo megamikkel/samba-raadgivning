@@ -26,9 +26,12 @@ interface Props {
   /** Rådgiverens fastgjorte nøgletal (på tværs af sager). */
   pinned?: string[]
   onPin?: (id: string, value: boolean) => void
+  /** DD-27: punkter med ny forretning fremhævet (styres fra KREN eller listens hoved). */
+  oppFocus?: boolean
+  onOppFocus?: (v: boolean) => void
 }
 
-export function AssistantPanel({ model, state, dispatch, variant, provider, onOpenMaterial, embedded, figsOpen, onFigsOpen, pinned, onPin }: Props) {
+export function AssistantPanel({ model, state, dispatch, variant, provider, onOpenMaterial, embedded, figsOpen, onFigsOpen, pinned, onPin, oppFocus, onOppFocus }: Props) {
   const [why, setWhy] = useState<string | null>(null)
   const [hist, setHist] = useState(false)
   const [figsLocal, setFigsLocal] = useState(false)
@@ -122,7 +125,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
               )}
             </section>
             {model.byOutcome && <PlanBar brief={model.fixture.language_model?.plan_brief} state={state} onApprove={() => dispatch({ type: 'approvePlan', at: new Date().toISOString() })} />}
-            <ObservationList model={model} state={state} variant={variant} openRows={openRows} setOpenRows={setOpenRows} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight}
+            <ObservationList model={model} state={state} variant={variant} openRows={openRows} setOpenRows={setOpenRows} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight} oppFocus={oppFocus} onOppFocus={onOppFocus}
               onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.title, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })}
               onMove={(group, ids, o, from, to) => dispatch({ type: 'reorder', group, ids, id: o.id, title: o.title, from, to, at: new Date().toISOString() })} />
           </>

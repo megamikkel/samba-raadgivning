@@ -39,5 +39,8 @@ Kontrol: enhedstests (ingen interne tal, lovkrav eller mangler på plancher; for
 
 Ikke lavet: bankens egen PowerPoint-skabelon [LSB leverer], redigering af planchetekst, plancher for produktforslag.
 
+## Blikfang på ny forretning (DD-27)
+KREN-linjen i nøgletallene viser antallet af punkter med en forretningsmulighed. Klik fremhæver dem i listen og toner resten ned; rækkefølgen er uændret, og der vises intet beløb (KREN kommer fra bankens systemer, og løftet kræver indtjeningssatser fra banken). Browsertest: TK-02 har 4 muligheder, rækkefølgen er uændret, og det første fremhævede punkt er synligt.
+
 ## Mangler
 - Koncentration som sammensætning (stablet søjle) er ikke lavet: der findes ingen koncentrationsberegning som nøgletal i backend.

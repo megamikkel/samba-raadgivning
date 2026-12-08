@@ -20,7 +20,8 @@ export function Workspace({ fx, variant, provider, resetToken, layout = 'samlet'
   const model = useMemo(() => buildCase(fx, state.added), [fx, state.added])
   const [view, setView] = useState<'sag' | 'materiale'>('sag')
   const [tab, setTab] = useState<'beskeder' | 'opgaver'>('opgaver')
-  const [figsOpen, setFigsOpen] = useState(false)   // 'Alle nøgletal' åbnes i mødeforberedelsen
+  const [figsOpen, setFigsOpen] = useState(false)
+  const [oppFocus, setOppFocus] = useState(false)   // DD-27: fremhæv punkter med ny forretning (KREN)   // 'Alle nøgletal' åbnes i mødeforberedelsen
   const [pinned, setPinned] = useState<string[]>(loadPinned)   // personlige, fastgjorte nøgletal (alle sager)
   const onPin = (id: string, value: boolean) => {
     const next = value ? [...pinned.filter((x) => x !== id), id] : pinned.filter((x) => x !== id)
@@ -30,7 +31,7 @@ export function Workspace({ fx, variant, provider, resetToken, layout = 'samlet'
     if (value) dispatch({ type: 'figure', id, value: true })
   }
 
-  useEffect(() => { dispatch({ type: 'reset', state: load(fx.samba.case_id, initialState(base)) }); setView('sag') }, [fx, base])
+  useEffect(() => { dispatch({ type: 'reset', state: load(fx.samba.case_id, initialState(base)) }); setView('sag'); setOppFocus(false) }, [fx, base])
   useEffect(() => { if (resetToken) dispatch({ type: 'reset', state: initialState(base) }) }, [resetToken, base])
   useEffect(() => { save(fx.samba.case_id, state) }, [fx, state])
 
@@ -38,10 +39,10 @@ export function Workspace({ fx, variant, provider, resetToken, layout = 'samlet'
     return <div className="ws ws-material"><MaterialView model={model} state={state} dispatch={dispatch} onBack={() => setView('sag')} pinned={pinned} /></div>
   }
   const panel = (embedded: boolean) => (
-    <AssistantPanel model={model} state={state} dispatch={dispatch} variant={variant} provider={provider} onOpenMaterial={() => setView('materiale')} embedded={embedded} figsOpen={figsOpen} onFigsOpen={setFigsOpen} pinned={pinned} onPin={onPin} />
+    <AssistantPanel model={model} state={state} dispatch={dispatch} variant={variant} provider={provider} onOpenMaterial={() => setView('materiale')} embedded={embedded} figsOpen={figsOpen} onFigsOpen={setFigsOpen} pinned={pinned} onPin={onPin} oppFocus={oppFocus} onOppFocus={setOppFocus} />
   )
   // Brugerens ønske 8/12: nøgletallene står i Samba-sagen (venstre side) ved siden af sagens opgaver (DD-21)
-  const figures = <KeyFigureStrip model={model} state={state} dispatch={dispatch} onOpenAll={() => setFigsOpen(true)} pinned={pinned} />
+  const figures = <KeyFigureStrip model={model} state={state} dispatch={dispatch} onOpenAll={() => setFigsOpen(true)} pinned={pinned} oppFocus={oppFocus} onOppFocus={setOppFocus} />
   if (layout === 'samlet') {
     // Brugerens ønske 8/12: mødeforberedelsen i Sambas indholdsfelt ved siden af sagen, ikke som adskilt kolonne
     return <div className="ws-int"><SambaCase fx={fx} tab={tab} onTab={setTab} side={panel(true)} figures={figures} /></div>
