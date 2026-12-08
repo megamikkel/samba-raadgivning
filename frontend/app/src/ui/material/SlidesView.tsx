@@ -1,7 +1,7 @@
 // Plancher til kunden: vælg til/fra, ret rækkefølgen, se planchen og hent alle valgte som PowerPoint.
 // Funktion før udtryk (brugerens ønske 8/12): enkel liste til venstre, forhåndsvisning af den markerede til højre.
 
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type { CaseModel } from '../../domain/adapter'
 import type { Action, WorkState } from '../../domain/state'
 import { arrangeSlides, buildSlides, type Slide } from '../../domain/slides'
@@ -14,10 +14,17 @@ export function SlidesView({ model, state, dispatch, pinned }: { model: CaseMode
   const [busy, setBusy] = useState(false)
   const chosen = list.filter((x) => x.on).map((x) => x.slide)
   const current = list.find((x) => x.slide.id === cur)?.slide ?? list[0]?.slide
-  const move = (i: number, d: -1 | 1) => {
+  const [drag, setDrag] = useState<string | null>(null)
+  const listRef = useRef<HTMLOListElement>(null)
+  // Træk og slip (brugerens ønske 8/12) i stedet for pile; pil op/ned på grebet virker stadig for tastaturet.
+  const move = (id: string, to: number, focus = false) => {
     const ids = list.map((x) => x.slide.id)
-    ;[ids[i], ids[i + d]] = [ids[i + d], ids[i]]
+    const from = ids.indexOf(id)
+    if (from < 0 || to < 0 || to >= ids.length || to === from) return
+    ids.splice(from, 1)
+    ids.splice(to, 0, id)
     dispatch({ type: 'slideOrder', ids })
+    if (focus) requestAnimationFrame(() => listRef.current?.querySelector<HTMLElement>(`[data-grip="${CSS.escape(id)}"]`)?.focus())
   }
   const download = async () => {
     setBusy(true)
@@ -30,17 +37,22 @@ export function SlidesView({ model, state, dispatch, pinned }: { model: CaseMode
     <div className="sl" data-testid="slides-view">
       <div className="sl-pick">
         <p className="ra-label">Plancher, foreslået ud fra mødeplanen</p>
-        <ol className="sl-list">
+        <p className="mm-hint" data-testid="slides-hint">Træk en planche op eller ned for at ændre rækkefølgen.</p>
+        <ol className="sl-list" ref={listRef}>
           {list.map(({ slide, on }, i) => (
-            <li key={slide.id} className={`${on ? '' : 'is-off'}${current?.id === slide.id ? ' is-cur' : ''}`} data-testid={`slide-${slide.id}`}>
+            <li key={slide.id} className={`${on ? '' : 'is-off'}${current?.id === slide.id ? ' is-cur' : ''}${drag === slide.id ? ' is-drag' : ''}`} data-testid={`slide-${slide.id}`}
+              draggable
+              onDragStart={(e) => { setDrag(slide.id); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', slide.id) }}
+              onDragEnd={() => setDrag(null)}
+              onDragOver={(e) => { if (drag) e.preventDefault() }}
+              onDrop={(e) => { e.preventDefault(); if (drag) move(drag, i); setDrag(null) }}>
+              <span className="sl-grip" tabIndex={0} role="button" data-grip={slide.id} data-testid={`slide-grip-${slide.id}`}
+                aria-label={`Flyt ${slide.name}: træk, eller brug pil op og ned`}
+                onKeyDown={(e) => { if (e.key === 'ArrowUp') { e.preventDefault(); move(slide.id, i - 1, true) } if (e.key === 'ArrowDown') { e.preventDefault(); move(slide.id, i + 1, true) } }}>⠿</span>
               <input type="checkbox" checked={on} onChange={(e) => dispatch({ type: 'slideOn', id: slide.id, value: e.target.checked })} aria-label={`Med i præsentationen: ${slide.name}`} data-testid={`slide-on-${slide.id}`} />
               <button type="button" className="sl-name" onClick={() => setCur(slide.id)} aria-current={current?.id === slide.id}>
                 {slide.name}<small>{slide.why}</small>
               </button>
-              <span className="sl-move">
-                <button type="button" className="ra-move" disabled={i === 0} onClick={() => move(i, -1)} aria-label={`Flyt op: ${slide.name}`} data-testid={`slide-up-${slide.id}`}>↑</button>
-                <button type="button" className="ra-move" disabled={i === list.length - 1} onClick={() => move(i, 1)} aria-label={`Flyt ned: ${slide.name}`}>↓</button>
-              </span>
             </li>
           ))}
         </ol>
