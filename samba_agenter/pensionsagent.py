@@ -160,7 +160,12 @@ class PensionsAgent(Builder):
                                   [a["info_id"], fpa_id], "PBL § 1 a")
                 res = pension.payout_age_after_transfer(from_res.value, rec_res.value, av.get("created"),
                                                         t.get("transfer_date"), t.get("from_employer_administered"),
-                                                        av.get("earlier_transfers_in_before"))
+                                                        av.get("earlier_transfers_in_before"),
+                                                        kind=t.get("kind", "par41"), whole_agreement=t.get("whole_agreement"),
+                                                        amount=Decimal(str(t["amount"])) if t.get("amount") is not None else None,
+                                                        from_created=t.get("from_created"),
+                                                        from_has_transferred_funds=t.get("from_has_transferred_funds"),
+                                                        may_create_17b=t.get("may_create_17b"))
                 c_res = self.calc(f"udbetalingsalder-{av['agreement_id']}", res, "pension.payout_age_after_transfer",
                                   [a["info_id"], fpa_id], "PBL § 42 A, stk. 2")
                 d = res.details
@@ -188,7 +193,7 @@ class PensionsAgent(Builder):
                               need="Kunden vil vide, fra hvilken alder pensionen kan udbetales.",
                               finding=kern,
                               significance="Grænsen afgør, om og hvordan kunden kan stoppe før folkepensionsalderen. "
-                                           "Stk. 3–4 (pengeinstitutter, små beløb) er ikke vurderet.",
+                                           + _stk34(t, from_res.value, rec_res.value),
                               question="Var din gamle ordning en arbejdsgiverordning, og har du overført andre ordninger "
                                        "til den nye?",
                               why="Ved overførsel følger en lavere aldersgrænse kun med inden for fristen i PBL § 42 A, stk. 2.",
@@ -196,8 +201,8 @@ class PensionsAgent(Builder):
                                         ("calculation", c_rec), ("calculation", c_res)],
                               amounts=[c_from, c_rec, c_res], missing=miss,
                               confidence=None if res.known else "unresolved", escalation="Pension",
-                              notes="Lovgrundlag læst 7/12 2026 i LBK 1243/2024; senere ændringslove ikke gennemgået. "
-                                    "[verificeres af Compliance]")
+                              notes="Lovgrundlag: PBL § 1 a og § 42 A, stk. 1-4 (LBK 1243/2024), læst 7/12 og 8/12 2026. "
+                                    "Ændringslove til og med LOV 615/2026 gennemgået 8/12: ingen ændrer §§ 1 a, 41, 41 A, 42 A.")
                 self._afhaenger(c)
                 return
 
@@ -278,3 +283,15 @@ def analyser(k: Kundedata, meeting: dict, created_at: str, moede: dict, aar: int
     a = PensionsAgent(k, meeting, created_at, moede)
     a.run(aar)
     return a
+
+
+def _stk34(t: dict, fra, til) -> str:
+    """Kort forklaring af, om § 42 A, stk. 3 og 4 er relevante for overførslen (læst i LBK 1243/2024 8/12 2026)."""
+    kind = t.get("kind", "par41")
+    if kind != "par41":
+        return f"Overførslen er omfattet af {pension.OVERFOERSEL[kind]}; aldersgrænsen opretholdes på samme betingelser som stk. 1-2."
+    if fra is not None and til is not None and fra > til:
+        return ("Den afgivende ordning har den højeste grænse; ved overførsel af en hel ordning på et lille beløb "
+                "fastholdes den modtagende ordnings grænse (§ 42 A, stk. 4).")
+    return ("Stk. 3 (overførsel til pengeinstitut uden for §§ 41/41 A) og stk. 4 (små beløb fra ordning med højere grænse) "
+            "gælder ikke her.")

@@ -136,8 +136,9 @@ def monthly_saving_need_with_return(goal: Decimal | None, existing: Decimal | No
 
 # ---------------------------------------------------------------------------------------------------------------
 # Tidligste udbetalingsalder efter lovgrundlaget (PBL § 1 a, note 1 til § 1 a og § 42 A). Kilde: LBK nr. 1243 af
-# 26/11/2024, læst 7/12 2026 (disposition/PRIMAERKILDER_2026-12-07.md). Senere ændringslove er ikke gennemgået for
-# disse paragraffer: [verificeres af Compliance].
+# 26/11/2024, læst 7/12 2026 og § 42 A, stk. 1-4 igen 8/12 2026 (disposition/PRIMAERKILDER_2026-12-07.md). Ændringslovene
+# LOV 1655/2024, 1691/2024, 369/2025, 730/2025, 1642/2025, 1757/2025 og 615/2026 er gennemgået 8/12 2026: ingen af dem
+# ændrer §§ 1 a, 41, 41 A eller 42 A.
 # ---------------------------------------------------------------------------------------------------------------
 from datetime import date as _date  # noqa: E402
 
@@ -169,20 +170,83 @@ def _months(a: _date, b: _date) -> int:
     return m - 1 if b.day < a.day else m
 
 
+# § 42 A, stk. 4: grundbeløb 41.000 kr. (2010-niveau) reguleret efter PSL § 20; 56.300 kr. i 2026 (Skattestyrelsens
+# Juridiske Vejledning C.A.10.2.8.2, læst 8/12 2026). Andre år: kun 2010-beløbet bruges som sikker nedre grænse.
+SMAA_BELOEB = {2026: Decimal(56300)}
+SMAA_BELOEB_2010 = Decimal(41000)
+
+# Overførselstyper, § 42 A gælder for: § 41/41 A (stk. 1-2), fra ordning med løbende udbetalinger til pengeinstitut
+# (stk. 3, 1. pkt.) og i samme pensionsinstitut via en § 17 B-ordning (stk. 3, 2. pkt.).
+OVERFOERSEL = {"par41": "§ 41/41 A", "stk3_pengeinstitut": "§ 42 A, stk. 3, 1. pkt. (løbende udbetalinger til pengeinstitut)",
+               "stk3_samme_institut": "§ 42 A, stk. 3, 2. pkt. (samme pensionsinstitut via § 17 B)"}
+
+
+def _stk4(from_age, receiving_age, from_created, transfer_date, whole_agreement, amount, from_has_transferred_funds):
+    """§ 42 A, stk. 4: hel ordning med højere grænse til ordning med lavere; små beløb beholder den lavere. None = stk. 1."""
+    if whole_agreement is False:
+        return None
+    fc = _date.fromisoformat(from_created[:10]) if from_created else None
+    if fc and fc >= _date(2024, 1, 1) and from_has_transferred_funds is True:
+        return None   # stk. 4, 2. pkt.: ikke for en hel ordning oprettet fra 1/1 2024 med midler fra en § 41/41 A-overførsel
+    graense = SMAA_BELOEB.get(int(transfer_date[:4]))
+    m = []
+    if whole_agreement is None:
+        m.append("om hele ordningen overføres (§ 42 A, stk. 4)")
+    if amount is None:
+        m.append("det overførte beløb (§ 42 A, stk. 4)")
+    if fc is None:
+        m.append("den afgivende ordnings oprettelsesdato (§ 42 A, stk. 4, 2. pkt.)")
+    elif fc >= _date(2024, 1, 1) and from_has_transferred_funds is None:
+        m.append("om den afgivende ordning har midler fra en tidligere overførsel (§ 42 A, stk. 4, 2. pkt.)")
+    if m:
+        return Result(None, "years", status="unknown", missing=m,
+                      expression=f"{receiving_age} år, hvis små-beløbsreglen i § 42 A, stk. 4 gælder; ellers {from_age} år (stk. 1)",
+                      details={"rule": "stk4?", "if_small": receiving_age, "otherwise": from_age})
+    lille = amount <= graense if graense is not None else (amount <= SMAA_BELOEB_2010 or None)
+    if lille is None:
+        return Result(None, "years", status="unknown", missing=[f"reguleret grundbeløb for {transfer_date[:4]} (§ 42 A, stk. 4)"],
+                      expression=f"Beløbet {kr(amount)} kr. overstiger 2010-niveauet; reguleret beløb for {transfer_date[:4]} mangler",
+                      details={"rule": "stk4?"})
+    if lille:
+        g = kr(graense) if graense is not None else kr(SMAA_BELOEB_2010) + " (2010-niveau)"
+        return Result(receiving_age, "years", expression=f"Hel ordning på {kr(amount)} kr. ≤ {g} kr.: den modtagende ordnings "
+                      f"grænse {receiving_age} år fastholdes (§ 42 A, stk. 4)", details={"rule": "stk4"})
+    return None
+
+
 @sikker("years")
 def payout_age_after_transfer(from_age: Decimal | None, receiving_age: Decimal | None, receiving_created: str | None,
                               transfer_date: str | None, employer_administered: bool | None,
-                              earlier_transfers_in: bool | None) -> Result:
-    """Aldersgrænse for overførte midler (PBL § 42 A, stk. 1–2). Stk. 3–4 (pengeinstitut-særregel, små beløb) er
-    ikke implementeret og står som forbehold. Ukendt arbejdsgiverforhold giver begge udfald i `details`."""
+                              earlier_transfers_in: bool | None, *, kind: str = "par41",
+                              whole_agreement: bool | None = None, amount: Decimal | None = None,
+                              from_created: str | None = None, from_has_transferred_funds: bool | None = None,
+                              may_create_17b: bool | None = None) -> Result:
+    """Aldersgrænse for overførte midler (PBL § 42 A, stk. 1-4). Ukendt arbejdsgiverforhold giver begge udfald i `details`.
+    kind: 'par41' (§§ 41/41 A), 'stk3_pengeinstitut' eller 'stk3_samme_institut' (stk. 3). Stk. 3 opretholder
+    aldersgrænsen på samme betingelser som stk. 1-2; 2. pkt. kræver, at en § 17 B-ordning kunne oprettes (may_create_17b).
+    Stk. 4 (små beløb) gælder kun §§ 41/41 A-overførsel af en hel ordning med højere grænse end den modtagende."""
+    if kind not in OVERFOERSEL:
+        return unknown("years", [f"overførselstype ({kind}) er ikke omfattet af § 42 A"])
+    if kind == "stk3_samme_institut" and may_create_17b is not True:
+        if may_create_17b is False:
+            return Result(receiving_age, "years", expression="Ingen § 17 B-ordning med den lavere grænse kunne oprettes: "
+                          f"den modtagende ordnings grænse {receiving_age} år gælder (§ 42 A, stk. 3, 2. pkt.)",
+                          details={"rule": "stk3_2", "kind": kind})
+        return unknown("years", ["om der i kraft af ordningen kan nyoprettes en ordning med samme aldersgrænse (§ 17 B)"])
     miss = [n for n, v in [("afgivende ordnings aldersgrænse", from_age), ("modtagende ordnings aldersgrænse", receiving_age),
                            ("modtagende ordnings oprettelsesdato", receiving_created), ("overførselsdato", transfer_date)]
             if v is None]
     if miss:
         return unknown("years", miss)
+    hjemmel = "" if kind == "par41" else f"; {OVERFOERSEL[kind]}"
+    if from_age > receiving_age and kind == "par41":
+        r = _stk4(from_age, receiving_age, from_created, transfer_date, whole_agreement, amount,
+                  from_has_transferred_funds)
+        if r is not None:
+            return r
     if from_age >= receiving_age:
-        return Result(from_age, "years", expression=f"Den afgivende ordnings grænse {from_age} år opretholdes (§ 42 A, stk. 1)",
-                      details={"rule": "stk1"})
+        return Result(from_age, "years", expression=f"Den afgivende ordnings grænse {from_age} år opretholdes (§ 42 A, stk. 1{hjemmel})",
+                      details={"rule": "stk1", "kind": kind})
     mdr = _months(_date.fromisoformat(receiving_created[:10]), _date.fromisoformat(transfer_date[:10]))
 
     def udfald(frist: int) -> tuple[Decimal | None, str]:
@@ -205,13 +269,13 @@ def payout_age_after_transfer(from_age: Decimal | None, receiving_age: Decimal |
         if earlier_transfers_in is None and mdr <= 36:
             m.append("om der tidligere er overført midler til den modtagende ordning")
         expr = (f"Overført {mdr} måneder efter oprettelsen af den modtagende ordning. Gælder fristen på 12 måneder: "
-                f"{u12[1]}. Gælder fristen på 36 måneder (arbejdsgiveradministreret): {u36[1]} (PBL § 42 A, stk. 2)")
-        return Result(None, "years", status="unknown", missing=m, expression=expr, details=d)
+                f"{u12[1]}. Gælder fristen på 36 måneder (arbejdsgiveradministreret): {u36[1]} (PBL § 42 A, stk. 2{hjemmel})")
+        return Result(None, "years", status="unknown", missing=m, expression=expr, details=d | {"kind": kind})
     frist = 36 if employer_administered else 12
     v, tekst = (u36 if employer_administered else u12)
     if v is None:
         return Result(None, "years", status="unknown", missing=["om der tidligere er overført midler til den modtagende ordning"],
-                      expression=f"Overført {mdr} måneder efter oprettelsen; frist {frist} måneder: {tekst}", details=d)
+                      expression=f"Overført {mdr} måneder efter oprettelsen; frist {frist} måneder: {tekst}", details=d | {"kind": kind})
     return Result(v, "years", expression=f"Overført {mdr} måneder efter oprettelsen; frist {frist} måneder: "
                   + (f"lavere grænse {from_age} år følger med" if v == from_age else f"modtagende ordnings grænse {receiving_age} år gælder")
-                  + " (PBL § 42 A, stk. 2)", details=d)
+                  + f" (PBL § 42 A, stk. 2{hjemmel})", details=d | {"kind": kind})
