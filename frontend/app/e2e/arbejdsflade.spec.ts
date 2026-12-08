@@ -122,9 +122,10 @@ test('assistenten svarer på kundens historik ud fra mødehistorikken (TK-04)', 
   await expect(a).toContainText('årsrapport 2025')
 })
 
-test('forretningsmulighed: mærket og under Medtag, hvis – ikke udeladt (TK-02, A-058)', async ({ page }) => {
+test('potentiel indtjening: mærket og under Medtag, hvis – ikke udeladt (TK-02, A-058)', async ({ page }) => {
   await open(page, 'B', 'TK-02')
-  await expect(page.getByTestId('opp-TK-02/inv/INV-SAMLET')).toBeVisible()
+  await expect(page.getByTestId('opp-TK-02/inv/INV-SAMLET')).toHaveText('Potentiel indtjening')
+  await expect(page.getByTestId('opp-count')).toContainText('med potentiel indtjening')
   await expect(page.locator('.ra-section-include_if').getByTestId('item-TK-02/inv/INV-SAMLET')).toHaveCount(1)
   await expect(page.getByTestId('check-TK-02/inv/INV-SAMLET')).not.toBeChecked()
   await unfold(page, 'TK-02/inv/INV-SAMLET')

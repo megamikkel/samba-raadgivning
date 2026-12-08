@@ -209,6 +209,7 @@
 .ra-b-body { padding: 2px 0 2px 16px; }
 .ra-tags { margin: 3px 0 0 16px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--s-text-muted); }
 .ra-tag-gap { color: var(--s-gap); }
+.ra-tag-opp { color: var(--s-teal); font-weight: 700; }   /* A-058: potentiel indtjening for banken (DD-20) */
 
 /* Samlet layout (8/12): mødeforberedelsen står i Sambas indholdsfelt ved siden af sagen */
 .ws-int { max-width: 1480px; margin: 0 auto; padding: 0 24px; }

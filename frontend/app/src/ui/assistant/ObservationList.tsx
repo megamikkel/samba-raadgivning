@@ -43,13 +43,14 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
   const plan = model.byOutcome && onOutcome && onMove
   const shown = groups.flatMap((g) => g.items.map((o) => o.id))
   const anyOpen = shown.some((id) => openRows[id])
+  const nOpp = groups.reduce((n, g) => n + g.items.filter((o) => o.opportunity).length, 0)
   return (
     <div className={`ra-list ra-list-${variant}`} data-variant={variant}>
       {variant === 'B' && (
         <div className="ra-colhead">
           <span>Opmærksomhedspunkter · <button type="button" className="ra-why" onClick={() => setOpenRows(anyOpen ? {} : Object.fromEntries(shown.map((id) => [id, true])))} data-testid="toggle-all">
             {anyOpen ? 'Fold alle sammen' : 'Fold alle ud'}
-          </button></span>
+          </button>{nOpp > 0 && <> · <span className="ra-tag-opp" data-testid="opp-count">{nOpp} med potentiel indtjening</span></>}</span>
           <span aria-hidden="true">Til møde</span>
         </div>
       )}
@@ -95,13 +96,13 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
 }
 
 /** Korte mærker til den foldede linje: kun det, rådgiveren skal se uden at folde ud. */
-function tags(o: ObsItem, plan?: PlanProps): { text: string; kind?: 'gap'; title?: string }[] {
-  const t: { text: string; kind?: 'gap'; title?: string }[] = []
+function tags(o: ObsItem, plan?: PlanProps): { text: string; kind?: 'gap' | 'opp'; title?: string }[] {
+  const t: { text: string; kind?: 'gap' | 'opp'; title?: string }[] = []
   if ((plan?.outcome === 'prioritize' && o.prepare) || (!plan && o.decisiveMissing.length)) t.push({ text: 'Afgørende mangel', kind: 'gap' })
   if (plan?.outcome === 'include_if' && o.condition) t.push({ text: o.dependsOn.length ? 'Afhænger af et andet punkt' : 'Betinget' })
   if (o.duties.length) t.push({ text: 'Oplysningspligt' })
   if (o.historyNote) t.push({ text: 'Drøftet for nylig' })
-  if (o.opportunity) t.push({ text: 'Forretningsmulighed', title: `Mulighed for banken: ${o.opportunity} (A-058, flytter ikke punktet op)` })
+  if (o.opportunity) t.push({ text: 'Potentiel indtjening', kind: 'opp', title: `Potentiel indtjening for banken: ${o.opportunity} (A-058, flytter ikke punktet op)` })
   if (o.origin === 'assistant') t.push({ text: 'Tilføjet fra assistenten' })
   return t
 }
@@ -145,7 +146,7 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: open
             <Title item={o} />
           </button>
           {!isOpen && tg.length > 0 && (
-            <p className="ra-tags">{tg.map((x) => <span key={x.text} title={x.title} data-testid={x.text === 'Forretningsmulighed' ? `opp-${o.id}` : undefined} className={x.kind ? `ra-tag ra-tag-${x.kind}` : 'ra-tag'}>{x.text}</span>)}</p>
+            <p className="ra-tags">{tg.map((x) => <span key={x.text} title={x.title} data-testid={x.kind === 'opp' ? `opp-${o.id}` : undefined} className={x.kind ? `ra-tag ra-tag-${x.kind}` : 'ra-tag'}>{x.text}</span>)}</p>
           )}
           {isOpen && (
             <div className="ra-b-body">
