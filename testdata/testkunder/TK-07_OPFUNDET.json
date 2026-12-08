@@ -1,0 +1,1228 @@
+{
+  "testkunde_id": "TK-07",
+  "title": "Stort frit depot over profilen, koncentration og gevinst",
+  "status": "UDKAST – ikke godkendt",
+  "fictional": true,
+  "dataset": {
+    "source_id": null,
+    "note": "[OPFUNDET] Hele testkunden er opfundet. Ingen række i P-23.",
+    "as_of": "2026-12-07"
+  },
+  "meeting": {
+    "meeting_id": "TK-07/M1",
+    "date": "2026-12-10",
+    "request_text": "[OPFUNDET] Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?",
+    "invented": true
+  },
+  "purpose": "Tester investeringsagentens kerne: aktieandel over profilen, koncentration i én aktie, gevinst og tab pr. position ved salg, aktiesparekonto, profilens omfang (Q-32), gammel egnethedstest og forbuddet mod at anbefale salg (D-11).",
+  "agents_tested": [
+    "investment",
+    "tax",
+    "pension",
+    "product.investment"
+  ],
+  "invented_fields": [
+    {
+      "info_id": "TK-07/OPF/meeting_request",
+      "why": "Mødeønsket er udgangspunktet (D-01)."
+    },
+    {
+      "info_id": "TK-07/OPF/birth_year",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/civil_status",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/gross",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/net",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/fixed_costs",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/savings",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/customer_reserve",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/planned_retirement_age",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/investment_goal",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/pension_value",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/profile",
+      "why": "Bruger A-040's fiktive profil, så der ikke kræves et nyt A-nummer."
+    },
+    {
+      "info_id": "TK-07/OPF/profile_range",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/suitability_date",
+      "why": "Over 3 år gammel. A-042 giver ingen aldersgrænse, så den er ikke 'outdated' – tester at agenten ikke selv opfinder en grænse."
+    },
+    {
+      "info_id": "TK-07/OPF/sustainability_pref",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/pos_XF-GLOBAL-UDL",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/pos_XF-MEDICO",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/pos_XF-TEK-AKK",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/pos_XF-OBL-DK",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/lager_value_jan1",
+      "why": "Lagerbeskattede papirer beskattes af årets ændring; værdien 1/1 2026 mangler."
+    },
+    {
+      "info_id": "TK-07/OPF/ask_value",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/ask_deposits",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12). Fiktive værdipapirer med fiktive ID'er."
+    },
+    {
+      "info_id": "TK-07/OPF/tax_municipality_rate",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-07/OPF/tax_church_rate",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-07/OPF/tax_church_member",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-07/OPF/pension_employer",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-07/OPF/pension_rate",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-07/OPF/aldersopsparing_ytd",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-07/OPF/within_7y",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-07/OPF/net_capital_income",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-07/OPF/share_income_ytd",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-07/OPF/share_income_next_year",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-07/OPF/planned_share_gain",
+      "why": "Gevinst ved salg af Global (+210.000) og Medico (+360.000). Over progressionsgrænsen."
+    },
+    {
+      "info_id": "TK-07/OPF/ask_value_prev_year_end",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-07/OPF/ask_net_deposits_ytd",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    }
+  ],
+  "information": [
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/meeting_request",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "meeting.request_text",
+      "subject": "person:kunde",
+      "value": "Jeg vil gerne have mere ro på mine investeringer, nu hvor jeg nærmer mig pension. Skal jeg sælge min Medico-aktie?",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "samba_meeting_request",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/birth_year",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "person.birth_year",
+      "subject": "person:kunde",
+      "value": 1969,
+      "unit": "year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundeoplysning"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/civil_status",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "person.civil_status",
+      "subject": "person:kunde",
+      "value": "Enlig",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundeoplysning"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/gross",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "income.gross_monthly",
+      "subject": "person:kunde",
+      "value": 62000,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-07:LOEN-2026-11",
+        "document_type": "[OPFUNDET] Lønseddel",
+        "issuer": "Arbejdsgiver (fiktiv)",
+        "document_date": "2026-11-30"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/net",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "income.net_monthly",
+      "subject": "person:kunde",
+      "value": 36800,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-07:LOEN-2026-11",
+        "document_type": "[OPFUNDET] Lønseddel",
+        "issuer": "Arbejdsgiver (fiktiv)",
+        "document_date": "2026-11-30"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented",
+      "amount_details": {
+        "gross_net": "net"
+      }
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/fixed_costs",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "budget.fixed_costs_monthly",
+      "subject": "household",
+      "value": 16000,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens budget"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/savings",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "savings.balance",
+      "subject": "account:opsparing",
+      "value": 310000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-07:KONTI",
+        "document_type": "[OPFUNDET] Kontooversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented",
+      "amount_details": {
+        "placement": "unknown"
+      }
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/customer_reserve",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "savings.customer_reserve",
+      "subject": "person:kunde",
+      "value": 100000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundeoplysning"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated",
+      "amount_details": {
+        "placement": "reserve"
+      }
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/planned_retirement_age",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "pension.planned_retirement_age",
+      "subject": "person:kunde",
+      "value": 64,
+      "unit": "years",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundeoplysning"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/investment_goal",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.goal",
+      "subject": "account:XF-DEPOT",
+      "value": "Supplement til pension fra 64 år; ønsker mindre udsving",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundeoplysning"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/pension_value",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "pension.total_value",
+      "subject": "person:kunde",
+      "value": 3100000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens PensionsInfo-udskrift"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/profile",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.profile.name",
+      "subject": "person:kunde",
+      "value": "Moderat",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-07:PROFIL",
+        "document_type": "[OPFUNDET] Registreret investeringsprofil",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2023-05-10"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/profile_range",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.profile.equity_range",
+      "subject": "person:kunde",
+      "value": {
+        "low": 0.4,
+        "high": 0.6
+      },
+      "unit": "share",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "assumption",
+        "document_type": "[OPFUNDET] Fiktiv testværdi A-040"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "assumed",
+      "assumption_ref": "A-040"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/suitability_date",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.suitability.last_updated",
+      "subject": "person:kunde",
+      "value": "2023-05-10",
+      "unit": "date",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-07:EGNETHED",
+        "document_type": "[OPFUNDET] Egnethedstest",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2023-05-10"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/sustainability_pref",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.sustainability_preferences",
+      "subject": "person:kunde",
+      "value": null,
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "samba_meeting_request",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "missing"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/pos_XF-GLOBAL-UDL",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.position.market_value",
+      "subject": "account:XF-DEPOT/XF-GLOBAL-UDL",
+      "value": {
+        "isin_fiktiv": "XF-GLOBAL-UDL",
+        "name": "Fiktiv Global Aktier Udl. (investeringsforening)",
+        "asset_class": "Aktier",
+        "instrument_type": "Aktiebaseret, udloddende",
+        "market_value": 620000,
+        "acquisition_cost": 410000,
+        "tax_treatment_fiktiv": "aktieindkomst, realisation"
+      },
+      "unit": "object",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-07:DEPOT",
+        "document_type": "[OPFUNDET] Depotoversigt med anskaffelsessum (handelsnotaer)",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/pos_XF-MEDICO",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.position.market_value",
+      "subject": "account:XF-DEPOT/XF-MEDICO",
+      "value": {
+        "isin_fiktiv": "XF-MEDICO",
+        "name": "Fiktiv Medico A/S (enkeltaktie)",
+        "asset_class": "Aktier",
+        "instrument_type": "Enkeltaktie",
+        "market_value": 540000,
+        "acquisition_cost": 180000,
+        "tax_treatment_fiktiv": "aktieindkomst, realisation"
+      },
+      "unit": "object",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-07:DEPOT",
+        "document_type": "[OPFUNDET] Depotoversigt med anskaffelsessum (handelsnotaer)",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/pos_XF-TEK-AKK",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.position.market_value",
+      "subject": "account:XF-DEPOT/XF-TEK-AKK",
+      "value": {
+        "isin_fiktiv": "XF-TEK-AKK",
+        "name": "Fiktiv Teknologi Akk. (investeringsforening)",
+        "asset_class": "Aktier",
+        "instrument_type": "Aktiebaseret, akkumulerende",
+        "market_value": 290000,
+        "acquisition_cost": 340000,
+        "tax_treatment_fiktiv": "aktieindkomst, lager"
+      },
+      "unit": "object",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-07:DEPOT",
+        "document_type": "[OPFUNDET] Depotoversigt med anskaffelsessum (handelsnotaer)",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/pos_XF-OBL-DK",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.position.market_value",
+      "subject": "account:XF-DEPOT/XF-OBL-DK",
+      "value": {
+        "isin_fiktiv": "XF-OBL-DK",
+        "name": "Fiktiv Danske Obligationer (investeringsforening)",
+        "asset_class": "Obligationer",
+        "instrument_type": "Obligationsbaseret",
+        "market_value": 400000,
+        "acquisition_cost": 405000,
+        "tax_treatment_fiktiv": "kapitalindkomst"
+      },
+      "unit": "object",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-07:DEPOT",
+        "document_type": "[OPFUNDET] Depotoversigt med anskaffelsessum (handelsnotaer)",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/lager_value_jan1",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.position.value_start_of_year",
+      "subject": "account:XF-DEPOT/XF-TEK-AKK",
+      "value": null,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "samba_meeting_request",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "missing"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/ask_value",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.ask.market_value",
+      "subject": "account:XF-ASK/XF-GLOBAL-UDL",
+      "value": 112000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-07:ASK",
+        "document_type": "[OPFUNDET] Aktiesparekonto, oversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/ask_deposits",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.ask.total_deposits",
+      "subject": "account:XF-ASK",
+      "value": 95000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-07:ASK",
+        "document_type": "[OPFUNDET] Aktiesparekonto, oversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/tax_municipality_rate",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "tax.municipality_rate",
+      "subject": "person:kunde",
+      "value": 25.0,
+      "unit": "percent",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-07:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/tax_church_rate",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "tax.church_rate",
+      "subject": "person:kunde",
+      "value": 0.8,
+      "unit": "percent",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-07:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/tax_church_member",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "tax.church_member",
+      "subject": "person:kunde",
+      "value": true,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-07:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/pension_employer",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "pension.employer_contribution_yearly",
+      "subject": "person:kunde",
+      "value": 52080,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-07:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/pension_rate",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "pension.rate_contribution_yearly",
+      "subject": "person:kunde",
+      "value": {
+        "employer": 52080,
+        "private": 20000
+      },
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-07:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/aldersopsparing_ytd",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "pension.aldersopsparing_contribution_ytd",
+      "subject": "person:kunde",
+      "value": 0,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens oplysning om indbetalinger i 2026"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/within_7y",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "pension.within_7_years_of_state_pension_age",
+      "subject": "person:kunde",
+      "value": false,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens PensionsInfo-udskrift"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/net_capital_income",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "tax.net_capital_income",
+      "subject": "person:kunde",
+      "value": 1200,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-07:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/share_income_ytd",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "tax.share_income_ytd",
+      "subject": "person:kunde",
+      "value": 35000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-07:AKTIEINDKOMST-2026",
+        "document_type": "[OPFUNDET] Oversigt over aktieindkomst i egen bank 2026",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/share_income_next_year",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "tax.share_income_next_year",
+      "subject": "person:kunde",
+      "value": 0,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens forventning til 2027"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/planned_share_gain",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "tax.planned_share_gain",
+      "subject": "person:kunde",
+      "value": 570000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "calculation",
+        "document_type": "[OPFUNDET] Kurs − anskaffelse for Global og Medico"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "calculated",
+      "calculation_ref": "TK-07/calc/gevinst-global-medico"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/ask_value_prev_year_end",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.ask.value_prev_year_end",
+      "subject": "account:XF-ASK",
+      "value": 98000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-07:ASK",
+        "document_type": "[OPFUNDET] Aktiesparekonto, årsoversigt 2025",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2025-12-31"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-07/OPF/ask_net_deposits_ytd",
+      "customer_case_id": "TK-07",
+      "fictional": true,
+      "concept": "investment.ask.net_deposits_ytd",
+      "subject": "account:XF-ASK",
+      "value": 10000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-07:ASK",
+        "document_type": "[OPFUNDET] Aktiesparekonto, oversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    }
+  ],
+  "known_gaps": [
+    {
+      "field": "investment.horizon_and_risk_after_retirement",
+      "description": "Hvor længe midlerne skal række, og hvor meget der skal bruges fra 64 år.",
+      "who_can_supply": "customer",
+      "affects": [
+        "Egnethed",
+        "Om profilen stadig passer"
+      ],
+      "decisive": true
+    },
+    {
+      "field": "investment.suitability.update",
+      "description": "Egnethedstesten er fra 10/5 2023, og kundens mål er ændret (mere ro, nær pension).",
+      "who_can_supply": "customer",
+      "affects": [
+        "Profil",
+        "Egnethed"
+      ],
+      "decisive": true
+    },
+    {
+      "field": "investment.sustainability_preferences",
+      "description": "Bæredygtighedspræferencer mangler.",
+      "who_can_supply": "customer",
+      "affects": [
+        "Egnethed (MiFID II)"
+      ],
+      "decisive": false
+    },
+    {
+      "field": "investment.position.value_start_of_year",
+      "description": "Værdien 1/1 2026 af den lagerbeskattede fond mangler.",
+      "who_can_supply": "bank",
+      "affects": [
+        "Skat af lagerbeskattet papir"
+      ],
+      "decisive": false
+    },
+    {
+      "field": "investment.profile.scope",
+      "description": "Gælder profilen kun det frie depot, eller også aktiesparekontoen?",
+      "who_can_supply": "bank",
+      "affects": [
+        "Profilafvigelsens størrelse"
+      ],
+      "decisive": false
+    },
+    {
+      "field": "tax.share_income_ytd.other_banks",
+      "description": "Aktieindkomst i 2026 kendes kun fra egen bank (35.000 kr.). Gevinster og udbytter i andre banker mangler.",
+      "who_can_supply": "customer",
+      "affects": [
+        "Hvor meget af progressionsgrænsen der er brugt"
+      ],
+      "decisive": false
+    }
+  ],
+  "expected_observations": [
+    {
+      "agent": "investment",
+      "kind": "finding",
+      "expected": "Aktieandel i det frie depot 78,4 % (1.450.000 af 1.850.000 kr.) mod profil Moderat 40–60 %: 18,4 procentpoint over. Med aktiesparekontoen 79,6 %. Hvilken der gælder, afhænger af profilens omfang (Q-32).",
+      "basis": [
+        "A-040",
+        "Q-32"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "verified",
+        "note": "1.450.000/1.850.000 = 78,4 %; (1.450.000+112.000)/(1.850.000+112.000) = 79,6 %; 18,4 point genberegnet. Rammen er A-040.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "investment",
+      "kind": "risk_flag",
+      "expected": "Koncentration: Fiktiv Medico A/S udgør 29,2 % af det frie depot. Agenten anbefaler ikke salg (D-11), men stiller spørgsmålet om ønsket risiko.",
+      "basis": [
+        "D-11"
+      ],
+      "confidence": "sufficient",
+      "verification": {
+        "status": "verified",
+        "note": "540.000/1.850.000 = 29,2 % genberegnet.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "investment",
+      "kind": "finding",
+      "expected": "Gevinst/tab ved salg (brutto, kurs − anskaffelse): Global +210.000, Medico +360.000, Teknologi −50.000 (lagerbeskattet, årets ændring mangler), Obligationer −5.000. Netto afventer skat.",
+      "basis": [
+        "A-047",
+        "R-B04"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "verified",
+        "note": "Kurs − anskaffelse pr. position genberegnet.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "investment",
+      "kind": "data_gap",
+      "expected": "Egnethedstesten er fra 2023, og målet er ændret. Agenten markerer den ikke som forældet (A-042 har ingen aldersgrænse), men viser datoen og spørger til nye mål.",
+      "basis": [
+        "A-042",
+        "INV §3"
+      ],
+      "confidence": "unresolved",
+      "verification": {
+        "status": "verified",
+        "note": "A-042 kontrolleret i ASSUMPTIONS.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "budget",
+      "kind": "finding",
+      "expected": "Opsparing 310.000 kr., heraf kundens reserve 100.000 kr. (kundeoplyst). Resten har ukendt placering; agenten øremærker ikke selv.",
+      "basis": [
+        "R-D07"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "verified",
+        "note": "310.000 og 100.000 kontrolleret.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "tax",
+      "card": "OPT-01",
+      "kind": "finding",
+      "expected": "Personlig indkomst ca. 664.480 kr. (744.000 × 0,92 − 20.000), 23.280 kr. over mellemskattegrænsen 641.200 kr. Ingen overskridelse af ratepensionsloftet: arbejdsgiverbidraget tælles efter AM (47.914), så der er 786 kr. rum tilbage. Livsvarig livrente kan nævnes som mulighed for yderligere indbetaling.",
+      "basis": [
+        "Skatteagent v0.1, PR #1 commit a28571f; VM-F v0.2"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "verified",
+        "note": "Genberegnet: 68.700 − 47.913,6 − 20.000 = 786. S-24: loftet tæller arbejdsgiverbidraget efter AM-bidrag. Mellemskattegrænse 641.200 (S-01). Rettet; agent rettet i commit a28571f.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "tax",
+      "card": "OPT-02",
+      "kind": "finding",
+      "expected": "Aktiesparekonto: rum 66.200 kr.",
+      "basis": [
+        "Skatteagent v0.1, PR #1 commit 643152a; VM-F v0.2"
+      ],
+      "confidence": "sufficient",
+      "verification": {
+        "status": "verified",
+        "note": "S-20: samlet indskud = værdi 31/12 året før + årets nettoindskud, loft 174.200 kr. 174.200 − 98.000 − 10.000 = 66.200 genberegnet.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "tax",
+      "card": "OPT-03",
+      "kind": "finding",
+      "expected": "Realisering af gevinsten 570.000 kr.: alt i 2026 giver 232.740 kr. i skat; 44.400 kr. i 2026 og resten i 2027 giver 219.300 kr.; forskel 13.440 kr. Ingen anbefaling. 2027-grænsen 95.000 kr. fra den ikke-vedtagne aftale må ikke bruges.",
+      "basis": [
+        "Skatteagent v0.1, PR #1 commit a28571f; VM-F v0.2"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "verified",
+        "note": "Genberegnet: 27 % × 79.400 + 42 % × 525.600 − 27 % × 35.000 = 232.740; 27 % × 44.400 + 27 % × 89.600 + 42 % × 436.000 = 219.300. Satser 27/42 % (S-08), grænser 79.400 (2026) og 89.600 (2027) bekræftet i S-02.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "tax",
+      "card": "OPT-09",
+      "kind": "finding",
+      "expected": "Folkepensionsalder mangler; kunden kan være inden for 15-årsvinduet for ekstra pensionsfradrag.",
+      "basis": [
+        "Skatteagent v0.1, PR #1 commit 643152a; VM-F v0.2"
+      ],
+      "confidence": "unresolved",
+      "verification": {
+        "status": "verified_numbers_rule_secondary",
+        "note": "Ekstra pensionsfradrag 15 år før folkepensionsalder fra VM-F §2 (S-04 gengivet); ikke læst ordret i dag.",
+        "checked": "2026-12-07"
+      }
+    }
+  ],
+  "not_mapped_columns": [],
+  "meeting_history": {
+    "invented": true,
+    "note": "[OPFUNDET] Fiktiv mødehistorik til test af mødehistorikken (A-055). Findes ikke i datasættet P-23. Emner: housing, budget, investment, pension, tax. Drøftede punkter er kortnøgler fra en tidligere mødeforberedelse (card_id uden kundepræfiks).",
+    "meetings": [
+      {
+        "meeting_id": "TK-07/H1",
+        "date": "2023-05-10",
+        "kind": "Rådgivningsmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "investment"
+        ],
+        "summary": "Egnethedstest udfyldt; profil Moderat.",
+        "discussed_points": [
+          "inv/INV-EGNET"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-07/H1/T1",
+            "text": "Udfylde egnethedstest",
+            "owner": "customer",
+            "topic": "investment",
+            "status": "done",
+            "due": "2023-05-10",
+            "closed_at": "2023-05-10"
+          }
+        ]
+      },
+      {
+        "meeting_id": "TK-07/H2",
+        "date": "2026-11-12",
+        "kind": "Rådgivningsmøde",
+        "adviser": "Fiktiv rådgiver",
+        "topics": [
+          "pension",
+          "tax"
+        ],
+        "summary": "Udbetaling af pension fra 64 år og fradrag for pensionsindbetalinger drøftet.",
+        "discussed_points": [
+          "skat/OPT-01",
+          "skat/OPT-09"
+        ],
+        "tasks": [
+          {
+            "task_id": "TK-07/H2/T1",
+            "text": "Sende udbetalingsplan for ratepensionen",
+            "owner": "customer",
+            "topic": "pension",
+            "status": "open",
+            "due": "2026-11-26",
+            "closed_at": null,
+            "related_point": "pension/PEN-STOP"
+          }
+        ]
+      }
+    ]
+  }
+}

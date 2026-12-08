@@ -1,0 +1,260 @@
+// Datakontrakter fra backend (samba.cue_cards v1.2 og samba.assistent.svar v0.1). Kun de felter, frontenden bruger.
+
+export type SectionKey = 'handle_first' | 'prioritized' | 'needs_clarification'
+/** Dispositionens tre udfald (format 1.2, A-057): prioritér · medtag, hvis · udelad fra overblikket. */
+export type PlanOutcome = 'prioritize' | 'include_if' | 'omit'
+export type Confidence = 'sufficient' | 'conditional' | 'unresolved'
+
+export interface MissingField {
+  field: string
+  description: string
+  who_can_supply: string
+  affects?: string[]
+  decisive: boolean
+}
+
+export interface Deadline {
+  basis?: string
+  last_time?: string | null
+  status?: string
+  start_event?: string
+}
+
+export interface Card {
+  card_id: string
+  card_type: 'observation' | 'product_proposal' | string
+  source_agent: string
+  domain?: string
+  headline: string
+  finding?: string
+  significance?: string
+  first_question?: string
+  why: string
+  customer_need?: string
+  confidence: Confidence
+  missing_fields: MissingField[]
+  assumptions: string[]
+  rule_versions: { rule_set: string; version: string }[]
+  legal: string[]
+  observation_kind?: string
+  facets?: string[]
+  amounts?: string[]
+  evidence_refs: { ref_type: string; ref_id: string }[]
+  deadline?: Deadline | null
+  critical_flag?: { is_critical: boolean; basis: string | null }
+  escalation?: string | null
+  notes_for_adviser?: string
+  meeting_request_link: { relation: 'direct' | 'indirect'; text: string }
+  // produktforslag
+  product_name?: string
+  rationale?: string
+  conditions?: string[]
+}
+
+export interface DataBasis {
+  calculated: string[]
+  documented: string[]
+  customer_stated: string[]
+  assumed: string[]
+  missing: string[]
+  decisive_missing: string[]
+  summary_da: string
+}
+
+export interface Calculation {
+  calc_id: string
+  engine: string
+  formula_ref?: string
+  inputs: string[]
+  result: { value: unknown; unit: string }
+  result_status: string
+  expression?: string
+  missing?: string[]
+}
+
+export interface LegalInstance {
+  legal_instance_id: string
+  rule_id: string
+  catalogue_version: string
+  status: string
+  action: string
+  deadline?: Deadline | null
+}
+
+export interface PipelineItem {
+  card_id: string
+  section: SectionKey
+  section_da: string
+  customer_value_class: 'K1' | 'K2' | 'K3'
+  deadline: string | null
+  priority_reasons: string[]
+  rank: number
+  default_selected: boolean
+  data_basis: DataBasis
+  card: Card
+  origin?: 'assistant'
+  calculations?: Calculation[]
+  /** Mødehistorikkens virkning på punktet (A-055). Mangler, når historikken ikke berører punktet. */
+  history?: ItemHistory
+  /** Fra v1.2 (A-057): udfald, betingelse og afhængigheder fra prioriteringsmotoren. */
+  outcome?: PlanOutcome
+  outcome_da?: string
+  outcome_rank?: number
+  condition_da?: string
+  omit_reason_da?: string
+  prepare_da?: string
+  depends_on?: string[]
+  prerequisite_for?: string[]
+}
+
+export interface ItemHistory {
+  effect: 'demoted' | 'lifted' | 'requested_again' | 'kept'
+  reason: string
+  note_da: string | null
+  meeting_id: string
+  date: string
+  task_ids?: string[]
+}
+
+export type TaskStatus = 'done' | 'incomplete' | 'open'
+
+export interface HistoryTask {
+  task_id: string
+  text: string
+  owner: 'customer' | 'bank'
+  owner_da: string
+  topic: string
+  status: TaskStatus
+  status_da: string
+  due: string | null
+  closed_at: string | null
+  note?: string
+  linked_card_id: string | null
+}
+
+export interface HistoryMeeting {
+  meeting_id: string
+  date: string
+  kind?: string
+  topics: string[]
+  topics_da: string[]
+  summary?: string
+  days_before: number
+  within_window: boolean
+  tasks: HistoryTask[]
+}
+
+export interface MeetingHistory {
+  version: string
+  assumption: string
+  window_months: number
+  window_start: string
+  reminder_da: string
+  last_meeting: { meeting_id: string; date: string; days_before: number; within_window: boolean } | null
+  unresolved_tasks: { task_id: string; status: TaskStatus; linked_card_id: string | null }[]
+  effects: { card_id: string; section: SectionKey; effect: ItemHistory['effect']; reason: string }[]
+  meetings: HistoryMeeting[]
+}
+
+export interface Pipeline {
+  format: 'samba.cue_cards'
+  format_version: string
+  status: string
+  case: { customer_case_id: string; title: string }
+  meeting: {
+    meeting_id: string
+    date: string
+    request_text: string
+    topics: { direct_topics: string[]; derived_topics: string[]; topics_da: string[] }
+  }
+  /** Fra v1.1 (A-055). Ældre output uden historik har ikke feltet. */
+  meeting_history?: MeetingHistory
+  section_order: SectionKey[]
+  section_labels: Record<SectionKey, string>
+  /** Fra v1.2. Ældre output har kun sektioner. */
+  outcome_order?: PlanOutcome[]
+  outcome_labels?: Record<PlanOutcome, string>
+  outdated_information?: { info_id: string; concept: string; document_date: string; age_days: number; max_days: number; rule: string; document_type?: string }[]
+  sections: Record<SectionKey, PipelineItem[]>
+  document_checklist: { field: string; description: string; who_can_supply: string; card_ids: string[] }[]
+  calculations: Calculation[]
+  legal_instances: LegalInstance[]
+  quality_log: { card_id: string; check: string; action: string; reason?: string }[]
+}
+
+export interface InfoRecord {
+  concept: string
+  subject?: string
+  value: unknown
+  unit?: string
+  status: string
+  received_at?: string
+  source_type?: string
+  document_type?: string
+}
+
+export type Outcome =
+  | 'relevant'
+  | 'potentielt_relevant'
+  | 'allerede_identificeret'
+  | 'begraenset_relevans'
+  | 'utilstraekkeligt_datagrundlag'
+  | 'uden_for_omraade'
+
+export interface AssistantAnswer {
+  format: 'samba.assistent.svar'
+  simulated: boolean
+  language_model: string
+  case_id: string
+  question: string
+  intent: { id: string; label: string; matched_terms: string[]; parameters: Record<string, number> }
+  meeting_relation: { relation: string; meeting_request: string; question_topics_da: string[] }
+  agents_consulted: { agent: string; label: string }[]
+  outcome: Outcome
+  outcome_da: string
+  summary: string
+  points: string[]
+  existing_card_ids: string[]
+  proposed_item: PipelineItem | null
+  missing: { field: string; description: string; who_can_supply: string; decisive: boolean }[]
+  guardrails: { check: string; ok: boolean }[]
+  trace: Record<string, unknown>[]
+  simulation_note?: string
+}
+
+export interface SambaTask {
+  nr: number
+  titel: string
+  status: 'leveret' | 'delvis' | 'mangler' | 'ikke_relevant'
+}
+
+export interface CaseFixture {
+  format: 'samba.arbejdsflade.fixture'
+  samba: {
+    case_id: string
+    customer_name: string
+    customer_no: string
+    subject: string
+    adviser: string
+    deadline: string
+    children: string | null
+    internal_comment: string
+    advisor_status: string
+    sag2_status: string
+    tasks: SambaTask[]
+  }
+  pipeline: Pipeline
+  information: Record<string, InfoRecord>
+  assistant: { examples: string[]; answers: Record<string, AssistantAnswer> }
+}
+
+export interface SharedIndex {
+  index: { id: string; customer_name: string; subject: string; meeting_date: string }[]
+  intents: {
+    intents: { id: string; label: string; patterns: string[]; agents: string[]; topics: string[] }[]
+    fallback: { id: string }
+    outcomes: Record<Outcome, string>
+  }
+  topic_patterns: Record<string, string[]>
+  topic_labels: Record<string, string>
+}

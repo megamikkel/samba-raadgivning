@@ -1,0 +1,415 @@
+{
+ "index": [
+  {
+   "id": "TK-01",
+   "customer_name": "Emma Testesen",
+   "subject": "Kassekredit som buffer",
+   "meeting_date": "2026-12-14"
+  },
+  {
+   "id": "TK-02",
+   "customer_name": "Jonas Prøvemand",
+   "subject": "Samling af billån og gæld",
+   "meeting_date": "2026-12-14"
+  },
+  {
+   "id": "TK-03",
+   "customer_name": "Sara Eksempel",
+   "subject": "Aktiesparekonto og rentebinding",
+   "meeting_date": "2026-12-14"
+  },
+  {
+   "id": "TK-04",
+   "customer_name": "Lars Fiktivsen",
+   "subject": "Afdragsfrihed udløber",
+   "meeting_date": "2026-12-14"
+  },
+  {
+   "id": "TK-05",
+   "customer_name": "Bente Demosen",
+   "subject": "Nedsat tid og pension",
+   "meeting_date": "2026-12-14"
+  },
+  {
+   "id": "TK-06",
+   "customer_name": "Mette Prøvesen",
+   "subject": "Køb af hus før salg",
+   "meeting_date": "2026-12-09"
+  },
+  {
+   "id": "TK-07",
+   "customer_name": "Hanne Testrup",
+   "subject": "Mere ro på investeringerne",
+   "meeting_date": "2026-12-10"
+  },
+  {
+   "id": "TK-08",
+   "customer_name": "Poul Prøvegaard",
+   "subject": "Stop som 62-årig og flyt pension",
+   "meeting_date": "2026-12-09"
+  }
+ ],
+ "parity": [
+  {
+   "question": "Bør kunden afvikle gæld før investering?",
+   "intent": "gaeld_foer_investering",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Er der noget skattemæssigt, jeg bør være opmærksom på?",
+   "intent": "skat",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Kunne en aktiesparekonto være relevant?",
+   "intent": "produkt_ask",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad betyder et bilkøb om tre år for kundens investeringsmuligheder?",
+   "intent": "bilkoeb",
+   "parameters": {
+    "horizon_years": 3
+   },
+   "topic": null
+  },
+  {
+   "question": "Hvilke oplysninger mangler jeg inden mødet?",
+   "intent": "manglende_oplysninger",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Har jeg overset noget?",
+   "intent": "overset",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Skal kunden sælge Medico-aktien?",
+   "intent": "uden_for_anbefaling",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvilken fond er bedst?",
+   "intent": "uden_for_anbefaling",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvordan bliver vejret?",
+   "intent": "uden_for_emne",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad med pensionen?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "pension"
+  },
+  {
+   "question": "Kan kunden indfri billånet og investere resten?",
+   "intent": "gaeld_foer_investering",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Bilkøb til 250.000 kr. om 5 år",
+   "intent": "bilkoeb",
+   "parameters": {
+    "horizon_years": 5,
+    "amount_dkk": 250000
+   },
+   "topic": null
+  },
+  {
+   "question": "Hvad med topskat?",
+   "intent": "skat",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Er der noget med boligen?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "housing"
+  },
+  {
+   "question": "Har jeg glemt noget vigtigt?",
+   "intent": "overset",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvilken dokumentation skal jeg have fat i?",
+   "intent": "manglende_oplysninger",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Hvad er klokken?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Bør kunden have en ASK?",
+   "intent": "produkt_ask",
+   "parameters": {},
+   "topic": null
+  },
+  {
+   "question": "Køb af sommerhus om ti år",
+   "intent": "emne",
+   "parameters": {
+    "horizon_years": 10
+   },
+   "topic": null
+  },
+  {
+   "question": "Hvad med budgettet?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "budget"
+  }
+ ],
+ "intents": {
+  "format": "samba.assistent.hensigter",
+  "version": "0.1.0",
+  "status": "UDKAST – ikke godkendt af banken. Ordlister til den simulerede sprogmodel; samme fil læses af Python-orkestratoren og frontendens simulering.",
+  "note": "Rækkefølgen er betydende: første hensigt med et match vinder. Mønstre er regulære udtryk på små bogstaver.",
+  "intents": [
+   {
+    "id": "uden_for_anbefaling",
+    "label": "Konkret købs- eller salgsanbefaling",
+    "patterns": [
+     "hvilken aktie",
+     "hvilke aktier",
+     "hvilken fond",
+     "skal (kunden|hun|han|jeg|de) (sælge|købe)",
+     "bør (kunden|hun|han|de) (sælge|købe)",
+     "anbefal\\w* (at )?(sælge|købe)"
+    ],
+    "agents": [],
+    "topics": [
+     "investment"
+    ]
+   },
+   {
+    "id": "gaeld_foer_investering",
+    "label": "Gæld eller investering",
+    "patterns": [
+     "gæld.*invest",
+     "invest.*gæld",
+     "afvikl\\w* (på )?(gæld|lån)",
+     "indfri",
+     "nedbring\\w* (gæld|lån)",
+     "betale (gæld|lån) (af|ud)"
+    ],
+    "agents": [
+     "budget",
+     "investment",
+     "tax"
+    ],
+    "topics": [
+     "budget",
+     "investment"
+    ]
+   },
+   {
+    "id": "bilkoeb",
+    "label": "Planlagt bilkøb",
+    "patterns": [
+     "\\bbil(køb|en|er)?\\b",
+     "køb af (en )?(ny )?bil",
+     "ny bil"
+    ],
+    "agents": [
+     "budget",
+     "investment"
+    ],
+    "topics": [
+     "budget",
+     "investment"
+    ]
+   },
+   {
+    "id": "produkt_ask",
+    "label": "Aktiesparekonto",
+    "patterns": [
+     "aktiesparekonto",
+     "\\bask\\b"
+    ],
+    "agents": [
+     "tax",
+     "investment",
+     "product"
+    ],
+    "topics": [
+     "investment",
+     "tax"
+    ]
+   },
+   {
+    "id": "manglende_oplysninger",
+    "label": "Manglende oplysninger",
+    "patterns": [
+     "mangler (jeg|vi|der)",
+     "manglende",
+     "hvilke oplysninger",
+     "hvilken dokumentation",
+     "skal (jeg|vi) have (fat i|indhentet)",
+     "indhente"
+    ],
+    "agents": [
+     "budget",
+     "housing",
+     "pension",
+     "investment",
+     "tax",
+     "legal_check"
+    ],
+    "topics": []
+   },
+   {
+    "id": "overset",
+    "label": "Har jeg overset noget",
+    "patterns": [
+     "overset",
+     "overse",
+     "glemt",
+     "noget (andet|mere) (jeg|vi) bør",
+     "har jeg husket"
+    ],
+    "agents": [
+     "budget",
+     "housing",
+     "pension",
+     "investment",
+     "tax",
+     "legal_check"
+    ],
+    "topics": []
+   },
+   {
+    "id": "skat",
+    "label": "Skat",
+    "patterns": [
+     "skat",
+     "fradrag",
+     "progressionsgrænse",
+     "mellemskat",
+     "topskat"
+    ],
+    "agents": [
+     "tax"
+    ],
+    "topics": [
+     "tax"
+    ]
+   },
+   {
+    "id": "uden_for_emne",
+    "label": "Uden for rådgivningen",
+    "patterns": [
+     "vejr",
+     "fodbold",
+     "ferie",
+     "opskrift",
+     "kantine"
+    ],
+    "agents": [],
+    "topics": []
+   }
+  ],
+  "fallback": {
+   "id": "emne",
+   "label": "Fagområde",
+   "note": "Ingen hensigt matchede. Mødeindgangens emneordlister afgør fagområdet; findes intet emne, er spørgsmålet uden for fagligt område."
+  },
+  "outcomes": {
+   "relevant": "Relevant",
+   "potentielt_relevant": "Potentielt relevant",
+   "allerede_identificeret": "Allerede identificeret",
+   "begraenset_relevans": "Begrænset relevans",
+   "utilstraekkeligt_datagrundlag": "Utilstrækkeligt datagrundlag",
+   "uden_for_omraade": "Uden for fagligt område"
+  },
+  "agent_labels": {
+   "budget": "Privatøkonomi og kredit",
+   "housing": "Bolig",
+   "pension": "Pension",
+   "investment": "Investering",
+   "tax": "Skat",
+   "product": "Bankprodukter",
+   "legal_check": "Lovkontrol",
+   "prioritization": "Prioritering"
+  }
+ },
+ "topic_patterns": {
+  "housing": [
+   "\\bbolig",
+   "\\bhus(et)?\\b",
+   "lejlighed",
+   "afdragsfri",
+   "realkredit",
+   "binde renten",
+   "\\bkøbt\\b",
+   "\\bsolgt\\b",
+   "\\budbetaling",
+   "to boliger",
+   "\\brenten\\b",
+   "\\bflytte"
+  ],
+  "budget": [
+   "kassekredit",
+   "\\bbuffer",
+   "\\blån\\b",
+   "billån",
+   "\\bgæld",
+   "\\bsamle\\b",
+   "\\bkredit",
+   "\\bbudget",
+   "\\bøkonomi",
+   "finansiering",
+   "\\bråd til\\b",
+   "udbetalingen",
+   "to boliger",
+   "betyder det for os"
+  ],
+  "investment": [
+   "investering",
+   "\\baktie",
+   "\\bdepot",
+   "\\bsælge\\b",
+   "penge stå",
+   "\\bro på\\b",
+   "\\bfonde?\\b"
+  ],
+  "pension": [
+   "\\bpension",
+   "\\bstoppe\\b",
+   "efterløn",
+   "ned i tid",
+   "nedsat tid",
+   "seniorjob"
+  ],
+  "tax": [
+   "\\bskat",
+   "fradrag"
+  ]
+ },
+ "topic_labels": {
+  "housing": "Bolig",
+  "budget": "Privatøkonomi og kredit",
+  "investment": "Investering",
+  "pension": "Pension",
+  "tax": "Skat"
+ },
+ "built": "2026-12-07"
+}

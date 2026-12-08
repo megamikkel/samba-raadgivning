@@ -1,0 +1,2343 @@
+{
+ "format": "samba.cue_cards",
+ "format_version": "1.0",
+ "fictional": true,
+ "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
+ "generated_at": "2026-12-09T07:00:00+01:00",
+ "versions": {
+  "engine": "0.3.0",
+  "agents": "0.2.0",
+  "tax_agent": "0.1.0",
+  "quality_gate": "0.1.0",
+  "prioritization": "0.1.0",
+  "rule_catalogue": "0.1-udkast-ikke-godkendt",
+  "git_sha": "4110975"
+ },
+ "case": {
+  "customer_case_id": "TK-06",
+  "title": "Køb før salg med betinget salgsaftale",
+  "testkunde_id": "TK-06"
+ },
+ "meeting": {
+  "meeting_id": "TK-06/M1",
+  "date": "2026-12-09",
+  "request_text": "Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger.",
+  "topics": {
+   "version": "0.1.0",
+   "request_text": "Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger.",
+   "direct_topics": [
+    "housing",
+    "budget"
+   ],
+   "derived_topics": [
+    "pension",
+    "tax"
+   ],
+   "relations": {
+    "housing": "direct",
+    "budget": "direct",
+    "investment": "indirect",
+    "pension": "indirect",
+    "tax": "indirect"
+   },
+   "matched_terms": {
+    "housing": [
+     "bolig",
+     "hus(et)?",
+     "lejlighed",
+     "købt",
+     "solgt",
+     "udbetaling",
+     "to boliger"
+    ],
+    "budget": [
+     "finansiering",
+     "udbetalingen",
+     "to boliger"
+    ]
+   },
+   "topics_da": [
+    "Bolig",
+    "Privatøkonomi og kredit"
+   ]
+  }
+ },
+ "prioritization": {
+  "engine": "samba_prioritering",
+  "version": "0.1.0",
+  "parameters": "A-053",
+  "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
+  "rule_order": [
+   "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
+   "Uafklaret eller ikke-klar → Kræver afklaring",
+   "Kundeværdiklasse K1 → K2 → K3",
+   "Nærhed til mødeønsket (eget fag før delaspekt)",
+   "Tidspres (frist)",
+   "Korttype (frist, lovkrav, risiko, fund)",
+   "Antal beregnede tal",
+   "Forretningsværdi kun som tie-breaker"
+  ]
+ },
+ "sections": {
+  "handle_first": [
+   {
+    "card_id": "TK-06/lov/L-001",
+    "section": "handle_first",
+    "section_da": "Håndtér først",
+    "customer_value_class": "K1",
+    "deadline": "2026-12-11",
+    "priority_reasons": [
+     "Kritisk forhold: Lovbestemt frist.",
+     "Frist 2026-12-11."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100,
+      "T": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I"
+     ],
+     "partial_weighted_sum": 45.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 1,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [
+      "TK-06/calc/lov-fortrydelse"
+     ],
+     "documented": [
+      "TK-06/OPF/purchase_start_time"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 1 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/lov/L-001",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "legal_check",
+     "domain": "housing",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "Fortrydelsesfristen udløber fredag 11/12 2026",
+     "why": "Fristen løber fra købers kundskab om sælgers accept.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/purchase_start_time"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-06/calc/lov-fortrydelse"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-06/legal/L-001"
+      }
+     ],
+     "confidence": "sufficient",
+     "missing_fields": [],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "housing.L-001",
+       "version": "0.2.0"
+      },
+      {
+       "rule_set": "regelkatalog.L-001",
+       "version": "0.1"
+      }
+     ],
+     "legal": [
+      "TK-06/legal/L-001"
+     ],
+     "observation_kind": "deadline",
+     "facets": [
+      "BOLIG"
+     ],
+     "customer_need": "Køber har fortrydelsesret, og der må ikke handles, før fristen er afklaret.",
+     "finding": "Start dokumenteret 2026-12-03 (Købers kundskab om sælgers accept (mail fra mægler)). 6 hverdage efter 2026-12-03 (startdagen tælles ikke) = 2026-12-11. Ingen kursaftale eller opsigelse før fristen er udløbet.",
+     "significance": "Fortryder kunden, skal det ske skriftligt inden fristen og koster typisk 1 % af købesummen [verificeres].",
+     "first_question": "Ønsker I at fastholde købet, når fortrydelsesfristen udløber?",
+     "need_ids": [],
+     "amounts": [
+      "TK-06/calc/lov-fortrydelse"
+     ],
+     "consequence_of_delay": "Efter fristen er købet bindende.",
+     "deadline": {
+      "basis": "Lov om forbrugerbeskyttelse ved erhvervelse af fast ejendom §§ 8 og 13",
+      "obligated_party": "Køber (kunden)",
+      "start_event": "Købers kundskab om sælgers accept (mail fra mægler)",
+      "start_documented": true,
+      "start_time": "2026-12-03T17:42:00+01:00",
+      "calendar": "weekdays",
+      "duration": {
+       "value": 6,
+       "unit": "weekdays"
+      },
+      "last_time": "2026-12-11",
+      "recipient": "Sælger",
+      "form": "Skriftlig meddelelse inden fristens udløb",
+      "status": "known",
+      "calculation_ref": "TK-06/calc/lov-fortrydelse",
+      "basis_legal_rule_id": "L-001"
+     },
+     "critical_flag": {
+      "is_critical": true,
+      "basis": "Lovbestemt frist"
+     },
+     "escalation": null,
+     "notes_for_adviser": "Regel L-001 (Lov om forbrugerbeskyttelse ved erhvervelse af fast ejendom §§ 8 og 13) er ikke godkendt af Compliance (regelkatalog 0.1-udkast-ikke-godkendt)."
+    }
+   },
+   {
+    "card_id": "TK-06/bolig/BOL-DEPON",
+    "section": "handle_first",
+    "section_da": "Håndtér først",
+    "customer_value_class": "K1",
+    "deadline": "2026-12-18",
+    "priority_reasons": [
+     "Kritisk forhold: Dokumenteret frist i købsaftalen.",
+     "Frist 2026-12-18."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100,
+      "T": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I"
+     ],
+     "partial_weighted_sum": 45.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 2,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [],
+     "documented": [
+      "TK-06/OPF/deposit_due"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [],
+     "decisive_missing": [],
+     "summary_da": "1 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/bolig/BOL-DEPON",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "housing",
+     "domain": "housing",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "Deponering af 212.500 kr. senest 18/12 2026",
+     "why": "Datoen står i købsaftalen.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/deposit_due"
+      }
+     ],
+     "confidence": "sufficient",
+     "missing_fields": [],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "housing.BOL-DEPON",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "deadline",
+     "facets": [
+      "BOLIG"
+     ],
+     "customer_need": "Købesummens udbetaling skal deponeres rettidigt.",
+     "finding": "Købsaftalen kræver deponering af 212.500 kr. senest 2026-12-18.",
+     "significance": "Overskrides fristen, kan sælger hæve handlen.",
+     "first_question": "Hvilke midler skal bruges til deponeringen, eller skal der stilles bankgaranti?",
+     "need_ids": [],
+     "amounts": [
+      "TK-06/OPF/deposit_due"
+     ],
+     "consequence_of_delay": "Sælger kan hæve handlen ved manglende deponering.",
+     "deadline": {
+      "basis": "Købsaftalens bestemmelse om deponering",
+      "obligated_party": "Køber",
+      "start_event": "Købsaftalen",
+      "start_documented": true,
+      "start_time": null,
+      "calendar": "explicit_date",
+      "duration": null,
+      "last_time": "2026-12-18",
+      "recipient": "Sælgers advokat/ejendomsmægler",
+      "form": "Deponering/bankgaranti",
+      "status": "known",
+      "proof_required": "Kvittering for deponering"
+     },
+     "critical_flag": {
+      "is_critical": true,
+      "basis": "Dokumenteret frist i købsaftalen"
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-06/bolig/BOL-FORBEH",
+    "section": "handle_first",
+    "section_da": "Håndtér først",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kritisk forhold: Frist, der muligvis løber."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [],
+     "documented": [
+      "TK-06/OPF/sale_condition"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "housing.sale_agreement.buyer_signature_date"
+     ],
+     "decisive_missing": [
+      "housing.sale_agreement.buyer_signature_date"
+     ],
+     "summary_da": "1 dokumenteret, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/bolig/BOL-FORBEH",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "housing",
+     "domain": "housing",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "Købers finansieringsforbehold: frist muligvis i gang – afklar straks",
+     "why": "Fristen løber fra købers underskrift, som ikke er dokumenteret.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/sale_condition"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-06/calc/bolig-forbehold"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "housing.sale_agreement.buyer_signature_date",
+       "description": "Købers underskriftsdato (underskrevet salgsaftale).",
+       "who_can_supply": "third_party",
+       "affects": [
+        "Fristens slutdato"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "housing.BOL-FORBEH",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "deadline",
+     "facets": [
+      "BOLIG"
+     ],
+     "customer_need": "Det skal vides, hvornår salget bliver ubetinget.",
+     "finding": "Købers finansieringsforbehold: 10 hverdage fra købers underskrift. Købers underskriftsdato mangler, så der vises ingen slutdato (R-K05).",
+     "significance": "Indtil forbeholdet er bortfaldet, er salget og dermed provenuet betinget.",
+     "first_question": "Hvornår underskrev køber salgsaftalen?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": {
+      "basis": "Salgsaftalens forbehold: Købers finansieringsforbehold: 10 hverdage fra købers underskrift",
+      "obligated_party": "Køber af lejligheden",
+      "start_event": "Købers underskrift",
+      "start_documented": false,
+      "start_time": null,
+      "calendar": "weekdays",
+      "duration": {
+       "value": 10,
+       "unit": "weekdays"
+      },
+      "last_time": null,
+      "recipient": "Sælger (kunden)",
+      "form": "Skriftlig meddelelse",
+      "status": "possibly_running",
+      "calculation_ref": "TK-06/calc/bolig-forbehold"
+     },
+     "critical_flag": {
+      "is_critical": true,
+      "basis": "Frist, der muligvis løber"
+     },
+     "escalation": null
+    }
+   }
+  ],
+  "prioritized": [
+   {
+    "card_id": "TK-06/bolig/BOL-PROVENU",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 1,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [
+      "TK-06/calc/bolig-provenu"
+     ],
+     "documented": [
+      "TK-06/OPF/bankloan_now",
+      "TK-06/OPF/mortgage_now",
+      "TK-06/OPF/sale_agreed_price",
+      "TK-06/OPF/sale_condition"
+     ],
+     "customer_stated": [
+      "TK-06/OPF/sale_costs"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "housing.redemption_estimate"
+     ],
+     "decisive_missing": [
+      "housing.redemption_estimate"
+     ],
+     "summary_da": "1 beregnet, 4 dokumenteret, 1 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/bolig/BOL-PROVENU",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "housing",
+     "domain": "housing",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "Forventet provenu 1.045.000 kr. er aftalt-betinget og ikke disponibelt",
+     "why": "Salgsaftalen har et forbehold, så provenuet er betinget.",
+     "evidence_refs": [
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-06/calc/bolig-provenu"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/sale_condition"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "housing.redemption_estimate",
+       "description": "Indfrielsestilbud på realkreditlånet (kurs og beløb).",
+       "who_can_supply": "bank",
+       "affects": [
+        "Provenu"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [
+      "A-024",
+      "A-025"
+     ],
+     "rule_versions": [
+      {
+       "rule_set": "housing.BOL-PROVENU",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BOLIG"
+     ],
+     "customer_need": "Provenuet fra salget skal finansiere en del af købet.",
+     "finding": "Forventet provenu 1.045.000 kr. (2.900.000 − indfrielse 1.770.000 − salgsomkostninger 85.000) før indfrielseskurs. Status: aftalt-betinget. Beløbet er ikke disponibelt og må ikke bruges som egenfinansiering, før det er frigivet (D-15).",
+     "significance": "Bliver salget ikke gennemført, mangler provenuet i finansieringen af købet.",
+     "first_question": "Hvornår forventer køber at løfte sit finansieringsforbehold?",
+     "need_ids": [],
+     "amounts": [
+      "TK-06/calc/bolig-provenu"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-06/bolig/BOL-STRESS",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 2,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [
+      "TK-06/calc/bolig-stresstest"
+     ],
+     "documented": [
+      "TK-06/OPF/asking_price",
+      "TK-06/OPF/bankloan_now",
+      "TK-06/OPF/mortgage_now"
+     ],
+     "customer_stated": [
+      "TK-06/OPF/sale_costs"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "housing.redemption_estimate"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 3 dokumenteret, 1 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/bolig/BOL-STRESS",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "housing",
+     "domain": "housing",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "Stresstest af salget: provenu 541.000 kr. ved lavere salgspris",
+     "why": "Ved køb før salg vurderes risikoen ved et lavere salg (A-020).",
+     "evidence_refs": [
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-06/calc/bolig-stresstest"
+      },
+      {
+       "ref_type": "card",
+       "ref_id": "TK-06/bolig/BOL-PROVENU"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "housing.redemption_estimate",
+       "description": "Indfrielsestilbud.",
+       "who_can_supply": "bank",
+       "affects": [
+        "Stresset provenu"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [
+      "A-020"
+     ],
+     "rule_versions": [
+      {
+       "rule_set": "housing.BOL-STRESS",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BOLIG"
+     ],
+     "customer_need": "Køb før salg skal kunne bæres, hvis lejligheden sælges billigere.",
+     "finding": "Udbudspris 2.995.000 kr. − 2E+1 % = 2.396.000 kr. Stresset provenu 541.000 kr. (2.995.000 × 80 % − 1.770.000 − 85.000 = 541.000 kr.) mod forventet 1.045.000 kr.",
+     "significance": "Brofinansieringen skal dimensioneres efter det stressede provenu, ikke det forventede.",
+     "first_question": "Hvad sker der med jeres økonomi, hvis salget falder bort, og lejligheden skal sælges igen?",
+     "need_ids": [],
+     "amounts": [
+      "TK-06/calc/bolig-stresstest"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-06/bolig/BOL-UDB",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "default_selected": true,
+    "data_basis": {
+     "calculated": [
+      "TK-06/calc/bolig-udbetaling"
+     ],
+     "documented": [
+      "TK-06/OPF/deposit_due",
+      "TK-06/OPF/savings_joint"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "housing.financing.approval"
+     ],
+     "decisive_missing": [
+      "housing.financing.approval"
+     ],
+     "summary_da": "1 beregnet, 2 dokumenteret, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/bolig/BOL-UDB",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "housing",
+     "domain": "housing",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "Udbetalingen mangler 32.500 kr. ud over den frie opsparing",
+     "why": "Provenuet er ikke disponibelt, så udbetalingen hviler på opsparingen.",
+     "evidence_refs": [
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-06/calc/bolig-udbetaling"
+      },
+      {
+       "ref_type": "card",
+       "ref_id": "TK-06/bolig/BOL-PROVENU"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "housing.financing.approval",
+       "description": "Bevilling af brofinansiering/udlægskredit.",
+       "who_can_supply": "bank",
+       "affects": [
+        "Finansiering af udbetaling"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "housing.BOL-UDB",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BOLIG",
+      "BUDGET"
+     ],
+     "customer_need": "Udbetalingen skal finansieres, før provenuet fra salget er frigivet.",
+     "finding": "Udbetaling 212.500 kr. mod fri opsparing 180.000 kr.: der mangler 32.500 kr. plus købsomkostninger, indtil provenuet er disponibelt.",
+     "significance": "Forskellen kræver udlægskredit, gave eller lån, og provenuet kan ikke bruges endnu.",
+     "first_question": "Kommer der andre midler, fx den planlagte gave, inden deponeringsfristen?",
+     "need_ids": [],
+     "amounts": [
+      "TK-06/calc/bolig-udbetaling"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Kredit"
+    }
+   },
+   {
+    "card_id": "TK-06/budget/BUD-RAAD",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 4,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [
+      "TK-06/calc/budget-raadighed"
+     ],
+     "documented": [
+      "TK-06/OPF/net_a",
+      "TK-06/OPF/net_b"
+     ],
+     "customer_stated": [
+      "TK-06/OPF/fixed_costs_now"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "budget.fixed_costs_monthly"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 2 dokumenteret, 1 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/budget/BUD-RAAD",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "Husstandens faktiske rådighedsbeløb er 29.700 kr. pr. måned",
+     "why": "Rådighedsbeløbet afgør, hvad kunden kan bære af ydelser og opsparing.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/net_a"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/net_b"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/fixed_costs_now"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-06/calc/budget-raadighed"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "budget.fixed_costs_monthly",
+       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Kortets sikkerhed"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-RAAD",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BUDGET"
+     ],
+     "customer_need": "Rådgivningen skal bygge på, hvad kunden har tilbage hver måned efter faste udgifter.",
+     "finding": "Nettoindkomst 51.200 kr. minus faste udgifter 21.500 kr. giver 29.700 kr. pr. måned (faktisk rådighedsbeløb, ikke det kreditmæssige).",
+     "significance": "Beløbet er grundlaget for opsparing, ydelser og buffer. Det er ikke en kreditvurdering.",
+     "first_question": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+     "need_ids": [],
+     "amounts": [
+      "TK-06/calc/budget-raadighed"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-06/skat/OPT-05",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: tilstrækkeligt belyst."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 5,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [
+      "TK-06/calc/skat-rentefradrag",
+      "TK-06/calc/skat-rentefradrag-partner"
+     ],
+     "documented": [
+      "TK-06/OPF/interest_a",
+      "TK-06/OPF/interest_b"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [],
+     "decisive_missing": [],
+     "summary_da": "2 beregnet, 2 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/skat/OPT-05",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "Rentefradraget er mindre værd end mange tror",
+     "why": "Fradragsværdien består af kommune-/kirkeskat plus et nedslag, der er loftbelagt.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/interest_a"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-06/calc/skat-rentefradrag"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/interest_b"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-06/calc/skat-rentefradrag-partner"
+      }
+     ],
+     "confidence": "sufficient",
+     "missing_fields": [],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-05",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "BOLIG"
+     ],
+     "customer_need": "Kunden overvejer lån eller rentevilkår, hvor nettorenten afhænger af fradraget.",
+     "finding": "Renteudgifter på 26.000 kr. giver et fradrag værd ca. 8.606 kr. (33,1 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar). Ægtefællens renter på 22.000 kr. giver ca. 7.128 kr.; parret samlet ca. 15.734 kr.",
+     "significance": "Brug nettorenten efter fradrag i sammenligninger af lån, men ikke som en fast procent.",
+     "first_question": "Hvilken kommune bor du i, og er du medlem af folkekirken?",
+     "need_ids": [],
+     "amounts": [
+      "TK-06/calc/skat-rentefradrag",
+      "TK-06/calc/skat-rentefradrag-partner"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null,
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   },
+   {
+    "card_id": "TK-06/skat/OPT-07",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K3",
+    "deadline": "2026-12-31",
+    "priority_reasons": [
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+     "Tidspres: frist 2026-12-31.",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40,
+      "T": 70
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I"
+     ],
+     "partial_weighted_sum": 22.5,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 6,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [
+      "TK-06/calc/skat-boerneopsparing"
+     ],
+     "documented": [
+      "TK-06/OPF/child_savings_ytd"
+     ],
+     "customer_stated": [
+      "TK-06/OPF/children_home"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "household.children_at_home"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 1 dokumenteret, 1 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/skat/OPT-07",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "Børneopsparing: skattefrit afkast og årligt indskudsrum",
+     "why": "Husstanden har 1 børn hjemme.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/children_home"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-06/calc/skat-boerneopsparing"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "household.children_at_home",
+       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Kortets sikkerhed"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-07",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "BOERN"
+     ],
+     "customer_need": "Forældre med børn kan spare op med skattefrit afkast til barnet.",
+     "finding": "Der kan indsættes op til 6.000 kr. om året pr. barn, i alt 72.000 kr. Afkastet er skattefrit i bindingsperioden (PBL § 51). Resterende rum i år: 0 kr.",
+     "significance": "Indskuddet tæller med i forældrenes afgiftsfri gavebeløb til barnet. Der må kun være én konto pr. barn.",
+     "first_question": "Har børnene en børneopsparing, og er der indbetalt i år?",
+     "need_ids": [],
+     "amounts": [
+      "TK-06/calc/skat-boerneopsparing"
+     ],
+     "consequence_of_delay": "Årets indskudsrum kan ikke flyttes til næste år.",
+     "deadline": {
+      "basis": "PBL § 51, stk. 3: højst 6.000 kr. pr. kalenderår",
+      "obligated_party": "Kunden",
+      "start_event": "Indkomståret 2026",
+      "start_documented": true,
+      "start_time": "2026-01-01",
+      "calendar": "explicit_date",
+      "duration": null,
+      "last_time": "2026-12-31",
+      "recipient": "Pengeinstitut/pensionsselskab",
+      "form": "Indskud på børneopsparing",
+      "status": "known",
+      "proof_required": "Bankens interne frist for at nå årets indbetaling kan være tidligere [LSB leverer]"
+     },
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null,
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   },
+   {
+    "card_id": "TK-06/skat/OPT-06",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K3",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 12.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 7,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [
+      "TK-06/calc/skat-gaveafgift",
+      "TK-06/calc/skat-gaveafgift-en-giver"
+     ],
+     "documented": [],
+     "customer_stated": [
+      "TK-06/OPF/gift_planned"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "gift.documentation"
+     ],
+     "decisive_missing": [
+      "gift.documentation"
+     ],
+     "summary_da": "2 beregnet, 1 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/skat/OPT-06",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "Gave: afgiften afhænger af, hvem der giver",
+     "why": "Bundfradraget gælder pr. giver, så fordelingen på givere ændrer afgiften.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/gift_planned"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-06/calc/skat-gaveafgift"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-06/calc/skat-gaveafgift-en-giver"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "gift.documentation",
+       "description": "Gaveanmeldelse/gavebrev og overførsel fra hver givers egen konto.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Gaveafgift"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-06",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "GAVE"
+     ],
+     "customer_need": "Kunden vil give eller modtage en gave, fx til boligkøb.",
+     "finding": "Med 2 giver(e) som oplyst er afgiften 0 kr. Kommer hele beløbet fra én giver, er afgiften 12.090 kr. Bundfradraget er 80.600 kr. pr. giver pr. modtager pr. år.",
+     "significance": "Hver forælder har sit eget bundfradrag, men kun for midler, som giveren selv ejer (SKM2005.133.LSR). Gave eller lån skal være dokumenteret (kobling til VM-C 1.4).",
+     "first_question": "Hvem giver beløbet, og fra hvilken konto overføres det?",
+     "need_ids": [],
+     "amounts": [
+      "TK-06/calc/skat-gaveafgift",
+      "TK-06/calc/skat-gaveafgift-en-giver"
+     ],
+     "consequence_of_delay": "Gaveanmeldelse skal indsendes senest 1. maj året efter gaven.",
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null,
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   }
+  ],
+  "needs_clarification": [
+   {
+    "card_id": "TK-06/budget/BUD-DOBB",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: budget.housing_costs_new_monthly.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 1,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [
+      "TK-06/calc/budget-overlap"
+     ],
+     "documented": [
+      "TK-06/OPF/purchase_takeover",
+      "TK-06/OPF/sale_takeover"
+     ],
+     "customer_stated": [
+      "TK-06/OPF/housing_costs_now"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "budget.housing_costs_new_monthly"
+     ],
+     "decisive_missing": [
+      "budget.housing_costs_new_monthly"
+     ],
+     "summary_da": "1 beregnet, 2 dokumenteret, 1 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/budget/BUD-DOBB",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "To boliger samtidig i 31 dage: dobbelt boligøkonomi skal kunne bæres",
+     "why": "Køb før salg giver en periode med to sæt boligudgifter.",
+     "evidence_refs": [
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-06/calc/budget-overlap"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/housing_costs_now"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "budget.housing_costs_new_monthly",
+       "description": "Ny boligudgift pr. måned (ydelse, ejendomsskat, forsikring, forbrug).",
+       "who_can_supply": "bank",
+       "affects": [
+        "Budget under og efter overlap"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-DOBB",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BUDGET",
+      "BOLIG"
+     ],
+     "customer_need": "Husstanden skal kunne betale for to boliger, indtil salget er gennemført.",
+     "finding": "Overtagelse af den nye bolig 2027-03-01 og af den solgte 2027-04-01: 31 dages overlap. Nuværende boligudgift 9.800 kr./md.; den nye boligudgift mangler. Ved køb før salg bør dobbelt boligøkonomi belyses i mindst 6 måneder, hvis salget ikke gennemføres [BOL §5, verificeres].",
+     "significance": "Budgettet før, under og efter overlap afgør, om brofinansieringen kan bæres.",
+     "first_question": "Hvad bliver jeres månedlige udgift i det nye hus?",
+     "need_ids": [],
+     "amounts": [
+      "TK-06/calc/budget-overlap",
+      "TK-06/OPF/housing_costs_now"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-06/budget/BUD-DOK",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: budget.fixed_costs_breakdown.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 2,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-06/OPF/fixed_costs_now"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "budget.fixed_costs_breakdown"
+     ],
+     "decisive_missing": [
+      "budget.fixed_costs_breakdown"
+     ],
+     "summary_da": "1 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/budget/BUD-DOK",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "Udgifterne er kundeoplyste og skal dokumenteres før en kreditvurdering",
+     "why": "Kreditvurderingen skal bygge på dokumenterede udgifter.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/fixed_costs_now"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "budget.fixed_costs_breakdown",
+       "description": "Opdeling af faste udgifter (kontoudtog eller Betalingsservice).",
+       "who_can_supply": "customer",
+       "affects": [
+        "Rådighedsbeløb",
+        "Kreditvurdering"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-DOK",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "data_gap",
+     "facets": [
+      "BUDGET",
+      "KREDIT"
+     ],
+     "customer_need": "Et kreditønske forudsætter et dokumenteret budget.",
+     "finding": "Faste udgifter 21.500 kr./md. er oplyst af kunden uden opdeling.",
+     "significance": "Kundens erklæring er ikke nok til kreditværdighedsvurderingen (VM-C 1.3).",
+     "first_question": "Kan du sende et kontoudtog eller din Betalingsservice-oversigt for de seneste tre måneder?",
+     "need_ids": [],
+     "amounts": [
+      "TK-06/OPF/fixed_costs_now"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-06/bolig/BOL-DOK",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: housing.sale_agreement.buyer_signature_date, housing.redemption_estimate, housing.document.electrical_report.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "default_selected": false,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [
+      "TK-06/OPF/el_report",
+      "TK-06/OPF/land_register",
+      "TK-06/OPF/loan_approval",
+      "TK-06/OPF/new_costs",
+      "TK-06/OPF/ownership_insurance",
+      "TK-06/OPF/redemption_offer",
+      "TK-06/OPF/sale_buyer_signed"
+     ],
+     "missing": [
+      "housing.sale_agreement.buyer_signature_date",
+      "housing.redemption_estimate",
+      "housing.document.electrical_report",
+      "housing.document.ownership_insurance_offer",
+      "housing.document.land_register_extract",
+      "housing.financing.approval",
+      "budget.housing_costs_new_monthly"
+     ],
+     "decisive_missing": [
+      "housing.sale_agreement.buyer_signature_date",
+      "housing.redemption_estimate",
+      "housing.document.electrical_report",
+      "housing.document.ownership_insurance_offer",
+      "housing.document.land_register_extract",
+      "housing.financing.approval",
+      "budget.housing_costs_new_monthly"
+     ],
+     "summary_da": "7 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-06/bolig/BOL-DOK",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-06",
+     "meeting_id": "TK-06/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "housing",
+     "domain": "housing",
+     "created_at": "2026-12-09T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger."
+     },
+     "headline": "Bolighandlen mangler 7 dokumenter",
+     "why": "Dokumenterne er markeret som ikke modtaget i sagen.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/sale_buyer_signed"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/redemption_offer"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/el_report"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/ownership_insurance"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/land_register"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/loan_approval"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-06/OPF/new_costs"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "housing.sale_agreement.buyer_signature_date",
+       "description": "Købers underskriftsdato.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Bolighandlen"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "housing.redemption_estimate",
+       "description": "Indfrielsestilbud.",
+       "who_can_supply": "bank",
+       "affects": [
+        "Bolighandlen"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "housing.document.electrical_report",
+       "description": "Elinstallationsrapport.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Bolighandlen"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "housing.document.ownership_insurance_offer",
+       "description": "Tilbud på ejerskifteforsikring.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Bolighandlen"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "housing.document.land_register_extract",
+       "description": "Tingbogsattest.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Bolighandlen"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "housing.financing.approval",
+       "description": "Bevilling af finansiering.",
+       "who_can_supply": "bank",
+       "affects": [
+        "Bolighandlen"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "budget.housing_costs_new_monthly",
+       "description": "Budget for den nye bolig.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Bolighandlen"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "housing.BOL-DOK",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "data_gap",
+     "facets": [
+      "BOLIG"
+     ],
+     "customer_need": "Finansieringen kan først bevilges, når bolighandlens dokumenter foreligger.",
+     "finding": "Mangler: købers underskriftsdato, indfrielsestilbud, elinstallationsrapport, tilbud på ejerskifteforsikring, tingbogsattest, bevilling af finansiering, budget for den nye bolig.",
+     "significance": "Rådgiveren bør bede om dem før mødet.",
+     "first_question": "Kan I sende de manglende dokumenter inden mødet?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   }
+  ]
+ },
+ "section_order": [
+  "handle_first",
+  "prioritized",
+  "needs_clarification"
+ ],
+ "section_labels": {
+  "handle_first": "Håndtér først",
+  "prioritized": "Prioriterede forslag",
+  "needs_clarification": "Kræver afklaring"
+ },
+ "document_checklist": [
+  {
+   "field": "budget.fixed_costs_breakdown",
+   "description": "Opdeling af faste udgifter (kontoudtog eller Betalingsservice).",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-06/budget/BUD-DOK"
+   ]
+  },
+  {
+   "field": "budget.housing_costs_new_monthly",
+   "description": "Ny boligudgift pr. måned (ydelse, ejendomsskat, forsikring, forbrug).",
+   "who_can_supply": "bank",
+   "card_ids": [
+    "TK-06/budget/BUD-DOBB",
+    "TK-06/bolig/BOL-DOK"
+   ]
+  },
+  {
+   "field": "gift.documentation",
+   "description": "Gaveanmeldelse/gavebrev og overførsel fra hver givers egen konto.",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-06/skat/OPT-06"
+   ]
+  },
+  {
+   "field": "housing.document.electrical_report",
+   "description": "Elinstallationsrapport.",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-06/bolig/BOL-DOK"
+   ]
+  },
+  {
+   "field": "housing.document.land_register_extract",
+   "description": "Tingbogsattest.",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-06/bolig/BOL-DOK"
+   ]
+  },
+  {
+   "field": "housing.document.ownership_insurance_offer",
+   "description": "Tilbud på ejerskifteforsikring.",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-06/bolig/BOL-DOK"
+   ]
+  },
+  {
+   "field": "housing.financing.approval",
+   "description": "Bevilling af brofinansiering/udlægskredit.",
+   "who_can_supply": "bank",
+   "card_ids": [
+    "TK-06/bolig/BOL-UDB",
+    "TK-06/bolig/BOL-DOK"
+   ]
+  },
+  {
+   "field": "housing.redemption_estimate",
+   "description": "Indfrielsestilbud på realkreditlånet (kurs og beløb).",
+   "who_can_supply": "bank",
+   "card_ids": [
+    "TK-06/bolig/BOL-PROVENU",
+    "TK-06/bolig/BOL-DOK"
+   ]
+  },
+  {
+   "field": "housing.sale_agreement.buyer_signature_date",
+   "description": "Købers underskriftsdato (underskrevet salgsaftale).",
+   "who_can_supply": "third_party",
+   "card_ids": [
+    "TK-06/bolig/BOL-FORBEH",
+    "TK-06/bolig/BOL-DOK"
+   ]
+  }
+ ],
+ "needs": [],
+ "calculations": [
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-06/calc/bolig-forbehold",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "engine": "calendar.add_weekdays",
+   "engine_version": "0.3.0",
+   "formula_ref": "BOL §6 / A-045",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-06/OPF/sale_condition"
+   ],
+   "parameters": [
+    "A-045"
+   ],
+   "result": {
+    "value": null,
+    "unit": "date"
+   },
+   "result_status": "unknown",
+   "expression": "Frist muligvis i gang – afklar straks. Ingen skønnet slutdato.",
+   "quality": "unresolved"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-06/calc/bolig-provenu",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "engine": "housing.seller_net",
+   "engine_version": "0.3.0",
+   "formula_ref": "BOL §5 pkt. 2",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-06/OPF/sale_agreed_price",
+    "TK-06/OPF/mortgage_now",
+    "TK-06/OPF/bankloan_now",
+    "TK-06/OPF/sale_costs"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 1045000,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "2.900.000 − 1.770.000 − 85.000 = 1.045.000 kr. (før refusion, skat, tilbagehold og udeladte poster)"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-06/calc/bolig-stresstest",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "engine": "housing.stressed_net",
+   "engine_version": "0.3.0",
+   "formula_ref": "BOL §5 / A-020",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-06/OPF/asking_price",
+    "TK-06/OPF/mortgage_now",
+    "TK-06/OPF/bankloan_now",
+    "TK-06/OPF/sale_costs"
+   ],
+   "parameters": [
+    "A-020"
+   ],
+   "result": {
+    "value": 541000,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "2.995.000 × 80 % − 1.770.000 − 85.000 = 541.000 kr."
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-06/calc/bolig-udbetaling",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "engine": "housing.payment_scenarios",
+   "engine_version": "0.3.0",
+   "formula_ref": "BOL §5 pkt. 1",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-06/OPF/deposit_due",
+    "TK-06/OPF/savings_joint"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 32500,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "Egenbetaling: 212.500 − 180.000 = 32.500 kr. mangler; fuld lånefinansiering: 212.500 kr. netto"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-06/calc/budget-overlap",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "engine": "housing.overlap_days",
+   "engine_version": "0.3.0",
+   "formula_ref": "BOL §5",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-06/OPF/purchase_takeover",
+    "TK-06/OPF/sale_takeover"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 31,
+    "unit": "days"
+   },
+   "result_status": "calculated",
+   "expression": "2027-03-01 → 2027-04-01 = 31 dage"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-06/calc/budget-raadighed",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "engine": "budget.disposable_actual",
+   "engine_version": "0.3.0",
+   "formula_ref": "BUD §5 / VM-C 1.2",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-06/OPF/net_a",
+    "TK-06/OPF/net_b",
+    "TK-06/OPF/fixed_costs_now"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 29700,
+    "unit": "DKK/month"
+   },
+   "result_status": "calculated",
+   "expression": "51.200 − 21.500 = 29.700 kr. pr. måned"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-06/calc/lov-fortrydelse",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "engine": "calendar.add_weekdays",
+   "engine_version": "0.3.0",
+   "formula_ref": "L-001 / A-045",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-06/OPF/purchase_start_time"
+   ],
+   "parameters": [
+    "A-045"
+   ],
+   "result": {
+    "value": "2026-12-11",
+    "unit": "date"
+   },
+   "result_status": "calculated",
+   "expression": "6 hverdage efter 2026-12-03 (startdagen tælles ikke) = 2026-12-11"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-06/calc/skat-boerneopsparing",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "engine": "tax.child_savings_room",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §7.4",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-06/OPF/children_home",
+    "TK-06/OPF/child_savings_ytd"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 0,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "min(6.000 − 6.000; 72.000 − 30.000) = 0 · Kilder: S-02, S-04, S-13, S-15, S-19"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-06/calc/skat-gaveafgift",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "engine": "tax.gift_tax",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §6.2",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-06/OPF/gift_planned"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 0,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "max(0; 80.600 − 80.600) × 15 % + max(0; 80.600 − 80.600) × 15 % = 0 · Kilder: S-02, S-04, S-13, S-15, S-17, S-19"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-06/calc/skat-gaveafgift-en-giver",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "engine": "tax.gift_tax",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §6.2",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-06/OPF/gift_planned"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 12090,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "max(0; 161.200 − 80.600) × 15 % = 12.090 · Kilder: S-02, S-04, S-13, S-15, S-17, S-19"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-06/calc/skat-rentefradrag",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "engine": "tax.interest_deduction_value",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §1.4",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-06/OPF/interest_a"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 8606,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "26.000 × 25,1 % + 26.000 × 8 % = 8.606 · Kilder: S-02, S-04, S-13, S-15"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-06/calc/skat-rentefradrag-partner",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "engine": "tax.interest_deduction_value",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §1.4",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-06/OPF/interest_b"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 7128,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "22.000 × 24,4 % + 22.000 × 8 % = 7.128 · Kilder: S-02, S-04, S-13, S-15"
+  }
+ ],
+ "legal_instances": [
+  {
+   "record_type": "legal_instance",
+   "contract_version": "2.0",
+   "legal_instance_id": "TK-06/legal/L-001",
+   "rule_id": "L-001",
+   "rule_version": "0.1",
+   "catalogue_version": "0.1-udkast-ikke-godkendt",
+   "customer_case_id": "TK-06",
+   "fictional": true,
+   "status": "current",
+   "trigger_evidence": [
+    {
+     "ref_type": "information",
+     "ref_id": "TK-06/OPF/purchase_start_time"
+    }
+   ],
+   "deadline": {
+    "basis": "Lov om forbrugerbeskyttelse ved erhvervelse af fast ejendom §§ 8 og 13",
+    "obligated_party": "Køber (kunden)",
+    "start_event": "Købers kundskab om sælgers accept (mail fra mægler)",
+    "start_documented": true,
+    "start_time": "2026-12-03T17:42:00+01:00",
+    "calendar": "weekdays",
+    "duration": {
+     "value": 6,
+     "unit": "weekdays"
+    },
+    "last_time": "2026-12-11",
+    "recipient": "Sælger",
+    "form": "Skriftlig meddelelse inden fristens udløb",
+    "status": "known",
+    "calculation_ref": "TK-06/calc/lov-fortrydelse",
+    "basis_legal_rule_id": "L-001"
+   },
+   "action": "Vis fristen. Ingen kursaftale eller opsigelse før fortrydelsesfristen er udløbet.",
+   "display": "show"
+  }
+ ],
+ "product_screening": [],
+ "quality_log": [
+  {
+   "card_id": "TK-06/budget/BUD-RAAD",
+   "check": "confidence",
+   "action": "sufficient → conditional",
+   "reason": "input er kundeoplyst: budget.fixed_costs_monthly"
+  },
+  {
+   "card_id": "TK-06/skat/OPT-05",
+   "check": "relation",
+   "action": "indirect → direct"
+  },
+  {
+   "card_id": "TK-06/skat/OPT-07",
+   "check": "confidence",
+   "action": "sufficient → conditional",
+   "reason": "input er kundeoplyst: household.children_at_home"
+  },
+  {
+   "card_id": "TK-06/skat/OPT-06",
+   "check": "relation",
+   "action": "direct → indirect"
+  }
+ ],
+ "trace": [
+  {
+   "step": "moedeindgang",
+   "version": "0.1.0",
+   "direct_topics": [
+    "housing",
+    "budget"
+   ],
+   "derived_topics": [
+    "pension",
+    "tax"
+   ]
+  },
+  {
+   "step": "agent.budget",
+   "version": "0.2.0",
+   "cards": 3,
+   "needs": 0
+  },
+  {
+   "step": "agent.housing",
+   "version": "0.2.0",
+   "cards": 6,
+   "needs": 0
+  },
+  {
+   "step": "agent.pension",
+   "version": "0.2.0",
+   "cards": 0,
+   "needs": 0
+  },
+  {
+   "step": "agent.investment",
+   "version": "0.2.0",
+   "cards": 0,
+   "needs": 0
+  },
+  {
+   "step": "agent.tax",
+   "version": "0.1.0",
+   "cards": 3
+  },
+  {
+   "step": "bankprodukt",
+   "register_version": "0.2.0-lsbdk-20261207",
+   "proposals": 0
+  },
+  {
+   "step": "lovkontrol",
+   "catalogue": "0.1-udkast-ikke-godkendt",
+   "instances": 1
+  },
+  {
+   "step": "kvalitetsport",
+   "version": "0.1.0",
+   "in": 13,
+   "out": 13,
+   "withheld": 0
+  },
+  {
+   "step": "prioritering",
+   "version": "0.1.0",
+   "parameters": "A-053 (foreløbig)"
+  }
+ ],
+ "content_hash": "9cdda52c5c4fcf7a"
+}

@@ -68,7 +68,7 @@
   "A-041": {
     "title": "Illustrativ skattereserve",
     "source": "Fiktiv testværdi, INV (Anne)",
-    "status": "afventer bankgodkendelse",
+    "status": "udfaset 7/12 2026 (AB-003, F-010): skat ved salg beregnes af skattemotoren",
     "values": {
       "TEST-A": {
         "tax_reserve_dkk": "10000"
@@ -166,6 +166,90 @@
     "values": {
       "owner_home_pct": "80",
       "holiday_home_pct": "75"
+    }
+  },
+  "A-052": {
+    "title": "Fiktive profilrammer fra datasættet P-23 (demorammer)",
+    "source": "Fiktive_kundedata_P-23.xlsx, ark Profilkontrol; testkunder/README §3 nr. 11; Q-53",
+    "status": "fiktiv testværdi – Q-53 ikke besluttet af projektejer [LSB leverer: faktiske profiler]",
+    "values": {
+      "Lav": {
+        "equity_min_pct": "0",
+        "equity_max_pct": "30"
+      },
+      "Middel": {
+        "equity_min_pct": "30",
+        "equity_max_pct": "70"
+      },
+      "Høj": {
+        "equity_min_pct": "70",
+        "equity_max_pct": "100"
+      }
+    }
+  },
+  "A-054": {
+    "title": "Koncentration: enkeltaktie som andel af et depot",
+    "source": "[FORSLAG] Claude 7/12 2026 til prototypen; ingen LSB-regel kendt",
+    "status": "fiktiv testværdi – afventer LSB [LSB leverer: koncentrationsregel]",
+    "values": {
+      "single_stock_flag_pct": "20"
+    }
+  },
+  "A-053": {
+    "title": "Prioriteringsmotor: porte, kundeværdiklasser og foreløbige vægte",
+    "source": "P-22 (Prioriteringsviden v0.1) korrigeret efter revisionens F-036/AB-037: lovkrav, frister og kundeværdi før bankkriterier",
+    "status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
+    "values": {
+      "advisory_weights": {
+        "K": "0.30",
+        "O": "0.25",
+        "S": "0.15",
+        "T": "0.15",
+        "F": "0.10",
+        "I": "0.05"
+      },
+      "business_weights": {
+        "economic": "0.75",
+        "strategic": "0.25"
+      },
+      "near_tie_points": "5",
+      "bank_criteria_role": "tie_breaker_within_class"
+    }
+  },
+  "A-055": {
+    "title": "Mødehistorik: nedtoning af nyligt drøftede emner og opfølgning på uløste opgaver",
+    "source": "Brugerens ønske 7/12 2026 (\"inden for 3 måneder\"); [FORSLAG] Claude: reglerne nedenfor. Ingen LSB-regel kendt",
+    "status": "foreløbig – projektejer har foreslået 3 måneder; reglerne er ikke godkendt af banken",
+    "values": {
+      "recent_window_months": "3",
+      "demote_rule": "Et kort nedtones, når et af dets emner eller kortnøglen er drøftet på et møde inden for vinduet, og kortet ikke er direkte relateret til mødeønsket, ikke er i Håndtér først, ikke er lovkrav eller frist og ikke har en uløst opgave.",
+      "lift_rule": "Uløste (open) og mangelfulde (incomplete) opgaver løftes: et kort med en tilknyttet uløst opgave sorteres først i sin kundeværdiklasse; en uløst opgave uden kort bliver et opfølgningskort (K1 hvis emnet er direkte, ellers K2).",
+      "task_statuses": [
+        "done",
+        "incomplete",
+        "open"
+      ]
+    }
+  },
+  "A-056": {
+    "title": "Aktualitet: højeste alder på dokumenterede oplysninger i forhold til mødedatoen",
+    "source": "[FORSLAG] Claude 7/12 2026. Belæg for kravet om ajourførte oplysninger: delegeret forordning (EU) 2017/565 art. 54, stk. 7–8 (RS-2017/565-54). Selve grænserne er ikke fastsat af LSB.",
+    "status": "foreløbig – afventer LSB [LSB leverer: aktualitetsgrænser pr. oplysningstype]",
+    "values": {
+      "max_age_days": {
+        "pension.terms": 365,
+        "pension.agreement": 365,
+        "tax.": 548,
+        "income.": 120
+      },
+      "exempt_suffixes": [
+        "prev_year_end",
+        "value_start_of_year"
+      ],
+      "exempt_prefixes": [
+        "investment."
+      ],
+      "exempt_note": "investment.* er undtaget: egnethedsvurderingens alder behandles af A-042 (ingen aldersgrænse) og INV-EGNET."
     }
   }
 }

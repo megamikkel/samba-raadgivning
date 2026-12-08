@@ -1,0 +1,87 @@
+{
+  "format": "samba.assistent.hensigter",
+  "version": "0.1.0",
+  "status": "UDKAST – ikke godkendt af banken. Ordlister til den simulerede sprogmodel; samme fil læses af Python-orkestratoren og frontendens simulering.",
+  "note": "Rækkefølgen er betydende: første hensigt med et match vinder. Mønstre er regulære udtryk på små bogstaver.",
+  "intents": [
+    {
+      "id": "uden_for_anbefaling",
+      "label": "Konkret købs- eller salgsanbefaling",
+      "patterns": ["hvilken aktie", "hvilke aktier", "hvilken fond", "skal (kunden|hun|han|jeg|de) (sælge|købe)", "bør (kunden|hun|han|de) (sælge|købe)", "anbefal\\w* (at )?(sælge|købe)"],
+      "agents": [],
+      "topics": ["investment"]
+    },
+    {
+      "id": "gaeld_foer_investering",
+      "label": "Gæld eller investering",
+      "patterns": ["gæld.*invest", "invest.*gæld", "afvikl\\w* (på )?(gæld|lån)", "indfri", "nedbring\\w* (gæld|lån)", "betale (gæld|lån) (af|ud)"],
+      "agents": ["budget", "investment", "tax"],
+      "topics": ["budget", "investment"]
+    },
+    {
+      "id": "bilkoeb",
+      "label": "Planlagt bilkøb",
+      "patterns": ["\\bbil(køb|en|er)?\\b", "køb af (en )?(ny )?bil", "ny bil"],
+      "agents": ["budget", "investment"],
+      "topics": ["budget", "investment"]
+    },
+    {
+      "id": "produkt_ask",
+      "label": "Aktiesparekonto",
+      "patterns": ["aktiesparekonto", "\\bask\\b"],
+      "agents": ["tax", "investment", "product"],
+      "topics": ["investment", "tax"]
+    },
+    {
+      "id": "manglende_oplysninger",
+      "label": "Manglende oplysninger",
+      "patterns": ["mangler (jeg|vi|der)", "manglende", "hvilke oplysninger", "hvilken dokumentation", "skal (jeg|vi) have (fat i|indhentet)", "indhente"],
+      "agents": ["budget", "housing", "pension", "investment", "tax", "legal_check"],
+      "topics": []
+    },
+    {
+      "id": "overset",
+      "label": "Har jeg overset noget",
+      "patterns": ["overset", "overse", "glemt", "noget (andet|mere) (jeg|vi) bør", "har jeg husket"],
+      "agents": ["budget", "housing", "pension", "investment", "tax", "legal_check"],
+      "topics": []
+    },
+    {
+      "id": "skat",
+      "label": "Skat",
+      "patterns": ["skat", "fradrag", "progressionsgrænse", "mellemskat", "topskat"],
+      "agents": ["tax"],
+      "topics": ["tax"]
+    },
+    {
+      "id": "uden_for_emne",
+      "label": "Uden for rådgivningen",
+      "patterns": ["vejr", "fodbold", "ferie", "opskrift", "kantine"],
+      "agents": [],
+      "topics": []
+    }
+  ],
+  "fallback": {
+    "id": "emne",
+    "label": "Fagområde",
+    "note": "Ingen hensigt matchede. Mødeindgangens emneordlister afgør fagområdet; findes intet emne, er spørgsmålet uden for fagligt område."
+  },
+  "outcomes": {
+    "relevant": "Relevant",
+    "potentielt_relevant": "Potentielt relevant",
+    "allerede_identificeret": "Allerede identificeret",
+    "begraenset_relevans": "Begrænset relevans",
+    "utilstraekkeligt_datagrundlag": "Utilstrækkeligt datagrundlag",
+    "uden_for_omraade": "Uden for fagligt område"
+  },
+  "agent_labels": {
+    "budget": "Privatøkonomi og kredit",
+    "housing": "Bolig",
+    "pension": "Pension",
+    "investment": "Investering",
+    "tax": "Skat",
+    "product": "Bankprodukter",
+    "legal_check": "Lovkontrol",
+    "prioritization": "Prioritering"
+  }
+}

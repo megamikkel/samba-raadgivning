@@ -1,0 +1,47 @@
+.app { display: flex; flex-direction: column; height: 100vh; min-height: 0; }
+.app__main { flex: 1; min-height: 0; overflow: hidden; }
+
+/* Designvælger: bevidst anderledes (mørk) end produktet, så den ikke forveksles med Samba. */
+.devbar { position: relative; z-index: var(--z-devbar); display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 14px; background: #1b2029; color: #e7eaf0; font-size: var(--fs-xs); flex: none; }
+.devbar__label { font-weight: var(--fw-bold); color: #aeb6c4; white-space: nowrap; }
+.devbar__dirs { display: flex; gap: 2px; }
+.devbar__dir { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--radius); color: #d6dbe4; text-decoration: none; font-weight: var(--fw-medium); white-space: nowrap; }
+.devbar__dir:hover { background: #2a313d; color: #fff; }
+.devbar__dir.is-on { background: #fff; color: var(--ink); }
+.devbar__letter { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 3px; background: #3a4352; color: #fff; font-weight: var(--fw-bold); font-size: 11px; }
+.devbar__dir.is-on .devbar__letter { background: var(--accent); }
+.devbar__case { display: inline-flex; align-items: center; gap: 8px; color: #aeb6c4; }
+.devbar__case select { height: 28px; max-width: 320px; padding: 0 6px; border-radius: var(--radius); border: 1px solid #3a4352; background: #262c36; color: #fff; font: inherit; font-size: var(--fs-xs); }
+.devbar__spacer { flex: 1; }
+.devbar__link { color: #d6dbe4; text-decoration: none; padding: 4px 8px; border-radius: var(--radius); }
+.devbar__link:hover { background: #2a313d; }
+.devbar__link.is-on { color: #fff; box-shadow: inset 0 -2px 0 #8fb0f0; border-radius: 0; }
+.devbar :focus-visible { outline-color: #8fb0f0; }
+
+/* Oversigt */
+.ov { height: 100%; overflow: auto; background: var(--canvas); }
+.ov__in { max-width: 1240px; margin: 0 auto; padding: 32px 28px 56px; display: grid; gap: 28px; }
+.ov__head h1 { font-size: var(--fs-3xl); font-weight: var(--fw-bold); letter-spacing: -0.02em; line-height: 1.15; }
+.ov__head p { max-width: 72ch; margin-top: 10px; font-size: var(--fs-lg); color: var(--ink-2); }
+.ov__dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ov__dir { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--surface); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line); }
+.ov__dir h2 { font-size: var(--fs-xl); font-weight: var(--fw-bold); }
+.ov__idea { font-size: var(--fs-md); color: var(--ink); }
+.ov__dir dl { display: grid; gap: 2px; font-size: var(--fs-sm); flex: 1; }
+.ov__dir dt { margin-top: 8px; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--muted); }
+.ov__dir dd { color: var(--ink-2); }
+.ov__dir .ds-btn { align-self: flex-start; }
+.ov__cases h2 { font-size: var(--fs-lg); font-weight: var(--fw-bold); margin-bottom: 8px; }
+.ov__cases table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-sm); }
+.ov__cases th, .ov__cases td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ov__cases thead th { font-size: var(--fs-xs); color: var(--muted); font-weight: var(--fw-semibold); }
+.ov__open { white-space: nowrap; }
+.ov__open a { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 4px; border-radius: var(--radius); background: var(--canvas); color: var(--accent-strong); text-decoration: none; font-weight: var(--fw-bold); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.ov__open a:hover { background: var(--accent-soft); }
+.ov__foot { display: grid; gap: 6px; font-size: var(--fs-xs); color: var(--muted); max-width: 90ch; }
+
+@media (max-width: 1000px) {
+  .ov__dirs { grid-template-columns: 1fr; }
+  .devbar { overflow-x: auto; }
+  .devbar__label { display: none; }
+}

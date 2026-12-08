@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-from .core import Parameters, Result, kr, pct, unknown
+from .core import Parameters, Result, kr, pct, unknown, sikker
 from .realkredit import standard_payment
 
 HUNDRED = Decimal(100)
@@ -23,11 +23,13 @@ class CreditHousehold:
     mortgage_principal: Decimal | None            # realkredit, der skal standardberegnes
     gross_income_after_own_pension: Decimal | None = None   # pr. år, til gældsfaktor
     debts: dict[str, Decimal | None] = field(default_factory=dict)   # til gældsfaktor
+    no_other_debt_documented: bool = False   # F-005: tom gældsliste betyder kun 0 gæld, hvis det er dokumenteret
     card_limits: list[tuple[Decimal, bool]] = field(default_factory=list)  # (kreditmaksimum, 100 % revolvering)
     assets: Decimal | None = None
     liabilities: Decimal | None = None
 
 
+@sikker("DKK/month")
 def credit_disposable(h: CreditHousehold, params: Parameters | None = None) -> Result:
     p = params or Parameters()
     cats = set(p.get("A-026", "fixed_expense_categories"))
@@ -49,11 +51,18 @@ def credit_disposable(h: CreditHousehold, params: Parameters | None = None) -> R
                   details={"standard_mortgage_payment": sp.value, "fixed_expenses": fixed})
 
 
+@sikker("factor")
 def debt_factor(h: CreditHousehold, params: Parameters | None = None) -> Result:
     p = params or Parameters()
     if h.gross_income_after_own_pension is None or any(v is None for v in h.debts.values()):
         return unknown("factor", ["indtægt før skat efter eget pensionsbidrag"] if h.gross_income_after_own_pension is None
                        else [k for k, v in h.debts.items() if v is None])
+    if not h.debts and not h.card_limits and not h.no_other_debt_documented:
+        r = unknown("factor", ["gældsoplysninger (Samba-opgaven 'andre banker og lån' eller dokumenteret 'ingen gæld')"])
+        r.parameters = ["A-026", "A-028"]
+        return r
+    if h.gross_income_after_own_pension <= 0:
+        return unknown("factor", ["positiv indtægt før skat efter eget pensionsbidrag"])
     excl = p.get("A-028", "card_limit_excluded_if_full_revolving")
     cards = sum((lim for lim, rev in h.card_limits if not (rev and excl)), Decimal(0))
     debt = sum(h.debts.values(), Decimal(0)) + cards
@@ -62,6 +71,7 @@ def debt_factor(h: CreditHousehold, params: Parameters | None = None) -> Result:
                   expression=f"Gæld {kr(debt)} (heraf kreditmaksimum kort {kr(cards)}) / indtægt {kr(h.gross_income_after_own_pension)} = {str(f.quantize(Decimal('0.01'))).replace('.', ',')}")
 
 
+@sikker("DKK")
 def wealth_check(h: CreditHousehold, params: Parameters | None = None) -> Result:
     """Formue og soliditet. Flag (ikke afgørelse), hvis korrigeret formue er under grænsen."""
     p = params or Parameters()
@@ -73,10 +83,11 @@ def wealth_check(h: CreditHousehold, params: Parameters | None = None) -> Result
     flag = w < lim
     return Result(w, "DKK", parameters=["A-026"],
                   expression=f"Formue {kr(w)} kr.; soliditet {pct(sol) if sol is not None else 'ukendt'}"
-                             + (f"; under {kr(lim)} kr.: kreditgivning som hovedregel ikke mulig – til kreditvurdering" if flag else ""),
+                             + (f"; under bankens grænse {kr(lim)} kr. i A-026: forelæg kreditfunktionen" if flag else ""),
                   details={"solidity_pct": sol, "below_limit": flag})
 
 
+@sikker("percent")
 def disposable_drop(before: Result, after: Result, params: Parameters | None = None) -> Result:
     """Nedgang i rådighedsbeløb over grænsen (10 %) skal dokumenteres (2.2)."""
     p = params or Parameters()

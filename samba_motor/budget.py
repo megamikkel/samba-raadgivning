@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from .core import Result, kr, unknown
+from .core import Result, kr, unknown, sikker
 
 
 @dataclass
@@ -29,6 +29,7 @@ class Household:
     customer_reserve: Decimal | None
 
 
+@sikker("DKK/month")
 def disposable_actual(h: Household) -> Result:
     if h.net_income is None or h.fixed_costs is None:
         return unknown("DKK/month", [n for n, v in [("nettoindtægt", h.net_income), ("faste udgifter", h.fixed_costs)] if v is None])
@@ -36,6 +37,7 @@ def disposable_actual(h: Household) -> Result:
     return Result(v, "DKK/month", expression=f"{kr(h.net_income)} − {kr(h.fixed_costs)} = {kr(v)} kr. pr. måned")
 
 
+@sikker("DKK/month")
 def savings_room(h: Household) -> Result:
     d = disposable_actual(h)
     if not d.known or h.other_consumption is None:
@@ -59,6 +61,7 @@ def _plan(goals: list[Goal], saving: Decimal) -> tuple[Decimal, list[dict]]:
     return need_today, rows
 
 
+@sikker("DKK")
 def lump_sum_cap(h: Household, goals: list[Goal]) -> Result:
     """Budgetmæssigt loft for et engangsbeløb i dag, når reserve og mål fastholdes."""
     s = savings_room(h)
@@ -70,6 +73,12 @@ def lump_sum_cap(h: Household, goals: list[Goal]) -> Result:
         if g.month is None: miss.append(f"betalingsdato: {g.name}")
     if miss:
         return unknown("DKK", miss)
+    if s.value < 0:  # F-004: et løbende underskud forsvinder ikke, fordi der ingen mål er
+        r = unknown("DKK", ["positivt opsparingsrum: husstanden har et løbende underskud"],
+                    f"Opsparingsrummet er negativt ({kr(s.value)} kr. pr. måned). Intet loft for et engangsbeløb beregnes: "
+                    "underskuddet tærer løbende på opsparingen og skal afklares først.")
+        r.details = {"negative_savings_room": True, "saving": s.value}
+        return r
     need, rows = _plan(goals, s.value)
     hold = h.customer_reserve + need
     cap = h.savings_balance - hold
@@ -78,12 +87,14 @@ def lump_sum_cap(h: Household, goals: list[Goal]) -> Result:
                   details={"hold_today": hold, "need_from_today": need, "rows": rows, "saving": s.value})
 
 
+@sikker("month_index")
 def earliest_month(h: Household, goals: list[Goal], target: str, lump_sum: Decimal, max_month: int = 600) -> Result:
     """Tidligste betalingsmåned for målet `target`, hvis `lump_sum` bruges i dag."""
     others = [g for g in goals if g.name != target]
-    tgt = next(g for g in goals if g.name == target)
-    start = max([g.month for g in others] + [1])
-    for m in range(start, max_month + 1):
+    tgt = next((g for g in goals if g.name == target), None)
+    if tgt is None:
+        return unknown("month_index", [f"målet '{target}' findes ikke"])
+    for m in range(1, max_month + 1):  # F-003: målet kan godt ligge før de andre mål
         trial = others + [Goal(tgt.name, tgt.amount, m, tgt.earmarked)]
         r = lump_sum_cap(h, trial)
         if not r.known:

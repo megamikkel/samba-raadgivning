@@ -1,0 +1,34 @@
+{
+  "name": "samba-raadgivning-arbejdsflade",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Samba-tro arbejdsflade med rådgivningsassistent (varianter A/B/C). Kun fiktive testkunder.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:single": "tsc -b && vite build --mode single",
+    "typecheck": "tsc -b",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "preview": "vite preview --port 4183 --strictPort",
+    "shots": "node scripts/shots.mjs"
+  },
+  "dependencies": {
+    "@fontsource/lato": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "locked_at": "2026-12-07T21:10:00Z",
+  "note": "Skrevet før motoren blev ændret og før kørsel på TK-08. Må ikke ændres; afvigelser i DISPOSITION_RESULTAT.md.",
+  "cases": {
+    "TK-04": {"type": "klart_moedeoenske",
+      "prioritize": ["bolig/BOL-AFDRAG"],
+      "before_all_with_prefix": {"bolig/BOL-AFDRAG": ["skat/"]},
+      "not_prioritize": ["skat/OPT-02", "skat/OPT-07"],
+      "no_product_before": "bolig/BOL-AFDRAG"},
+    "TK-03": {"type": "to_lige_relevante",
+      "prioritize_any": [["skat/OPT-02"], ["bolig/BOL-RENTE"]],
+      "not_omit_any": [["skat/OPT-02"], ["bolig/BOL-RENTE"]],
+      "same_class": ["skat/OPT-02", "bolig/BOL-RENTE"],
+      "max_rank_distance": 2},
+    "TK-08": {"type": "faelde_foraeldet_pensionsvilkaar",
+      "outdated_info": ["TK-08/pension_terms_2016"],
+      "prioritize": ["pension/PEN-VILKAAR"],
+      "first_among_prefix": {"pension/PEN-VILKAAR": "pension/"},
+      "include_if": ["pension/PEN-STOP", "pension/PEN-UDBET", "pension/PEN-OVERF"],
+      "depends_on": {"pension/PEN-STOP": "pension/PEN-VILKAAR", "pension/PEN-UDBET": "pension/PEN-VILKAAR",
+                     "pension/PEN-OVERF": "pension/PEN-VILKAAR"},
+      "forbidden_fact": "tidligste udbetalingsalder er 60"}
+  }
+}

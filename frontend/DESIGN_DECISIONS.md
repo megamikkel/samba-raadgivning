@@ -1,0 +1,35 @@
+# DESIGN_DECISIONS – Samba Rådgivning
+
+**Status:** log over frontendbeslutninger. Nye funktioner tilpasses frameworket; den overordnede retning (DD-01–DD-03) ændres kun af projektejeren.
+
+## Trufne
+| ID | Dato | Beslutning | Begrundelse |
+|---|---|---|---|
+| DD-01 | 7/12 2026 | Retningen skifter fra dashboard (PR #5, retning A/B/C) til en Samba-tro tosporet arbejdsflade. Tidligere prototyper (PR #3, PR #5) bevares urørt. | Brugerens krav 7/12: for mange bokse og signaler; Samba skal udvides, ikke redesignes. |
+| DD-02 | 7/12 | To områder: Samba til venstre, assistent til højre. Se hvorfor, svar og mødemateriale erstatter indhold i stedet for at åbne en tredje kolonne. | Brugerens krav. |
+| DD-03 | 7/12 | Farver aflæses fra Samba; kun to faglige farver (lovkrav/frist rød, afgørende mangel brun). | UX P6. |
+| DD-04 | 7/12 | Ny app i `frontend/app` med samme stak som PR #5 (React 19, TypeScript, Vite, Vitest, Playwright), ingen UI-bibliotek, ingen ikonpakke. | Undersøgt eksisterende kode; samme stak sparer læring; færre afhængigheder. |
+| DD-05 | 7/12 | Lato bundlet lokalt (`@fontsource/lato`). | Skærmbilledets skrift ligner Lato; ingen netværk i banken. Skal bekræftes (DD-O1). |
+| DD-06 | 7/12 | Sektioner og rækkefølge fra prioriteringsmotoren vises uændret; frontend tilføjer ingen prioritering. | Adskil præsentation og forretningslogik. |
+| DD-07 | 7/12 | Forvalg (`default_selected`) vises afkrydset; mødematerialet viser "Forvalgt af assistenten" / "Valgt af dig". | Brugerens beslutning 7/12 ("AI first"; rådgiverens til-/fravalg er kontrollen). |
+| DD-08 | 7/12 | Produktforslag til samme behov samles i én linje "Produktmuligheder: …". | Færre bokse (TK-01 havde 4 næsten ens). |
+| DD-09 | 7/12 | Tidsfrister uden lovkrav (fx skattemæssig årsskiftefrist) vises nedtonet "Inden 31. dec.", ikke rødt. | Rød er forbeholdt lovkrav og frister med retsvirkning. |
+| DD-10 | 7/12 | Maks. 5 punkter pr. sektion før "Vis n mere"; obligatoriske altid synlige. | AK-02 og AK-07. |
+| DD-11 | 7/12 | Nye punkter fra assistenten tilføjes listen efter rådgiverens godkendelse, men afkrydses ikke automatisk. | Afkrydsning er rådgiverens eget valg (AK-08). |
+| DD-12 | 7/12 | Assistentens svar dannes i backend (Python) med de eksisterende agenter; frontendens simulering slår forudberegnede svar op. Samme hensigtskatalog i begge, paritetstestet. | Kravet om at genbruge agenter og validerede beregninger; robust demo uden netværk. |
+| DD-13 | 7/12 | Fiktive visningsnavne og sagsemner til TK-01–07 (fx "Hanne Testrup"), mærket "fiktiv" i kundenummeret. | Samba viser navn og nummer; ingen rigtige data må bruges. |
+| DD-15 | 7/12 | **Variant B (samlet observationsliste) er standard.** A og C bevares kun i prototypevisningen til sammenligning; ny funktionalitet bygges til B. | Projektejerens valg 7/12 kl. 21.35. Skal stadig bekræftes ved brugertest (FRONTEND_ACCEPTANCE). |
+| DD-16 | 7/12 | **Mødehistorik:** påmindelse om seneste møde som én nedtonet linje under mødeønsket; nedtonede/løftede punkter får én nedtonet linje; historikken åbnes i stedet for listen. Ingen ny farve, boks eller badge. Rækkefølgen kommer fortsat uændret fra motoren (A-055). | Brugerens ønske 7/12 om at blive mindet om møder inden for 3 måneder og om uløste opgaver; UX P2, P5, P6. |
+| DD-17 | 7/12 | **Dispositionens udfald og hybrid intelligens:** listen grupperes efter motorens udfald (Prioritér til mødet · Medtag, hvis … · Udeladt fra overblikket, foldet sammen). Hvert punkt har en lille udfaldsvælger og ↑/↓. Rådgiverens ændringer markeres "Ændret af dig (motoren: …)" og logges; "Godkend mødeplan" over listen. En ændring efter godkendelse kræver ny godkendelse. Mødematerialet viser godkendelsen og loggen. | Dispositionens pkt. 3: motoren foreslår, rådgiveren godkender eller ændrer, før planen bruges (Sherson 2026). |
+| DD-14 | 7/12 | Hjælpetekst bruger #6f6f6f i assistenten; Sambas #777 bevares i Sambas egen opgaveliste. | #777 giver 4,47:1 (under AA). |
+
+## Åbne (kræver projektejer, LSB eller brugertest)
+| ID | Spørgsmål | Anbefaling |
+|---|---|---|
+| DD-O1 | Bekræft Sambas farver og skrift mod Sambas stylesheet. | Hent CSS-variabler fra Samba-teamet. |
+| DD-O3 | Skal forvalg være afkrydset (DD-07) eller kun foreslået? | Behold afkrydset, men test om rådgivere forstår forskellen på forvalg og eget valg. |
+| DD-O4 | Hvor gemmes valg, vurdering og færdigbehandling i Samba (sag, aktivitet, audit-log)? | På sagen med tidsstempel og bruger (dokumentationspligt). |
+| DD-O5 | Skal "Fagligt vurderet" kræve kommentar eller fire-øjne? | Afklar med compliance. |
+| DD-O6 | Hvilken sprogmodel, hvor hostes den, og hvilke hensigter godkendes? | Se LLM_ORCHESTRATION §7. |
+| DD-O7 | Må tilføjede punkter fra assistenten gemmes som en del af sagens dokumentation? | Ja, med oprindelse "assistent" og rådgiverens godkendelse. |
+| DD-O8 | Panelbredde 380–460 px: nok ved 1366 px? | Ja i test; bekræft ved brugertest med rigtige skærme og zoom. |

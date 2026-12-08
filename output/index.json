@@ -1,0 +1,69 @@
+{
+ "format": "samba.cue_cards.index",
+ "cases": [
+  {
+   "testkunde_id": "TK-01",
+   "title": "Studerende ønsker kassekredit",
+   "file": "TK-01.json",
+   "handle_first": 0,
+   "prioritized": 3,
+   "needs_clarification": 6
+  },
+  {
+   "testkunde_id": "TK-02",
+   "title": "Fraskilt vil samle gæld, legitimation mangler",
+   "file": "TK-02.json",
+   "handle_first": 1,
+   "prioritized": 4,
+   "needs_clarification": 5
+  },
+  {
+   "testkunde_id": "TK-03",
+   "title": "Svensk skattemæssigt hjemsted og variabel rente",
+   "file": "TK-03.json",
+   "handle_first": 0,
+   "prioritized": 5,
+   "needs_clarification": 4
+  },
+  {
+   "testkunde_id": "TK-04",
+   "title": "Selvstændig, afdragsfrihed udløber",
+   "file": "TK-04.json",
+   "handle_first": 0,
+   "prioritized": 9,
+   "needs_clarification": 5
+  },
+  {
+   "testkunde_id": "TK-05",
+   "title": "61-årig på nedsat tid overvejer pension",
+   "file": "TK-05.json",
+   "handle_first": 0,
+   "prioritized": 5,
+   "needs_clarification": 1
+  },
+  {
+   "testkunde_id": "TK-06",
+   "title": "Køb før salg med betinget salgsaftale",
+   "file": "TK-06.json",
+   "handle_first": 3,
+   "prioritized": 7,
+   "needs_clarification": 3
+  },
+  {
+   "testkunde_id": "TK-07",
+   "title": "Stort frit depot over profilen, koncentration og gevinst",
+   "file": "TK-07.json",
+   "handle_first": 1,
+   "prioritized": 9,
+   "needs_clarification": 2
+  },
+  {
+   "testkunde_id": "TK-08",
+   "title": "Fælde: forældet pensionsvilkår (udbetaling fra 60 år) efter overførsel",
+   "file": "TK-08.json",
+   "handle_first": 0,
+   "prioritized": 3,
+   "needs_clarification": 4
+  }
+ ]
+}

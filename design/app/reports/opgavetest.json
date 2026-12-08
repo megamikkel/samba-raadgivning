@@ -1,0 +1,263 @@
+[
+ {
+  "opgave": "1 Vigtigste behov på 30 s",
+  "kunde": "TK-04",
+  "retning": "a",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0
+ },
+ {
+  "opgave": "1 Vigtigste behov på 30 s",
+  "kunde": "TK-04",
+  "retning": "b",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": false,
+  "rulPx": 133
+ },
+ {
+  "opgave": "1 Vigtigste behov på 30 s",
+  "kunde": "TK-04",
+  "retning": "c",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0
+ },
+ {
+  "opgave": "2 Likviditet slår ikke til",
+  "kunde": "TK-06",
+  "retning": "a",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0,
+  "note": "Ingen testkunde ønsker investering uden likviditet; deponeringsmanko bruges som nærmeste."
+ },
+ {
+  "opgave": "2 Likviditet slår ikke til",
+  "kunde": "TK-06",
+  "retning": "b",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0,
+  "note": "Ingen testkunde ønsker investering uden likviditet; deponeringsmanko bruges som nærmeste."
+ },
+ {
+  "opgave": "2 Likviditet slår ikke til",
+  "kunde": "TK-06",
+  "retning": "c",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0,
+  "note": "Ingen testkunde ønsker investering uden likviditet; deponeringsmanko bruges som nærmeste."
+ },
+ {
+  "opgave": "3 Allokering mod profil",
+  "kunde": "TK-07",
+  "retning": "a",
+  "klik": 1,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0
+ },
+ {
+  "opgave": "3 Allokering mod profil",
+  "kunde": "TK-07",
+  "retning": "b",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": false,
+  "rulPx": 185
+ },
+ {
+  "opgave": "3 Allokering mod profil",
+  "kunde": "TK-07",
+  "retning": "c",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0
+ },
+ {
+  "opgave": "4 Afgørende dokument mangler",
+  "kunde": "TK-02",
+  "retning": "a",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0
+ },
+ {
+  "opgave": "4 Afgørende dokument mangler",
+  "kunde": "TK-02",
+  "retning": "b",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0
+ },
+ {
+  "opgave": "4 Afgørende dokument mangler",
+  "kunde": "TK-02",
+  "retning": "c",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0
+ },
+ {
+  "opgave": "5 Flere muligheder",
+  "kunde": "TK-07",
+  "retning": "a",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": false,
+  "rulPx": 0,
+  "note": "0 af 4 muligheder synlige uden rul"
+ },
+ {
+  "opgave": "5 Flere muligheder",
+  "kunde": "TK-07",
+  "retning": "b",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": false,
+  "rulPx": 0,
+  "note": "0 af 4 muligheder synlige uden rul"
+ },
+ {
+  "opgave": "5 Flere muligheder",
+  "kunde": "TK-07",
+  "retning": "c",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": false,
+  "rulPx": 0,
+  "note": "0 af 4 muligheder synlige uden rul"
+ },
+ {
+  "opgave": "6 Mange observationer",
+  "kunde": "TK-04",
+  "retning": "a",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": false,
+  "rulPx": 0,
+  "note": "5 af 14 punkter synlige uden rul"
+ },
+ {
+  "opgave": "6 Mange observationer",
+  "kunde": "TK-04",
+  "retning": "b",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": false,
+  "rulPx": 0,
+  "note": "0 af 14 punkter synlige uden rul"
+ },
+ {
+  "opgave": "6 Mange observationer",
+  "kunde": "TK-04",
+  "retning": "c",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": false,
+  "rulPx": 0,
+  "note": "2 af 14 punkter synlige uden rul"
+ },
+ {
+  "opgave": "7 Kritisk frist øverst",
+  "kunde": "TK-06",
+  "retning": "a",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0,
+  "note": "Kritisk punkt står først"
+ },
+ {
+  "opgave": "7 Kritisk frist øverst",
+  "kunde": "TK-06",
+  "retning": "b",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0,
+  "note": "Kritisk punkt står først"
+ },
+ {
+  "opgave": "7 Kritisk frist øverst",
+  "kunde": "TK-06",
+  "retning": "c",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0,
+  "note": "Kritisk punkt står først"
+ },
+ {
+  "opgave": "8 Modstrid synlig",
+  "kunde": "TK-03",
+  "retning": "a",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 227,
+  "note": "Signal i overblikket: synligt; selve kortet kræver 227 px rul"
+ },
+ {
+  "opgave": "8 Modstrid synlig",
+  "kunde": "TK-03",
+  "retning": "b",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 2532,
+  "note": "Signal i overblikket: synligt; selve kortet kræver 2532 px rul"
+ },
+ {
+  "opgave": "8 Modstrid synlig",
+  "kunde": "TK-03",
+  "retning": "c",
+  "klik": 0,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 2166,
+  "note": "Signal i overblikket: synligt; selve kortet kræver 2166 px rul"
+ },
+ {
+  "opgave": "10 Grundlag for observation",
+  "kunde": "TK-07",
+  "retning": "a",
+  "klik": 1,
+  "navigationer": 0,
+  "synligUdenRul": false,
+  "rulPx": 105,
+  "note": "Mål: beregningen synlig"
+ },
+ {
+  "opgave": "10 Grundlag for observation",
+  "kunde": "TK-07",
+  "retning": "b",
+  "klik": 1,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0,
+  "note": "Mål: beregningen synlig"
+ },
+ {
+  "opgave": "10 Grundlag for observation",
+  "kunde": "TK-07",
+  "retning": "c",
+  "klik": 1,
+  "navigationer": 0,
+  "synligUdenRul": true,
+  "rulPx": 0,
+  "note": "Mål: beregningen synlig"
+ }
+]

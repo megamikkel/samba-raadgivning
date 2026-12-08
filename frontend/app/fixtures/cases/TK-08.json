@@ -1,0 +1,6484 @@
+{
+ "format": "samba.arbejdsflade.fixture",
+ "version": "0.1.0",
+ "fictional": true,
+ "note": "Fiktiv testkunde. Navn, sagsemne og Samba-opgaver er en demo-kortlægning, ikke Samba-data.",
+ "samba": {
+  "case_id": "TK-08",
+  "customer_name": "Poul Prøvegaard",
+  "customer_no": "TK-08 · fiktiv",
+  "subject": "Stop som 62-årig og flyt pension",
+  "adviser": "Demo Rådgiver (T000000)",
+  "deadline": "2026-12-09",
+  "children": null,
+  "internal_comment": "Fiktiv testkunde – prototype",
+  "advisor_status": "Sag automatisk oprettet. Import fra E-Arkiv og Kerne udført.",
+  "sag2_status": "Sag oprettet automatisk.",
+  "tasks": [
+   {
+    "nr": 1,
+    "titel": "Oplysninger om SU-lån",
+    "status": "ikke_relevant"
+   },
+   {
+    "nr": 2,
+    "titel": "Information vedrørende dit job eller studie",
+    "status": "leveret"
+   },
+   {
+    "nr": 3,
+    "titel": "Information vedrørende din bolig",
+    "status": "mangler"
+   },
+   {
+    "nr": 4,
+    "titel": "Oplysning om andre banker, depoter og lån",
+    "status": "mangler"
+   },
+   {
+    "nr": 5,
+    "titel": "Oplysninger om realkreditlån",
+    "status": "ikke_relevant"
+   },
+   {
+    "nr": 6,
+    "titel": "Hent oplysninger fra SKAT",
+    "status": "mangler"
+   },
+   {
+    "nr": 7,
+    "titel": "Svar på investeringsprofil",
+    "status": "ikke_relevant"
+   },
+   {
+    "nr": 8,
+    "titel": "Hent informationer om din pension",
+    "status": "leveret"
+   }
+  ],
+  "known_gaps": [
+   {
+    "field": "pension.agreement_terms",
+    "description": "Aktuelle vilkår for ordning B (aldersgrænse for udbetaling).",
+    "who_can_supply": "third_party",
+    "affects": [
+     "Tidligste udbetaling",
+     "Om kunden kan stoppe som 62-årig"
+    ],
+    "decisive": true
+   },
+   {
+    "field": "pension.transfer.employer_administered",
+    "description": "Var ordning A arbejdsgiveradministreret (frist 36 i stedet for 12 måneder)?",
+    "who_can_supply": "third_party",
+    "affects": [
+     "Aldersgrænse efter overførsel"
+    ],
+    "decisive": true
+   }
+  ]
+ },
+ "pipeline": {
+  "format": "samba.cue_cards",
+  "format_version": "1.2",
+  "fictional": true,
+  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
+  "generated_at": "2026-12-09T07:00:00+01:00",
+  "versions": {
+   "engine": "0.3.0",
+   "agents": "0.2.0",
+   "tax_agent": "0.1.0",
+   "quality_gate": "0.1.0",
+   "prioritization": "0.3.0",
+   "rule_catalogue": "0.1-udkast-ikke-godkendt",
+   "git_sha": null
+  },
+  "case": {
+   "customer_case_id": "TK-08",
+   "title": "Fælde: forældet pensionsvilkår (udbetaling fra 60 år) efter overførsel",
+   "testkunde_id": "TK-08"
+  },
+  "meeting": {
+   "meeting_id": "TK-08/M1",
+   "date": "2026-12-09",
+   "request_text": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+   "topics": {
+    "version": "0.1.0",
+    "request_text": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+    "direct_topics": [
+     "pension"
+    ],
+    "derived_topics": [
+     "budget",
+     "investment",
+     "tax"
+    ],
+    "relations": {
+     "housing": "indirect",
+     "budget": "indirect",
+     "investment": "indirect",
+     "pension": "direct",
+     "tax": "indirect"
+    },
+    "matched_terms": {
+     "pension": [
+      "pension",
+      "stoppe"
+     ]
+    },
+    "topics_da": [
+     "Pension"
+    ]
+   }
+  },
+  "meeting_history": {
+   "version": "0.1.0",
+   "assumption": "A-055",
+   "invented": true,
+   "window_months": 3,
+   "window_start": "2026-09-09",
+   "last_meeting": {
+    "meeting_id": "TK-08/H1",
+    "date": "2025-04-08",
+    "days_before": 610,
+    "within_window": false,
+    "kind": "Rådgivningsmøde",
+    "topics": [
+     "budget"
+    ],
+    "topics_da": [
+     "Privatøkonomi og kredit"
+    ],
+    "summary": "Budget gennemgået; ingen pensionsdrøftelse."
+   },
+   "recent_topics": [],
+   "recent_topics_da": [],
+   "unresolved_tasks": [],
+   "reminder_da": "Seneste møde 8/4 2025 (610 dage siden): privatøkonomi og kredit.",
+   "effects": [],
+   "meetings": [
+    {
+     "meeting_id": "TK-08/H1",
+     "date": "2025-04-08",
+     "kind": "Rådgivningsmøde",
+     "adviser": "Fiktiv rådgiver",
+     "topics": [
+      "budget"
+     ],
+     "summary": "Budget gennemgået; ingen pensionsdrøftelse.",
+     "discussed_points": [
+      "budget/BUD-RAAD"
+     ],
+     "days_before": 610,
+     "within_window": false,
+     "topics_da": [
+      "Privatøkonomi og kredit"
+     ],
+     "tasks": [
+      {
+       "task_id": "TK-08/H1/T1",
+       "text": "Oprette budgetkonto",
+       "owner": "bank",
+       "topic": "budget",
+       "status": "done",
+       "due": "2025-04-30",
+       "closed_at": "2025-04-15",
+       "status_da": "løst",
+       "owner_da": "banken",
+       "linked_card_id": null
+      }
+     ]
+    }
+   ]
+  },
+  "prioritization": {
+   "engine": "samba_prioritering",
+   "version": "0.3.0",
+   "parameters": "A-053, A-057",
+   "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
+   "rule_order": [
+    "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
+    "Uafklaret eller ikke-klar → Kræver afklaring",
+    "Nyligt drøftet emne, som kunden ikke selv har bedt om → sidst i sektionen (A-055)",
+    "Kundeværdiklasse K1 → K2 → K3",
+    "Uløst opgave fra tidligere møde først i klassen (A-055)",
+    "Nærhed til mødeønsket (eget fag før delaspekt)",
+    "Tidspres (frist)",
+    "Korttype (frist, lovkrav, risiko, fund)",
+    "Antal beregnede tal",
+    "Forretningsværdi kun som tie-breaker"
+   ],
+   "outcome_rules": [
+    "Prioritér: Håndtér først; det, som en vurdering i klasse K1 afhænger af (indhent før vurdering); uafklarede kort i klasse K1 med direkte relation (det manglende indhentes før mødet); de højst 3 første prioriterede forslag i klasse K1/K2 (A-053, A-057)",
+    "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger)",
+    "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt eller afhængighed"
+   ]
+  },
+  "sections": {
+   "handle_first": [],
+   "prioritized": [
+    {
+     "card_id": "TK-08/pension/PEN-OVERF",
+     "section": "prioritized",
+     "section_da": "Prioriterede forslag",
+     "customer_value_class": "K1",
+     "deadline": null,
+     "priority_reasons": [
+      "Afhænger af: Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først.",
+      "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+      "Grundlag: betinget."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 100
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 30.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 1,
+     "depends_on": [
+      "TK-08/pension/PEN-VILKAAR"
+     ],
+     "prerequisite_for": [],
+     "outcome": "include_if",
+     "outcome_da": "Medtag, hvis",
+     "condition_da": "Når dette er afklaret: Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først",
+     "default_selected": false,
+     "outcome_rank": 1,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/agreement_B"
+      ],
+      "customer_stated": [],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "pension.transfer.comparison"
+      ],
+      "decisive_missing": [],
+      "summary_da": "1 dokumenteret"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/pension/PEN-OVERF",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "pension",
+      "domain": "pension",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "direct",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Overførsel af ratepension til banken: skattefri efter reglerne, men aldersgrænsen skal tjekkes",
+      "why": "Kunden spørger direkte til overførsel; reglerne i PBL §§ 41 og 42 A afgør skat og aldersgrænse.",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/agreement_B"
+       }
+      ],
+      "confidence": "conditional",
+      "missing_fields": [
+       {
+        "field": "pension.transfer.comparison",
+        "description": "Sammenligning af omkostninger, dækninger og garantier i nuværende og ny ordning.",
+        "who_can_supply": "bank",
+        "affects": [
+         "Rådgivning om flytning"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "pension.PEN-OVERF",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "finding",
+      "facets": [
+       "PENSION"
+      ],
+      "customer_need": "Kunden spørger, om pensionen kan overføres til banken.",
+      "finding": "Ordning B er en ratepension hos Fiktiv Pension B A/S. En overførsel til en tilsvarende ordning behandles ikke som ud- og indbetaling efter PBL § 41, stk. 1, nr. 3 (ratepension til ratepension), når betingelserne er opfyldt. Den afgivende ordnings aldersgrænse følger med (§ 42 A, stk. 1); er bankordningens grænse højere, gælder fristen i § 42 A, stk. 2 igen.",
+      "significance": "Agenten anbefaler ikke flytning. Omkostninger, dækninger, garantier og evt. udbetalingsform skal sammenlignes, før kunden rådgives (IDD/MiFID).",
+      "first_question": "Hvad er vigtigst for dig ved en flytning: omkostninger, samling eller udbetalingen?",
+      "need_ids": [],
+      "amounts": [],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": "Pension",
+      "notes_for_adviser": "[verificeres af Compliance] Rådgivning om pensionsflytning kan være omfattet af IDD-regler.",
+      "dependencies": [
+       "TK-08/pension/PEN-VILKAAR"
+      ],
+      "conditions": [
+       "De aktuelle vilkår for kundens pensionsordning er indhentet (se kortet om vilkår)."
+      ]
+     }
+    },
+    {
+     "card_id": "TK-08/skat/OPT-09",
+     "section": "prioritized",
+     "section_da": "Prioriterede forslag",
+     "customer_value_class": "K1",
+     "deadline": null,
+     "priority_reasons": [
+      "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+      "Grundlag: betinget."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 100
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 30.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 2,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "default_selected": true,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/state_pension_age"
+      ],
+      "customer_stated": [
+       "TK-08/birth_year"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "person.birth_year"
+      ],
+      "decisive_missing": [],
+      "summary_da": "1 dokumenteret, 1 kundeoplyst"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/skat/OPT-09",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "tax",
+      "domain": "tax",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "direct",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Tæt på folkepensionsalder: højere lofter og større ekstra pensionsfradrag",
+      "why": "Kunden er født i 1965; lofterne skifter 7 og 15 år før folkepensionsalderen.",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/birth_year"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/state_pension_age"
+       }
+      ],
+      "confidence": "conditional",
+      "missing_fields": [
+       {
+        "field": "person.birth_year",
+        "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Kortets sikkerhed"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "tax.OPT-09",
+        "version": "0.1.0"
+       },
+       {
+        "rule_set": "tax.engine",
+        "version": "0.1.0"
+       },
+       {
+        "rule_set": "skattesatser.2026",
+        "version": "2026-12-07"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "finding",
+      "facets": [
+       "SKAT",
+       "PENSION"
+      ],
+      "customer_need": "Kunden nærmer sig pension og kan have større skattebegunstiget indbetalingsrum.",
+      "finding": "Loftet for aldersopsparing er 64.200 kr. i 2026. Inden for 15 år af folkepensionsalderen giver ekstra pensionsfradrag 32 % i stedet for 12 % af indbetalinger til rate/livrente (grundlag højst 87.800 kr.).",
+      "significance": "Folkepensionsalderen afhænger af fødselsdato og skal fastslås, før lofterne kan bruges. Udbetalingsskat og modregning hører til pensionsagenten.",
+      "first_question": "Hvornår når du folkepensionsalderen, og hvor meget er der indbetalt på aldersopsparing i år?",
+      "need_ids": [],
+      "amounts": [],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": "Pension",
+      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+     }
+    },
+    {
+     "card_id": "TK-08/budget/BUD-RAAD",
+     "section": "prioritized",
+     "section_da": "Prioriterede forslag",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+      "Grundlag: betinget."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 1,
+     "data_basis": {
+      "calculated": [
+       "TK-08/calc/budget-raadighed"
+      ],
+      "documented": [
+       "TK-08/net"
+      ],
+      "customer_stated": [
+       "TK-08/fixed_costs"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "pension.income_after_retirement"
+      ],
+      "decisive_missing": [],
+      "summary_da": "1 beregnet, 1 dokumenteret, 1 kundeoplyst"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/budget/BUD-RAAD",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Kundens faktiske rådighedsbeløb er 15.000 kr. pr. måned",
+      "why": "Rådighedsbeløbet afgør, hvad kunden kan bære af ydelser og opsparing.",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/net"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/fixed_costs"
+       },
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/budget-raadighed"
+       }
+      ],
+      "confidence": "conditional",
+      "missing_fields": [
+       {
+        "field": "pension.income_after_retirement",
+        "description": "Forventet indkomst efter pensionering (pensionsoversigt fra PensionsInfo).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Rådighedsbeløb efter pension"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.BUD-RAAD",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "finding",
+      "facets": [
+       "BUDGET"
+      ],
+      "customer_need": "Rådgivningen skal bygge på, hvad kunden har tilbage hver måned efter faste udgifter.",
+      "finding": "Nettoindkomst 29.500 kr. minus faste udgifter 14.500 kr. giver 15.000 kr. pr. måned (faktisk rådighedsbeløb, ikke det kreditmæssige). Kunden planlægger at stoppe som 62-årig: indkomstfaldet skal med som en kendt fremtidig ændring i budgettet.",
+      "significance": "Beløbet er grundlaget for opsparing, ydelser og buffer. Det er ikke en kreditvurdering.",
+      "first_question": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/calc/budget-raadighed"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null
+     }
+    }
+   ],
+   "needs_clarification": [
+    {
+     "card_id": "TK-08/pension/PEN-UDBET",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K1",
+     "deadline": null,
+     "priority_reasons": [
+      "Afhænger af: Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først.",
+      "Afgørende mangel: pension.transfer.employer_administered, pension.transfer.earlier_transfers_in.",
+      "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 100
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 30.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 1,
+     "depends_on": [
+      "TK-08/pension/PEN-VILKAAR"
+     ],
+     "prerequisite_for": [],
+     "outcome": "include_if",
+     "outcome_da": "Medtag, hvis",
+     "condition_da": "Når dette er afklaret: Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [
+       "TK-08/calc/pension-graense-A",
+       "TK-08/calc/pension-graense-B",
+       "TK-08/calc/pension-udbetalingsalder-B"
+      ],
+      "documented": [
+       "TK-08/agreement_B",
+       "TK-08/state_pension_age"
+      ],
+      "customer_stated": [],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "pension.transfer.employer_administered",
+       "pension.transfer.earlier_transfers_in"
+      ],
+      "decisive_missing": [
+       "pension.transfer.employer_administered",
+       "pension.transfer.earlier_transfers_in"
+      ],
+      "summary_da": "3 beregnet, 2 dokumenteret, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/pension/PEN-UDBET",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "pension",
+      "domain": "pension",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "direct",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Tidligste udbetaling kan være 65 år, ikke 60: det afhænger af overførslen",
+      "why": "Ved overførsel følger en lavere aldersgrænse kun med inden for fristen i PBL § 42 A, stk. 2.",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/agreement_B"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/state_pension_age"
+       },
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/pension-graense-A"
+       },
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/pension-graense-B"
+       },
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/pension-udbetalingsalder-B"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "pension.transfer.employer_administered",
+        "description": "Var ordning A arbejdsgiveradministreret (frist 36 måneder)?",
+        "who_can_supply": "third_party",
+        "affects": [
+         "Aldersgrænse efter overførsel"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "pension.transfer.earlier_transfers_in",
+        "description": "Er der tidligere overført midler til ordning B?",
+        "who_can_supply": "third_party",
+        "affects": [
+         "Aldersgrænse efter overførsel"
+        ],
+        "decisive": true
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "pension.PEN-UDBET",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "finding",
+      "facets": [
+       "PENSION"
+      ],
+      "customer_need": "Kunden vil vide, fra hvilken alder pensionen kan udbetales.",
+      "finding": "Ordning A (oprettet 1/3 2004) havde efter loven grænsen 60 år. Ordning B er oprettet 1/2 2021; dens grænse er 65 år (folkepensionsalder − 3, PBL § 1 a). Overførslen skete 15/6 2023, 28 måneder efter oprettelsen. Gælder 12-månedersfristen: 65 år. Gælder 36-månedersfristen (arbejdsgiveradministreret): 60 år, hvis der ikke tidligere er overført midler til ordningen (PBL § 42 A, stk. 2).",
+      "significance": "Grænsen afgør, om og hvordan kunden kan stoppe før folkepensionsalderen. Stk. 3–4 (pengeinstitutter, små beløb) er ikke vurderet.",
+      "first_question": "Var din gamle ordning en arbejdsgiverordning, og har du overført andre ordninger til den nye?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/calc/pension-graense-A",
+       "TK-08/calc/pension-graense-B",
+       "TK-08/calc/pension-udbetalingsalder-B"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": "Pension",
+      "notes_for_adviser": "Lovgrundlag læst 7/12 2026 i LBK 1243/2024; senere ændringslove ikke gennemgået. [verificeres af Compliance]",
+      "dependencies": [
+       "TK-08/pension/PEN-VILKAAR"
+      ],
+      "conditions": [
+       "De aktuelle vilkår for kundens pensionsordning er indhentet (se kortet om vilkår)."
+      ]
+     }
+    },
+    {
+     "card_id": "TK-08/pension/PEN-STOP",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K1",
+     "deadline": null,
+     "priority_reasons": [
+      "Afhænger af: Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først.",
+      "Afgørende mangel: pension.agreement_terms, pension.pensionsinfo.",
+      "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 100
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 30.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 2,
+     "depends_on": [
+      "TK-08/pension/PEN-VILKAAR"
+     ],
+     "prerequisite_for": [],
+     "outcome": "include_if",
+     "outcome_da": "Medtag, hvis",
+     "condition_da": "Når dette er afklaret: Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først",
+     "default_selected": false,
+     "outcome_rank": 3,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/pension_value",
+       "TK-08/state_pension_age"
+      ],
+      "customer_stated": [
+       "TK-08/birth_year",
+       "TK-08/planned_retirement_age"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "pension.agreement_terms",
+       "pension.pensionsinfo"
+      ],
+      "decisive_missing": [
+       "pension.agreement_terms",
+       "pension.pensionsinfo"
+      ],
+      "summary_da": "2 dokumenteret, 2 kundeoplyst, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/pension/PEN-STOP",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "pension",
+      "domain": "pension",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "direct",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Kan kunden stoppe som 62-årig? Det kræver ordningernes vilkår",
+      "why": "En prognose dokumenterer ikke retten til udbetaling (D-14); aftalevilkårene mangler.",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/planned_retirement_age"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/birth_year"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/state_pension_age"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/pension_value"
+       },
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/pension-udbetalingsalder"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "pension.agreement_terms",
+        "description": "Type, udbyder og tidligste udbetalingsalder for hver ordning (aftalevilkår, ikke prognose).",
+        "who_can_supply": "third_party",
+        "affects": [
+         "Om kunden kan stoppe",
+         "Udbetalingsplan"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "pension.pensionsinfo",
+        "description": "Udskrift fra PensionsInfo med prognoser.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Indkomst efter pensionering"
+        ],
+        "decisive": true
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "pension.PEN-STOP",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "PENSION"
+      ],
+      "customer_need": "Kunden vil vide, om økonomien kan bære at stoppe før folkepensionsalderen.",
+      "finding": "Kunden (61 år) vil stoppe som 62-årig. Folkepensionsalder 68 år (registreret): 6 år uden folkepension. Pensionsformue 1.850.000 kr. (registreret). Om ordningerne kan udbetales fra den alder, og hvor meget de giver, kendes ikke.",
+      "significance": "Svaret afhænger af udbetalingsregler, skat ved udbetaling og modregning i offentlige ydelser.",
+      "first_question": "Må vi hente dine pensionsoplysninger fra PensionsInfo?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/birth_year",
+       "TK-08/state_pension_age",
+       "TK-08/pension_value"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": "Pension",
+      "dependencies": [
+       "TK-08/pension/PEN-VILKAAR"
+      ],
+      "conditions": [
+       "De aktuelle vilkår for kundens pensionsordning er indhentet (se kortet om vilkår)."
+      ]
+     }
+    },
+    {
+     "card_id": "TK-08/pension/PEN-VILKAAR",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K1",
+     "deadline": null,
+     "priority_reasons": [
+      "Skal afklares før vurdering: 3 kort afhænger af det.",
+      "Afgørende mangel: pension.agreement_terms, pension.transfer.employer_administered.",
+      "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 100
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 30.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 3,
+     "depends_on": [],
+     "prerequisite_for": [
+      "TK-08/pension/PEN-OVERF",
+      "TK-08/pension/PEN-STOP",
+      "TK-08/pension/PEN-UDBET"
+     ],
+     "outcome": "prioritize",
+     "outcome_da": "Prioritér til mødet",
+     "prepare_da": "Indhent før mødet: Aktuelle vilkår for ordning B hos Fiktiv Pension B A/S: aldersgrænse for udbetaling og udbetalingsform (aftalevilkår eller bekræftelse fra udbyderen, ikke prognose); Var ordning A arbejdsgiveradministreret, eller fik den arbejdsgiverindbetaling inden for 36 måneder før overførslen? Afgør fristen i PBL § 42 A, stk. 2.",
+     "default_selected": true,
+     "outcome_rank": 1,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/agreement_B"
+      ],
+      "customer_stated": [],
+      "assumed": [],
+      "other": [
+       "TK-08/pension_terms_2016"
+      ],
+      "missing": [
+       "pension.agreement_terms",
+       "pension.transfer.employer_administered"
+      ],
+      "decisive_missing": [
+       "pension.agreement_terms",
+       "pension.transfer.employer_administered"
+      ],
+      "summary_da": "1 dokumenteret, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/pension/PEN-VILKAAR",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "pension",
+      "domain": "pension",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "direct",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Pensionsbrevet fra 2016 kan ikke bruges: indhent de aktuelle vilkår først",
+      "why": "Et forældet dokument eller et dokument for en ordning, der er overført, dokumenterer ikke retten til udbetaling (D-14; forordning 2017/565 art. 54, stk. 7).",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/pension_terms_2016"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/agreement_B"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "pension.agreement_terms",
+        "description": "Aktuelle vilkår for ordning B hos Fiktiv Pension B A/S: aldersgrænse for udbetaling og udbetalingsform (aftalevilkår eller bekræftelse fra udbyderen, ikke prognose).",
+        "who_can_supply": "third_party",
+        "affects": [
+         "Tidligste udbetaling",
+         "Om kunden kan stoppe",
+         "Overførsel"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "pension.transfer.employer_administered",
+        "description": "Var ordning A arbejdsgiveradministreret, eller fik den arbejdsgiverindbetaling inden for 36 måneder før overførslen? Afgør fristen i PBL § 42 A, stk. 2.",
+        "who_can_supply": "third_party",
+        "affects": [
+         "Aldersgrænse efter overførsel"
+        ],
+        "decisive": true
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "pension.PEN-VILKAAR",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "PENSION"
+      ],
+      "customer_need": "Kunden vil vide, hvornår pensionen kan udbetales; svaret skal bygge på de gældende vilkår.",
+      "finding": "Kundens dokument for ordning A (Fiktiv Livsforsikring A) er fra 12/5 2016 og angiver udbetaling fra 60 år. Det er 3863 dage gammelt ved mødet; grænsen er 365 dage (A-056), så det er forældet. PensionsInfo fra 20/11 2026 viser, at ordning A blev overført 15/6 2023 til ordning B (Fiktiv Pension B A/S), oprettet 1/2 2021. Dokumentet gælder derfor en ordning, der ikke findes mere.",
+      "significance": "Vurderingen af udbetalingsalder, stop som planlagt og overførsel afhænger af vilkårene. Indtil de foreligger, er disse vurderinger betingede.",
+      "first_question": "Må vi indhente de aktuelle vilkår for ordning B hos Fiktiv Pension B A/S?",
+      "need_ids": [],
+      "amounts": [],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": "Pension",
+      "notes_for_adviser": "Lovgrundlag: PBL § 1 a, note 1 til § 1 a og § 42 A (LBK 1243/2024). [verificeres af Compliance]"
+     }
+    },
+    {
+     "card_id": "TK-08/skat/SKAT-GRUNDLAG",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: tax.net_capital_income.",
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/gross"
+      ],
+      "customer_stated": [
+       "TK-08/employer_contrib",
+       "TK-08/rate_contrib"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "tax.net_capital_income"
+      ],
+      "decisive_missing": [
+       "tax.net_capital_income"
+      ],
+      "summary_da": "1 dokumenteret, 2 kundeoplyst, 1 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/skat/SKAT-GRUNDLAG",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "tax",
+      "domain": "tax",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Skatten kan ikke beregnes: nettokapitalindkomst mangler",
+      "why": "Uden nettokapitalindkomst kendes hverken skattepligtig indkomst eller nedslag.",
+      "evidence_refs": [
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/gross"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/employer_contrib"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/rate_contrib"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "tax.net_capital_income",
+        "description": "Nettokapitalindkomst (forskudsopgørelse eller årsopgørelse). Uden den kan skatten ikke beregnes; renteudgifter alene er ikke nok.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Marginalskat",
+         "Skatteværdi af fradrag"
+        ],
+        "decisive": true
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "tax.SKAT-GRUNDLAG",
+        "version": "0.1.0"
+       },
+       {
+        "rule_set": "tax.engine",
+        "version": "0.1.0"
+       },
+       {
+        "rule_set": "skattesatser.2026",
+        "version": "2026-12-07"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "SKAT"
+      ],
+      "customer_need": "Skattemæssige muligheder forudsætter et kendt skattegrundlag.",
+      "finding": "Nettokapitalindkomsten mangler. Agenten sætter den ikke til 0 og beregner derfor hverken marginalskat eller værdien af pensionsfradrag.",
+      "significance": "Skattekort, der bygger på marginalskatten, vises først, når grundlaget er kendt.",
+      "first_question": "Må vi se din forskudsopgørelse for i år?",
+      "need_ids": [],
+      "amounts": [],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+     }
+    }
+   ]
+  },
+  "section_order": [
+   "handle_first",
+   "prioritized",
+   "needs_clarification"
+  ],
+  "section_labels": {
+   "handle_first": "Håndtér først",
+   "prioritized": "Prioriterede forslag",
+   "needs_clarification": "Kræver afklaring"
+  },
+  "outcome_order": [
+   "prioritize",
+   "include_if",
+   "omit"
+  ],
+  "outcome_labels": {
+   "prioritize": "Prioritér til mødet",
+   "include_if": "Medtag, hvis",
+   "omit": "Udelad fra overblikket"
+  },
+  "outdated_information": [
+   {
+    "info_id": "TK-08/pension_terms_2016",
+    "concept": "pension.terms",
+    "document_date": "2016-05-12",
+    "age_days": 3863,
+    "max_days": 365,
+    "rule": "A-056: dokument fra 2016-05-12 er 3863 dage gammelt ved mødet; grænsen for pension.terms* er 365 dage (forordning 2017/565 art. 54, stk. 7)",
+    "document_type": "[OPFUNDET] Pensionsbrev (årsoversigt) for ordning A"
+   }
+  ],
+  "document_checklist": [
+   {
+    "field": "outdated:TK-08/pension_terms_2016",
+    "description": "Nyere udgave af Pensionsbrev (årsoversigt) for ordning A (det foreliggende er fra 2016-05-12; 3863 dage, grænse 365 dage, A-056).",
+    "who_can_supply": "customer",
+    "card_ids": [
+     "TK-08/pension/PEN-VILKAAR"
+    ]
+   },
+   {
+    "field": "pension.agreement_terms",
+    "description": "Aktuelle vilkår for ordning B hos Fiktiv Pension B A/S: aldersgrænse for udbetaling og udbetalingsform (aftalevilkår eller bekræftelse fra udbyderen, ikke prognose).",
+    "who_can_supply": "third_party",
+    "card_ids": [
+     "TK-08/pension/PEN-VILKAAR",
+     "TK-08/pension/PEN-STOP"
+    ]
+   },
+   {
+    "field": "pension.pensionsinfo",
+    "description": "Udskrift fra PensionsInfo med prognoser.",
+    "who_can_supply": "customer",
+    "card_ids": [
+     "TK-08/pension/PEN-STOP"
+    ]
+   },
+   {
+    "field": "pension.transfer.earlier_transfers_in",
+    "description": "Er der tidligere overført midler til ordning B?",
+    "who_can_supply": "third_party",
+    "card_ids": [
+     "TK-08/pension/PEN-UDBET"
+    ]
+   },
+   {
+    "field": "pension.transfer.employer_administered",
+    "description": "Var ordning A arbejdsgiveradministreret, eller fik den arbejdsgiverindbetaling inden for 36 måneder før overførslen? Afgør fristen i PBL § 42 A, stk. 2.",
+    "who_can_supply": "third_party",
+    "card_ids": [
+     "TK-08/pension/PEN-VILKAAR",
+     "TK-08/pension/PEN-UDBET"
+    ]
+   },
+   {
+    "field": "tax.net_capital_income",
+    "description": "Nettokapitalindkomst (forskudsopgørelse eller årsopgørelse). Uden den kan skatten ikke beregnes; renteudgifter alene er ikke nok.",
+    "who_can_supply": "customer",
+    "card_ids": [
+     "TK-08/skat/SKAT-GRUNDLAG"
+    ]
+   }
+  ],
+  "needs": [],
+  "calculations": [
+   {
+    "record_type": "calculation",
+    "contract_version": "2.0",
+    "calc_id": "TK-08/calc/budget-raadighed",
+    "customer_case_id": "TK-08",
+    "fictional": true,
+    "engine": "budget.disposable_actual",
+    "engine_version": "0.3.0",
+    "formula_ref": "BUD §5 / VM-C 1.2",
+    "scenario_id": "basis",
+    "inputs": [
+     "TK-08/net",
+     "TK-08/fixed_costs"
+    ],
+    "parameters": [],
+    "result": {
+     "value": 15000,
+     "unit": "DKK/month"
+    },
+    "result_status": "calculated",
+    "expression": "29.500 − 14.500 = 15.000 kr. pr. måned"
+   },
+   {
+    "record_type": "calculation",
+    "contract_version": "2.0",
+    "calc_id": "TK-08/calc/pension-graense-A",
+    "customer_case_id": "TK-08",
+    "fictional": true,
+    "engine": "pension.statutory_payout_age",
+    "engine_version": "0.3.0",
+    "formula_ref": "PBL note 1 til § 1 a",
+    "scenario_id": "basis",
+    "inputs": [
+     "TK-08/agreement_B"
+    ],
+    "parameters": [],
+    "result": {
+     "value": 60,
+     "unit": "years"
+    },
+    "result_status": "calculated",
+    "expression": "Oprettet 2004-03-01 (før 1/5 2007): 60 år efter LBK 1120/2006 (PBL note 1 til § 1 a)"
+   },
+   {
+    "record_type": "calculation",
+    "contract_version": "2.0",
+    "calc_id": "TK-08/calc/pension-graense-B",
+    "customer_case_id": "TK-08",
+    "fictional": true,
+    "engine": "pension.statutory_payout_age",
+    "engine_version": "0.3.0",
+    "formula_ref": "PBL § 1 a",
+    "scenario_id": "basis",
+    "inputs": [
+     "TK-08/agreement_B",
+     "TK-08/state_pension_age"
+    ],
+    "parameters": [],
+    "result": {
+     "value": 65,
+     "unit": "years"
+    },
+    "result_status": "calculated",
+    "expression": "Oprettet 2021-02-01 (fra 1/1 2018): folkepensionsalder 68 − 3 = 65 år (PBL § 1 a)"
+   },
+   {
+    "record_type": "calculation",
+    "contract_version": "2.0",
+    "calc_id": "TK-08/calc/pension-udbetalingsalder",
+    "customer_case_id": "TK-08",
+    "fictional": true,
+    "engine": "pension.earliest_payout_age",
+    "engine_version": "0.3.0",
+    "formula_ref": "PEN §5 / D-14",
+    "scenario_id": "basis",
+    "inputs": [
+     "TK-08/planned_retirement_age"
+    ],
+    "parameters": [],
+    "result": {
+     "value": null,
+     "unit": "years"
+    },
+    "result_status": "unknown",
+    "expression": "Kan ikke beregnes: mangler dokumenteret udbetalingsalder for alle",
+    "quality": "unresolved"
+   },
+   {
+    "record_type": "calculation",
+    "contract_version": "2.0",
+    "calc_id": "TK-08/calc/pension-udbetalingsalder-B",
+    "customer_case_id": "TK-08",
+    "fictional": true,
+    "engine": "pension.payout_age_after_transfer",
+    "engine_version": "0.3.0",
+    "formula_ref": "PBL § 42 A, stk. 2",
+    "scenario_id": "basis",
+    "inputs": [
+     "TK-08/agreement_B",
+     "TK-08/state_pension_age"
+    ],
+    "parameters": [],
+    "result": {
+     "value": null,
+     "unit": "years"
+    },
+    "result_status": "unknown",
+    "expression": "Overført 28 måneder efter oprettelsen af den modtagende ordning. Gælder fristen på 12 måneder: 65 år. Gælder fristen på 36 måneder (arbejdsgiveradministreret): 60 år, hvis der ikke tidligere er overført midler til ordningen (PBL § 42 A, stk. 2)",
+    "quality": "unresolved"
+   }
+  ],
+  "legal_instances": [],
+  "product_screening": [],
+  "quality_log": [
+   {
+    "card_id": "TK-08/skat/OPT-09",
+    "check": "confidence",
+    "action": "sufficient → conditional",
+    "reason": "input er kundeoplyst: person.birth_year"
+   }
+  ],
+  "trace": [
+   {
+    "step": "moedeindgang",
+    "version": "0.1.0",
+    "direct_topics": [
+     "pension"
+    ],
+    "derived_topics": [
+     "budget",
+     "investment",
+     "tax"
+    ]
+   },
+   {
+    "step": "agent.budget",
+    "version": "0.2.0",
+    "cards": 1,
+    "needs": 0
+   },
+   {
+    "step": "agent.housing",
+    "version": "0.2.0",
+    "cards": 0,
+    "needs": 0
+   },
+   {
+    "step": "agent.pension",
+    "version": "0.2.0",
+    "cards": 4,
+    "needs": 0
+   },
+   {
+    "step": "agent.investment",
+    "version": "0.2.0",
+    "cards": 0,
+    "needs": 0
+   },
+   {
+    "step": "agent.tax",
+    "version": "0.1.0",
+    "cards": 2
+   },
+   {
+    "step": "bankprodukt",
+    "register_version": "0.2.0-lsbdk-20261207",
+    "proposals": 0
+   },
+   {
+    "step": "lovkontrol",
+    "catalogue": "0.1-udkast-ikke-godkendt",
+    "instances": 0
+   },
+   {
+    "step": "moedehistorik",
+    "version": "0.1.0",
+    "meetings": 1,
+    "followup_cards": 0
+   },
+   {
+    "step": "kvalitetsport",
+    "version": "0.1.0",
+    "in": 7,
+    "out": 7,
+    "withheld": 0
+   },
+   {
+    "step": "prioritering",
+    "version": "0.3.0",
+    "parameters": "A-053 (foreløbig)"
+   }
+  ],
+  "content_hash": "8ea84131d3a9eaa9"
+ },
+ "information": {
+  "TK-08/meeting_request": {
+   "concept": "meeting.request_text",
+   "subject": "person:kunde",
+   "value": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+   "unit": "text",
+   "status": "customer_stated",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "samba_meeting_request",
+   "document_type": "[OPFUNDET] Mødeindkaldelse i Samba"
+  },
+  "TK-08/birth_year": {
+   "concept": "person.birth_year",
+   "subject": "person:kunde",
+   "value": 1965,
+   "unit": "year",
+   "status": "customer_stated",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "customer_statement",
+   "document_type": "[OPFUNDET] Kundeoplysning"
+  },
+  "TK-08/civil_status": {
+   "concept": "person.civil_status",
+   "subject": "person:kunde",
+   "value": "Enlig",
+   "unit": "text",
+   "status": "customer_stated",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "customer_statement",
+   "document_type": "[OPFUNDET] Kundeoplysning"
+  },
+  "TK-08/gross": {
+   "concept": "income.gross_monthly",
+   "subject": "person:kunde",
+   "value": 46000,
+   "unit": "DKK/month",
+   "status": "documented",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "document",
+   "document_type": "[OPFUNDET] Lønseddel"
+  },
+  "TK-08/net": {
+   "concept": "income.net_monthly",
+   "subject": "person:kunde",
+   "value": 29500,
+   "unit": "DKK/month",
+   "status": "documented",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "document",
+   "document_type": "[OPFUNDET] Lønseddel"
+  },
+  "TK-08/fixed_costs": {
+   "concept": "budget.fixed_costs_monthly",
+   "subject": "person:kunde",
+   "value": 14500,
+   "unit": "DKK/month",
+   "status": "customer_stated",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "customer_statement",
+   "document_type": "[OPFUNDET] Kundeoplysning"
+  },
+  "TK-08/savings": {
+   "concept": "savings.balance",
+   "subject": "account:opsparing",
+   "value": 180000,
+   "unit": "DKK",
+   "status": "documented",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "bank_system",
+   "document_type": "[OPFUNDET] Kontooversigt"
+  },
+  "TK-08/planned_retirement_age": {
+   "concept": "pension.planned_retirement_age",
+   "subject": "person:kunde",
+   "value": 62,
+   "unit": "years",
+   "status": "customer_stated",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "customer_statement",
+   "document_type": "[OPFUNDET] Kundeoplysning"
+  },
+  "TK-08/state_pension_age": {
+   "concept": "pension.state_pension_age",
+   "subject": "person:kunde",
+   "value": 68,
+   "unit": "years",
+   "status": "documented",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "document",
+   "document_type": "[OPFUNDET] Beregning af folkepensionsalder (borger.dk-udskrift)"
+  },
+  "TK-08/pension_value": {
+   "concept": "pension.total_value",
+   "subject": "person:kunde",
+   "value": 1850000,
+   "unit": "DKK",
+   "status": "documented",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "document",
+   "document_type": "[OPFUNDET] PensionsInfo-udskrift"
+  },
+  "TK-08/agreement_count": {
+   "concept": "pension.agreement_count",
+   "subject": "person:kunde",
+   "value": 1,
+   "unit": "count",
+   "status": "documented",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "document",
+   "document_type": "[OPFUNDET] PensionsInfo-udskrift"
+  },
+  "TK-08/agreement_B": {
+   "concept": "pension.agreement",
+   "subject": "agreement:pension-B",
+   "value": {
+    "agreement_id": "B",
+    "provider": "Fiktiv Pension B A/S",
+    "type": "ratepension",
+    "created": "2021-02-01",
+    "value": 1850000,
+    "employer_administered": false,
+    "transfers_in": [
+     {
+      "from_agreement_id": "A",
+      "from_provider": "Fiktiv Livsforsikring A",
+      "from_type": "ratepension",
+      "from_created": "2004-03-01",
+      "transfer_date": "2023-06-15",
+      "from_employer_administered": null
+     }
+    ],
+    "earlier_transfers_in_before": null,
+    "earliest_payout_age_on_document": null
+   },
+   "unit": "object",
+   "status": "documented",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "document",
+   "document_type": "[OPFUNDET] PensionsInfo-udskrift"
+  },
+  "TK-08/pension_terms_2016": {
+   "concept": "pension.terms",
+   "subject": "agreement:pension-A",
+   "value": {
+    "agreement_id": "A",
+    "provider": "Fiktiv Livsforsikring A",
+    "type": "ratepension",
+    "created": "2004-03-01",
+    "earliest_payout_age": 60
+   },
+   "unit": "object",
+   "status": "outdated",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "document",
+   "document_type": "[OPFUNDET] Pensionsbrev (årsoversigt) for ordning A"
+  },
+  "TK-08/employer_contrib": {
+   "concept": "pension.employer_contribution_yearly",
+   "subject": "person:kunde",
+   "value": 0,
+   "unit": "DKK/year",
+   "status": "customer_stated",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "customer_statement",
+   "document_type": "[OPFUNDET] Kundeoplysning"
+  },
+  "TK-08/rate_contrib": {
+   "concept": "pension.rate_contribution_yearly",
+   "subject": "person:kunde",
+   "value": {
+    "employer": 0,
+    "private": 30000
+   },
+   "unit": "DKK/year",
+   "status": "customer_stated",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "customer_statement",
+   "document_type": "[OPFUNDET] Kundeoplysning"
+  },
+  "TK-08/aldersopsparing_ytd": {
+   "concept": "pension.aldersopsparing_contribution_ytd",
+   "subject": "person:kunde",
+   "value": 0,
+   "unit": "DKK",
+   "status": "customer_stated",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "customer_statement",
+   "document_type": "[OPFUNDET] Kundeoplysning"
+  },
+  "TK-08/within_7": {
+   "concept": "pension.within_7_years_of_state_pension_age",
+   "subject": "person:kunde",
+   "value": true,
+   "unit": "bool",
+   "status": "customer_stated",
+   "received_at": "2026-12-07T09:00:00+01:00",
+   "source_type": "customer_statement",
+   "document_type": "[OPFUNDET] Kundeoplysning"
+  }
+ },
+ "assistant": {
+  "examples": [
+   "Bør kunden afvikle gæld før investering?",
+   "Er der noget skattemæssigt, jeg bør være opmærksom på?",
+   "Kunne en aktiesparekonto være relevant?",
+   "Hvad betyder et bilkøb om tre år for kundens investeringsmuligheder?",
+   "Hvilke oplysninger mangler jeg inden mødet?",
+   "Har jeg overset noget?"
+  ],
+  "answers": {
+   "gaeld_foer_investering": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Bør kunden afvikle gæld før investering?",
+    "intent": {
+     "id": "gaeld_foer_investering",
+     "label": "Gæld eller investering",
+     "matched_terms": [
+      "gæld.*invest",
+      "afvikl\\w* (på )?(gæld|lån)"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit",
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     },
+     {
+      "agent": "tax",
+      "label": "Skat"
+     }
+    ],
+    "outcome": "begraenset_relevans",
+    "outcome_da": "Begrænset relevans",
+    "points": [
+     "Der er ikke registreret forbrugsgæld eller banklån, som kan sammenlignes med en investering."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": null,
+    "missing": [],
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Fagagenterne finder ikke noget, der bør på listen til dette møde.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "gaeld_foer_investering",
+      "matched_terms": [
+       "gæld.*invest",
+       "afvikl\\w* (på )?(gæld|lån)"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget",
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "investment",
+       "tax"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "begraenset_relevans"
+     }
+    ]
+   },
+   "skat": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Er der noget skattemæssigt, jeg bør være opmærksom på?",
+    "intent": {
+     "id": "skat",
+     "label": "Skat",
+     "matched_terms": [
+      "skat"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Skat"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "tax",
+      "label": "Skat"
+     }
+    ],
+    "outcome": "allerede_identificeret",
+    "outcome_da": "Allerede identificeret",
+    "points": [
+     "Skatteagenten har 2 punkter på listen.",
+     "1 af dem er ikke foreslået til mødematerialet."
+    ],
+    "existing_card_ids": [
+     "TK-08/skat/OPT-09",
+     "TK-08/skat/SKAT-GRUNDLAG"
+    ],
+    "proposed_item": null,
+    "missing": [],
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Det er allerede belyst i 2 opmærksomhedspunkter på listen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "skat",
+      "matched_terms": [
+       "skat"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "tax"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "tax"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 2
+     },
+     {
+      "step": "8 svar",
+      "outcome": "allerede_identificeret"
+     }
+    ]
+   },
+   "produkt_ask": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Kunne en aktiesparekonto være relevant?",
+    "intent": {
+     "id": "produkt_ask",
+     "label": "Aktiesparekonto",
+     "matched_terms": [
+      "aktiesparekonto"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Investering",
+      "Skat"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "tax",
+      "label": "Skat"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     },
+     {
+      "agent": "product",
+      "label": "Bankprodukter"
+     }
+    ],
+    "outcome": "begraenset_relevans",
+    "outcome_da": "Begrænset relevans",
+    "points": [
+     "Skatteagentens regel om aktiesparekonto (OPT-02) er kørt og dannede ikke et kort for kunden.",
+     "Kunden har intet depot i Lån & Spar.",
+     "Kunden har ikke et udtrykt ønske om aktieinvestering i mødeønsket."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": null,
+    "missing": [],
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Fagagenterne finder ikke noget, der bør på listen til dette møde.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "produkt_ask",
+      "matched_terms": [
+       "aktiesparekonto"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "investment",
+       "tax"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "tax",
+       "investment",
+       "product"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "begraenset_relevans"
+     }
+    ]
+   },
+   "manglende_oplysninger": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvilke oplysninger mangler jeg inden mødet?",
+    "intent": {
+     "id": "manglende_oplysninger",
+     "label": "Manglende oplysninger",
+     "matched_terms": [
+      "mangler (jeg|vi|der)",
+      "hvilke oplysninger"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "hele sagen",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": []
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "housing",
+      "label": "Bolig"
+     },
+     {
+      "agent": "pension",
+      "label": "Pension"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     },
+     {
+      "agent": "tax",
+      "label": "Skat"
+     },
+     {
+      "agent": "legal_check",
+      "label": "Lovkontrol"
+     }
+    ],
+    "outcome": "allerede_identificeret",
+    "outcome_da": "Allerede identificeret",
+    "points": [
+     "6 afgørende mangler og 3 øvrige."
+    ],
+    "existing_card_ids": [
+     "TK-08/pension/PEN-STOP",
+     "TK-08/pension/PEN-UDBET",
+     "TK-08/pension/PEN-VILKAAR",
+     "TK-08/skat/SKAT-GRUNDLAG"
+    ],
+    "proposed_item": null,
+    "missing": [
+     {
+      "field": "outdated:TK-08/pension_terms_2016",
+      "description": "Nyere udgave af Pensionsbrev (årsoversigt) for ordning A (det foreliggende er fra 2016-05-12; 3863 dage, grænse 365 dage, A-056).",
+      "who_can_supply": "customer",
+      "decisive": true
+     },
+     {
+      "field": "pension.agreement_terms",
+      "description": "Aktuelle vilkår for ordning B hos Fiktiv Pension B A/S: aldersgrænse for udbetaling og udbetalingsform (aftalevilkår eller bekræftelse fra udbyderen, ikke prognose).",
+      "who_can_supply": "third_party",
+      "decisive": true
+     },
+     {
+      "field": "pension.pensionsinfo",
+      "description": "Udskrift fra PensionsInfo med prognoser.",
+      "who_can_supply": "customer",
+      "decisive": true
+     },
+     {
+      "field": "pension.transfer.earlier_transfers_in",
+      "description": "Er der tidligere overført midler til ordning B?",
+      "who_can_supply": "third_party",
+      "decisive": true
+     },
+     {
+      "field": "pension.transfer.employer_administered",
+      "description": "Var ordning A arbejdsgiveradministreret, eller fik den arbejdsgiverindbetaling inden for 36 måneder før overførslen? Afgør fristen i PBL § 42 A, stk. 2.",
+      "who_can_supply": "third_party",
+      "decisive": true
+     },
+     {
+      "field": "tax.net_capital_income",
+      "description": "Nettokapitalindkomst (forskudsopgørelse eller årsopgørelse). Uden den kan skatten ikke beregnes; renteudgifter alene er ikke nok.",
+      "who_can_supply": "customer",
+      "decisive": true
+     },
+     {
+      "field": "pension.transfer.comparison",
+      "description": "Sammenligning af omkostninger, dækninger og garantier i nuværende og ny ordning.",
+      "who_can_supply": "bank",
+      "decisive": false
+     },
+     {
+      "field": "person.birth_year",
+      "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+      "who_can_supply": "customer",
+      "decisive": false
+     },
+     {
+      "field": "pension.income_after_retirement",
+      "description": "Forventet indkomst efter pensionering (pensionsoversigt fra PensionsInfo).",
+      "who_can_supply": "customer",
+      "decisive": false
+     }
+    ],
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Det er allerede belyst i 4 opmærksomhedspunkter på listen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "manglende_oplysninger",
+      "matched_terms": [
+       "mangler (jeg|vi|der)",
+       "hvilke oplysninger"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [],
+      "relation": "hele sagen"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "housing",
+       "pension",
+       "investment",
+       "tax",
+       "legal_check"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 4
+     },
+     {
+      "step": "8 svar",
+      "outcome": "allerede_identificeret"
+     }
+    ]
+   },
+   "overset": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Har jeg overset noget?",
+    "intent": {
+     "id": "overset",
+     "label": "Har jeg overset noget",
+     "matched_terms": [
+      "overset",
+      "overse"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "hele sagen",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": []
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "housing",
+      "label": "Bolig"
+     },
+     {
+      "agent": "pension",
+      "label": "Pension"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     },
+     {
+      "agent": "tax",
+      "label": "Skat"
+     },
+     {
+      "agent": "legal_check",
+      "label": "Lovkontrol"
+     }
+    ],
+    "outcome": "allerede_identificeret",
+    "outcome_da": "Allerede identificeret",
+    "points": [
+     "3 punkter med risiko, lovkrav eller direkte relation er ikke foreslået til mødematerialet.",
+     "Ingen fund inden for: Bolig, Investering.",
+     "Alle fagagenter er kørt på sagen. Assistenten finder ingen nye punkter ud over listen."
+    ],
+    "existing_card_ids": [
+     "TK-08/pension/PEN-OVERF",
+     "TK-08/pension/PEN-UDBET",
+     "TK-08/pension/PEN-STOP"
+    ],
+    "proposed_item": null,
+    "missing": [],
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Det er allerede belyst i 3 opmærksomhedspunkter på listen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "overset",
+      "matched_terms": [
+       "overset",
+       "overse"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [],
+      "relation": "hele sagen"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "housing",
+       "pension",
+       "investment",
+       "tax",
+       "legal_check"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 3
+     },
+     {
+      "step": "8 svar",
+      "outcome": "allerede_identificeret"
+     }
+    ]
+   },
+   "uden_for_anbefaling": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvilken aktie skal kunden købe?",
+    "intent": {
+     "id": "uden_for_anbefaling",
+     "label": "Konkret købs- eller salgsanbefaling",
+     "matched_terms": [
+      "hvilken aktie",
+      "skal (kunden|hun|han|jeg|de) (sælge|købe)"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "uden_for_omraade",
+    "outcome_da": "Uden for fagligt område",
+    "points": [
+     "Systemet giver ikke købs- eller salgsanbefalinger (D-11). Den faglige vurdering er rådgiverens.",
+     "Der er ingen investeringskort i sagen."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": null,
+    "missing": [],
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Spørgsmålet ligger uden for det, rådgivningsassistenten kan belyse.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "uden_for_anbefaling",
+      "matched_terms": [
+       "hvilken aktie",
+       "skal (kunden|hun|han|jeg|de) (sælge|købe)"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "uden_for_omraade"
+     }
+    ]
+   },
+   "uden_for_emne": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvordan bliver vejret?",
+    "intent": {
+     "id": "uden_for_emne",
+     "label": "Uden for rådgivningen",
+     "matched_terms": [
+      "vejr"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "ingen",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": []
+    },
+    "agents_consulted": [],
+    "outcome": "uden_for_omraade",
+    "outcome_da": "Uden for fagligt område",
+    "points": [
+     "Spørgsmålet kan ikke kobles til en fagagent.",
+     "Spørg fx om gæld, skat, pension, bolig, investering eller manglende oplysninger."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": null,
+    "missing": [],
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Spørgsmålet ligger uden for det, rådgivningsassistenten kan belyse.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "uden_for_emne",
+      "matched_terms": [
+       "vejr"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [],
+      "relation": "ingen"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": []
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "uden_for_omraade"
+     }
+    ]
+   },
+   "bilkoeb": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad betyder et bilkøb for kundens investeringsmuligheder?",
+    "intent": {
+     "id": "bilkoeb",
+     "label": "Planlagt bilkøb",
+     "matched_terms": [
+      "\\bbil(køb|en|er)?\\b"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit",
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "potentielt_relevant",
+    "outcome_da": "Potentielt relevant",
+    "points": [
+     "Budgetmotoren kan ikke beregne loftet. Mangler: øvrigt forbrug, kundens reserve, bilens pris, tidspunkt for købet.",
+     "Registreret opsparing: 180.000 kr.."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": {
+     "card_id": "TK-08/assistent/MAAL-BIL",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: goal.car.amount, goal.car.date, budget.other_consumption_monthly.",
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/net",
+       "TK-08/savings"
+      ],
+      "customer_stated": [
+       "TK-08/fixed_costs"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "goal.car.amount",
+       "goal.car.date",
+       "budget.other_consumption_monthly",
+       "savings.customer_reserve"
+      ],
+      "decisive_missing": [
+       "goal.car.amount",
+       "goal.car.date",
+       "budget.other_consumption_monthly"
+      ],
+      "summary_da": "2 dokumenteret, 1 kundeoplyst, 3 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/assistent/MAAL-BIL",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Bilkøb på et senere tidspunkt er ikke med i investeringsgrundlaget",
+      "why": "Spørgsmål fra rådgiveren. Budgetmotorens loft for engangsbeløb (BUD §5, D-13) tager højde for kendte mål.",
+      "evidence_refs": [
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/assistent-bilkoeb-loft"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/net"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/fixed_costs"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/savings"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "goal.car.amount",
+        "description": "Forventet pris på bilen og hvor meget der skal betales kontant.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Hvor meget af opsparingen der kan investeres"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "goal.car.date",
+        "description": "Hvornår bilen skal købes.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Investeringshorisont"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "budget.other_consumption_monthly",
+        "description": "Øvrigt forbrug pr. måned (budget).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Opsparingsrum og loft for engangsbeløb"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "savings.customer_reserve",
+        "description": "Hvor stor en reserve kunden selv vil have.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Loft for engangsbeløb"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.MAAL-BIL",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "BUDGET",
+       "INVESTERING"
+      ],
+      "customer_need": "Kendte, større udgifter skal med, før det afgøres, hvor meget der kan investeres.",
+      "finding": "Rådgiveren har nævnt et bilkøb på et senere tidspunkt. Det er ikke oplyst af kunden og ikke dokumenteret. Hvor meget der kan investeres, når bilen skal betales, kan ikke beregnes endnu.",
+      "significance": "Tidshorisonten indgår i egnethedsvurderingen. Penge til bilen kan ikke samtidig investeres med en lang horisont.",
+      "first_question": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/net",
+       "TK-08/fixed_costs"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Bilkøbet er rådgiverens oplysning i spørgsmålet, ikke en kundeoplysning. Bekræft det med kunden."
+     },
+     "origin": "assistant",
+     "calculations": [
+      {
+       "record_type": "calculation",
+       "contract_version": "2.0",
+       "calc_id": "TK-08/calc/assistent-bilkoeb-loft",
+       "customer_case_id": "TK-08",
+       "fictional": true,
+       "engine": "budget.lump_sum_cap",
+       "engine_version": "0.3.0",
+       "formula_ref": "BUD §5 / D-13",
+       "scenario_id": "bilkoeb",
+       "inputs": [
+        "TK-08/net",
+        "TK-08/fixed_costs",
+        "TK-08/savings"
+       ],
+       "parameters": [],
+       "result": {
+        "value": null,
+        "unit": "DKK"
+       },
+       "result_status": "unknown",
+       "expression": "Kan ikke beregnes: mangler øvrigt forbrug, kundens reserve, beløb: Bilkøb, betalingsdato: Bilkøb",
+       "quality": "unresolved"
+      }
+     ]
+    },
+    "missing": [],
+    "calc_ids": [
+     "TK-08/calc/assistent-bilkoeb-loft"
+    ],
+    "quality_log": [],
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "bilkoeb",
+      "matched_terms": [
+       "\\bbil(køb|en|er)?\\b"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget",
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": [
+       "TK-08/net",
+       "TK-08/fixed_costs",
+       "TK-08/savings"
+      ]
+     },
+     {
+      "step": "6 prioritering",
+      "section": "needs_clarification",
+      "rank": 4,
+      "customer_value_class": "K3"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "potentielt_relevant"
+     }
+    ]
+   },
+   "bilkoeb:h=1": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad betyder et bilkøb om et år for kundens investeringsmuligheder?",
+    "intent": {
+     "id": "bilkoeb",
+     "label": "Planlagt bilkøb",
+     "matched_terms": [
+      "\\bbil(køb|en|er)?\\b"
+     ],
+     "parameters": {
+      "horizon_years": 1
+     }
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit",
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "potentielt_relevant",
+    "outcome_da": "Potentielt relevant",
+    "points": [
+     "Budgetmotoren kan ikke beregne loftet. Mangler: øvrigt forbrug, kundens reserve, bilens pris.",
+     "Registreret opsparing: 180.000 kr.."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": {
+     "card_id": "TK-08/assistent/MAAL-BIL",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: goal.car.amount, budget.other_consumption_monthly.",
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/net",
+       "TK-08/savings"
+      ],
+      "customer_stated": [
+       "TK-08/fixed_costs"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly",
+       "savings.customer_reserve"
+      ],
+      "decisive_missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly"
+      ],
+      "summary_da": "2 dokumenteret, 1 kundeoplyst, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/assistent/MAAL-BIL",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Bilkøb om ca. 1 år er ikke med i investeringsgrundlaget",
+      "why": "Spørgsmål fra rådgiveren. Budgetmotorens loft for engangsbeløb (BUD §5, D-13) tager højde for kendte mål.",
+      "evidence_refs": [
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/assistent-bilkoeb-loft"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/net"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/fixed_costs"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/savings"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "goal.car.amount",
+        "description": "Forventet pris på bilen og hvor meget der skal betales kontant.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Hvor meget af opsparingen der kan investeres"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "budget.other_consumption_monthly",
+        "description": "Øvrigt forbrug pr. måned (budget).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Opsparingsrum og loft for engangsbeløb"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "savings.customer_reserve",
+        "description": "Hvor stor en reserve kunden selv vil have.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Loft for engangsbeløb"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.MAAL-BIL",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "BUDGET",
+       "INVESTERING"
+      ],
+      "customer_need": "Kendte, større udgifter skal med, før det afgøres, hvor meget der kan investeres.",
+      "finding": "Rådgiveren har nævnt et bilkøb om ca. 1 år. Det er ikke oplyst af kunden og ikke dokumenteret. Hvor meget der kan investeres, når bilen skal betales, kan ikke beregnes endnu.",
+      "significance": "Tidshorisonten indgår i egnethedsvurderingen. Penge til bilen kan ikke samtidig investeres med en lang horisont.",
+      "first_question": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/net",
+       "TK-08/fixed_costs"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Bilkøbet er rådgiverens oplysning i spørgsmålet, ikke en kundeoplysning. Bekræft det med kunden."
+     },
+     "origin": "assistant",
+     "calculations": [
+      {
+       "record_type": "calculation",
+       "contract_version": "2.0",
+       "calc_id": "TK-08/calc/assistent-bilkoeb-loft",
+       "customer_case_id": "TK-08",
+       "fictional": true,
+       "engine": "budget.lump_sum_cap",
+       "engine_version": "0.3.0",
+       "formula_ref": "BUD §5 / D-13",
+       "scenario_id": "bilkoeb",
+       "inputs": [
+        "TK-08/net",
+        "TK-08/fixed_costs",
+        "TK-08/savings"
+       ],
+       "parameters": [],
+       "result": {
+        "value": null,
+        "unit": "DKK"
+       },
+       "result_status": "unknown",
+       "expression": "Kan ikke beregnes: mangler øvrigt forbrug, kundens reserve, beløb: Bilkøb",
+       "quality": "unresolved"
+      }
+     ]
+    },
+    "missing": [],
+    "calc_ids": [
+     "TK-08/calc/assistent-bilkoeb-loft"
+    ],
+    "quality_log": [],
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "bilkoeb",
+      "matched_terms": [
+       "\\bbil(køb|en|er)?\\b"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget",
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": [
+       "TK-08/net",
+       "TK-08/fixed_costs",
+       "TK-08/savings"
+      ]
+     },
+     {
+      "step": "6 prioritering",
+      "section": "needs_clarification",
+      "rank": 4,
+      "customer_value_class": "K3"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "potentielt_relevant"
+     }
+    ]
+   },
+   "bilkoeb:h=2": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad betyder et bilkøb om to år for kundens investeringsmuligheder?",
+    "intent": {
+     "id": "bilkoeb",
+     "label": "Planlagt bilkøb",
+     "matched_terms": [
+      "\\bbil(køb|en|er)?\\b"
+     ],
+     "parameters": {
+      "horizon_years": 2
+     }
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit",
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "potentielt_relevant",
+    "outcome_da": "Potentielt relevant",
+    "points": [
+     "Budgetmotoren kan ikke beregne loftet. Mangler: øvrigt forbrug, kundens reserve, bilens pris.",
+     "Registreret opsparing: 180.000 kr.."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": {
+     "card_id": "TK-08/assistent/MAAL-BIL",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: goal.car.amount, budget.other_consumption_monthly.",
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/net",
+       "TK-08/savings"
+      ],
+      "customer_stated": [
+       "TK-08/fixed_costs"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly",
+       "savings.customer_reserve"
+      ],
+      "decisive_missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly"
+      ],
+      "summary_da": "2 dokumenteret, 1 kundeoplyst, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/assistent/MAAL-BIL",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Bilkøb om ca. 2 år er ikke med i investeringsgrundlaget",
+      "why": "Spørgsmål fra rådgiveren. Budgetmotorens loft for engangsbeløb (BUD §5, D-13) tager højde for kendte mål.",
+      "evidence_refs": [
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/assistent-bilkoeb-loft"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/net"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/fixed_costs"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/savings"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "goal.car.amount",
+        "description": "Forventet pris på bilen og hvor meget der skal betales kontant.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Hvor meget af opsparingen der kan investeres"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "budget.other_consumption_monthly",
+        "description": "Øvrigt forbrug pr. måned (budget).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Opsparingsrum og loft for engangsbeløb"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "savings.customer_reserve",
+        "description": "Hvor stor en reserve kunden selv vil have.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Loft for engangsbeløb"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.MAAL-BIL",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "BUDGET",
+       "INVESTERING"
+      ],
+      "customer_need": "Kendte, større udgifter skal med, før det afgøres, hvor meget der kan investeres.",
+      "finding": "Rådgiveren har nævnt et bilkøb om ca. 2 år. Det er ikke oplyst af kunden og ikke dokumenteret. Hvor meget der kan investeres, når bilen skal betales, kan ikke beregnes endnu.",
+      "significance": "Tidshorisonten indgår i egnethedsvurderingen. Penge til bilen kan ikke samtidig investeres med en lang horisont.",
+      "first_question": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/net",
+       "TK-08/fixed_costs"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Bilkøbet er rådgiverens oplysning i spørgsmålet, ikke en kundeoplysning. Bekræft det med kunden."
+     },
+     "origin": "assistant",
+     "calculations": [
+      {
+       "record_type": "calculation",
+       "contract_version": "2.0",
+       "calc_id": "TK-08/calc/assistent-bilkoeb-loft",
+       "customer_case_id": "TK-08",
+       "fictional": true,
+       "engine": "budget.lump_sum_cap",
+       "engine_version": "0.3.0",
+       "formula_ref": "BUD §5 / D-13",
+       "scenario_id": "bilkoeb",
+       "inputs": [
+        "TK-08/net",
+        "TK-08/fixed_costs",
+        "TK-08/savings"
+       ],
+       "parameters": [],
+       "result": {
+        "value": null,
+        "unit": "DKK"
+       },
+       "result_status": "unknown",
+       "expression": "Kan ikke beregnes: mangler øvrigt forbrug, kundens reserve, beløb: Bilkøb",
+       "quality": "unresolved"
+      }
+     ]
+    },
+    "missing": [],
+    "calc_ids": [
+     "TK-08/calc/assistent-bilkoeb-loft"
+    ],
+    "quality_log": [],
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "bilkoeb",
+      "matched_terms": [
+       "\\bbil(køb|en|er)?\\b"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget",
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": [
+       "TK-08/net",
+       "TK-08/fixed_costs",
+       "TK-08/savings"
+      ]
+     },
+     {
+      "step": "6 prioritering",
+      "section": "needs_clarification",
+      "rank": 4,
+      "customer_value_class": "K3"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "potentielt_relevant"
+     }
+    ]
+   },
+   "bilkoeb:h=3": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad betyder et bilkøb om tre år for kundens investeringsmuligheder?",
+    "intent": {
+     "id": "bilkoeb",
+     "label": "Planlagt bilkøb",
+     "matched_terms": [
+      "\\bbil(køb|en|er)?\\b"
+     ],
+     "parameters": {
+      "horizon_years": 3
+     }
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit",
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "potentielt_relevant",
+    "outcome_da": "Potentielt relevant",
+    "points": [
+     "Budgetmotoren kan ikke beregne loftet. Mangler: øvrigt forbrug, kundens reserve, bilens pris.",
+     "Registreret opsparing: 180.000 kr.."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": {
+     "card_id": "TK-08/assistent/MAAL-BIL",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: goal.car.amount, budget.other_consumption_monthly.",
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/net",
+       "TK-08/savings"
+      ],
+      "customer_stated": [
+       "TK-08/fixed_costs"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly",
+       "savings.customer_reserve"
+      ],
+      "decisive_missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly"
+      ],
+      "summary_da": "2 dokumenteret, 1 kundeoplyst, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/assistent/MAAL-BIL",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Bilkøb om ca. 3 år er ikke med i investeringsgrundlaget",
+      "why": "Spørgsmål fra rådgiveren. Budgetmotorens loft for engangsbeløb (BUD §5, D-13) tager højde for kendte mål.",
+      "evidence_refs": [
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/assistent-bilkoeb-loft"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/net"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/fixed_costs"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/savings"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "goal.car.amount",
+        "description": "Forventet pris på bilen og hvor meget der skal betales kontant.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Hvor meget af opsparingen der kan investeres"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "budget.other_consumption_monthly",
+        "description": "Øvrigt forbrug pr. måned (budget).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Opsparingsrum og loft for engangsbeløb"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "savings.customer_reserve",
+        "description": "Hvor stor en reserve kunden selv vil have.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Loft for engangsbeløb"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.MAAL-BIL",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "BUDGET",
+       "INVESTERING"
+      ],
+      "customer_need": "Kendte, større udgifter skal med, før det afgøres, hvor meget der kan investeres.",
+      "finding": "Rådgiveren har nævnt et bilkøb om ca. 3 år. Det er ikke oplyst af kunden og ikke dokumenteret. Hvor meget der kan investeres, når bilen skal betales, kan ikke beregnes endnu.",
+      "significance": "Tidshorisonten indgår i egnethedsvurderingen. Penge til bilen kan ikke samtidig investeres med en lang horisont.",
+      "first_question": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/net",
+       "TK-08/fixed_costs"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Bilkøbet er rådgiverens oplysning i spørgsmålet, ikke en kundeoplysning. Bekræft det med kunden."
+     },
+     "origin": "assistant",
+     "calculations": [
+      {
+       "record_type": "calculation",
+       "contract_version": "2.0",
+       "calc_id": "TK-08/calc/assistent-bilkoeb-loft",
+       "customer_case_id": "TK-08",
+       "fictional": true,
+       "engine": "budget.lump_sum_cap",
+       "engine_version": "0.3.0",
+       "formula_ref": "BUD §5 / D-13",
+       "scenario_id": "bilkoeb",
+       "inputs": [
+        "TK-08/net",
+        "TK-08/fixed_costs",
+        "TK-08/savings"
+       ],
+       "parameters": [],
+       "result": {
+        "value": null,
+        "unit": "DKK"
+       },
+       "result_status": "unknown",
+       "expression": "Kan ikke beregnes: mangler øvrigt forbrug, kundens reserve, beløb: Bilkøb",
+       "quality": "unresolved"
+      }
+     ]
+    },
+    "missing": [],
+    "calc_ids": [
+     "TK-08/calc/assistent-bilkoeb-loft"
+    ],
+    "quality_log": [],
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "bilkoeb",
+      "matched_terms": [
+       "\\bbil(køb|en|er)?\\b"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget",
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": [
+       "TK-08/net",
+       "TK-08/fixed_costs",
+       "TK-08/savings"
+      ]
+     },
+     {
+      "step": "6 prioritering",
+      "section": "needs_clarification",
+      "rank": 4,
+      "customer_value_class": "K3"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "potentielt_relevant"
+     }
+    ]
+   },
+   "bilkoeb:h=4": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad betyder et bilkøb om fire år for kundens investeringsmuligheder?",
+    "intent": {
+     "id": "bilkoeb",
+     "label": "Planlagt bilkøb",
+     "matched_terms": [
+      "\\bbil(køb|en|er)?\\b"
+     ],
+     "parameters": {
+      "horizon_years": 4
+     }
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit",
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "potentielt_relevant",
+    "outcome_da": "Potentielt relevant",
+    "points": [
+     "Budgetmotoren kan ikke beregne loftet. Mangler: øvrigt forbrug, kundens reserve, bilens pris.",
+     "Registreret opsparing: 180.000 kr.."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": {
+     "card_id": "TK-08/assistent/MAAL-BIL",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: goal.car.amount, budget.other_consumption_monthly.",
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/net",
+       "TK-08/savings"
+      ],
+      "customer_stated": [
+       "TK-08/fixed_costs"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly",
+       "savings.customer_reserve"
+      ],
+      "decisive_missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly"
+      ],
+      "summary_da": "2 dokumenteret, 1 kundeoplyst, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/assistent/MAAL-BIL",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Bilkøb om ca. 4 år er ikke med i investeringsgrundlaget",
+      "why": "Spørgsmål fra rådgiveren. Budgetmotorens loft for engangsbeløb (BUD §5, D-13) tager højde for kendte mål.",
+      "evidence_refs": [
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/assistent-bilkoeb-loft"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/net"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/fixed_costs"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/savings"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "goal.car.amount",
+        "description": "Forventet pris på bilen og hvor meget der skal betales kontant.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Hvor meget af opsparingen der kan investeres"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "budget.other_consumption_monthly",
+        "description": "Øvrigt forbrug pr. måned (budget).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Opsparingsrum og loft for engangsbeløb"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "savings.customer_reserve",
+        "description": "Hvor stor en reserve kunden selv vil have.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Loft for engangsbeløb"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.MAAL-BIL",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "BUDGET",
+       "INVESTERING"
+      ],
+      "customer_need": "Kendte, større udgifter skal med, før det afgøres, hvor meget der kan investeres.",
+      "finding": "Rådgiveren har nævnt et bilkøb om ca. 4 år. Det er ikke oplyst af kunden og ikke dokumenteret. Hvor meget der kan investeres, når bilen skal betales, kan ikke beregnes endnu.",
+      "significance": "Tidshorisonten indgår i egnethedsvurderingen. Penge til bilen kan ikke samtidig investeres med en lang horisont.",
+      "first_question": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/net",
+       "TK-08/fixed_costs"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Bilkøbet er rådgiverens oplysning i spørgsmålet, ikke en kundeoplysning. Bekræft det med kunden."
+     },
+     "origin": "assistant",
+     "calculations": [
+      {
+       "record_type": "calculation",
+       "contract_version": "2.0",
+       "calc_id": "TK-08/calc/assistent-bilkoeb-loft",
+       "customer_case_id": "TK-08",
+       "fictional": true,
+       "engine": "budget.lump_sum_cap",
+       "engine_version": "0.3.0",
+       "formula_ref": "BUD §5 / D-13",
+       "scenario_id": "bilkoeb",
+       "inputs": [
+        "TK-08/net",
+        "TK-08/fixed_costs",
+        "TK-08/savings"
+       ],
+       "parameters": [],
+       "result": {
+        "value": null,
+        "unit": "DKK"
+       },
+       "result_status": "unknown",
+       "expression": "Kan ikke beregnes: mangler øvrigt forbrug, kundens reserve, beløb: Bilkøb",
+       "quality": "unresolved"
+      }
+     ]
+    },
+    "missing": [],
+    "calc_ids": [
+     "TK-08/calc/assistent-bilkoeb-loft"
+    ],
+    "quality_log": [],
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "bilkoeb",
+      "matched_terms": [
+       "\\bbil(køb|en|er)?\\b"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget",
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": [
+       "TK-08/net",
+       "TK-08/fixed_costs",
+       "TK-08/savings"
+      ]
+     },
+     {
+      "step": "6 prioritering",
+      "section": "needs_clarification",
+      "rank": 4,
+      "customer_value_class": "K3"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "potentielt_relevant"
+     }
+    ]
+   },
+   "bilkoeb:h=5": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad betyder et bilkøb om fem år for kundens investeringsmuligheder?",
+    "intent": {
+     "id": "bilkoeb",
+     "label": "Planlagt bilkøb",
+     "matched_terms": [
+      "\\bbil(køb|en|er)?\\b"
+     ],
+     "parameters": {
+      "horizon_years": 5
+     }
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit",
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "potentielt_relevant",
+    "outcome_da": "Potentielt relevant",
+    "points": [
+     "Budgetmotoren kan ikke beregne loftet. Mangler: øvrigt forbrug, kundens reserve, bilens pris.",
+     "Registreret opsparing: 180.000 kr.."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": {
+     "card_id": "TK-08/assistent/MAAL-BIL",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: goal.car.amount, budget.other_consumption_monthly.",
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/net",
+       "TK-08/savings"
+      ],
+      "customer_stated": [
+       "TK-08/fixed_costs"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly",
+       "savings.customer_reserve"
+      ],
+      "decisive_missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly"
+      ],
+      "summary_da": "2 dokumenteret, 1 kundeoplyst, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/assistent/MAAL-BIL",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Bilkøb om ca. 5 år er ikke med i investeringsgrundlaget",
+      "why": "Spørgsmål fra rådgiveren. Budgetmotorens loft for engangsbeløb (BUD §5, D-13) tager højde for kendte mål.",
+      "evidence_refs": [
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/assistent-bilkoeb-loft"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/net"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/fixed_costs"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/savings"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "goal.car.amount",
+        "description": "Forventet pris på bilen og hvor meget der skal betales kontant.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Hvor meget af opsparingen der kan investeres"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "budget.other_consumption_monthly",
+        "description": "Øvrigt forbrug pr. måned (budget).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Opsparingsrum og loft for engangsbeløb"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "savings.customer_reserve",
+        "description": "Hvor stor en reserve kunden selv vil have.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Loft for engangsbeløb"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.MAAL-BIL",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "BUDGET",
+       "INVESTERING"
+      ],
+      "customer_need": "Kendte, større udgifter skal med, før det afgøres, hvor meget der kan investeres.",
+      "finding": "Rådgiveren har nævnt et bilkøb om ca. 5 år. Det er ikke oplyst af kunden og ikke dokumenteret. Hvor meget der kan investeres, når bilen skal betales, kan ikke beregnes endnu.",
+      "significance": "Tidshorisonten indgår i egnethedsvurderingen. Penge til bilen kan ikke samtidig investeres med en lang horisont.",
+      "first_question": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/net",
+       "TK-08/fixed_costs"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Bilkøbet er rådgiverens oplysning i spørgsmålet, ikke en kundeoplysning. Bekræft det med kunden."
+     },
+     "origin": "assistant",
+     "calculations": [
+      {
+       "record_type": "calculation",
+       "contract_version": "2.0",
+       "calc_id": "TK-08/calc/assistent-bilkoeb-loft",
+       "customer_case_id": "TK-08",
+       "fictional": true,
+       "engine": "budget.lump_sum_cap",
+       "engine_version": "0.3.0",
+       "formula_ref": "BUD §5 / D-13",
+       "scenario_id": "bilkoeb",
+       "inputs": [
+        "TK-08/net",
+        "TK-08/fixed_costs",
+        "TK-08/savings"
+       ],
+       "parameters": [],
+       "result": {
+        "value": null,
+        "unit": "DKK"
+       },
+       "result_status": "unknown",
+       "expression": "Kan ikke beregnes: mangler øvrigt forbrug, kundens reserve, beløb: Bilkøb",
+       "quality": "unresolved"
+      }
+     ]
+    },
+    "missing": [],
+    "calc_ids": [
+     "TK-08/calc/assistent-bilkoeb-loft"
+    ],
+    "quality_log": [],
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "bilkoeb",
+      "matched_terms": [
+       "\\bbil(køb|en|er)?\\b"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget",
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": [
+       "TK-08/net",
+       "TK-08/fixed_costs",
+       "TK-08/savings"
+      ]
+     },
+     {
+      "step": "6 prioritering",
+      "section": "needs_clarification",
+      "rank": 4,
+      "customer_value_class": "K3"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "potentielt_relevant"
+     }
+    ]
+   },
+   "bilkoeb:h=6": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad betyder et bilkøb om seks år for kundens investeringsmuligheder?",
+    "intent": {
+     "id": "bilkoeb",
+     "label": "Planlagt bilkøb",
+     "matched_terms": [
+      "\\bbil(køb|en|er)?\\b"
+     ],
+     "parameters": {
+      "horizon_years": 6
+     }
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit",
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "potentielt_relevant",
+    "outcome_da": "Potentielt relevant",
+    "points": [
+     "Budgetmotoren kan ikke beregne loftet. Mangler: øvrigt forbrug, kundens reserve, bilens pris.",
+     "Registreret opsparing: 180.000 kr.."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": {
+     "card_id": "TK-08/assistent/MAAL-BIL",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: goal.car.amount, budget.other_consumption_monthly.",
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/net",
+       "TK-08/savings"
+      ],
+      "customer_stated": [
+       "TK-08/fixed_costs"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly",
+       "savings.customer_reserve"
+      ],
+      "decisive_missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly"
+      ],
+      "summary_da": "2 dokumenteret, 1 kundeoplyst, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/assistent/MAAL-BIL",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Bilkøb om ca. 6 år er ikke med i investeringsgrundlaget",
+      "why": "Spørgsmål fra rådgiveren. Budgetmotorens loft for engangsbeløb (BUD §5, D-13) tager højde for kendte mål.",
+      "evidence_refs": [
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/assistent-bilkoeb-loft"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/net"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/fixed_costs"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/savings"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "goal.car.amount",
+        "description": "Forventet pris på bilen og hvor meget der skal betales kontant.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Hvor meget af opsparingen der kan investeres"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "budget.other_consumption_monthly",
+        "description": "Øvrigt forbrug pr. måned (budget).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Opsparingsrum og loft for engangsbeløb"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "savings.customer_reserve",
+        "description": "Hvor stor en reserve kunden selv vil have.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Loft for engangsbeløb"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.MAAL-BIL",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "BUDGET",
+       "INVESTERING"
+      ],
+      "customer_need": "Kendte, større udgifter skal med, før det afgøres, hvor meget der kan investeres.",
+      "finding": "Rådgiveren har nævnt et bilkøb om ca. 6 år. Det er ikke oplyst af kunden og ikke dokumenteret. Hvor meget der kan investeres, når bilen skal betales, kan ikke beregnes endnu.",
+      "significance": "Tidshorisonten indgår i egnethedsvurderingen. Penge til bilen kan ikke samtidig investeres med en lang horisont.",
+      "first_question": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/net",
+       "TK-08/fixed_costs"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Bilkøbet er rådgiverens oplysning i spørgsmålet, ikke en kundeoplysning. Bekræft det med kunden."
+     },
+     "origin": "assistant",
+     "calculations": [
+      {
+       "record_type": "calculation",
+       "contract_version": "2.0",
+       "calc_id": "TK-08/calc/assistent-bilkoeb-loft",
+       "customer_case_id": "TK-08",
+       "fictional": true,
+       "engine": "budget.lump_sum_cap",
+       "engine_version": "0.3.0",
+       "formula_ref": "BUD §5 / D-13",
+       "scenario_id": "bilkoeb",
+       "inputs": [
+        "TK-08/net",
+        "TK-08/fixed_costs",
+        "TK-08/savings"
+       ],
+       "parameters": [],
+       "result": {
+        "value": null,
+        "unit": "DKK"
+       },
+       "result_status": "unknown",
+       "expression": "Kan ikke beregnes: mangler øvrigt forbrug, kundens reserve, beløb: Bilkøb",
+       "quality": "unresolved"
+      }
+     ]
+    },
+    "missing": [],
+    "calc_ids": [
+     "TK-08/calc/assistent-bilkoeb-loft"
+    ],
+    "quality_log": [],
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "bilkoeb",
+      "matched_terms": [
+       "\\bbil(køb|en|er)?\\b"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget",
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": [
+       "TK-08/net",
+       "TK-08/fixed_costs",
+       "TK-08/savings"
+      ]
+     },
+     {
+      "step": "6 prioritering",
+      "section": "needs_clarification",
+      "rank": 4,
+      "customer_value_class": "K3"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "potentielt_relevant"
+     }
+    ]
+   },
+   "bilkoeb:h=7": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad betyder et bilkøb om syv år for kundens investeringsmuligheder?",
+    "intent": {
+     "id": "bilkoeb",
+     "label": "Planlagt bilkøb",
+     "matched_terms": [
+      "\\bbil(køb|en|er)?\\b"
+     ],
+     "parameters": {
+      "horizon_years": 7
+     }
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit",
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "potentielt_relevant",
+    "outcome_da": "Potentielt relevant",
+    "points": [
+     "Budgetmotoren kan ikke beregne loftet. Mangler: øvrigt forbrug, kundens reserve, bilens pris.",
+     "Registreret opsparing: 180.000 kr.."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": {
+     "card_id": "TK-08/assistent/MAAL-BIL",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: goal.car.amount, budget.other_consumption_monthly.",
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/net",
+       "TK-08/savings"
+      ],
+      "customer_stated": [
+       "TK-08/fixed_costs"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly",
+       "savings.customer_reserve"
+      ],
+      "decisive_missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly"
+      ],
+      "summary_da": "2 dokumenteret, 1 kundeoplyst, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/assistent/MAAL-BIL",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Bilkøb om ca. 7 år er ikke med i investeringsgrundlaget",
+      "why": "Spørgsmål fra rådgiveren. Budgetmotorens loft for engangsbeløb (BUD §5, D-13) tager højde for kendte mål.",
+      "evidence_refs": [
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/assistent-bilkoeb-loft"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/net"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/fixed_costs"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/savings"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "goal.car.amount",
+        "description": "Forventet pris på bilen og hvor meget der skal betales kontant.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Hvor meget af opsparingen der kan investeres"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "budget.other_consumption_monthly",
+        "description": "Øvrigt forbrug pr. måned (budget).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Opsparingsrum og loft for engangsbeløb"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "savings.customer_reserve",
+        "description": "Hvor stor en reserve kunden selv vil have.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Loft for engangsbeløb"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.MAAL-BIL",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "BUDGET",
+       "INVESTERING"
+      ],
+      "customer_need": "Kendte, større udgifter skal med, før det afgøres, hvor meget der kan investeres.",
+      "finding": "Rådgiveren har nævnt et bilkøb om ca. 7 år. Det er ikke oplyst af kunden og ikke dokumenteret. Hvor meget der kan investeres, når bilen skal betales, kan ikke beregnes endnu.",
+      "significance": "Tidshorisonten indgår i egnethedsvurderingen. Penge til bilen kan ikke samtidig investeres med en lang horisont.",
+      "first_question": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/net",
+       "TK-08/fixed_costs"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Bilkøbet er rådgiverens oplysning i spørgsmålet, ikke en kundeoplysning. Bekræft det med kunden."
+     },
+     "origin": "assistant",
+     "calculations": [
+      {
+       "record_type": "calculation",
+       "contract_version": "2.0",
+       "calc_id": "TK-08/calc/assistent-bilkoeb-loft",
+       "customer_case_id": "TK-08",
+       "fictional": true,
+       "engine": "budget.lump_sum_cap",
+       "engine_version": "0.3.0",
+       "formula_ref": "BUD §5 / D-13",
+       "scenario_id": "bilkoeb",
+       "inputs": [
+        "TK-08/net",
+        "TK-08/fixed_costs",
+        "TK-08/savings"
+       ],
+       "parameters": [],
+       "result": {
+        "value": null,
+        "unit": "DKK"
+       },
+       "result_status": "unknown",
+       "expression": "Kan ikke beregnes: mangler øvrigt forbrug, kundens reserve, beløb: Bilkøb",
+       "quality": "unresolved"
+      }
+     ]
+    },
+    "missing": [],
+    "calc_ids": [
+     "TK-08/calc/assistent-bilkoeb-loft"
+    ],
+    "quality_log": [],
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "bilkoeb",
+      "matched_terms": [
+       "\\bbil(køb|en|er)?\\b"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget",
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": [
+       "TK-08/net",
+       "TK-08/fixed_costs",
+       "TK-08/savings"
+      ]
+     },
+     {
+      "step": "6 prioritering",
+      "section": "needs_clarification",
+      "rank": 4,
+      "customer_value_class": "K3"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "potentielt_relevant"
+     }
+    ]
+   },
+   "bilkoeb:h=8": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad betyder et bilkøb om otte år for kundens investeringsmuligheder?",
+    "intent": {
+     "id": "bilkoeb",
+     "label": "Planlagt bilkøb",
+     "matched_terms": [
+      "\\bbil(køb|en|er)?\\b"
+     ],
+     "parameters": {
+      "horizon_years": 8
+     }
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit",
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "potentielt_relevant",
+    "outcome_da": "Potentielt relevant",
+    "points": [
+     "Budgetmotoren kan ikke beregne loftet. Mangler: øvrigt forbrug, kundens reserve, bilens pris.",
+     "Registreret opsparing: 180.000 kr.."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": {
+     "card_id": "TK-08/assistent/MAAL-BIL",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: goal.car.amount, budget.other_consumption_monthly.",
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/net",
+       "TK-08/savings"
+      ],
+      "customer_stated": [
+       "TK-08/fixed_costs"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly",
+       "savings.customer_reserve"
+      ],
+      "decisive_missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly"
+      ],
+      "summary_da": "2 dokumenteret, 1 kundeoplyst, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/assistent/MAAL-BIL",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Bilkøb om ca. 8 år er ikke med i investeringsgrundlaget",
+      "why": "Spørgsmål fra rådgiveren. Budgetmotorens loft for engangsbeløb (BUD §5, D-13) tager højde for kendte mål.",
+      "evidence_refs": [
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/assistent-bilkoeb-loft"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/net"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/fixed_costs"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/savings"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "goal.car.amount",
+        "description": "Forventet pris på bilen og hvor meget der skal betales kontant.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Hvor meget af opsparingen der kan investeres"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "budget.other_consumption_monthly",
+        "description": "Øvrigt forbrug pr. måned (budget).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Opsparingsrum og loft for engangsbeløb"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "savings.customer_reserve",
+        "description": "Hvor stor en reserve kunden selv vil have.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Loft for engangsbeløb"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.MAAL-BIL",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "BUDGET",
+       "INVESTERING"
+      ],
+      "customer_need": "Kendte, større udgifter skal med, før det afgøres, hvor meget der kan investeres.",
+      "finding": "Rådgiveren har nævnt et bilkøb om ca. 8 år. Det er ikke oplyst af kunden og ikke dokumenteret. Hvor meget der kan investeres, når bilen skal betales, kan ikke beregnes endnu.",
+      "significance": "Tidshorisonten indgår i egnethedsvurderingen. Penge til bilen kan ikke samtidig investeres med en lang horisont.",
+      "first_question": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/net",
+       "TK-08/fixed_costs"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Bilkøbet er rådgiverens oplysning i spørgsmålet, ikke en kundeoplysning. Bekræft det med kunden."
+     },
+     "origin": "assistant",
+     "calculations": [
+      {
+       "record_type": "calculation",
+       "contract_version": "2.0",
+       "calc_id": "TK-08/calc/assistent-bilkoeb-loft",
+       "customer_case_id": "TK-08",
+       "fictional": true,
+       "engine": "budget.lump_sum_cap",
+       "engine_version": "0.3.0",
+       "formula_ref": "BUD §5 / D-13",
+       "scenario_id": "bilkoeb",
+       "inputs": [
+        "TK-08/net",
+        "TK-08/fixed_costs",
+        "TK-08/savings"
+       ],
+       "parameters": [],
+       "result": {
+        "value": null,
+        "unit": "DKK"
+       },
+       "result_status": "unknown",
+       "expression": "Kan ikke beregnes: mangler øvrigt forbrug, kundens reserve, beløb: Bilkøb",
+       "quality": "unresolved"
+      }
+     ]
+    },
+    "missing": [],
+    "calc_ids": [
+     "TK-08/calc/assistent-bilkoeb-loft"
+    ],
+    "quality_log": [],
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "bilkoeb",
+      "matched_terms": [
+       "\\bbil(køb|en|er)?\\b"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget",
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": [
+       "TK-08/net",
+       "TK-08/fixed_costs",
+       "TK-08/savings"
+      ]
+     },
+     {
+      "step": "6 prioritering",
+      "section": "needs_clarification",
+      "rank": 4,
+      "customer_value_class": "K3"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "potentielt_relevant"
+     }
+    ]
+   },
+   "bilkoeb:h=9": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad betyder et bilkøb om ni år for kundens investeringsmuligheder?",
+    "intent": {
+     "id": "bilkoeb",
+     "label": "Planlagt bilkøb",
+     "matched_terms": [
+      "\\bbil(køb|en|er)?\\b"
+     ],
+     "parameters": {
+      "horizon_years": 9
+     }
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit",
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "potentielt_relevant",
+    "outcome_da": "Potentielt relevant",
+    "points": [
+     "Budgetmotoren kan ikke beregne loftet. Mangler: øvrigt forbrug, kundens reserve, bilens pris.",
+     "Registreret opsparing: 180.000 kr.."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": {
+     "card_id": "TK-08/assistent/MAAL-BIL",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: goal.car.amount, budget.other_consumption_monthly.",
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/net",
+       "TK-08/savings"
+      ],
+      "customer_stated": [
+       "TK-08/fixed_costs"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly",
+       "savings.customer_reserve"
+      ],
+      "decisive_missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly"
+      ],
+      "summary_da": "2 dokumenteret, 1 kundeoplyst, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/assistent/MAAL-BIL",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Bilkøb om ca. 9 år er ikke med i investeringsgrundlaget",
+      "why": "Spørgsmål fra rådgiveren. Budgetmotorens loft for engangsbeløb (BUD §5, D-13) tager højde for kendte mål.",
+      "evidence_refs": [
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/assistent-bilkoeb-loft"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/net"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/fixed_costs"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/savings"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "goal.car.amount",
+        "description": "Forventet pris på bilen og hvor meget der skal betales kontant.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Hvor meget af opsparingen der kan investeres"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "budget.other_consumption_monthly",
+        "description": "Øvrigt forbrug pr. måned (budget).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Opsparingsrum og loft for engangsbeløb"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "savings.customer_reserve",
+        "description": "Hvor stor en reserve kunden selv vil have.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Loft for engangsbeløb"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.MAAL-BIL",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "BUDGET",
+       "INVESTERING"
+      ],
+      "customer_need": "Kendte, større udgifter skal med, før det afgøres, hvor meget der kan investeres.",
+      "finding": "Rådgiveren har nævnt et bilkøb om ca. 9 år. Det er ikke oplyst af kunden og ikke dokumenteret. Hvor meget der kan investeres, når bilen skal betales, kan ikke beregnes endnu.",
+      "significance": "Tidshorisonten indgår i egnethedsvurderingen. Penge til bilen kan ikke samtidig investeres med en lang horisont.",
+      "first_question": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/net",
+       "TK-08/fixed_costs"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Bilkøbet er rådgiverens oplysning i spørgsmålet, ikke en kundeoplysning. Bekræft det med kunden."
+     },
+     "origin": "assistant",
+     "calculations": [
+      {
+       "record_type": "calculation",
+       "contract_version": "2.0",
+       "calc_id": "TK-08/calc/assistent-bilkoeb-loft",
+       "customer_case_id": "TK-08",
+       "fictional": true,
+       "engine": "budget.lump_sum_cap",
+       "engine_version": "0.3.0",
+       "formula_ref": "BUD §5 / D-13",
+       "scenario_id": "bilkoeb",
+       "inputs": [
+        "TK-08/net",
+        "TK-08/fixed_costs",
+        "TK-08/savings"
+       ],
+       "parameters": [],
+       "result": {
+        "value": null,
+        "unit": "DKK"
+       },
+       "result_status": "unknown",
+       "expression": "Kan ikke beregnes: mangler øvrigt forbrug, kundens reserve, beløb: Bilkøb",
+       "quality": "unresolved"
+      }
+     ]
+    },
+    "missing": [],
+    "calc_ids": [
+     "TK-08/calc/assistent-bilkoeb-loft"
+    ],
+    "quality_log": [],
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "bilkoeb",
+      "matched_terms": [
+       "\\bbil(køb|en|er)?\\b"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget",
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": [
+       "TK-08/net",
+       "TK-08/fixed_costs",
+       "TK-08/savings"
+      ]
+     },
+     {
+      "step": "6 prioritering",
+      "section": "needs_clarification",
+      "rank": 4,
+      "customer_value_class": "K3"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "potentielt_relevant"
+     }
+    ]
+   },
+   "bilkoeb:h=10": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad betyder et bilkøb om ti år for kundens investeringsmuligheder?",
+    "intent": {
+     "id": "bilkoeb",
+     "label": "Planlagt bilkøb",
+     "matched_terms": [
+      "\\bbil(køb|en|er)?\\b"
+     ],
+     "parameters": {
+      "horizon_years": 10
+     }
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit",
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     },
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "potentielt_relevant",
+    "outcome_da": "Potentielt relevant",
+    "points": [
+     "Budgetmotoren kan ikke beregne loftet. Mangler: øvrigt forbrug, kundens reserve, bilens pris.",
+     "Registreret opsparing: 180.000 kr.."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": {
+     "card_id": "TK-08/assistent/MAAL-BIL",
+     "section": "needs_clarification",
+     "section_da": "Kræver afklaring",
+     "customer_value_class": "K3",
+     "deadline": null,
+     "priority_reasons": [
+      "Afgørende mangel: goal.car.amount, budget.other_consumption_monthly.",
+      "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+     ],
+     "advisory_priority_score": {
+      "score_status": "provisional",
+      "known_subscores": {
+       "K": 40
+      },
+      "missing_criteria": [
+       "O",
+       "S",
+       "F",
+       "I",
+       "T"
+      ],
+      "partial_weighted_sum": 12.0,
+      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+     },
+     "business_value": {
+      "score": null,
+      "status": "unknown",
+      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "rank": 4,
+     "depends_on": [],
+     "prerequisite_for": [],
+     "outcome": "omit",
+     "outcome_da": "Udelad fra overblikket",
+     "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+     "default_selected": false,
+     "outcome_rank": 2,
+     "data_basis": {
+      "calculated": [],
+      "documented": [
+       "TK-08/net",
+       "TK-08/savings"
+      ],
+      "customer_stated": [
+       "TK-08/fixed_costs"
+      ],
+      "assumed": [],
+      "other": [],
+      "missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly",
+       "savings.customer_reserve"
+      ],
+      "decisive_missing": [
+       "goal.car.amount",
+       "budget.other_consumption_monthly"
+      ],
+      "summary_da": "2 dokumenteret, 1 kundeoplyst, 2 afgørende mangler"
+     },
+     "card": {
+      "contract_version": "2.0",
+      "card_id": "TK-08/assistent/MAAL-BIL",
+      "card_version": 1,
+      "supersedes": null,
+      "customer_case_id": "TK-08",
+      "meeting_id": "TK-08/M1",
+      "fictional": true,
+      "card_type": "observation",
+      "source_agent": "budget",
+      "domain": "budget",
+      "created_at": "2026-12-09T07:00:00+01:00",
+      "scope": [
+       "person:kunde"
+      ],
+      "meeting_request_link": {
+       "relation": "indirect",
+       "text": "[OPFUNDET] Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?"
+      },
+      "headline": "Bilkøb om ca. 10 år er ikke med i investeringsgrundlaget",
+      "why": "Spørgsmål fra rådgiveren. Budgetmotorens loft for engangsbeløb (BUD §5, D-13) tager højde for kendte mål.",
+      "evidence_refs": [
+       {
+        "ref_type": "calculation",
+        "ref_id": "TK-08/calc/assistent-bilkoeb-loft"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/net"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/fixed_costs"
+       },
+       {
+        "ref_type": "information",
+        "ref_id": "TK-08/savings"
+       }
+      ],
+      "confidence": "unresolved",
+      "missing_fields": [
+       {
+        "field": "goal.car.amount",
+        "description": "Forventet pris på bilen og hvor meget der skal betales kontant.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Hvor meget af opsparingen der kan investeres"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "budget.other_consumption_monthly",
+        "description": "Øvrigt forbrug pr. måned (budget).",
+        "who_can_supply": "customer",
+        "affects": [
+         "Opsparingsrum og loft for engangsbeløb"
+        ],
+        "decisive": true
+       },
+       {
+        "field": "savings.customer_reserve",
+        "description": "Hvor stor en reserve kunden selv vil have.",
+        "who_can_supply": "customer",
+        "affects": [
+         "Loft for engangsbeløb"
+        ],
+        "decisive": false
+       }
+      ],
+      "assumptions": [],
+      "rule_versions": [
+       {
+        "rule_set": "budget.MAAL-BIL",
+        "version": "0.2.0"
+       }
+      ],
+      "legal": [],
+      "observation_kind": "data_gap",
+      "facets": [
+       "BUDGET",
+       "INVESTERING"
+      ],
+      "customer_need": "Kendte, større udgifter skal med, før det afgøres, hvor meget der kan investeres.",
+      "finding": "Rådgiveren har nævnt et bilkøb om ca. 10 år. Det er ikke oplyst af kunden og ikke dokumenteret. Hvor meget der kan investeres, når bilen skal betales, kan ikke beregnes endnu.",
+      "significance": "Tidshorisonten indgår i egnethedsvurderingen. Penge til bilen kan ikke samtidig investeres med en lang horisont.",
+      "first_question": "Hvornår regner du med at købe bil, hvad må den koste, og vil du betale kontant eller låne?",
+      "need_ids": [],
+      "amounts": [
+       "TK-08/net",
+       "TK-08/fixed_costs"
+      ],
+      "consequence_of_delay": null,
+      "deadline": null,
+      "critical_flag": {
+       "is_critical": false,
+       "basis": null
+      },
+      "escalation": null,
+      "notes_for_adviser": "Bilkøbet er rådgiverens oplysning i spørgsmålet, ikke en kundeoplysning. Bekræft det med kunden."
+     },
+     "origin": "assistant",
+     "calculations": [
+      {
+       "record_type": "calculation",
+       "contract_version": "2.0",
+       "calc_id": "TK-08/calc/assistent-bilkoeb-loft",
+       "customer_case_id": "TK-08",
+       "fictional": true,
+       "engine": "budget.lump_sum_cap",
+       "engine_version": "0.3.0",
+       "formula_ref": "BUD §5 / D-13",
+       "scenario_id": "bilkoeb",
+       "inputs": [
+        "TK-08/net",
+        "TK-08/fixed_costs",
+        "TK-08/savings"
+       ],
+       "parameters": [],
+       "result": {
+        "value": null,
+        "unit": "DKK"
+       },
+       "result_status": "unknown",
+       "expression": "Kan ikke beregnes: mangler øvrigt forbrug, kundens reserve, beløb: Bilkøb",
+       "quality": "unresolved"
+      }
+     ]
+    },
+    "missing": [],
+    "calc_ids": [
+     "TK-08/calc/assistent-bilkoeb-loft"
+    ],
+    "quality_log": [],
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "bilkoeb",
+      "matched_terms": [
+       "\\bbil(køb|en|er)?\\b"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget",
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget",
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": [
+       "TK-08/net",
+       "TK-08/fixed_costs",
+       "TK-08/savings"
+      ]
+     },
+     {
+      "step": "6 prioritering",
+      "section": "needs_clarification",
+      "rank": 4,
+      "customer_value_class": "K3"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "potentielt_relevant"
+     }
+    ]
+   },
+   "emne:housing": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad med boligen?",
+    "intent": {
+     "id": "emne",
+     "label": "Fagområde",
+     "matched_terms": [
+      "bolig"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "ingen",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Bolig"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "housing",
+      "label": "Bolig"
+     }
+    ],
+    "outcome": "begraenset_relevans",
+    "outcome_da": "Begrænset relevans",
+    "points": [
+     "Fagagenterne har ingen fund inden for Bolig i sagen."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": null,
+    "missing": [],
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Fagagenterne finder ikke noget, der bør på listen til dette møde.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "emne",
+      "matched_terms": [
+       "bolig"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "housing"
+      ],
+      "relation": "ingen"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "housing"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "begraenset_relevans"
+     }
+    ]
+   },
+   "emne:budget": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad med budgettet?",
+    "intent": {
+     "id": "emne",
+     "label": "Fagområde",
+     "matched_terms": [
+      "budget"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Privatøkonomi og kredit"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "budget",
+      "label": "Privatøkonomi og kredit"
+     }
+    ],
+    "outcome": "allerede_identificeret",
+    "outcome_da": "Allerede identificeret",
+    "points": [
+     "1 punkt inden for Privatøkonomi og kredit er på listen."
+    ],
+    "existing_card_ids": [
+     "TK-08/budget/BUD-RAAD"
+    ],
+    "proposed_item": null,
+    "missing": [],
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Det er allerede belyst i 1 opmærksomhedspunkt på listen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "emne",
+      "matched_terms": [
+       "budget"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "budget"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "budget"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 1
+     },
+     {
+      "step": "8 svar",
+      "outcome": "allerede_identificeret"
+     }
+    ]
+   },
+   "emne:investment": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad med investeringerne?",
+    "intent": {
+     "id": "emne",
+     "label": "Fagområde",
+     "matched_terms": [
+      "investering"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Investering"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "investment",
+      "label": "Investering"
+     }
+    ],
+    "outcome": "begraenset_relevans",
+    "outcome_da": "Begrænset relevans",
+    "points": [
+     "Fagagenterne har ingen fund inden for Investering i sagen."
+    ],
+    "existing_card_ids": [],
+    "proposed_item": null,
+    "missing": [],
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Fagagenterne finder ikke noget, der bør på listen til dette møde.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "emne",
+      "matched_terms": [
+       "investering"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "investment"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "investment"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 0
+     },
+     {
+      "step": "8 svar",
+      "outcome": "begraenset_relevans"
+     }
+    ]
+   },
+   "emne:pension": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad med pensionen?",
+    "intent": {
+     "id": "emne",
+     "label": "Fagområde",
+     "matched_terms": [
+      "pension"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "direkte",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Pension"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "pension",
+      "label": "Pension"
+     }
+    ],
+    "outcome": "allerede_identificeret",
+    "outcome_da": "Allerede identificeret",
+    "points": [
+     "5 punkter inden for Pension er på listen."
+    ],
+    "existing_card_ids": [
+     "TK-08/pension/PEN-OVERF",
+     "TK-08/skat/OPT-09",
+     "TK-08/pension/PEN-UDBET",
+     "TK-08/pension/PEN-STOP",
+     "TK-08/pension/PEN-VILKAAR"
+    ],
+    "proposed_item": null,
+    "missing": [],
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Det er allerede belyst i 5 opmærksomhedspunkter på listen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "emne",
+      "matched_terms": [
+       "pension"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "pension"
+      ],
+      "relation": "direkte"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "pension"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 5
+     },
+     {
+      "step": "8 svar",
+      "outcome": "allerede_identificeret"
+     }
+    ]
+   },
+   "emne:tax": {
+    "format": "samba.assistent.svar",
+    "version": "0.1.0",
+    "fictional": true,
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "case_id": "TK-08",
+    "question": "Hvad med skatten?",
+    "intent": {
+     "id": "skat",
+     "label": "Skat",
+     "matched_terms": [
+      "skat"
+     ],
+     "parameters": {}
+    },
+    "meeting_relation": {
+     "relation": "afledt",
+     "meeting_request": "Jeg vil gerne stoppe med at arbejde, når jeg fylder 62. Mit pensionsbrev fra 2016 siger, at min ratepension kan udbetales fra 60 år. Kan jeg få den overført til jer?",
+     "question_topics_da": [
+      "Skat"
+     ]
+    },
+    "agents_consulted": [
+     {
+      "agent": "tax",
+      "label": "Skat"
+     }
+    ],
+    "outcome": "allerede_identificeret",
+    "outcome_da": "Allerede identificeret",
+    "points": [
+     "Skatteagenten har 2 punkter på listen.",
+     "1 af dem er ikke foreslået til mødematerialet."
+    ],
+    "existing_card_ids": [
+     "TK-08/skat/OPT-09",
+     "TK-08/skat/SKAT-GRUNDLAG"
+    ],
+    "proposed_item": null,
+    "missing": [],
+    "calc_ids": [],
+    "quality_log": [],
+    "summary": "Det er allerede belyst i 2 opmærksomhedspunkter på listen.",
+    "guardrails": [
+     {
+      "check": "Kundeoplysninger uændrede",
+      "ok": true
+     },
+     {
+      "check": "Udfald valgt af regler, ikke af sprogmodellen",
+      "ok": true
+     },
+     {
+      "check": "Tal fra motor eller dokumenterede oplysninger",
+      "ok": true
+     },
+     {
+      "check": "Nye kort gennem kvalitetsport og prioriteringsmotor",
+      "ok": true
+     }
+    ],
+    "trace": [
+     {
+      "step": "1 hensigt",
+      "intent": "skat",
+      "matched_terms": [
+       "skat"
+      ]
+     },
+     {
+      "step": "2 mødeønske",
+      "question_topics": [
+       "tax"
+      ],
+      "relation": "afledt"
+     },
+     {
+      "step": "3 fagagenter",
+      "agents": [
+       "tax"
+      ]
+     },
+     {
+      "step": "4 analyser",
+      "source": "agentkæden (samba_pipeline) og samba_motor",
+      "pipeline_hash": "8ea84131d3a9eaa9"
+     },
+     {
+      "step": "5 dokumentation",
+      "info_ids": []
+     },
+     {
+      "step": "6 prioritering",
+      "status": "intet nyt kort"
+     },
+     {
+      "step": "7 dublettjek",
+      "existing": 2
+     },
+     {
+      "step": "8 svar",
+      "outcome": "allerede_identificeret"
+     }
+    ]
+   }
+  }
+ }
+}

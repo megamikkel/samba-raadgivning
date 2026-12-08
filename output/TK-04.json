@@ -1,0 +1,2518 @@
+{
+ "format": "samba.cue_cards",
+ "format_version": "1.2",
+ "fictional": true,
+ "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
+ "generated_at": "2026-12-14T07:00:00+01:00",
+ "versions": {
+  "engine": "0.3.0",
+  "agents": "0.2.0",
+  "tax_agent": "0.1.0",
+  "quality_gate": "0.1.0",
+  "prioritization": "0.3.0",
+  "rule_catalogue": "0.1-udkast-ikke-godkendt",
+  "git_sha": "5bc07c6"
+ },
+ "case": {
+  "customer_case_id": "TK-04",
+  "title": "Selvstændig, afdragsfrihed udløber",
+  "testkunde_id": "TK-04"
+ },
+ "meeting": {
+  "meeting_id": "TK-04/M1",
+  "date": "2026-12-14",
+  "request_text": "Min afdragsfrihed udløber næste år. Hvad betyder det for os?",
+  "topics": {
+   "version": "0.1.0",
+   "request_text": "Min afdragsfrihed udløber næste år. Hvad betyder det for os?",
+   "direct_topics": [
+    "housing",
+    "budget"
+   ],
+   "derived_topics": [
+    "pension",
+    "tax"
+   ],
+   "relations": {
+    "housing": "direct",
+    "budget": "direct",
+    "investment": "indirect",
+    "pension": "indirect",
+    "tax": "indirect"
+   },
+   "matched_terms": {
+    "housing": [
+     "afdragsfri"
+    ],
+    "budget": [
+     "betyder det for os"
+    ]
+   },
+   "topics_da": [
+    "Bolig",
+    "Privatøkonomi og kredit"
+   ]
+  }
+ },
+ "meeting_history": {
+  "version": "0.1.0",
+  "assumption": "A-055",
+  "invented": true,
+  "window_months": 3,
+  "window_start": "2026-09-14",
+  "last_meeting": {
+   "meeting_id": "TK-04/H2",
+   "date": "2026-10-08",
+   "days_before": 67,
+   "within_window": true,
+   "kind": "Rådgivningsmøde",
+   "topics": [
+    "investment"
+   ],
+   "topics_da": [
+    "Investering"
+   ],
+   "summary": "Depotgennemgang: koncentrationen i Novo Nordisk B og aktieandelen over profilen drøftet. Kunden ønskede at beholde depotet uændret indtil videre."
+  },
+  "recent_topics": [
+   "investment"
+  ],
+  "recent_topics_da": [
+   "Investering"
+  ],
+  "unresolved_tasks": [
+   {
+    "task_id": "TK-04/H2/T2",
+    "meeting_id": "TK-04/H2",
+    "meeting_date": "2026-10-08",
+    "text": "Sende årsrapport 2025 for virksomheden",
+    "owner": "customer",
+    "status": "open",
+    "status_da": "ikke løst",
+    "linked_card_id": "TK-04/budget/BUD-SELVST"
+   }
+  ],
+  "reminder_da": "Seneste møde 8/10 2026 (67 dage siden): investering. 3 punkter er nedtonet, fordi de blev drøftet for nylig. 1 opgave fra tidligere møder er ikke løst.",
+  "effects": [
+   {
+    "card_id": "TK-04/inv/INV-KONC-DK0062498333",
+    "section": "prioritized",
+    "effect": "demoted",
+    "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+   },
+   {
+    "card_id": "TK-04/inv/INV-ANDEL",
+    "section": "prioritized",
+    "effect": "demoted",
+    "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+   },
+   {
+    "card_id": "TK-04/skat/OPT-02",
+    "section": "prioritized",
+    "effect": "demoted",
+    "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+   },
+   {
+    "card_id": "TK-04/budget/BUD-SELVST",
+    "section": "needs_clarification",
+    "effect": "lifted",
+    "reason": "Uløst opgave fra mødet 8/10 2026: sende årsrapport 2025 for virksomheden (ikke løst)."
+   }
+  ],
+  "meetings": [
+   {
+    "meeting_id": "TK-04/H2",
+    "date": "2026-10-08",
+    "kind": "Rådgivningsmøde",
+    "adviser": "Fiktiv rådgiver",
+    "topics": [
+     "investment"
+    ],
+    "summary": "Depotgennemgang: koncentrationen i Novo Nordisk B og aktieandelen over profilen drøftet. Kunden ønskede at beholde depotet uændret indtil videre.",
+    "discussed_points": [
+     "inv/INV-KONC-DK0062498333",
+     "inv/INV-ANDEL",
+     "skat/OPT-02"
+    ],
+    "days_before": 67,
+    "within_window": true,
+    "topics_da": [
+     "Investering"
+    ],
+    "tasks": [
+     {
+      "task_id": "TK-04/H2/T1",
+      "text": "Sende depotrapport med aktieandel",
+      "owner": "bank",
+      "topic": "investment",
+      "status": "done",
+      "due": "2026-10-15",
+      "closed_at": "2026-10-09",
+      "status_da": "løst",
+      "owner_da": "banken",
+      "linked_card_id": null
+     },
+     {
+      "task_id": "TK-04/H2/T2",
+      "text": "Sende årsrapport 2025 for virksomheden",
+      "owner": "customer",
+      "topic": "budget",
+      "status": "open",
+      "due": "2026-11-01",
+      "closed_at": null,
+      "related_point": "budget/BUD-SELVST",
+      "status_da": "ikke løst",
+      "owner_da": "kunden",
+      "linked_card_id": "TK-04/budget/BUD-SELVST"
+     }
+    ]
+   },
+   {
+    "meeting_id": "TK-04/H1",
+    "date": "2025-06-20",
+    "kind": "Rådgivningsmøde",
+    "adviser": "Fiktiv rådgiver",
+    "topics": [
+     "housing"
+    ],
+    "summary": "Omlægning af realkreditlånet drøftet; kunderne ønskede at vente.",
+    "discussed_points": [
+     "bolig/BOL-AFDRAG"
+    ],
+    "days_before": 542,
+    "within_window": false,
+    "topics_da": [
+     "Bolig"
+    ],
+    "tasks": [
+     {
+      "task_id": "TK-04/H1/T1",
+      "text": "Sende låneberegning",
+      "owner": "bank",
+      "topic": "housing",
+      "status": "done",
+      "due": "2025-06-27",
+      "closed_at": "2025-06-23",
+      "status_da": "løst",
+      "owner_da": "banken",
+      "linked_card_id": null
+     }
+    ]
+   }
+  ]
+ },
+ "prioritization": {
+  "engine": "samba_prioritering",
+  "version": "0.3.0",
+  "parameters": "A-053, A-057",
+  "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
+  "rule_order": [
+   "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
+   "Uafklaret eller ikke-klar → Kræver afklaring",
+   "Nyligt drøftet emne, som kunden ikke selv har bedt om → sidst i sektionen (A-055)",
+   "Kundeværdiklasse K1 → K2 → K3",
+   "Uløst opgave fra tidligere møde først i klassen (A-055)",
+   "Nærhed til mødeønsket (eget fag før delaspekt)",
+   "Tidspres (frist)",
+   "Korttype (frist, lovkrav, risiko, fund)",
+   "Antal beregnede tal",
+   "Forretningsværdi kun som tie-breaker"
+  ],
+  "outcome_rules": [
+   "Prioritér: Håndtér først; det, som en vurdering i klasse K1 afhænger af (indhent før vurdering); uafklarede kort i klasse K1 med direkte relation (det manglende indhentes før mødet); de højst 3 første prioriterede forslag i klasse K1/K2 (A-053, A-057)",
+   "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger)",
+   "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt eller afhængighed"
+  ]
+ },
+ "sections": {
+  "handle_first": [],
+  "prioritized": [
+   {
+    "card_id": "TK-04/lov/L-005",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 1,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "prepare_da": "Indhent før mødet: Ejendomsværdi (til belåningsgrad og bidrag).",
+    "default_selected": true,
+    "outcome_rank": 1,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-04/mortgage_balance"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "housing.property_value"
+     ],
+     "decisive_missing": [
+      "housing.property_value"
+     ],
+     "summary_da": "1 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/lov/L-005",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "legal_check",
+     "domain": "housing",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Ny afdragsfrihed kræver, at kunden kan klare et fastforrentet lån med afdrag",
+     "why": "Lånet har afdragsfrihed, og god skik stiller et betalingsevnekrav ved ny aftale.",
+     "evidence_refs": [
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-04/legal/L-005"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-04/calc/lov-fast-30aar"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "housing.property_value",
+       "description": "Ejendomsværdi (til belåningsgrad og bidrag).",
+       "who_can_supply": "bank",
+       "affects": [
+        "Ydelse på fastforrentet lån med afdrag"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [
+      "A-048"
+     ],
+     "rule_versions": [
+      {
+       "rule_set": "housing.L-005",
+       "version": "0.2.0"
+      },
+      {
+       "rule_set": "regelkatalog.L-005",
+       "version": "0.1"
+      }
+     ],
+     "legal": [
+      "TK-04/legal/L-005"
+     ],
+     "observation_kind": "legal_requirement",
+     "facets": [
+      "BOLIG",
+      "KREDIT"
+     ],
+     "customer_need": "Kunden har lån med afdragsfrihed og kan stå over for en ny aftale.",
+     "finding": "Efter god skik for boligkredit § 19 må afdragsfrihed kun tilbydes, hvis låntager kan godkendes til et 30-årigt fastforrentet lån uden afdragsfrihed. Ydelsen kan ikke beregnes uden ejendomsværdi.",
+     "significance": "Kravet gælder ved ny aftale eller forlængelse, ikke det eksisterende lån.",
+     "first_question": "Ønsker I at forlænge afdragsfriheden eller beholde den nuværende lånetype?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null,
+     "notes_for_adviser": "Regel L-005 (BEK nr. 1443 af 27/11/2025 om god skik for boligkredit § 19, stk. 1 og 6) er ikke godkendt af Compliance (regelkatalog 0.1-udkast-ikke-godkendt)."
+    }
+   },
+   {
+    "card_id": "TK-04/budget/BUD-NETTO",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 2,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "default_selected": true,
+    "outcome_rank": 2,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-04/civil_status",
+      "TK-04/net_income_hh"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "access.co_owner_data"
+     ],
+     "decisive_missing": [],
+     "summary_da": "2 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/budget/BUD-NETTO",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Partnerens indkomst indgår i husstandens nettoindkomst",
+     "why": "Nettoindkomsten er registreret for husstanden.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/net_income_hh"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/civil_status"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "access.co_owner_data",
+       "description": "Partnerens indkomst og samtykke (R-D06).",
+       "who_can_supply": "co_owner_or_partner",
+       "affects": [
+        "Husstandens betalingsevne"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-NETTO",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "risk_flag",
+     "facets": [
+      "BUDGET"
+     ],
+     "customer_need": "Det skal være klart, hvem der hæfter for de lån, budgettet skal bære.",
+     "finding": "Husstandens netto 62.500 kr./md. indeholder en samlevers indkomst. Den må kun regnes med i en kreditvurdering, hvis lånet er fælles.",
+     "significance": "Hæfter kunden alene, bærer kundens egen indkomst ydelsen.",
+     "first_question": "Hæfter I begge for boliglånet?",
+     "need_ids": [],
+     "amounts": [
+      "TK-04/net_income_hh"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-04/budget/BUD-RAAD",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "default_selected": true,
+    "outcome_rank": 3,
+    "data_basis": {
+     "calculated": [
+      "TK-04/calc/budget-raadighed"
+     ],
+     "documented": [],
+     "customer_stated": [
+      "TK-04/fixed_costs_hh",
+      "TK-04/net_income_hh"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "budget.fixed_costs_monthly",
+      "income.net_monthly"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 2 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/budget/BUD-RAAD",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Husstandens faktiske rådighedsbeløb er 39.375 kr. pr. måned",
+     "why": "Rådighedsbeløbet afgør, hvad kunden kan bære af ydelser og opsparing.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/net_income_hh"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/fixed_costs_hh"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-04/calc/budget-raadighed"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "budget.fixed_costs_monthly",
+       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Kortets sikkerhed"
+       ],
+       "decisive": false
+      },
+      {
+       "field": "income.net_monthly",
+       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Kortets sikkerhed"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-RAAD",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BUDGET"
+     ],
+     "customer_need": "Rådgivningen skal bygge på, hvad kunden har tilbage hver måned efter faste udgifter.",
+     "finding": "Nettoindkomst 62.500 kr. minus faste udgifter 23.125 kr. giver 39.375 kr. pr. måned (faktisk rådighedsbeløb, ikke det kreditmæssige).",
+     "significance": "Beløbet er grundlaget for opsparing, ydelser og buffer. Det er ikke en kreditvurdering.",
+     "first_question": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+     "need_ids": [],
+     "amounts": [
+      "TK-04/calc/budget-raadighed"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-04/skat/OPT-05",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: tilstrækkeligt belyst."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 4,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
+    "default_selected": false,
+    "outcome_rank": 1,
+    "data_basis": {
+     "calculated": [
+      "TK-04/calc/skat-rentefradrag"
+     ],
+     "documented": [
+      "TK-04/interest_expenses_2025"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 1 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/skat/OPT-05",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Rentefradraget er mindre værd end mange tror",
+     "why": "Fradragsværdien består af kommune-/kirkeskat plus et nedslag, der er loftbelagt.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/interest_expenses_2025"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-04/calc/skat-rentefradrag"
+      }
+     ],
+     "confidence": "sufficient",
+     "missing_fields": [],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-05",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "BOLIG"
+     ],
+     "customer_need": "Kunden overvejer lån eller rentevilkår, hvor nettorenten afhænger af fradraget.",
+     "finding": "Renteudgifter på 37.832 kr. giver et fradrag værd ca. 13.112 kr. (34,7 %). Nedslaget på 8 % gælder kun op til 50.000 kr. negativ kapitalindkomst (100.000 kr. for ægtepar).",
+     "significance": "Brug nettorenten efter fradrag i sammenligninger af lån, men ikke som en fast procent.",
+     "first_question": "Hvilken kommune bor du i, og er du medlem af folkekirken?",
+     "need_ids": [],
+     "amounts": [
+      "TK-04/calc/skat-rentefradrag"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null,
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   },
+   {
+    "card_id": "TK-04/skat/OPT-04",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K2",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K2 (risiko for kunden eller uløst opgave).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 70
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 21.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 5,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
+    "default_selected": false,
+    "outcome_rank": 2,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-04/civil_status"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "household.cohabitation_years"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/skat/OPT-04",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Samlevende deler ikke skattefordele som ægtefæller",
+     "why": "Kunden er samlevende; reglerne for ægtefæller gælder ikke.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/civil_status"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "household.cohabitation_years",
+       "description": "Antal år med fælles bopæl.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Gaveafgift mellem samlevende"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-04",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "risk_flag",
+     "facets": [
+      "SKAT",
+      "SAMLEVER"
+     ],
+     "customer_need": "Samlevende med fælles økonomi skal kende forskellen på samliv og ægteskab.",
+     "finding": "Samlevende kan ikke overføre fradrag og progressionsgrænser til hinanden. Gaver mellem samlevende er afgiftsfri op til 80.600 kr. og derover 15 % afgift, hvis de har haft fælles bopæl i 2 år; ellers indkomstskat. Ved død arver samlevende ikke uden testamente.",
+     "significance": "Ved fælles bolig, lån og opsparing kan ejerforhold og testamente få stor betydning.",
+     "first_question": "Har I fælles bopæl i mindst 2 år, og har I testamente?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Familiejura",
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   },
+   {
+    "card_id": "TK-04/skat/OPT-07",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K3",
+    "deadline": "2026-12-31",
+    "priority_reasons": [
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+     "Tidspres: frist 2026-12-31.",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40,
+      "T": 70
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I"
+     ],
+     "partial_weighted_sum": 22.5,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 6,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
+    "default_selected": false,
+    "outcome_rank": 3,
+    "data_basis": {
+     "calculated": [
+      "TK-04/calc/skat-boerneopsparing"
+     ],
+     "documented": [
+      "TK-04/OPF/child_savings_ytd"
+     ],
+     "customer_stated": [
+      "TK-04/children_home"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "household.children_at_home"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 1 dokumenteret, 1 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/skat/OPT-07",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Børneopsparing: skattefrit afkast og årligt indskudsrum",
+     "why": "Husstanden har 1 børn hjemme.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/children_home"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-04/calc/skat-boerneopsparing"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "household.children_at_home",
+       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Kortets sikkerhed"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-07",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "BOERN"
+     ],
+     "customer_need": "Forældre med børn kan spare op med skattefrit afkast til barnet.",
+     "finding": "Der kan indsættes op til 6.000 kr. om året pr. barn, i alt 72.000 kr. Afkastet er skattefrit i bindingsperioden (PBL § 51). Resterende rum i år: 6.000 kr.",
+     "significance": "Indskuddet tæller med i forældrenes afgiftsfri gavebeløb til barnet. Der må kun være én konto pr. barn.",
+     "first_question": "Har børnene en børneopsparing, og er der indbetalt i år?",
+     "need_ids": [],
+     "amounts": [
+      "TK-04/calc/skat-boerneopsparing"
+     ],
+     "consequence_of_delay": "Årets indskudsrum kan ikke flyttes til næste år.",
+     "deadline": {
+      "basis": "PBL § 51, stk. 3: højst 6.000 kr. pr. kalenderår",
+      "obligated_party": "Kunden",
+      "start_event": "Indkomståret 2026",
+      "start_documented": true,
+      "start_time": "2026-01-01",
+      "calendar": "explicit_date",
+      "duration": null,
+      "last_time": "2026-12-31",
+      "recipient": "Pengeinstitut/pensionsselskab",
+      "form": "Indskud på børneopsparing",
+      "status": "known",
+      "proof_required": "Bankens interne frist for at nå årets indbetaling kan være tidligere [LSB leverer]"
+     },
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null,
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   },
+   {
+    "card_id": "TK-04/inv/INV-KONC-DK0062498333",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K2",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K2 (risiko for kunden eller uløst opgave).",
+     "Grundlag: tilstrækkeligt belyst.",
+     "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 70
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 21.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "history": {
+     "effect": "demoted",
+     "meeting_id": "TK-04/H2",
+     "date": "2026-10-08",
+     "days_before": 67,
+     "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
+     "note_da": "Drøftet 8/10 2026: tag kun op, hvis kunden spørger"
+    },
+    "rank": 7,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Hvis kunden selv spørger (drøftet for nylig, A-055)",
+    "default_selected": false,
+    "outcome_rank": 4,
+    "data_basis": {
+     "calculated": [],
+     "documented": [
+      "TK-04/pos_K010-E_DK0062498333"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [],
+     "decisive_missing": [],
+     "summary_da": "1 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/inv/INV-KONC-DK0062498333",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "investment",
+     "domain": "investment",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Koncentration: Novo Nordisk B er 51,0 % af depotet",
+     "why": "En enkelt aktie udgør en stor del af depotet.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/pos_K010-E_DK0062498333"
+      }
+     ],
+     "confidence": "sufficient",
+     "missing_fields": [],
+     "assumptions": [
+      "A-054"
+     ],
+     "rule_versions": [
+      {
+       "rule_set": "investment.INV-KONC-DK0062498333",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "risk_flag",
+     "facets": [
+      "INVESTERING"
+     ],
+     "customer_need": "Kunden skal kende risikoen ved en stor enkeltaktie.",
+     "finding": "Novo Nordisk B (112.200 kr.) udgør 51,0 % af depotet på 220.000 kr. Grænsen for flag er 20 % (A-054, fiktiv). Agenten anbefaler ikke salg (D-11).",
+     "significance": "Én aktie kan give store udsving, uanset den samlede aktieandel.",
+     "first_question": "Hvor stor en del af formuen ønsker du at have i Novo Nordisk B?",
+     "need_ids": [],
+     "amounts": [
+      "TK-04/pos_K010-E_DK0062498333"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering"
+    }
+   },
+   {
+    "card_id": "TK-04/inv/INV-ANDEL",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K2",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K2 (risiko for kunden eller uløst opgave).",
+     "Grundlag: betinget.",
+     "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 70
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 21.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "history": {
+     "effect": "demoted",
+     "meeting_id": "TK-04/H2",
+     "date": "2026-10-08",
+     "days_before": 67,
+     "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
+     "note_da": "Drøftet 8/10 2026: tag kun op, hvis kunden spørger"
+    },
+    "rank": 8,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Hvis kunden selv spørger (drøftet for nylig, A-055)",
+    "default_selected": false,
+    "outcome_rank": 5,
+    "data_basis": {
+     "calculated": [
+      "TK-04/calc/inv-aktieandel",
+      "TK-04/calc/inv-profilafvigelse"
+     ],
+     "documented": [
+      "TK-04/pos_K010-E_DK0062498333",
+      "TK-04/pos_K010-E_IE00B4L5Y983",
+      "TK-04/pos_K010-E_IE00B4WXJJ64",
+      "TK-04/profile"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "investment.profile.frame",
+      "investment.profile.frame_approved"
+     ],
+     "decisive_missing": [],
+     "summary_da": "2 beregnet, 4 dokumenteret"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/inv/INV-ANDEL",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "investment",
+     "domain": "investment",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Aktieandel over profil Middel: 15,0 procentpoint over rammen",
+     "why": "Aktieandelen er beregnet pr. position og holdt op mod profilens ramme.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/pos_K010-E_IE00B4L5Y983"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/pos_K010-E_DK0062498333"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/pos_K010-E_IE00B4WXJJ64"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-04/calc/inv-aktieandel"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-04/calc/inv-profilafvigelse"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "investment.profile.frame",
+       "description": "Profilrammen er en demoramme fra datasættet (A-052, Q-53) [LSB leverer: faktiske profiler].",
+       "who_can_supply": "bank",
+       "affects": [
+        "Profilafvigelse"
+       ],
+       "decisive": false
+      },
+      {
+       "field": "investment.profile.frame_approved",
+       "description": "Profilrammen 30–70 % er en fiktiv antagelse (A-052) [LSB leverer].",
+       "who_can_supply": "bank",
+       "affects": [
+        "Profilafvigelse"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [
+      "A-052"
+     ],
+     "rule_versions": [
+      {
+       "rule_set": "investment.INV-ANDEL",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "INVESTERING"
+     ],
+     "customer_need": "Kundens investeringer skal passe til kundens profil og tidshorisont.",
+     "finding": "Aktieandel 85,0 % i det frie depot (187.000 af 220.000 kr.) mod profil Middel (30–70 %, demoramme A-052): 15,0 procentpoint over rammen.",
+     "significance": "En afvigelse er et emne for egnethedsvurderingen. Agenten anbefaler ikke salg (D-11).",
+     "first_question": "Passer den nuværende risiko til, hvad du ønsker, og hvornår skal du bruge pengene?",
+     "need_ids": [],
+     "amounts": [
+      "TK-04/calc/inv-aktieandel",
+      "TK-04/calc/inv-profilafvigelse"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering"
+    }
+   },
+   {
+    "card_id": "TK-04/skat/OPT-02",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K3",
+    "deadline": "2026-12-31",
+    "priority_reasons": [
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+     "Tidspres: frist 2026-12-31.",
+     "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40,
+      "T": 70
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I"
+     ],
+     "partial_weighted_sum": 22.5,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "history": {
+     "effect": "demoted",
+     "meeting_id": "TK-04/H2",
+     "date": "2026-10-08",
+     "days_before": 67,
+     "reason": "Drøftet på mødet 8/10 2026 (67 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
+     "note_da": "Drøftet 8/10 2026: tag kun op, hvis kunden spørger"
+    },
+    "rank": 9,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Hvis kunden selv spørger (drøftet for nylig, A-055)",
+    "default_selected": false,
+    "outcome_rank": 6,
+    "data_basis": {
+     "calculated": [
+      "TK-04/calc/skat-ask-diff"
+     ],
+     "documented": [
+      "TK-04/pos_K010-E_DK0062498333",
+      "TK-04/pos_K010-E_IE00B4L5Y983",
+      "TK-04/pos_K010-E_IE00B4WXJJ64"
+     ],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "investment.ask.value_prev_year_end"
+     ],
+     "decisive_missing": [
+      "investment.ask.value_prev_year_end"
+     ],
+     "summary_da": "1 beregnet, 3 dokumenteret, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/skat/OPT-02",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Aktiesparekonto: lavere skat på aktieafkast end i frit depot",
+     "why": "ASK-satsen er 17 % mod mindst 27 % i frit depot.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/pos_K010-E_IE00B4L5Y983"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/pos_K010-E_DK0062498333"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/pos_K010-E_IE00B4WXJJ64"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-04/calc/skat-ask-diff"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "investment.ask.value_prev_year_end",
+       "description": "Om kunden har en aktiesparekonto, og værdien 31/12 sidste år samt årets nettoindskud.",
+       "who_can_supply": "bank",
+       "affects": [
+        "Resterende indskudsrum"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-02",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "ASK"
+     ],
+     "customer_need": "Kunden investerer i aktier og kan muligvis få lavere skat på afkastet.",
+     "finding": "Afkast på aktiesparekonto beskattes med 17 % (lager); i frit depot med 27 %/42 %. Pr. 10.000 kr. afkast er forskellen mindst 1.000 kr. Loftet for 2026 er 174.200 kr.; kundens rum kendes ikke. Aktie-ETF'er i frit depot beskattes typisk løbende (lager) som aktieindkomst, hvis de står på SKATs positivliste [verificeres pr. ISIN].",
+     "significance": "Flytning af værdipapirer fra frit depot til ASK er et salg (ABL § 32) og kan udløse skat nu. Tab på ASK kan kun bruges på kontoen. Investeringsrådgivning hører til investeringsagenten.",
+     "first_question": "Har du allerede en aktiesparekonto, og hvor meget har du sat ind i år?",
+     "need_ids": [],
+     "amounts": [
+      "TK-04/calc/skat-ask-diff"
+     ],
+     "consequence_of_delay": "Ubrugt indskudsrum i år kan ikke gemmes: loftet beregnes ud fra kontoens værdi.",
+     "deadline": {
+      "basis": "ASKL § 9: loftet gælder pr. kalenderår",
+      "obligated_party": "Kunden",
+      "start_event": "Indkomståret 2026",
+      "start_documented": true,
+      "start_time": "2026-01-01",
+      "calendar": "explicit_date",
+      "duration": null,
+      "last_time": "2026-12-31",
+      "recipient": "Pengeinstitut/pensionsselskab",
+      "form": "Indskud på aktiesparekonto",
+      "status": "known",
+      "proof_required": "Bankens interne frist for at nå årets indbetaling kan være tidligere [LSB leverer]"
+     },
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Investering",
+     "notes_for_adviser": "2027: gældende lov giver loft på 179.300 kr.; aftalen af 12/11 2026 (ikke vedtaget) 257.300 kr. Må ikke loves. Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   }
+  ],
+  "needs_clarification": [
+   {
+    "card_id": "TK-04/budget/BUD-SELVST",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: income.business_result.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Uløst opgave fra mødet 8/10 2026: sende årsrapport 2025 for virksomheden (ikke løst)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "history": {
+     "effect": "lifted",
+     "reason": "Uløst opgave fra mødet 8/10 2026: sende årsrapport 2025 for virksomheden (ikke løst).",
+     "task_ids": [
+      "TK-04/H2/T2"
+     ],
+     "meeting_id": "TK-04/H2",
+     "date": "2026-10-08",
+     "note_da": "Opgave fra 8/10 2026 ikke løst"
+    },
+    "rank": 1,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "prepare_da": "Indhent før mødet: Virksomhedens resultat (årsregnskab) og årsopgørelse.",
+    "default_selected": true,
+    "outcome_rank": 4,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-04/employment"
+     ],
+     "assumed": [],
+     "other": [
+      "TK-04/gross_salary"
+     ],
+     "missing": [
+      "income.business_result"
+     ],
+     "decisive_missing": [
+      "income.business_result"
+     ],
+     "summary_da": "1 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/budget/BUD-SELVST",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Selvstændig: indkomsten skal opgøres ud fra virksomhedens resultat",
+     "why": "Kunden er registreret som selvstændig og har ingen lønindkomst i data.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/employment"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/gross_salary"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "income.business_result",
+       "description": "Virksomhedens resultat (årsregnskab) og årsopgørelse.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Indkomst",
+        "Rådighedsbeløb",
+        "Pension"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-SELVST",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "data_gap",
+     "facets": [
+      "BUDGET"
+     ],
+     "customer_need": "Kundens indkomst skal kendes, før betalingsevne kan vurderes.",
+     "finding": "Bruttoløn er ikke registreret (mangler, ikke 0). For en selvstændig skal virksomhedens resultat og udtræk indgå i stedet for en lønseddel.",
+     "significance": "Uden indkomst kan hverken rådighedsbeløb, pension eller skat vurderes sikkert.",
+     "first_question": "Må vi se de seneste to årsregnskaber og årsopgørelser?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-04/bolig/BOL-AFDRAG",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: housing.mortgage.payment_after_interest_only.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 2,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "prepare_da": "Indhent før mødet: Ydelse efter afdragsfrihedens udløb (lånedokument eller opgørelse).",
+    "default_selected": true,
+    "outcome_rank": 5,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-04/OPF/interest_only_end",
+      "TK-04/interest_only",
+      "TK-04/mortgage_balance"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "housing.mortgage.payment_after_interest_only",
+      "housing.property_value"
+     ],
+     "decisive_missing": [
+      "housing.mortgage.payment_after_interest_only"
+     ],
+     "summary_da": "3 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/bolig/BOL-AFDRAG",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "housing",
+     "domain": "housing",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Afdragsfriheden udløber 1/10 2027: ydelsen stiger",
+     "why": "Ydelsen stiger, når afdraget starter, og det rammer budgettet direkte.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/interest_only"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/OPF/interest_only_end"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/mortgage_balance"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "housing.mortgage.payment_after_interest_only",
+       "description": "Ydelse efter afdragsfrihedens udløb (lånedokument eller opgørelse).",
+       "who_can_supply": "third_party",
+       "affects": [
+        "Budget efter udløb"
+       ],
+       "decisive": true
+      },
+      {
+       "field": "housing.property_value",
+       "description": "Aktuel ejendomsværdi (vurdering).",
+       "who_can_supply": "bank",
+       "affects": [
+        "Mulighed for ny afdragsfrihed eller omlægning"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "housing.BOL-AFDRAG",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BOLIG",
+      "BUDGET"
+     ],
+     "customer_need": "Kunden skal kunne betale afdrag, når afdragsfriheden udløber.",
+     "finding": "Afdragsfriheden på realkreditlånet (1.073.000 kr., kundens andel) udløber 1/10 2027 (kundeoplyst). Ydelsen efter udløb er ikke oplyst, så budgettet efter udløb kan ikke beregnes.",
+     "significance": "Ny afdragsfrihed eller omlægning kræver en ny kreditvurdering; ellers skal budgettet bære afdraget.",
+     "first_question": "Har I fået en opgørelse fra realkreditinstituttet over ydelsen, når afdragsfriheden udløber?",
+     "need_ids": [],
+     "amounts": [
+      "TK-04/OPF/interest_only_end",
+      "TK-04/mortgage_balance"
+     ],
+     "consequence_of_delay": "Fra 1/10 2027 skal ydelsen med afdrag betales.",
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-04/budget/BUD-DOK",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: budget.fixed_costs_breakdown.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "prepare_da": "Indhent før mødet: Opdeling af faste udgifter (kontoudtog eller Betalingsservice).",
+    "default_selected": true,
+    "outcome_rank": 6,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-04/fixed_costs_hh"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "budget.fixed_costs_breakdown"
+     ],
+     "decisive_missing": [
+      "budget.fixed_costs_breakdown"
+     ],
+     "summary_da": "1 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/budget/BUD-DOK",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Udgifterne er kundeoplyste og skal dokumenteres før en kreditvurdering",
+     "why": "Kreditvurderingen skal bygge på dokumenterede udgifter.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/fixed_costs_hh"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "budget.fixed_costs_breakdown",
+       "description": "Opdeling af faste udgifter (kontoudtog eller Betalingsservice).",
+       "who_can_supply": "customer",
+       "affects": [
+        "Rådighedsbeløb",
+        "Kreditvurdering"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-DOK",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "data_gap",
+     "facets": [
+      "BUDGET",
+      "KREDIT"
+     ],
+     "customer_need": "Et kreditønske forudsætter et dokumenteret budget.",
+     "finding": "Faste udgifter 23.125 kr./md. er oplyst af kunden uden opdeling.",
+     "significance": "Kundens erklæring er ikke nok til kreditværdighedsvurderingen (VM-C 1.3).",
+     "first_question": "Kan du sende et kontoudtog eller din Betalingsservice-oversigt for de seneste tre måneder?",
+     "need_ids": [],
+     "amounts": [
+      "TK-04/fixed_costs_hh"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-04/pension/PEN-FLERE",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K3",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: pension.agreement_types.",
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 12.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 4,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "omit",
+    "outcome_da": "Udelad fra overblikket",
+    "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+    "default_selected": false,
+    "outcome_rank": 1,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-04/pension_count",
+      "TK-04/pension_value"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.agreement_types"
+     ],
+     "decisive_missing": [
+      "pension.agreement_types"
+     ],
+     "summary_da": "2 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/pension/PEN-FLERE",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "pension",
+     "domain": "pension",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "2 pensionsordninger (642.550 kr.): samling kan ikke vurderes endnu",
+     "why": "Kunden har 2 ordninger uden kendt type.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/pension_count"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/pension_value"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "pension.agreement_types",
+       "description": "Type, udbyder, omkostninger og dækninger pr. ordning.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Samling af ordninger"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "pension.PEN-FLERE",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "PENSION"
+     ],
+     "customer_need": "Kunden har flere ordninger, som kan have forskellige omkostninger og dækninger.",
+     "finding": "2 pensionsordninger på i alt 642.550 kr. (kundeoplyst). Type, udbyder, omkostninger og forsikringsdækninger mangler, så det kan ikke vurderes, om de bør samles.",
+     "significance": "En samling kan koste dækninger eller garantier; det kræver ordningernes vilkår.",
+     "first_question": "Må vi se dine pensionsordninger i PensionsInfo?",
+     "need_ids": [],
+     "amounts": [
+      "TK-04/pension_count",
+      "TK-04/pension_value"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension"
+    }
+   },
+   {
+    "card_id": "TK-04/pension/PEN-SELVST",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K3",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: pension.agreement_types.",
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 12.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 5,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "omit",
+    "outcome_da": "Udelad fra overblikket",
+    "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+    "default_selected": false,
+    "outcome_rank": 2,
+    "data_basis": {
+     "calculated": [],
+     "documented": [
+      "TK-04/personal_income_2025"
+     ],
+     "customer_stated": [
+      "TK-04/employment",
+      "TK-04/pension_contrib"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.agreement_types"
+     ],
+     "decisive_missing": [
+      "pension.agreement_types"
+     ],
+     "summary_da": "1 dokumenteret, 2 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-04/pension/PEN-SELVST",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-04",
+     "meeting_id": "TK-04/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "pension",
+     "domain": "pension",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Min afdragsfrihed udløber næste år. Hvad betyder det for os?"
+     },
+     "headline": "Selvstændig uden arbejdsgiverordning: pension og dækning skal afklares",
+     "why": "Selvstændige har ingen arbejdsgiverbetalt pension og dækning.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/employment"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/pension_contrib"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-04/personal_income_2025"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "pension.agreement_types",
+       "description": "Ordningernes type og dækninger.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Tilstrækkelighed",
+        "Forsikringsbehov"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "pension.PEN-SELVST",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "PENSION"
+     ],
+     "customer_need": "Selvstændige skal selv sørge for pensionsopsparing og forsikring ved sygdom og død.",
+     "finding": "Kunden er selvstændig og indbetaler 12.000 kr. om året (kundeoplyst). Det svarer til 2,8 % af den personlige indkomst 422.300 kr. Ordningernes type og forsikringsdækninger mangler, så tilstrækkelighed kan ikke vurderes.",
+     "significance": "Uden arbejdsgiverordning er der ofte ingen dækning ved tab af erhvervsevne [verificeres].",
+     "first_question": "Hvilke pensions- og forsikringsordninger har du gennem virksomheden?",
+     "need_ids": [],
+     "amounts": [
+      "TK-04/pension_contrib",
+      "TK-04/personal_income_2025"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension"
+    }
+   }
+  ]
+ },
+ "section_order": [
+  "handle_first",
+  "prioritized",
+  "needs_clarification"
+ ],
+ "section_labels": {
+  "handle_first": "Håndtér først",
+  "prioritized": "Prioriterede forslag",
+  "needs_clarification": "Kræver afklaring"
+ },
+ "outcome_order": [
+  "prioritize",
+  "include_if",
+  "omit"
+ ],
+ "outcome_labels": {
+  "prioritize": "Prioritér til mødet",
+  "include_if": "Medtag, hvis",
+  "omit": "Udelad fra overblikket"
+ },
+ "outdated_information": [],
+ "document_checklist": [
+  {
+   "field": "budget.fixed_costs_breakdown",
+   "description": "Opdeling af faste udgifter (kontoudtog eller Betalingsservice).",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-04/budget/BUD-DOK"
+   ]
+  },
+  {
+   "field": "housing.mortgage.payment_after_interest_only",
+   "description": "Ydelse efter afdragsfrihedens udløb (lånedokument eller opgørelse).",
+   "who_can_supply": "third_party",
+   "card_ids": [
+    "TK-04/bolig/BOL-AFDRAG"
+   ]
+  },
+  {
+   "field": "housing.property_value",
+   "description": "Ejendomsværdi (til belåningsgrad og bidrag).",
+   "who_can_supply": "bank",
+   "card_ids": [
+    "TK-04/lov/L-005"
+   ]
+  },
+  {
+   "field": "income.business_result",
+   "description": "Virksomhedens resultat (årsregnskab) og årsopgørelse.",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-04/budget/BUD-SELVST"
+   ]
+  },
+  {
+   "field": "investment.ask.value_prev_year_end",
+   "description": "Om kunden har en aktiesparekonto, og værdien 31/12 sidste år samt årets nettoindskud.",
+   "who_can_supply": "bank",
+   "card_ids": [
+    "TK-04/skat/OPT-02"
+   ]
+  },
+  {
+   "field": "pension.agreement_types",
+   "description": "Type, udbyder, omkostninger og dækninger pr. ordning.",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-04/pension/PEN-FLERE",
+    "TK-04/pension/PEN-SELVST"
+   ]
+  }
+ ],
+ "needs": [],
+ "calculations": [
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-04/calc/budget-raadighed",
+   "customer_case_id": "TK-04",
+   "fictional": true,
+   "engine": "budget.disposable_actual",
+   "engine_version": "0.3.0",
+   "formula_ref": "BUD §5 / VM-C 1.2",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-04/net_income_hh",
+    "TK-04/fixed_costs_hh"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 39375,
+    "unit": "DKK/month"
+   },
+   "result_status": "calculated",
+   "expression": "62.500 − 23.125 = 39.375 kr. pr. måned"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-04/calc/inv-aktieandel",
+   "customer_case_id": "TK-04",
+   "fictional": true,
+   "engine": "investment.look_through",
+   "engine_version": "0.3.0",
+   "formula_ref": "INV §6 ANDEL",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-04/pos_K010-E_IE00B4L5Y983",
+    "TK-04/pos_K010-E_DK0062498333",
+    "TK-04/pos_K010-E_IE00B4WXJJ64"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 85,
+    "unit": "percent"
+   },
+   "result_status": "calculated",
+   "expression": "74.800 × 100 % + 112.200 × 100 % + 33.000 × 0 % = 187.000 DKK. Ud af 220.000 DKK er det 85 %."
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-04/calc/inv-profilafvigelse",
+   "customer_case_id": "TK-04",
+   "fictional": true,
+   "engine": "investment.profile_gap",
+   "engine_version": "0.3.0",
+   "formula_ref": "INV §6 ANDEL",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-04/pos_K010-E_IE00B4L5Y983",
+    "TK-04/pos_K010-E_DK0062498333",
+    "TK-04/pos_K010-E_IE00B4WXJJ64",
+    "TK-04/profile"
+   ],
+   "parameters": [
+    "A-052"
+   ],
+   "result": {
+    "value": 15,
+    "unit": "percentage_points"
+   },
+   "result_status": "calculated",
+   "expression": "85 % mod Middel 30–70 %: 15 procentpoint over rammen."
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-04/calc/lov-fast-30aar",
+   "customer_case_id": "TK-04",
+   "fictional": true,
+   "engine": "mortgage.standard_payment",
+   "engine_version": "0.3.0",
+   "formula_ref": "BEK 1443/2025 § 19 / A-048",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-04/mortgage_balance"
+   ],
+   "parameters": [],
+   "result": {
+    "value": null,
+    "unit": "DKK/month"
+   },
+   "result_status": "unknown",
+   "expression": "Kan ikke beregnes: mangler ejendomsværdi",
+   "quality": "unresolved"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-04/calc/skat-ask-diff",
+   "customer_case_id": "TK-04",
+   "fictional": true,
+   "engine": "tax.ask_vs_free_custody",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §3.3",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-04/pos_K010-E_IE00B4L5Y983",
+    "TK-04/pos_K010-E_DK0062498333",
+    "TK-04/pos_K010-E_IE00B4WXJJ64"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 1000,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "Frit depot 2.700 − ASK 1.700 = 1.000 af afkast 10.000 · Kilder: S-02, S-03, S-04, S-13, S-16"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-04/calc/skat-boerneopsparing",
+   "customer_case_id": "TK-04",
+   "fictional": true,
+   "engine": "tax.child_savings_room",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §7.4",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-04/children_home",
+    "TK-04/OPF/child_savings_ytd"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 6000,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "min(6.000 − 0; 72.000 − 18.000) = 6.000 · Kilder: S-02, S-03, S-04, S-05, S-13, S-15, S-16, S-17, S-19"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-04/calc/skat-rentefradrag",
+   "customer_case_id": "TK-04",
+   "fictional": true,
+   "engine": "tax.interest_deduction_value",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §1.4",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-04/interest_expenses_2025"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 13112,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "37.832 × 26,5 % + 36.332 × 8 % + 1.500 × 12,01 % (bundskat af positiv kapitalindkomst) = 13.112 · Kilder: S-02, S-03, S-04, S-05, S-13, S-16"
+  }
+ ],
+ "legal_instances": [
+  {
+   "record_type": "legal_instance",
+   "contract_version": "2.0",
+   "legal_instance_id": "TK-04/legal/L-005",
+   "rule_id": "L-005",
+   "rule_version": "0.1",
+   "catalogue_version": "0.1-udkast-ikke-godkendt",
+   "customer_case_id": "TK-04",
+   "fictional": true,
+   "status": "conditional",
+   "trigger_evidence": [
+    {
+     "ref_type": "information",
+     "ref_id": "TK-04/interest_only"
+    }
+   ],
+   "deadline": null,
+   "action": "Ved ny afdragsfrihed eller variabel rente: vurdér betalingsevnen mod et 30-årigt fastforrentet lån uden afdragsfrihed.",
+   "display": "show",
+   "missing_fields": [
+    {
+     "field": "housing.property_value",
+     "description": "Ejendomsværdi (til belåningsgrad og bidrag).",
+     "who_can_supply": "bank",
+     "affects": [
+      "Ydelse på fastforrentet lån med afdrag"
+     ],
+     "decisive": true
+    }
+   ]
+  }
+ ],
+ "product_screening": [],
+ "quality_log": [
+  {
+   "card_id": "TK-04/budget/BUD-RAAD",
+   "check": "confidence",
+   "action": "sufficient → conditional",
+   "reason": "input er kundeoplyst: budget.fixed_costs_monthly, income.net_monthly"
+  },
+  {
+   "card_id": "TK-04/skat/OPT-05",
+   "check": "relation",
+   "action": "indirect → direct"
+  },
+  {
+   "card_id": "TK-04/skat/OPT-07",
+   "check": "confidence",
+   "action": "sufficient → conditional",
+   "reason": "input er kundeoplyst: household.children_at_home"
+  }
+ ],
+ "trace": [
+  {
+   "step": "moedeindgang",
+   "version": "0.1.0",
+   "direct_topics": [
+    "housing",
+    "budget"
+   ],
+   "derived_topics": [
+    "pension",
+    "tax"
+   ]
+  },
+  {
+   "step": "agent.budget",
+   "version": "0.2.0",
+   "cards": 4,
+   "needs": 0
+  },
+  {
+   "step": "agent.housing",
+   "version": "0.2.0",
+   "cards": 1,
+   "needs": 0
+  },
+  {
+   "step": "agent.pension",
+   "version": "0.2.0",
+   "cards": 2,
+   "needs": 0
+  },
+  {
+   "step": "agent.investment",
+   "version": "0.2.0",
+   "cards": 2,
+   "needs": 0
+  },
+  {
+   "step": "agent.tax",
+   "version": "0.1.0",
+   "cards": 4
+  },
+  {
+   "step": "bankprodukt",
+   "register_version": "0.2.0-lsbdk-20261207",
+   "proposals": 0
+  },
+  {
+   "step": "lovkontrol",
+   "catalogue": "0.1-udkast-ikke-godkendt",
+   "instances": 1
+  },
+  {
+   "step": "moedehistorik",
+   "version": "0.1.0",
+   "meetings": 2,
+   "followup_cards": 0
+  },
+  {
+   "step": "kvalitetsport",
+   "version": "0.1.0",
+   "in": 14,
+   "out": 14,
+   "withheld": 0
+  },
+  {
+   "step": "prioritering",
+   "version": "0.3.0",
+   "parameters": "A-053 (foreløbig)"
+  }
+ ],
+ "content_hash": "49b170c5a8bca7e0"
+}

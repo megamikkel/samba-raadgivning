@@ -7,13 +7,15 @@ Regler (fase 1-kontrakterne):
 """
 from __future__ import annotations
 
+import functools
 import json
 import os
+from decimal import DivisionByZero, InvalidOperation
 from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
-ENGINE_VERSION = "0.2.1"
+ENGINE_VERSION = "0.3.0"
 _PARAM_FILE = os.path.join(os.path.dirname(__file__), "..", "parametre", "parametre.json")
 
 
@@ -93,5 +95,28 @@ def kr(v: Decimal | int | None) -> str:
 
 
 def pct(v: Decimal) -> str:
+    """Dansk procentformat til udtryk, lange beregnede decimaler afrundes til én (værdien i Result er uafrundet): 78,378… -> '78,4 %'; 25,55 forbliver."""
+    v = Decimal(v)
+    if v.as_tuple().exponent < -2:   # beregnede andele; satser med op til 2 decimaler vises uændret
+        v = v.quantize(Decimal("0.1"))
     s = f"{v.normalize():f}".replace(".", ",")
     return s + " %"
+
+
+_INPUT_ERRORS = (KeyError, StopIteration, ZeroDivisionError, DivisionByZero, InvalidOperation, TypeError, ValueError, IndexError)
+
+
+def sikker(unit: str):
+    """F-006: en offentlig motorfunktion må aldrig kaste en undtagelse på ukendt eller ugyldigt input.
+    Ukendt nøgle, division med 0 og lignende giver status 'unknown' med en mangel, der siger hvad der fejlede."""
+    def deco(fn):
+        @functools.wraps(fn)
+        def wrap(*a, **kw):
+            try:
+                return fn(*a, **kw)
+            except _INPUT_ERRORS as e:
+                r = unknown(unit, [f"gyldigt input til {fn.__name__} ({type(e).__name__}: {e})"])
+                r.details = {"input_error": type(e).__name__}
+                return r
+        return wrap
+    return deco

@@ -1,0 +1,2019 @@
+{
+ "format": "samba.cue_cards",
+ "format_version": "1.2",
+ "fictional": true,
+ "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
+ "generated_at": "2026-12-14T07:00:00+01:00",
+ "versions": {
+  "engine": "0.3.0",
+  "agents": "0.2.0",
+  "tax_agent": "0.1.0",
+  "quality_gate": "0.1.0",
+  "prioritization": "0.3.0",
+  "rule_catalogue": "0.1-udkast-ikke-godkendt",
+  "git_sha": "5bc07c6"
+ },
+ "case": {
+  "customer_case_id": "TK-02",
+  "title": "Fraskilt vil samle gæld, legitimation mangler",
+  "testkunde_id": "TK-02"
+ },
+ "meeting": {
+  "meeting_id": "TK-02/M1",
+  "date": "2026-12-14",
+  "request_text": "Jeg vil gerne samle mit billån og min anden gæld hos jer. Billånet står stadig i både mit og min tidligere ægtefælles navn.",
+  "topics": {
+   "version": "0.1.0",
+   "request_text": "Jeg vil gerne samle mit billån og min anden gæld hos jer. Billånet står stadig i både mit og min tidligere ægtefælles navn.",
+   "direct_topics": [
+    "budget"
+   ],
+   "derived_topics": [
+    "pension"
+   ],
+   "relations": {
+    "housing": "indirect",
+    "budget": "direct",
+    "investment": "indirect",
+    "pension": "indirect",
+    "tax": "indirect"
+   },
+   "matched_terms": {
+    "budget": [
+     "billån",
+     "gæld",
+     "samle"
+    ]
+   },
+   "topics_da": [
+    "Privatøkonomi og kredit"
+   ]
+  }
+ },
+ "meeting_history": {
+  "version": "0.1.0",
+  "assumption": "A-055",
+  "invented": true,
+  "window_months": 3,
+  "window_start": "2026-09-14",
+  "last_meeting": {
+   "meeting_id": "TK-02/H2",
+   "date": "2026-09-15",
+   "days_before": 90,
+   "within_window": true,
+   "kind": "Rådgivningsmøde",
+   "topics": [
+    "budget"
+   ],
+   "topics_da": [
+    "Privatøkonomi og kredit"
+   ],
+   "summary": "Skilsmisse: fælles gæld gennemgået. Billånet står i begge navne; kunden ønsker at overtage det alene."
+  },
+  "recent_topics": [
+   "budget"
+  ],
+  "recent_topics_da": [
+   "Privatøkonomi og kredit"
+  ],
+  "unresolved_tasks": [
+   {
+    "task_id": "TK-02/H2/T1",
+    "meeting_id": "TK-02/H2",
+    "meeting_date": "2026-09-15",
+    "text": "Sende skilsmisseaftale med fordeling af billånet",
+    "owner": "customer",
+    "status": "incomplete",
+    "status_da": "mangelfuld",
+    "linked_card_id": "TK-02/budget/BUD-MEDL"
+   },
+   {
+    "task_id": "TK-02/H2/T2",
+    "meeting_id": "TK-02/H2",
+    "meeting_date": "2026-09-15",
+    "text": "Sende kopi af gyldigt pas eller kørekort",
+    "owner": "customer",
+    "status": "open",
+    "status_da": "ikke løst",
+    "linked_card_id": "TK-02/lov/L-003"
+   },
+   {
+    "task_id": "TK-02/H1/T1",
+    "meeting_id": "TK-02/H1",
+    "meeting_date": "2025-11-03",
+    "text": "Sende oversigt fra PensionsInfo",
+    "owner": "customer",
+    "status": "open",
+    "status_da": "ikke løst",
+    "linked_card_id": "TK-02/pension/PEN-FLERE"
+   }
+  ],
+  "reminder_da": "Seneste møde 15/9 2026 (90 dage siden): privatøkonomi og kredit. 3 opgaver fra tidligere møder er ikke løst.",
+  "effects": [
+   {
+    "card_id": "TK-02/lov/L-003",
+    "section": "handle_first",
+    "effect": "lifted",
+    "reason": "Uløst opgave fra mødet 15/9 2026: sende kopi af gyldigt pas eller kørekort (ikke løst)."
+   },
+   {
+    "card_id": "TK-02/budget/BUD-GAELD",
+    "section": "prioritized",
+    "effect": "requested_again",
+    "reason": "Drøftet på mødet 15/9 2026; kunden har selv bedt om emnet igen."
+   },
+   {
+    "card_id": "TK-02/budget/BUD-MEDL",
+    "section": "needs_clarification",
+    "effect": "lifted",
+    "reason": "Uløst opgave fra mødet 15/9 2026: sende skilsmisseaftale med fordeling af billånet (mangelfuld)."
+   },
+   {
+    "card_id": "TK-02/pension/PEN-FLERE",
+    "section": "needs_clarification",
+    "effect": "lifted",
+    "reason": "Uløst opgave fra mødet 3/11 2025: sende oversigt fra PensionsInfo (ikke løst)."
+   }
+  ],
+  "meetings": [
+   {
+    "meeting_id": "TK-02/H2",
+    "date": "2026-09-15",
+    "kind": "Rådgivningsmøde",
+    "adviser": "Fiktiv rådgiver",
+    "topics": [
+     "budget"
+    ],
+    "summary": "Skilsmisse: fælles gæld gennemgået. Billånet står i begge navne; kunden ønsker at overtage det alene.",
+    "discussed_points": [
+     "budget/BUD-GAELD",
+     "budget/BUD-MEDL"
+    ],
+    "days_before": 90,
+    "within_window": true,
+    "topics_da": [
+     "Privatøkonomi og kredit"
+    ],
+    "tasks": [
+     {
+      "task_id": "TK-02/H2/T1",
+      "text": "Sende skilsmisseaftale med fordeling af billånet",
+      "owner": "customer",
+      "topic": "budget",
+      "status": "incomplete",
+      "due": "2026-09-29",
+      "closed_at": "2026-10-02",
+      "note": "Skilsmisseaftalen er modtaget, men fordelingen af billånet står ikke i den.",
+      "related_point": "budget/BUD-MEDL",
+      "status_da": "mangelfuld",
+      "owner_da": "kunden",
+      "linked_card_id": "TK-02/budget/BUD-MEDL"
+     },
+     {
+      "task_id": "TK-02/H2/T2",
+      "text": "Sende kopi af gyldigt pas eller kørekort",
+      "owner": "customer",
+      "topic": "budget",
+      "status": "open",
+      "due": "2026-09-29",
+      "closed_at": null,
+      "related_point": "lov/L-003",
+      "status_da": "ikke løst",
+      "owner_da": "kunden",
+      "linked_card_id": "TK-02/lov/L-003"
+     },
+     {
+      "task_id": "TK-02/H2/T3",
+      "text": "Indhente saldo på gæld i andre banker",
+      "owner": "bank",
+      "topic": "budget",
+      "status": "done",
+      "due": "2026-09-22",
+      "closed_at": "2026-09-18",
+      "status_da": "løst",
+      "owner_da": "banken",
+      "linked_card_id": null
+     }
+    ]
+   },
+   {
+    "meeting_id": "TK-02/H1",
+    "date": "2025-11-03",
+    "kind": "Rådgivningsmøde",
+    "adviser": "Fiktiv rådgiver",
+    "topics": [
+     "pension"
+    ],
+    "summary": "Gennemgang af kundens pensionsordninger efter jobskifte.",
+    "discussed_points": [
+     "pension/PEN-FLERE"
+    ],
+    "days_before": 406,
+    "within_window": false,
+    "topics_da": [
+     "Pension"
+    ],
+    "tasks": [
+     {
+      "task_id": "TK-02/H1/T1",
+      "text": "Sende oversigt fra PensionsInfo",
+      "owner": "customer",
+      "topic": "pension",
+      "status": "open",
+      "due": "2025-11-17",
+      "closed_at": null,
+      "related_point": "pension/PEN-FLERE",
+      "status_da": "ikke løst",
+      "owner_da": "kunden",
+      "linked_card_id": "TK-02/pension/PEN-FLERE"
+     }
+    ]
+   }
+  ]
+ },
+ "prioritization": {
+  "engine": "samba_prioritering",
+  "version": "0.3.0",
+  "parameters": "A-053, A-057",
+  "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
+  "rule_order": [
+   "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
+   "Uafklaret eller ikke-klar → Kræver afklaring",
+   "Nyligt drøftet emne, som kunden ikke selv har bedt om → sidst i sektionen (A-055)",
+   "Kundeværdiklasse K1 → K2 → K3",
+   "Uløst opgave fra tidligere møde først i klassen (A-055)",
+   "Nærhed til mødeønsket (eget fag før delaspekt)",
+   "Tidspres (frist)",
+   "Korttype (frist, lovkrav, risiko, fund)",
+   "Antal beregnede tal",
+   "Forretningsværdi kun som tie-breaker"
+  ],
+  "outcome_rules": [
+   "Prioritér: Håndtér først; det, som en vurdering i klasse K1 afhænger af (indhent før vurdering); uafklarede kort i klasse K1 med direkte relation (det manglende indhentes før mødet); de højst 3 første prioriterede forslag i klasse K1/K2 (A-053, A-057)",
+   "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger)",
+   "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt eller afhængighed"
+  ]
+ },
+ "sections": {
+  "handle_first": [
+   {
+    "card_id": "TK-02/lov/L-003",
+    "section": "handle_first",
+    "section_da": "Håndtér først",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kritisk forhold: Lovkrav blokerer en ny aftale.",
+     "Lovkrav skal være opfyldt, før der kan handles.",
+     "Uløst opgave fra mødet 15/9 2026: sende kopi af gyldigt pas eller kørekort (ikke løst)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "history": {
+     "effect": "lifted",
+     "reason": "Uløst opgave fra mødet 15/9 2026: sende kopi af gyldigt pas eller kørekort (ikke løst).",
+     "task_ids": [
+      "TK-02/H2/T2"
+     ],
+     "meeting_id": "TK-02/H2",
+     "date": "2026-09-15",
+     "note_da": "Opgave fra 15/9 2026 ikke løst"
+    },
+    "rank": 1,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "prepare_da": "Indhent før mødet: Gyldig legitimation (pas eller kørekort).",
+    "default_selected": true,
+    "outcome_rank": 1,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [
+      "TK-02/id_document"
+     ],
+     "missing": [
+      "kyc.id_document"
+     ],
+     "decisive_missing": [
+      "kyc.id_document"
+     ],
+     "summary_da": "1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-02/lov/L-003",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-02",
+     "meeting_id": "TK-02/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "legal_check",
+     "domain": "budget",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne samle mit billån og min anden gæld hos jer. Billånet står stadig i både mit og min tidligere ægtefælles navn."
+     },
+     "headline": "Legitimation mangler: ingen ny aftale før kundekendskabet er på plads",
+     "why": "Legitimationsopgaven er ikke afleveret i Samba.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/id_document"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-02/legal/L-003"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "kyc.id_document",
+       "description": "Gyldig legitimation (pas eller kørekort).",
+       "who_can_supply": "customer",
+       "affects": [
+        "Ny aftale"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.L-003",
+       "version": "0.2.0"
+      },
+      {
+       "rule_set": "regelkatalog.L-003",
+       "version": "0.1"
+      }
+     ],
+     "legal": [
+      "TK-02/legal/L-003"
+     ],
+     "observation_kind": "legal_requirement",
+     "facets": [
+      "KYC"
+     ],
+     "customer_need": "En ny aftale forudsætter gyldig legitimation.",
+     "finding": "Der er ikke registreret gyldig legitimation for kunden [verificeres af compliance].",
+     "significance": "Banken kan ikke indgå en ny aftale, før kundekendskabet er opfyldt.",
+     "first_question": "Kan du tage pas eller kørekort med til mødet?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": true,
+      "basis": "Lovkrav blokerer en ny aftale"
+     },
+     "escalation": null,
+     "notes_for_adviser": "Regel L-003 (Hvidvaskloven § 11 (kundekendskabsprocedurer)) er ikke godkendt af Compliance (regelkatalog 0.1-udkast-ikke-godkendt)."
+    }
+   }
+  ],
+  "prioritized": [
+   {
+    "card_id": "TK-02/lov/L-002",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: tilstrækkeligt belyst."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 1,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "default_selected": true,
+    "outcome_rank": 2,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [],
+     "decisive_missing": [],
+     "summary_da": "ingen tal"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-02/lov/L-002",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-02",
+     "meeting_id": "TK-02/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "legal_check",
+     "domain": "budget",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne samle mit billån og min anden gæld hos jer. Billånet står stadig i både mit og min tidligere ægtefælles navn."
+     },
+     "headline": "Kreditværdighedsvurdering er påkrævet før en ny kredit",
+     "why": "Mødeønsket indeholder ønske om kredit eller lån.",
+     "evidence_refs": [
+      {
+       "ref_type": "need",
+       "ref_id": "TK-02/need/samle-gaeld"
+      },
+      {
+       "ref_type": "legal_instance",
+       "ref_id": "TK-02/legal/L-002"
+      }
+     ],
+     "confidence": "sufficient",
+     "missing_fields": [],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.L-002",
+       "version": "0.2.0"
+      },
+      {
+       "rule_set": "regelkatalog.L-002",
+       "version": "0.1"
+      }
+     ],
+     "legal": [
+      "TK-02/legal/L-002"
+     ],
+     "observation_kind": "legal_requirement",
+     "facets": [
+      "KREDIT"
+     ],
+     "customer_need": "Kunden ønsker kredit eller lån.",
+     "finding": "Kreditværdigheden skal vurderes efter bankens regler, uanset beløb. Systemet træffer ingen kreditafgørelse.",
+     "significance": "Uden vurdering kan der ikke indgås en kreditaftale.",
+     "first_question": "Har vi den dokumentation, kreditvurderingen kræver?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null,
+     "notes_for_adviser": "Regel L-002 (Kreditaftaleloven § 7 c; VM-C 1.1.1 og 1.1.8) er ikke godkendt af Compliance (regelkatalog 0.1-udkast-ikke-godkendt)."
+    }
+   },
+   {
+    "card_id": "TK-02/budget/BUD-GAELD",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget.",
+     "Drøftet på mødet 15/9 2026; kunden har selv bedt om emnet igen."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "history": {
+     "effect": "requested_again",
+     "meeting_id": "TK-02/H2",
+     "date": "2026-09-15",
+     "reason": "Drøftet på mødet 15/9 2026; kunden har selv bedt om emnet igen.",
+     "note_da": "Drøftet 15/9 2026, kunden spørger igen"
+    },
+    "rank": 2,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "prepare_da": "Indhent før mødet: Gældsoversigt fra de andre banker (rente, restgæld, løbetid).",
+    "default_selected": true,
+    "outcome_rank": 3,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-02/car_loan_ext",
+      "TK-02/ext_deposits",
+      "TK-02/ext_other_debt",
+      "TK-02/savings_accounts_ext"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "debt.external_other.breakdown"
+     ],
+     "decisive_missing": [
+      "debt.external_other.breakdown"
+     ],
+     "summary_da": "4 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-02/budget/BUD-GAELD",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-02",
+     "meeting_id": "TK-02/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne samle mit billån og min anden gæld hos jer. Billånet står stadig i både mit og min tidligere ægtefælles navn."
+     },
+     "headline": "Kunden har både opsparing og gæld i andre banker",
+     "why": "Ønsket om at samle gæld skal ses sammen med kundens opsparing andre steder.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/ext_deposits"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/ext_other_debt"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/car_loan_ext"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/savings_accounts_ext"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "debt.external_other.breakdown",
+       "description": "Gældsoversigt fra de andre banker (rente, restgæld, løbetid).",
+       "who_can_supply": "customer",
+       "affects": [
+        "Samling af gæld"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-GAELD",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BUDGET",
+      "GAELD"
+     ],
+     "customer_need": "Kunden vil samle sin gæld hos banken.",
+     "finding": "Kunden har 90.320 kr. i indestående i andre banker, heraf 74.000 kr. på opsparingskonti; 49.000 kr. i anden ekstern gæld; billån 24.500 kr. (kundeoplyst). Agenten viser forholdet uden at anbefale indfrielse eller omlægning.",
+     "significance": "Om opsparingen skal bruges til at nedbringe gæld, afhænger af reserve, renter og mål.",
+     "first_question": "Hvilke lån har du, med hvilken rente og restgæld, og hvad er opsparingen øremærket til?",
+     "need_ids": [
+      "TK-02/need/samle-gaeld"
+     ],
+     "amounts": [
+      "TK-02/ext_deposits",
+      "TK-02/ext_other_debt",
+      "TK-02/car_loan_ext",
+      "TK-02/savings_accounts_ext"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-02/budget/BUD-RAAD",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "default_selected": true,
+    "outcome_rank": 4,
+    "data_basis": {
+     "calculated": [
+      "TK-02/calc/budget-raadighed"
+     ],
+     "documented": [],
+     "customer_stated": [
+      "TK-02/fixed_costs_hh",
+      "TK-02/net_income_hh"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "budget.fixed_costs_monthly",
+      "income.net_monthly"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 2 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-02/budget/BUD-RAAD",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-02",
+     "meeting_id": "TK-02/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne samle mit billån og min anden gæld hos jer. Billånet står stadig i både mit og min tidligere ægtefælles navn."
+     },
+     "headline": "Kundens faktiske rådighedsbeløb er 13.568 kr. pr. måned",
+     "why": "Rådighedsbeløbet afgør, hvad kunden kan bære af ydelser og opsparing.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/net_income_hh"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/fixed_costs_hh"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-02/calc/budget-raadighed"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "budget.fixed_costs_monthly",
+       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Kortets sikkerhed"
+       ],
+       "decisive": false
+      },
+      {
+       "field": "income.net_monthly",
+       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Kortets sikkerhed"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-RAAD",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "BUDGET"
+     ],
+     "customer_need": "Rådgivningen skal bygge på, hvad kunden har tilbage hver måned efter faste udgifter.",
+     "finding": "Nettoindkomst 25.200 kr. minus faste udgifter 11.632 kr. giver 13.568 kr. pr. måned (faktisk rådighedsbeløb, ikke det kreditmæssige).",
+     "significance": "Beløbet er grundlaget for opsparing, ydelser og buffer. Det er ikke en kreditvurdering.",
+     "first_question": "Stemmer det, at dine faste udgifter er det beløb, vi har registreret?",
+     "need_ids": [],
+     "amounts": [
+      "TK-02/calc/budget-raadighed"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-02/skat/OPT-07",
+    "section": "prioritized",
+    "section_da": "Prioriterede forslag",
+    "customer_value_class": "K3",
+    "deadline": "2026-12-31",
+    "priority_reasons": [
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+     "Tidspres: frist 2026-12-31.",
+     "Grundlag: betinget."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40,
+      "T": 70
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I"
+     ],
+     "partial_weighted_sum": 22.5,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 4,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Hvis der er tid efter de prioriterede punkter (højst 3 forvalgt, A-057)",
+    "default_selected": false,
+    "outcome_rank": 1,
+    "data_basis": {
+     "calculated": [
+      "TK-02/calc/skat-boerneopsparing"
+     ],
+     "documented": [
+      "TK-02/OPF/child_savings_ytd"
+     ],
+     "customer_stated": [
+      "TK-02/children_home"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "household.children_at_home"
+     ],
+     "decisive_missing": [],
+     "summary_da": "1 beregnet, 1 dokumenteret, 1 kundeoplyst"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-02/skat/OPT-07",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-02",
+     "meeting_id": "TK-02/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "tax",
+     "domain": "tax",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Jeg vil gerne samle mit billån og min anden gæld hos jer. Billånet står stadig i både mit og min tidligere ægtefælles navn."
+     },
+     "headline": "Børneopsparing: skattefrit afkast og årligt indskudsrum",
+     "why": "Husstanden har 1 børn hjemme.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/children_home"
+      },
+      {
+       "ref_type": "calculation",
+       "ref_id": "TK-02/calc/skat-boerneopsparing"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "household.children_at_home",
+       "description": "Oplysningen er kundeoplyst; dokumentation er ikke modtaget.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Kortets sikkerhed"
+       ],
+       "decisive": false
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "tax.OPT-07",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "tax.engine",
+       "version": "0.1.0"
+      },
+      {
+       "rule_set": "skattesatser.2026",
+       "version": "2026-12-07"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "SKAT",
+      "BOERN"
+     ],
+     "customer_need": "Forældre med børn kan spare op med skattefrit afkast til barnet.",
+     "finding": "Der kan indsættes op til 6.000 kr. om året pr. barn, i alt 72.000 kr. Afkastet er skattefrit i bindingsperioden (PBL § 51). Resterende rum i år: 0 kr.",
+     "significance": "Indskuddet tæller med i forældrenes afgiftsfri gavebeløb til barnet. Der må kun være én konto pr. barn.",
+     "first_question": "Har børnene en børneopsparing, og er der indbetalt i år?",
+     "need_ids": [],
+     "amounts": [
+      "TK-02/calc/skat-boerneopsparing"
+     ],
+     "consequence_of_delay": "Årets indskudsrum kan ikke flyttes til næste år.",
+     "deadline": {
+      "basis": "PBL § 51, stk. 3: højst 6.000 kr. pr. kalenderår",
+      "obligated_party": "Kunden",
+      "start_event": "Indkomståret 2026",
+      "start_documented": true,
+      "start_time": "2026-01-01",
+      "calendar": "explicit_date",
+      "duration": null,
+      "last_time": "2026-12-31",
+      "recipient": "Pengeinstitut/pensionsselskab",
+      "form": "Indskud på børneopsparing",
+      "status": "known",
+      "proof_required": "Bankens interne frist for at nå årets indbetaling kan være tidligere [LSB leverer]"
+     },
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null,
+     "notes_for_adviser": "Skatteagenten peger på muligheder; den endelige skattemæssige vurdering foretages ikke af agenten."
+    }
+   }
+  ],
+  "needs_clarification": [
+   {
+    "card_id": "TK-02/budget/BUD-MEDL",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: debt.car_loan.release_agreement.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket).",
+     "Uløst opgave fra mødet 15/9 2026: sende skilsmisseaftale med fordeling af billånet (mangelfuld)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "history": {
+     "effect": "lifted",
+     "reason": "Uløst opgave fra mødet 15/9 2026: sende skilsmisseaftale med fordeling af billånet (mangelfuld).",
+     "task_ids": [
+      "TK-02/H2/T1"
+     ],
+     "meeting_id": "TK-02/H2",
+     "date": "2026-09-15",
+     "note_da": "Opgave fra 15/9 2026 mangelfuld"
+    },
+    "rank": 1,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "prepare_da": "Indhent før mødet: Aftale om frigørelse af medlåntager.",
+    "default_selected": true,
+    "outcome_rank": 5,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-02/OPF/car_loan_co_borrower"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "debt.car_loan.release_agreement"
+     ],
+     "decisive_missing": [
+      "debt.car_loan.release_agreement"
+     ],
+     "summary_da": "1 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-02/budget/BUD-MEDL",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-02",
+     "meeting_id": "TK-02/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne samle mit billån og min anden gæld hos jer. Billånet står stadig i både mit og min tidligere ægtefælles navn."
+     },
+     "headline": "Billånet har en medlåntager (tidligere ægtefælle): hæftelsen skal afklares",
+     "why": "Lånet har to låntagere, og kun den ene er kunde i mødet.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/OPF/car_loan_co_borrower"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "debt.car_loan.release_agreement",
+       "description": "Aftale om frigørelse af medlåntager.",
+       "who_can_supply": "co_owner_or_partner",
+       "affects": [
+        "Flytning af billånet"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-MEDL",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "risk_flag",
+     "facets": [
+      "BUDGET",
+      "GAELD"
+     ],
+     "customer_need": "Kunden vil overtage eller flytte et lån, som en anden også hæfter for.",
+     "finding": "Billånet står også i tidligere ægtefælles navn. Begge låntagere hæfter typisk for hele lånet [verificeres af kredit]. Medlåntagerens data må kun bruges med godkendt adgang.",
+     "significance": "Uden en aftale om frigørelse kan kunden ikke alene flytte lånet.",
+     "first_question": "Er der en aftale om, hvem der overtager billånet, og vil tidligere ægtefælle medvirke?",
+     "need_ids": [],
+     "amounts": [],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Kredit"
+    }
+   },
+   {
+    "card_id": "TK-02/budget/BUD-DOK",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: budget.fixed_costs_breakdown.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 2,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "prioritize",
+    "outcome_da": "Prioritér til mødet",
+    "prepare_da": "Indhent før mødet: Opdeling af faste udgifter (kontoudtog eller Betalingsservice).",
+    "default_selected": true,
+    "outcome_rank": 6,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-02/fixed_costs_hh",
+      "TK-02/rent"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "budget.fixed_costs_breakdown"
+     ],
+     "decisive_missing": [
+      "budget.fixed_costs_breakdown"
+     ],
+     "summary_da": "2 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-02/budget/BUD-DOK",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-02",
+     "meeting_id": "TK-02/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "budget",
+     "domain": "budget",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "[OPFUNDET] Jeg vil gerne samle mit billån og min anden gæld hos jer. Billånet står stadig i både mit og min tidligere ægtefælles navn."
+     },
+     "headline": "Udgifterne er kundeoplyste og skal dokumenteres før en kreditvurdering",
+     "why": "Kreditvurderingen skal bygge på dokumenterede udgifter.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/fixed_costs_hh"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/rent"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "budget.fixed_costs_breakdown",
+       "description": "Opdeling af faste udgifter (kontoudtog eller Betalingsservice).",
+       "who_can_supply": "customer",
+       "affects": [
+        "Rådighedsbeløb",
+        "Kreditvurdering"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "budget.BUD-DOK",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "data_gap",
+     "facets": [
+      "BUDGET",
+      "KREDIT"
+     ],
+     "customer_need": "Et kreditønske forudsætter et dokumenteret budget.",
+     "finding": "Faste udgifter 11.632 kr./md. er oplyst af kunden uden opdeling. Heraf er husleje 7.600 kr.; der er 4.032 kr. til alle andre faste udgifter.",
+     "significance": "Kundens erklæring er ikke nok til kreditværdighedsvurderingen (VM-C 1.3).",
+     "first_question": "Kan du sende et kontoudtog eller din Betalingsservice-oversigt for de seneste tre måneder?",
+     "need_ids": [],
+     "amounts": [
+      "TK-02/fixed_costs_hh",
+      "TK-02/rent"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": null
+    }
+   },
+   {
+    "card_id": "TK-02/need/samle-gaeld/pf/LSB.KREDIT.KASSEKREDIT",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: need.confidence.",
+     "Forslagets status er 'conditional'.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 3,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Når forslagets betingelser er opfyldt: Kreditværdighedsvurdering efter bankens regler, uanset beløb (VM-C 1.1.8). Ingen kreditafgørelse her (R-L04).",
+    "default_selected": false,
+    "outcome_rank": 2,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "need.confidence"
+     ],
+     "decisive_missing": [
+      "need.confidence"
+     ],
+     "summary_da": "1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-02/need/samle-gaeld/pf/LSB.KREDIT.KASSEKREDIT",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-02",
+     "meeting_id": "TK-02/M1",
+     "fictional": true,
+     "card_type": "product_proposal",
+     "source_agent": "product.loans_credit",
+     "created_at": "2026-12-14T06:00:00+00:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "Samle billån og anden gæld hos banken"
+     },
+     "headline": "Forslag: Lønkonto med kredit (kassekredit) (lån til større køb eller uforudset udgift)",
+     "why": "Kassekredit på lønkonto: rente 12,70–19,45 % (ÅOP 14,88–22,82 % ved fuld udnyttelse). Oprettelse 2.500 kr. Renten afhænger af husstandens samlede engagement.",
+     "evidence_refs": [
+      {
+       "ref_type": "need",
+       "ref_id": "TK-02/need/samle-gaeld"
+      },
+      {
+       "ref_type": "card",
+       "ref_id": "TK-02/budget/BUD-GAELD"
+      },
+      {
+       "ref_type": "document",
+       "ref_id": "produktregister/0.2.0-lsbdk-20261207/LSB-RENTE",
+       "source_label": "LSB-RENTE: https://www.lsb.dk/dine-vilkaar/rentelisten (hentet 2026-12-07)",
+       "date": "2026-12-07"
+      },
+      {
+       "ref_type": "document",
+       "ref_id": "produktregister/0.2.0-lsbdk-20261207/LSB-GEB",
+       "source_label": "LSB-GEB: https://www.lsb.dk/dine-vilkaar/gebyrlisten (hentet 2026-12-07)",
+       "date": "2026-12-07"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "need.confidence",
+       "description": "Behovet er 'conditional' hos budget-agenten; se kort TK-02/budget/BUD-GAELD.",
+       "who_can_supply": "bank",
+       "supplier_detail": "fagagent: budget",
+       "affects": [
+        "recommendation_status",
+        "volume"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "product_register",
+       "version": "0.2.0-lsbdk-20261207"
+      }
+     ],
+     "legal": [],
+     "proposal_id": "TK-02/need/samle-gaeld/pf/LSB.KREDIT.KASSEKREDIT",
+     "product_category": "loans_credit",
+     "product_id": "LSB.KREDIT.KASSEKREDIT",
+     "product_name": "Lønkonto med kredit (kassekredit)",
+     "product_register_version": "0.2.0-lsbdk-20261207",
+     "recommendation_status": "conditional",
+     "need_id": "TK-02/need/samle-gaeld",
+     "need_description": "Samle billån og anden gæld hos banken",
+     "need_source_cards": [
+      "TK-02/budget/BUD-GAELD"
+     ],
+     "customer_benefit": "Fleksibel kredit, hvor der kun betales rente af trækket.",
+     "consequence_of_delay": null,
+     "deadline_date": null,
+     "deadline_source": null,
+     "volume": null,
+     "volume_unit": "DKK",
+     "volume_kind": "unknown",
+     "expected_duration": {
+      "value": null,
+      "unit": "years",
+      "basis": "Ukendt: løbetid og brug er ikke afklaret med kunden."
+     },
+     "dependencies": [],
+     "alternatives_or_conflicts": [
+      {
+       "proposal_id": "TK-02/need/samle-gaeld/pf/LSB.LAAN.PRIVAT",
+       "relation": "alternative"
+      }
+     ],
+     "conditions": [
+      "Kreditværdighedsvurdering efter bankens regler, uanset beløb (VM-C 1.1.8). Ingen kreditafgørelse her (R-L04)."
+     ],
+     "notes_for_adviser": "Ukendt: Hvilket engagement giver hvilken sats inden for intervallet (bankens interne prisfastsættelse)."
+    }
+   },
+   {
+    "card_id": "TK-02/need/samle-gaeld/pf/LSB.LAAN.PRIVAT",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K1",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: need.confidence.",
+     "Forslagets status er 'conditional'.",
+     "Kundeværdiklasse K1 (direkte svar på mødeønsket)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 100
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 30.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "rank": 4,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "include_if",
+    "outcome_da": "Medtag, hvis",
+    "condition_da": "Når forslagets betingelser er opfyldt: Formålet med lånet oplyses.; Kreditværdighedsvurdering efter bankens regler, uanset beløb (VM-C 1.1.8). Ingen kreditafgørelse her (R-L04).",
+    "default_selected": false,
+    "outcome_rank": 3,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "need.confidence"
+     ],
+     "decisive_missing": [
+      "need.confidence"
+     ],
+     "summary_da": "1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-02/need/samle-gaeld/pf/LSB.LAAN.PRIVAT",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-02",
+     "meeting_id": "TK-02/M1",
+     "fictional": true,
+     "card_type": "product_proposal",
+     "source_agent": "product.loans_credit",
+     "created_at": "2026-12-14T06:00:00+00:00",
+     "scope": [
+      "household"
+     ],
+     "meeting_request_link": {
+      "relation": "direct",
+      "text": "Samle billån og anden gæld hos banken"
+     },
+     "headline": "Forslag: PrivatLån (lån til større køb eller uforudset udgift)",
+     "why": "Forbrugslån med rente 9,20–13,95 % og ÅOP 12,41–17,86 % (40.000 kr. over 5 år). Etablering 2.500 kr. Ingen kautionist.",
+     "evidence_refs": [
+      {
+       "ref_type": "need",
+       "ref_id": "TK-02/need/samle-gaeld"
+      },
+      {
+       "ref_type": "card",
+       "ref_id": "TK-02/budget/BUD-GAELD"
+      },
+      {
+       "ref_type": "document",
+       "ref_id": "produktregister/0.2.0-lsbdk-20261207/LSB-RENTE",
+       "source_label": "LSB-RENTE: https://www.lsb.dk/dine-vilkaar/rentelisten (hentet 2026-12-07)",
+       "date": "2026-12-07"
+      },
+      {
+       "ref_type": "document",
+       "ref_id": "produktregister/0.2.0-lsbdk-20261207/LSB-GEB",
+       "source_label": "LSB-GEB: https://www.lsb.dk/dine-vilkaar/gebyrlisten (hentet 2026-12-07)",
+       "date": "2026-12-07"
+      }
+     ],
+     "confidence": "conditional",
+     "missing_fields": [
+      {
+       "field": "need.confidence",
+       "description": "Behovet er 'conditional' hos budget-agenten; se kort TK-02/budget/BUD-GAELD.",
+       "who_can_supply": "bank",
+       "supplier_detail": "fagagent: budget",
+       "affects": [
+        "recommendation_status",
+        "volume"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "product_register",
+       "version": "0.2.0-lsbdk-20261207"
+      }
+     ],
+     "legal": [],
+     "proposal_id": "TK-02/need/samle-gaeld/pf/LSB.LAAN.PRIVAT",
+     "product_category": "loans_credit",
+     "product_id": "LSB.LAAN.PRIVAT",
+     "product_name": "PrivatLån",
+     "product_register_version": "0.2.0-lsbdk-20261207",
+     "recommendation_status": "conditional",
+     "need_id": "TK-02/need/samle-gaeld",
+     "need_description": "Samle billån og anden gæld hos banken",
+     "need_source_cards": [
+      "TK-02/budget/BUD-GAELD"
+     ],
+     "customer_benefit": "Finansiering af større køb eller uforudsete udgifter med fast afvikling.",
+     "consequence_of_delay": null,
+     "deadline_date": null,
+     "deadline_source": null,
+     "volume": null,
+     "volume_unit": "DKK",
+     "volume_kind": "unknown",
+     "expected_duration": {
+      "value": null,
+      "unit": "years",
+      "basis": "Ukendt: løbetid og brug er ikke afklaret med kunden."
+     },
+     "dependencies": [],
+     "alternatives_or_conflicts": [
+      {
+       "proposal_id": "TK-02/need/samle-gaeld/pf/LSB.KREDIT.KASSEKREDIT",
+       "relation": "alternative"
+      }
+     ],
+     "conditions": [
+      "Formålet med lånet oplyses.",
+      "Kreditværdighedsvurdering efter bankens regler, uanset beløb (VM-C 1.1.8). Ingen kreditafgørelse her (R-L04)."
+     ],
+     "notes_for_adviser": "Uoverensstemmelser: P-21 kalder produktet 'øvrigt privat-/forbrugslån' og beder om intern bekræftelse (Q-44). lsb.dk har 'PrivatLån' med denne prisliste. Ukendt: Hvad der afgør satsen inden for intervallet."
+    }
+   },
+   {
+    "card_id": "TK-02/pension/PEN-FLERE",
+    "section": "needs_clarification",
+    "section_da": "Kræver afklaring",
+    "customer_value_class": "K3",
+    "deadline": null,
+    "priority_reasons": [
+     "Afgørende mangel: pension.agreement_types.",
+     "Kundeværdiklasse K3 (mulighed eller øvrigt fund).",
+     "Uløst opgave fra mødet 3/11 2025: sende oversigt fra PensionsInfo (ikke løst)."
+    ],
+    "advisory_priority_score": {
+     "score_status": "provisional",
+     "known_subscores": {
+      "K": 40
+     },
+     "missing_criteria": [
+      "O",
+      "S",
+      "F",
+      "I",
+      "T"
+     ],
+     "partial_weighted_sum": 12.0,
+     "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
+    },
+    "business_value": {
+     "score": null,
+     "status": "unknown",
+     "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "history": {
+     "effect": "lifted",
+     "reason": "Uløst opgave fra mødet 3/11 2025: sende oversigt fra PensionsInfo (ikke løst).",
+     "task_ids": [
+      "TK-02/H1/T1"
+     ],
+     "meeting_id": "TK-02/H1",
+     "date": "2025-11-03",
+     "note_da": "Opgave fra 3/11 2025 ikke løst"
+    },
+    "rank": 5,
+    "depends_on": [],
+    "prerequisite_for": [],
+    "outcome": "omit",
+    "outcome_da": "Udelad fra overblikket",
+    "omit_reason_da": "Mulighed eller fund uden relation til mødeønsket og uden frist, risiko eller lovkrav. Rådgiveren kan tage det med.",
+    "default_selected": false,
+    "outcome_rank": 1,
+    "data_basis": {
+     "calculated": [],
+     "documented": [],
+     "customer_stated": [
+      "TK-02/pension_count",
+      "TK-02/pension_value"
+     ],
+     "assumed": [],
+     "other": [],
+     "missing": [
+      "pension.agreement_types"
+     ],
+     "decisive_missing": [
+      "pension.agreement_types"
+     ],
+     "summary_da": "2 kundeoplyst, 1 afgørende mangler"
+    },
+    "card": {
+     "contract_version": "2.0",
+     "card_id": "TK-02/pension/PEN-FLERE",
+     "card_version": 1,
+     "supersedes": null,
+     "customer_case_id": "TK-02",
+     "meeting_id": "TK-02/M1",
+     "fictional": true,
+     "card_type": "observation",
+     "source_agent": "pension",
+     "domain": "pension",
+     "created_at": "2026-12-14T07:00:00+01:00",
+     "scope": [
+      "person:kunde"
+     ],
+     "meeting_request_link": {
+      "relation": "indirect",
+      "text": "[OPFUNDET] Jeg vil gerne samle mit billån og min anden gæld hos jer. Billånet står stadig i både mit og min tidligere ægtefælles navn."
+     },
+     "headline": "3 pensionsordninger (289.300 kr.): samling kan ikke vurderes endnu",
+     "why": "Kunden har 3 ordninger uden kendt type.",
+     "evidence_refs": [
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/pension_count"
+      },
+      {
+       "ref_type": "information",
+       "ref_id": "TK-02/pension_value"
+      }
+     ],
+     "confidence": "unresolved",
+     "missing_fields": [
+      {
+       "field": "pension.agreement_types",
+       "description": "Type, udbyder, omkostninger og dækninger pr. ordning.",
+       "who_can_supply": "customer",
+       "affects": [
+        "Samling af ordninger"
+       ],
+       "decisive": true
+      }
+     ],
+     "assumptions": [],
+     "rule_versions": [
+      {
+       "rule_set": "pension.PEN-FLERE",
+       "version": "0.2.0"
+      }
+     ],
+     "legal": [],
+     "observation_kind": "finding",
+     "facets": [
+      "PENSION"
+     ],
+     "customer_need": "Kunden har flere ordninger, som kan have forskellige omkostninger og dækninger.",
+     "finding": "3 pensionsordninger på i alt 289.300 kr. (kundeoplyst). Type, udbyder, omkostninger og forsikringsdækninger mangler, så det kan ikke vurderes, om de bør samles.",
+     "significance": "En samling kan koste dækninger eller garantier; det kræver ordningernes vilkår.",
+     "first_question": "Må vi se dine pensionsordninger i PensionsInfo?",
+     "need_ids": [],
+     "amounts": [
+      "TK-02/pension_count",
+      "TK-02/pension_value"
+     ],
+     "consequence_of_delay": null,
+     "deadline": null,
+     "critical_flag": {
+      "is_critical": false,
+      "basis": null
+     },
+     "escalation": "Pension"
+    }
+   }
+  ]
+ },
+ "section_order": [
+  "handle_first",
+  "prioritized",
+  "needs_clarification"
+ ],
+ "section_labels": {
+  "handle_first": "Håndtér først",
+  "prioritized": "Prioriterede forslag",
+  "needs_clarification": "Kræver afklaring"
+ },
+ "outcome_order": [
+  "prioritize",
+  "include_if",
+  "omit"
+ ],
+ "outcome_labels": {
+  "prioritize": "Prioritér til mødet",
+  "include_if": "Medtag, hvis",
+  "omit": "Udelad fra overblikket"
+ },
+ "outdated_information": [],
+ "document_checklist": [
+  {
+   "field": "budget.fixed_costs_breakdown",
+   "description": "Opdeling af faste udgifter (kontoudtog eller Betalingsservice).",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-02/budget/BUD-DOK"
+   ]
+  },
+  {
+   "field": "debt.car_loan.release_agreement",
+   "description": "Aftale om frigørelse af medlåntager.",
+   "who_can_supply": "co_owner_or_partner",
+   "card_ids": [
+    "TK-02/budget/BUD-MEDL"
+   ]
+  },
+  {
+   "field": "debt.external_other.breakdown",
+   "description": "Gældsoversigt fra de andre banker (rente, restgæld, løbetid).",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-02/budget/BUD-GAELD"
+   ]
+  },
+  {
+   "field": "kyc.id_document",
+   "description": "Gyldig legitimation (pas eller kørekort).",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-02/lov/L-003"
+   ]
+  },
+  {
+   "field": "need.confidence",
+   "description": "Behovet er 'conditional' hos budget-agenten; se kort TK-02/budget/BUD-GAELD.",
+   "who_can_supply": "bank",
+   "card_ids": [
+    "TK-02/need/samle-gaeld/pf/LSB.LAAN.PRIVAT",
+    "TK-02/need/samle-gaeld/pf/LSB.KREDIT.KASSEKREDIT"
+   ]
+  },
+  {
+   "field": "pension.agreement_types",
+   "description": "Type, udbyder, omkostninger og dækninger pr. ordning.",
+   "who_can_supply": "customer",
+   "card_ids": [
+    "TK-02/pension/PEN-FLERE"
+   ]
+  }
+ ],
+ "needs": [
+  {
+   "record_type": "need",
+   "contract_version": "2.0",
+   "need_id": "TK-02/need/samle-gaeld",
+   "customer_case_id": "TK-02",
+   "fictional": true,
+   "source_agent": "budget",
+   "description": "Samle billån og anden gæld hos banken",
+   "basis": "meeting_request",
+   "evidence_refs": [
+    {
+     "ref_type": "card",
+     "ref_id": "TK-02/budget/BUD-GAELD"
+    }
+   ],
+   "documented_by_cards": [
+    "TK-02/budget/BUD-GAELD"
+   ],
+   "consequence_of_inaction": null,
+   "deadline_date": null,
+   "candidate_categories": [
+    "loans_credit"
+   ],
+   "confidence": "conditional",
+   "related_needs": []
+  }
+ ],
+ "calculations": [
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-02/calc/budget-raadighed",
+   "customer_case_id": "TK-02",
+   "fictional": true,
+   "engine": "budget.disposable_actual",
+   "engine_version": "0.3.0",
+   "formula_ref": "BUD §5 / VM-C 1.2",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-02/net_income_hh",
+    "TK-02/fixed_costs_hh"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 13568,
+    "unit": "DKK/month"
+   },
+   "result_status": "calculated",
+   "expression": "25.200 − 11.632 = 13.568 kr. pr. måned"
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-02/calc/inv-aktieandel",
+   "customer_case_id": "TK-02",
+   "fictional": true,
+   "engine": "investment.look_through",
+   "engine_version": "0.3.0",
+   "formula_ref": "INV §6 ANDEL",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-02/pos_K007-E_IE00B4WXJJ64"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 0,
+    "unit": "percent"
+   },
+   "result_status": "calculated",
+   "expression": "14.700 × 0 % = 0 DKK. Ud af 14.700 DKK er det 0 %."
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-02/calc/inv-profilafvigelse",
+   "customer_case_id": "TK-02",
+   "fictional": true,
+   "engine": "investment.profile_gap",
+   "engine_version": "0.3.0",
+   "formula_ref": "INV §6 ANDEL",
+   "scenario_id": "basis",
+   "inputs": [
+    "TK-02/pos_K007-E_IE00B4WXJJ64",
+    "TK-02/profile"
+   ],
+   "parameters": [
+    "A-052"
+   ],
+   "result": {
+    "value": 0,
+    "unit": "percentage_points"
+   },
+   "result_status": "calculated",
+   "expression": "0 % mod Lav 0–30 %: 0 procentpoint inden for rammen."
+  },
+  {
+   "record_type": "calculation",
+   "contract_version": "2.0",
+   "calc_id": "TK-02/calc/skat-boerneopsparing",
+   "customer_case_id": "TK-02",
+   "fictional": true,
+   "engine": "tax.child_savings_room",
+   "engine_version": "0.3.0",
+   "formula_ref": "VM-F §7.4",
+   "scenario_id": "indkomstaar-2026",
+   "inputs": [
+    "TK-02/children_home",
+    "TK-02/OPF/child_savings_ytd"
+   ],
+   "parameters": [],
+   "result": {
+    "value": 0,
+    "unit": "DKK"
+   },
+   "result_status": "calculated",
+   "expression": "min(6.000 − 6.000; 72.000 − 42.000) = 0 · Kilder: S-02, S-04, S-13, S-19"
+  }
+ ],
+ "legal_instances": [
+  {
+   "record_type": "legal_instance",
+   "contract_version": "2.0",
+   "legal_instance_id": "TK-02/legal/L-002",
+   "rule_id": "L-002",
+   "rule_version": "0.1",
+   "catalogue_version": "0.1-udkast-ikke-godkendt",
+   "customer_case_id": "TK-02",
+   "fictional": true,
+   "status": "current",
+   "trigger_evidence": [
+    {
+     "ref_type": "need",
+     "ref_id": "TK-02/need/samle-gaeld"
+    }
+   ],
+   "deadline": null,
+   "action": "Kreditværdighedsvurdering efter bankens regler, uanset beløb. Systemet træffer ingen kreditafgørelse (R-L04).",
+   "display": "show"
+  },
+  {
+   "record_type": "legal_instance",
+   "contract_version": "2.0",
+   "legal_instance_id": "TK-02/legal/L-003",
+   "rule_id": "L-003",
+   "rule_version": "0.1",
+   "catalogue_version": "0.1-udkast-ikke-godkendt",
+   "customer_case_id": "TK-02",
+   "fictional": true,
+   "status": "unresolved",
+   "trigger_evidence": [
+    {
+     "ref_type": "information",
+     "ref_id": "TK-02/id_document"
+    }
+   ],
+   "deadline": null,
+   "action": "Indhent gyldig legitimation, før en ny aftale indgås.",
+   "display": "show",
+   "missing_fields": [
+    {
+     "field": "kyc.id_document",
+     "description": "Gyldig legitimation (pas eller kørekort).",
+     "who_can_supply": "customer",
+     "affects": [
+      "Ny aftale"
+     ],
+     "decisive": true
+    }
+   ]
+  }
+ ],
+ "product_screening": [
+  {
+   "need_id": "TK-02/need/samle-gaeld",
+   "product_id": "LSB.LAAN.PRIVAT",
+   "outcome": "proposed",
+   "reasons": []
+  },
+  {
+   "need_id": "TK-02/need/samle-gaeld",
+   "product_id": "LSB.KREDIT.KASSEKREDIT",
+   "outcome": "proposed",
+   "reasons": []
+  }
+ ],
+ "quality_log": [
+  {
+   "card_id": "TK-02/budget/BUD-RAAD",
+   "check": "confidence",
+   "action": "sufficient → conditional",
+   "reason": "input er kundeoplyst: budget.fixed_costs_monthly, income.net_monthly"
+  },
+  {
+   "card_id": "TK-02/skat/OPT-07",
+   "check": "confidence",
+   "action": "sufficient → conditional",
+   "reason": "input er kundeoplyst: household.children_at_home"
+  },
+  {
+   "card_id": "TK-02/lov/L-003",
+   "check": "relation",
+   "action": "indirect → direct"
+  }
+ ],
+ "trace": [
+  {
+   "step": "moedeindgang",
+   "version": "0.1.0",
+   "direct_topics": [
+    "budget"
+   ],
+   "derived_topics": [
+    "pension"
+   ]
+  },
+  {
+   "step": "agent.budget",
+   "version": "0.2.0",
+   "cards": 4,
+   "needs": 1
+  },
+  {
+   "step": "agent.housing",
+   "version": "0.2.0",
+   "cards": 0,
+   "needs": 0
+  },
+  {
+   "step": "agent.pension",
+   "version": "0.2.0",
+   "cards": 1,
+   "needs": 0
+  },
+  {
+   "step": "agent.investment",
+   "version": "0.2.0",
+   "cards": 0,
+   "needs": 0
+  },
+  {
+   "step": "agent.tax",
+   "version": "0.1.0",
+   "cards": 1
+  },
+  {
+   "step": "bankprodukt",
+   "register_version": "0.2.0-lsbdk-20261207",
+   "proposals": 2
+  },
+  {
+   "step": "lovkontrol",
+   "catalogue": "0.1-udkast-ikke-godkendt",
+   "instances": 2
+  },
+  {
+   "step": "moedehistorik",
+   "version": "0.1.0",
+   "meetings": 2,
+   "followup_cards": 0
+  },
+  {
+   "step": "kvalitetsport",
+   "version": "0.1.0",
+   "in": 10,
+   "out": 10,
+   "withheld": 0
+  },
+  {
+   "step": "prioritering",
+   "version": "0.3.0",
+   "parameters": "A-053 (foreløbig)"
+  }
+ ],
+ "content_hash": "030c49215e3e30e8"
+}

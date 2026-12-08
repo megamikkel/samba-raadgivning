@@ -9,11 +9,12 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from .core import Parameters, Result, kr, pct, unknown
+from .core import Parameters, Result, kr, pct, unknown, sikker
 
 HUNDRED = Decimal(100)
 
 
+@sikker("DKK")
 def seller_net(price: Decimal | None, redemption: Decimal | None, costs: Decimal | None, label: str = "pris") -> Result:
     miss = [n for n, v in [(label, price), ("indfrielse", redemption), ("salgsomkostninger", costs)] if v is None]
     if miss:
@@ -22,6 +23,7 @@ def seller_net(price: Decimal | None, redemption: Decimal | None, costs: Decimal
     return Result(v, "DKK", expression=f"{kr(price)} − {kr(redemption)} − {kr(costs)} = {kr(v)} kr. (før refusion, skat, tilbagehold og udeladte poster)")
 
 
+@sikker("DKK")
 def stressed_net(asking_price: Decimal | None, property_type: str, redemption: Decimal | None, costs: Decimal | None,
                  control_valuation: Decimal | None = None, params: Parameters | None = None) -> Result:
     p = params or Parameters()
@@ -51,6 +53,7 @@ class ProceedsEvidence:
     release_voucher: dict | None = None      # Bolig Support: samme felter
 
 
+@sikker("DKK")
 def proceeds_status(ev: ProceedsEvidence) -> Result:
     """Provenustatus og disponibelt beløb efter D-15 (A-024)."""
     need = ("amount", "booking_date", "receiving_account")
@@ -68,6 +71,7 @@ def proceeds_status(ev: ProceedsEvidence) -> Result:
     return r
 
 
+@sikker("DKK")
 def build_buffer(category: str | None, basis_amount: Decimal | None, params: Parameters | None = None) -> Result:
     """Intern byggebuffer: vis altid procent og grundlag; uden kategori eller grundlag beregnes intet."""
     p = params or Parameters()
@@ -75,7 +79,12 @@ def build_buffer(category: str | None, basis_amount: Decimal | None, params: Par
         r = unknown("DKK", [n for n, v in [("projektkategori", category), ("beregningsgrundlag", basis_amount)] if v is None])
         r.parameters = ["A-022"]
         return r
-    rule = p.get("A-022", category)
+    try:
+        rule = p.get("A-022", category)
+    except KeyError:  # F-006 / RT-11
+        r = unknown("DKK", [f"projektkategori '{category}' findes ikke i A-022 [LSB leverer]"])
+        r.parameters = ["A-022"]
+        return r
     pc = Decimal(rule["pct"])
     v = basis_amount * pc / HUNDRED
     word = "mindst " if rule["minimum"] else ""
@@ -84,6 +93,7 @@ def build_buffer(category: str | None, basis_amount: Decimal | None, params: Par
                   details={"pct": pc, "basis": rule["basis"], "frame": basis_amount + v, "minimum": rule["minimum"]})
 
 
+@sikker("boolean")
 def expert_required(contract_sum: Decimal | None, params: Parameters | None = None) -> Result:
     """Byggesagkyndig ved om-/tilbygning over grænsen. Præcis på grænsen: intet automatisk udfald (R-B09)."""
     p = params or Parameters()
@@ -98,6 +108,7 @@ def expert_required(contract_sum: Decimal | None, params: Parameters | None = No
                   expression=f"{kr(contract_sum)} kr. {'>' if contract_sum > t else '<'} {kr(t)} kr.")
 
 
+@sikker("DKK")
 def payment_scenarios(price: Decimal | None, balance: Decimal | None, own_payment: Decimal | None) -> Result:
     """Egenbetaling / fuld lånefinansiering / kombination (ingen kreditafgørelse, R-L04)."""
     if price is None or balance is None:
@@ -112,6 +123,7 @@ def payment_scenarios(price: Decimal | None, balance: Decimal | None, own_paymen
                              + (f"; kombination med {kr(own_payment)} kr.: rest {kr(d['combination_rest'])} kr., saldo tilbage {kr(d['combination_balance_left'])} kr." if own_payment is not None else ""))
 
 
+@sikker("days")
 def overlap_days(takeover_new: date | None, takeover_sold: date | None) -> Result:
     if takeover_new is None or takeover_sold is None:
         return unknown("days", ["overtagelsesdatoer"])
@@ -119,6 +131,7 @@ def overlap_days(takeover_new: date | None, takeover_sold: date | None) -> Resul
     return Result(v, "days", expression=f"{takeover_new.isoformat()} → {takeover_sold.isoformat()} = {v} dage")
 
 
+@sikker("DKK")
 def buyer_cash_need(costs: dict[str, Decimal | None], loan_net: Decimal | None,
                     assumed_debt: Decimal | None = Decimal(0), already_paid: Decimal | None = Decimal(0)) -> Result:
     """Købers kontantbehov (BOL §5 pkt. 1): købesum + afgifter/omkostninger/arbejder − lånets nettoudbetaling
@@ -132,6 +145,7 @@ def buyer_cash_need(costs: dict[str, Decimal | None], loan_net: Decimal | None,
     return Result(v, "DKK", expression=f"{' + '.join(kr(x) for x in costs.values())} − lån {kr(loan_net)} − overtaget gæld {kr(assumed_debt)} − betalt {kr(already_paid)} = {kr(v)} kr. (foreløbig)")
 
 
+@sikker("DKK")
 def proceeds_split(final_proceeds: Decimal | None, documented_released: Decimal | None) -> Result:
     """Delvis frigivelse: kun dokumenteret frigivet er disponibelt; resten er 'tilbageholdt – ikke disponibelt'."""
     if final_proceeds is None:
@@ -143,6 +157,7 @@ def proceeds_split(final_proceeds: Decimal | None, documented_released: Decimal 
                   details={"available": released, "retained_not_available": retained})
 
 
+@sikker("DKK")
 def interim_financing(start_balance: Decimal | None, flows: list[tuple[date, Decimal | None, str]]) -> Result:
     """Mellemfinansiering (BOL §5 pkt. 3): saldo efter hver dateret kontantstrøm. Største negative saldo = muligt trækbehov."""
     if start_balance is None or any(a is None for _, a, _ in flows):

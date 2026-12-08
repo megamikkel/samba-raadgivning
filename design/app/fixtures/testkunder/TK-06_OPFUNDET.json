@@ -1,0 +1,1899 @@
+{
+  "testkunde_id": "TK-06",
+  "title": "Køb før salg med betinget salgsaftale",
+  "status": "UDKAST – ikke godkendt",
+  "fictional": true,
+  "dataset": {
+    "source_id": null,
+    "note": "[OPFUNDET] Hele testkunden er opfundet. Ingen række i P-23.",
+    "as_of": "2026-12-07"
+  },
+  "meeting": {
+    "meeting_id": "TK-06/M1",
+    "date": "2026-12-09",
+    "request_text": "[OPFUNDET] Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger.",
+    "invented": true
+  },
+  "purpose": "Tester boligagentens kerne: køb før salg, provenustatus (forventet/aftalt-betinget/disponibelt), stresstest, fortrydelsesfrist med dokumenteret start, frist uden dokumenteret start, deponering, dobbelt boligøkonomi, manglende dokumenter og overlevering til budget.",
+  "agents_tested": [
+    "housing",
+    "budget",
+    "product.loans_credit",
+    "legal_check"
+  ],
+  "invented_fields": [
+    {
+      "info_id": "TK-06/OPF/meeting_request",
+      "why": "Mødeønsket er udgangspunktet (D-01)."
+    },
+    {
+      "info_id": "TK-06/OPF/birth_year_a",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/civil_status_a",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/birth_year_b",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/civil_status_b",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/children_home",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/gross_a",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/net_a",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/gross_b",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/net_b",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/fixed_costs_now",
+      "why": "Faste udgifter i dag, inkl. nuværende bolig."
+    },
+    {
+      "info_id": "TK-06/OPF/housing_costs_now",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/savings_joint",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/current_type",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/asking_price",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/sale_agreed_price",
+      "why": "Flueben på Samba-opgaven 'Upload salgsaftale' 5/12."
+    },
+    {
+      "info_id": "TK-06/OPF/sale_condition",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/sale_buyer_signed",
+      "why": "Købers underskriftsdato står ikke i den modtagne aftale. Tester R-K05: ingen slutdato uden dokumenteret start."
+    },
+    {
+      "info_id": "TK-06/OPF/sale_takeover",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/mortgage_now",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/bankloan_now",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/redemption_offer",
+      "why": "Indfrielsestilbud mangler. Indfrielsesbeløbet afhænger af kurs."
+    },
+    {
+      "info_id": "TK-06/OPF/sale_costs",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/new_type",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/purchase_price",
+      "why": "Flueben på Samba-opgaven 'Upload købsaftale' 4/12."
+    },
+    {
+      "info_id": "TK-06/OPF/purchase_start_event",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/purchase_start_time",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/deposit_due",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/purchase_takeover",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/prelim_financing",
+      "why": "Bankens beregning før købet. Ikke en bevilling."
+    },
+    {
+      "info_id": "TK-06/OPF/condition_report",
+      "why": "[OPFUNDET] Hele testkunden er opfundet (godkendt af projektejeren 7/12)."
+    },
+    {
+      "info_id": "TK-06/OPF/el_report",
+      "why": "Elinstallationsrapport ikke uploadet; Samba-opgaven er ikke afkrydset."
+    },
+    {
+      "info_id": "TK-06/OPF/ownership_insurance",
+      "why": "Tilbud på ejerskifteforsikring mangler."
+    },
+    {
+      "info_id": "TK-06/OPF/land_register",
+      "why": "Tingbogsattest for det nye hus mangler."
+    },
+    {
+      "info_id": "TK-06/OPF/loan_approval",
+      "why": "Ingen bevilling eller lånetilbud endnu."
+    },
+    {
+      "info_id": "TK-06/OPF/new_costs",
+      "why": "Ydelse og drift for det nye hus mangler (boligagenten spørger budget)."
+    },
+    {
+      "info_id": "TK-06/OPF/tax_municipality_rate_a",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/tax_church_rate_a",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/tax_church_member_a",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/pension_employer_a",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/pension_rate_a",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/aldersopsparing_ytd_a",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/within_7y_a",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/net_capital_income_a",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/share_income_ytd_a",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/share_income_next_year_a",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/interest_a",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/gift_planned",
+      "why": "Forældre hjælper med udbetalingen: tester gave pr. giver (VM-F §6.2) og gave/lån-afklaring (VM-C 1.4)."
+    },
+    {
+      "info_id": "TK-06/OPF/child_savings_ytd",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/child_savings_total",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/tax_municipality_rate_b",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/tax_church_rate_b",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/tax_church_member_b",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/pension_employer_b",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/pension_rate_b",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/aldersopsparing_ytd_b",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/within_7y_b",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/net_capital_income_b",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/share_income_ytd_b",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/share_income_next_year_b",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    },
+    {
+      "info_id": "TK-06/OPF/interest_b",
+      "why": "Skattefelt til skatteagenten (PR #1). Findes ikke i datasættet."
+    }
+  ],
+  "information": [
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/meeting_request",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "meeting.request_text",
+      "subject": "household",
+      "value": "Vi har købt hus og solgt vores lejlighed med forbehold. Vi skal have styr på finansieringen, udbetalingen og perioden med to boliger.",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "samba_meeting_request",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/birth_year_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "person.birth_year",
+      "subject": "person:a",
+      "value": 1988,
+      "unit": "year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundeoplysning"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/civil_status_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "person.civil_status",
+      "subject": "person:a",
+      "value": "Gift",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundeoplysning"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/birth_year_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "person.birth_year",
+      "subject": "person:b",
+      "value": 1990,
+      "unit": "year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundeoplysning"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/civil_status_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "person.civil_status",
+      "subject": "person:b",
+      "value": "Gift",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundeoplysning"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/children_home",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "household.children_at_home",
+      "subject": "household",
+      "value": 1,
+      "unit": "count",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundeoplysning"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/gross_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "income.gross_monthly",
+      "subject": "person:a",
+      "value": 41500,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:LOEN-a-2026-11",
+        "document_type": "[OPFUNDET] Lønseddel",
+        "issuer": "Arbejdsgiver (fiktiv)",
+        "document_date": "2026-11-30"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/net_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "income.net_monthly",
+      "subject": "person:a",
+      "value": 27400,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:LOEN-a-2026-11",
+        "document_type": "[OPFUNDET] Lønseddel",
+        "issuer": "Arbejdsgiver (fiktiv)",
+        "document_date": "2026-11-30"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented",
+      "amount_details": {
+        "gross_net": "net"
+      }
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/gross_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "income.gross_monthly",
+      "subject": "person:b",
+      "value": 35200,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:LOEN-b-2026-11",
+        "document_type": "[OPFUNDET] Lønseddel",
+        "issuer": "Arbejdsgiver (fiktiv)",
+        "document_date": "2026-11-30"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/net_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "income.net_monthly",
+      "subject": "person:b",
+      "value": 23800,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:LOEN-b-2026-11",
+        "document_type": "[OPFUNDET] Lønseddel",
+        "issuer": "Arbejdsgiver (fiktiv)",
+        "document_date": "2026-11-30"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented",
+      "amount_details": {
+        "gross_net": "net"
+      },
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/fixed_costs_now",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "budget.fixed_costs_monthly",
+      "subject": "household",
+      "value": 21500,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens budget"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/housing_costs_now",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "budget.housing_costs_monthly",
+      "subject": "property:nuvaerende",
+      "value": 9800,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens budget"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/savings_joint",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "savings.balance",
+      "subject": "account:faelles-opsparing",
+      "value": 180000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-06:KONTI",
+        "document_type": "[OPFUNDET] Kontooversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented",
+      "amount_details": {
+        "placement": "free"
+      }
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/current_type",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.property_type",
+      "subject": "property:nuvaerende",
+      "value": "Ejerlejlighed",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundeoplysning"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/asking_price",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.asking_price",
+      "subject": "property:nuvaerende",
+      "value": 2995000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:SALGSOPSTILLING-NUV",
+        "document_type": "[OPFUNDET] Salgsopstilling",
+        "issuer": "Ejendomsmægler (fiktiv)",
+        "document_date": "2026-10-15"
+      },
+      "received_at": "2026-10-20T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/sale_agreed_price",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.agreed_price",
+      "subject": "property:nuvaerende",
+      "value": 2900000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:SALGSAFTALE-NUV",
+        "document_type": "[OPFUNDET] Købsaftale (salg), underskrevet af sælgerne",
+        "issuer": "Ejendomsmægler (fiktiv)",
+        "document_date": "2026-12-04"
+      },
+      "received_at": "2026-12-05T09:00:00+01:00",
+      "status": "documented",
+      "amount_details": {
+        "proceeds_status": "agreed_conditional"
+      }
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/sale_condition",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.sale_agreement.condition",
+      "subject": "property:nuvaerende",
+      "value": "Købers finansieringsforbehold: 10 hverdage fra købers underskrift",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:SALGSAFTALE-NUV",
+        "document_type": "[OPFUNDET] Købsaftale (salg)",
+        "issuer": "Ejendomsmægler (fiktiv)",
+        "document_date": "2026-12-04"
+      },
+      "received_at": "2026-12-05T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/sale_buyer_signed",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.sale_agreement.buyer_signature_date",
+      "subject": "property:nuvaerende",
+      "value": null,
+      "unit": "date",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "samba_meeting_request",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "missing"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/sale_takeover",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.sale_agreement.takeover_date",
+      "subject": "property:nuvaerende",
+      "value": "2027-04-01",
+      "unit": "date",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:SALGSAFTALE-NUV",
+        "document_type": "[OPFUNDET] Købsaftale (salg)",
+        "issuer": "Ejendomsmægler (fiktiv)",
+        "document_date": "2026-12-04"
+      },
+      "received_at": "2026-12-05T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/mortgage_now",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.mortgage.balance",
+      "subject": "agreement:realkredit-nuv",
+      "value": 1650000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-06:LAAN-NUV",
+        "document_type": "[OPFUNDET] Lånoversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/bankloan_now",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "debt.bank_loan.balance",
+      "subject": "agreement:banklaan-nuv",
+      "value": 120000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-06:LAAN-NUV",
+        "document_type": "[OPFUNDET] Lånoversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/redemption_offer",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.redemption_estimate",
+      "subject": "agreement:realkredit-nuv",
+      "value": null,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "samba_meeting_request",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "missing"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/sale_costs",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.sale_costs",
+      "subject": "property:nuvaerende",
+      "value": 85000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Mæglers salgsbudget, oplyst af kunden"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/new_type",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.property_type",
+      "subject": "property:nyt",
+      "value": "Parcelhus",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundeoplysning"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/purchase_price",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.agreed_price",
+      "subject": "property:nyt",
+      "value": 4250000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:KOEBSAFTALE-NYT",
+        "document_type": "[OPFUNDET] Købsaftale (køb)",
+        "issuer": "Ejendomsmægler (fiktiv)",
+        "document_date": "2026-12-03"
+      },
+      "received_at": "2026-12-04T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/purchase_start_event",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.purchase_agreement.start_event",
+      "subject": "property:nyt",
+      "value": "Købers kundskab om sælgers accept (mail fra mægler)",
+      "unit": "text",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:MAIL-ACCEPT",
+        "document_type": "[OPFUNDET] Mail fra ejendomsmægler",
+        "issuer": "Ejendomsmægler (fiktiv)",
+        "document_date": "2026-12-03"
+      },
+      "received_at": "2026-12-04T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/purchase_start_time",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.purchase_agreement.start_time",
+      "subject": "property:nyt",
+      "value": "2026-12-03T17:42:00+01:00",
+      "unit": "datetime",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:MAIL-ACCEPT",
+        "document_type": "[OPFUNDET] Mail fra ejendomsmægler",
+        "issuer": "Ejendomsmægler (fiktiv)",
+        "document_date": "2026-12-03"
+      },
+      "received_at": "2026-12-04T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/deposit_due",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.purchase_agreement.deposit",
+      "subject": "property:nyt",
+      "value": {
+        "amount": 212500,
+        "due_date": "2026-12-18"
+      },
+      "unit": "object",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:KOEBSAFTALE-NYT",
+        "document_type": "[OPFUNDET] Købsaftale (køb), § 4 udbetaling/deponering",
+        "issuer": "Ejendomsmægler (fiktiv)",
+        "document_date": "2026-12-03"
+      },
+      "received_at": "2026-12-04T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/purchase_takeover",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.purchase_agreement.takeover_date",
+      "subject": "property:nyt",
+      "value": "2027-03-01",
+      "unit": "date",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:KOEBSAFTALE-NYT",
+        "document_type": "[OPFUNDET] Købsaftale (køb)",
+        "issuer": "Ejendomsmægler (fiktiv)",
+        "document_date": "2026-12-03"
+      },
+      "received_at": "2026-12-04T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/prelim_financing",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.financing.preliminary_mortgage",
+      "subject": "property:nyt",
+      "value": 3400000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-06:FIN-BEREGNING",
+        "document_type": "[OPFUNDET] Foreløbig finansieringsberegning (ikke bevilling)",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-11-20"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/condition_report",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.document.condition_report",
+      "subject": "property:nyt",
+      "value": true,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:TILSTANDSRAPPORT",
+        "document_type": "[OPFUNDET] Tilstandsrapport",
+        "issuer": "Bygningssagkyndig (fiktiv)",
+        "document_date": "2026-09-12"
+      },
+      "received_at": "2026-12-04T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/el_report",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.document.electrical_report",
+      "subject": "property:nyt",
+      "value": null,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "samba_meeting_request",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "missing"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/ownership_insurance",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.document.ownership_insurance_offer",
+      "subject": "property:nyt",
+      "value": null,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "samba_meeting_request",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "missing"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/land_register",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.document.land_register_extract",
+      "subject": "property:nyt",
+      "value": null,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "samba_meeting_request",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "missing"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/loan_approval",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "housing.financing.approval",
+      "subject": "property:nyt",
+      "value": null,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "samba_meeting_request",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "missing"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/new_costs",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "budget.housing_costs_new_monthly",
+      "subject": "household",
+      "value": null,
+      "unit": "DKK/month",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "samba_meeting_request",
+        "document_type": "[OPFUNDET] til testkunden – findes ikke i datasættet"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "missing"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/tax_municipality_rate_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.municipality_rate",
+      "subject": "person:a",
+      "value": 24.4,
+      "unit": "percent",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/tax_church_rate_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.church_rate",
+      "subject": "person:a",
+      "value": 0.7,
+      "unit": "percent",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/tax_church_member_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.church_member",
+      "subject": "person:a",
+      "value": true,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/pension_employer_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "pension.employer_contribution_yearly",
+      "subject": "person:a",
+      "value": 39840,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/pension_rate_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "pension.rate_contribution_yearly",
+      "subject": "person:a",
+      "value": {
+        "employer": 39840,
+        "private": 0
+      },
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/aldersopsparing_ytd_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "pension.aldersopsparing_contribution_ytd",
+      "subject": "person:a",
+      "value": 0,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens oplysning om indbetalinger i 2026"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/within_7y_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "pension.within_7_years_of_state_pension_age",
+      "subject": "person:a",
+      "value": false,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens PensionsInfo-udskrift"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/net_capital_income_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.net_capital_income",
+      "subject": "person:a",
+      "value": -26000,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/share_income_ytd_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.share_income_ytd",
+      "subject": "person:a",
+      "value": 0,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-06:AKTIEINDKOMST-2026",
+        "document_type": "[OPFUNDET] Oversigt over aktieindkomst i egen bank 2026",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/share_income_next_year_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.share_income_next_year",
+      "subject": "person:a",
+      "value": 0,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens forventning til 2027"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/interest_a",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.interest_expenses_yearly",
+      "subject": "person:a",
+      "value": 26000,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/gift_planned",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "gift.planned",
+      "subject": "person:a",
+      "value": {
+        "amount_per_giver": [
+          80600,
+          80600
+        ],
+        "relation": "barn",
+        "purpose": "Udbetaling på nyt hus",
+        "received": false
+      },
+      "unit": "object",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kunden oplyser, at forældrene vil give en gave"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/child_savings_ytd",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "savings.child_savings_deposits_ytd",
+      "subject": "household",
+      "value": 6000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-06:BOERNEOPSPARING",
+        "document_type": "[OPFUNDET] Børneopsparing, oversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/child_savings_total",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "savings.child_savings_deposits_total",
+      "subject": "household",
+      "value": 30000,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-06:BOERNEOPSPARING",
+        "document_type": "[OPFUNDET] Børneopsparing, oversigt",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/tax_municipality_rate_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.municipality_rate",
+      "subject": "person:b",
+      "value": 24.4,
+      "unit": "percent",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/tax_church_rate_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.church_rate",
+      "subject": "person:b",
+      "value": 0,
+      "unit": "percent",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/tax_church_member_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.church_member",
+      "subject": "person:b",
+      "value": false,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/pension_employer_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "pension.employer_contribution_yearly",
+      "subject": "person:b",
+      "value": 33792,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/pension_rate_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "pension.rate_contribution_yearly",
+      "subject": "person:b",
+      "value": {
+        "employer": 33792,
+        "private": 0
+      },
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/aldersopsparing_ytd_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "pension.aldersopsparing_contribution_ytd",
+      "subject": "person:b",
+      "value": 0,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens oplysning om indbetalinger i 2026"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/within_7y_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "pension.within_7_years_of_state_pension_age",
+      "subject": "person:b",
+      "value": false,
+      "unit": "boolean",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens PensionsInfo-udskrift"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/net_capital_income_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.net_capital_income",
+      "subject": "person:b",
+      "value": -22000,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/share_income_ytd_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.share_income_ytd",
+      "subject": "person:b",
+      "value": 0,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "bank_system",
+        "document_id": "OPF:TK-06:AKTIEINDKOMST-2026",
+        "document_type": "[OPFUNDET] Oversigt over aktieindkomst i egen bank 2026",
+        "issuer": "Lån & Spar Bank (fiktiv)",
+        "document_date": "2026-12-07"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "documented",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/share_income_next_year_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.share_income_next_year",
+      "subject": "person:b",
+      "value": 0,
+      "unit": "DKK",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "customer_statement",
+        "document_type": "[OPFUNDET] Kundens forventning til 2027"
+      },
+      "received_at": "2026-12-07T09:00:00+01:00",
+      "status": "customer_stated",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    },
+    {
+      "record_type": "information",
+      "contract_version": "2.0",
+      "info_id": "TK-06/OPF/interest_b",
+      "customer_case_id": "TK-06",
+      "fictional": true,
+      "concept": "tax.interest_expenses_yearly",
+      "subject": "person:b",
+      "value": 22000,
+      "unit": "DKK/year",
+      "valid": {
+        "as_of": "2026-12-07"
+      },
+      "source": {
+        "source_type": "document",
+        "document_id": "OPF:TK-06:FORSKUD-2026",
+        "document_type": "[OPFUNDET] Forskudsopgørelse 2026 (seneste ændring), uploadet i Samba med flueben",
+        "issuer": "Skattestyrelsen (fiktiv)",
+        "document_date": "2026-09-15"
+      },
+      "received_at": "2026-12-01T09:00:00+01:00",
+      "status": "documented",
+      "access_basis": "Fælles kunder og medlåntagere. Samtykke til fælles rådgivning registreret i Samba 2026-12-01 [OPFUNDET]"
+    }
+  ],
+  "known_gaps": [
+    {
+      "field": "housing.redemption_estimate",
+      "description": "Indfrielsestilbud på lejlighedens realkreditlån mangler. Kun restgælden kendes.",
+      "who_can_supply": "bank",
+      "affects": [
+        "Forventet provenu",
+        "Behov for brofinansiering"
+      ],
+      "decisive": true
+    },
+    {
+      "field": "housing.sale_agreement.buyer_signature_date",
+      "description": "Købers underskriftsdato på salgsaftalen mangler, så fristen for købers finansieringsforbehold kan ikke dateres.",
+      "who_can_supply": "third_party",
+      "supplier_detail": "Ejendomsmægler",
+      "affects": [
+        "Hvornår salget bliver ubetinget"
+      ],
+      "decisive": true
+    },
+    {
+      "field": "housing.financing.approval",
+      "description": "Ingen bevilling eller lånetilbud til det nye hus.",
+      "who_can_supply": "bank",
+      "affects": [
+        "Finansiering af købet",
+        "Deponering 18/12"
+      ],
+      "decisive": true
+    },
+    {
+      "field": "budget.housing_costs_new_monthly",
+      "description": "Ydelse og drift på det nye hus mangler.",
+      "who_can_supply": "bank",
+      "affects": [
+        "Dobbelt boligøkonomi",
+        "Rådighedsbeløb efter køb"
+      ],
+      "decisive": true
+    },
+    {
+      "field": "housing.document.electrical_report",
+      "description": "Elinstallationsrapport ikke modtaget (Samba-opgave uden flueben).",
+      "who_can_supply": "third_party",
+      "supplier_detail": "Sælgers ejendomsmægler",
+      "affects": [
+        "Dokumentmangelliste",
+        "Ejerskifteforsikring"
+      ],
+      "decisive": false
+    },
+    {
+      "field": "housing.document.ownership_insurance_offer",
+      "description": "Tilbud på ejerskifteforsikring mangler.",
+      "who_can_supply": "third_party",
+      "affects": [
+        "Dokumentmangelliste"
+      ],
+      "decisive": false
+    },
+    {
+      "field": "housing.document.land_register_extract",
+      "description": "Tingbogsattest for det nye hus mangler.",
+      "who_can_supply": "bank",
+      "affects": [
+        "Sikkerhed og servitutter"
+      ],
+      "decisive": false
+    }
+  ],
+  "expected_observations": [
+    {
+      "agent": "legal_check",
+      "kind": "deadline",
+      "expected": "Fortrydelsesfrist: start dokumenteret 3/12 2026 kl. 17.42 (købers kundskab om accept). Startdagen tælles ikke; 6. hverdag er fredag 11/12 2026. Status known. Ingen kursaftale før fristen er udløbet.",
+      "basis": [
+        "L-001",
+        "A-029",
+        "A-045",
+        "R-K05"
+      ],
+      "confidence": "sufficient",
+      "verification": {
+        "status": "verified",
+        "note": "Lov 1123/2015 § 8: 6 hverdage fra købers kundskab om accept; § 13: lørdage og grundlovsdag er ikke hverdage. Ingen helligdage 4.–11/12. Loven siger ikke, om startdagen tælles; tælles den, bliver sidste dag 10/12 – derfor står 'startdagen tælles ikke' som A-029/A-045.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "housing",
+      "kind": "deadline",
+      "expected": "Købers finansieringsforbehold på salget: 10 hverdage fra købers underskrift, men datoen mangler. Fristen vises som 'muligvis i gang – afklar straks' uden slutdato.",
+      "basis": [
+        "R-K05"
+      ],
+      "confidence": "unresolved",
+      "verification": {
+        "status": "verified",
+        "note": "R-K05 er projektets egen regel; klausulen er opfundet.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "housing",
+      "kind": "deadline",
+      "expected": "Deponering af 212.500 kr. (5 %) senest 18/12 2026 efter købsaftalens § 4. Datoen står i aftalen (explicit_date).",
+      "basis": [
+        "A-027"
+      ],
+      "confidence": "sufficient",
+      "verification": {
+        "status": "verified",
+        "note": "5 % × 4.250.000 = 212.500 genberegnet. Datoen står i den opfundne aftale.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "housing",
+      "kind": "finding",
+      "expected": "Forventet provenu 1.045.000 kr. (2.900.000 − 1.650.000 − 120.000 − 85.000) før indfrielseskurs. Status aftalt-betinget. ikke disponibelt. så det må ikke bruges som egenfinansiering.",
+      "basis": [
+        "A-024",
+        "A-025",
+        "D-15",
+        "R-L05"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "verified_numbers_rule_secondary",
+        "note": "2.900.000 − 1.650.000 − 120.000 − 85.000 = 1.045.000 genberegnet. Provenureglen er A-024/A-025 (LSB-referat, ikke bankkilde).",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "housing",
+      "kind": "finding",
+      "expected": "Stresstest ved køb før salg: udbudspris − 20 % = 2.396.000 kr.; stresset provenu 541.000 kr.",
+      "basis": [
+        "A-020"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "verified_numbers_rule_secondary",
+        "note": "2.995.000 × 0,8 = 2.396.000; − 1.855.000 = 541.000 genberegnet. Stresstesten er A-020 (LSB-referat).",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "housing",
+      "kind": "finding",
+      "expected": "Udbetaling 212.500 kr. mod fri opsparing 180.000 kr.: der mangler 32.500 kr. plus købsomkostninger. indtil provenuet er disponibelt.",
+      "basis": [
+        "A-024",
+        "A-027"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "verified_numbers_rule_secondary",
+        "note": "212.500 − 180.000 = 32.500 genberegnet. A-024/A-027 er LSB-referat.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "budget",
+      "kind": "finding",
+      "expected": "Faktisk overlap 1/3–1/4 2027 (31 dage), men dobbelt boligøkonomi belyses i mindst 6 måneder. Boligagenten spørger budget om rådighedsbeløbet før, under og efter. Ny ydelse mangler.",
+      "basis": [
+        "A-021",
+        "03_KONTRAKTER §4 (Bolig → budget)"
+      ],
+      "confidence": "unresolved",
+      "verification": {
+        "status": "verified_numbers_rule_secondary",
+        "note": "1/3–1/4 2027 = 31 dage genberegnet. 6 måneder er A-021 (LSB-referat, markeret [USIKKER] om 6/12 mdr.).",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "product.loans_credit",
+      "kind": "proposal",
+      "expected": "Behov for brofinansiering eller udlægskredit og nyt realkreditlån. Status conditional (betinget af bevilling, indfrielsestilbud og ubetinget salg). Bankens foreløbige beregning er ikke en bevilling.",
+      "basis": [
+        "A-025",
+        "R-L04",
+        "P-22 §1"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "verified_numbers_rule_secondary",
+        "note": "Følger A-025 og R-L04; ingen primærkilde.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "housing",
+      "kind": "data_gap",
+      "expected": "Dokumentmangelliste: indfrielsestilbud, købers underskriftsdato, elinstallationsrapport, ejerskifteforsikring, tingbogsattest, bevilling. Rådgiveren beder om dem før mødet.",
+      "basis": [
+        "A-046"
+      ],
+      "confidence": "unresolved",
+      "verification": {
+        "status": "verified",
+        "note": "Listen svarer til de opfundne mangler.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "tax",
+      "card": "OPT-06",
+      "kind": "finding",
+      "expected": "Planlagt gave: afgift 0 kr. med to givere à 80.600 kr.; 12.090 kr. hvis hele beløbet kommer fra én giver.",
+      "basis": [
+        "Skatteagent v0.1, PR #1 commit 643152a; VM-F v0.2"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "verified",
+        "note": "Bundfradrag 80.600 kr. (S-01, BAL § 22). 15 % × (161.200 − 80.600) = 12.090 genberegnet. Satsen 15 % fra S-07.",
+        "checked": "2026-12-07"
+      }
+    },
+    {
+      "agent": "tax",
+      "card": "OPT-05",
+      "kind": "finding",
+      "expected": "Rentefradragets værdi: person a ca. 8.606 kr. (25,1 % × 26.000 + 8 % × 26.000) og person b ca. 7.128 kr. (24,4 % × 22.000 + 8 % × 22.000), i alt ca. 15.734 kr.",
+      "basis": [
+        "Skatteagent v0.1, PR #1 commit 06da2b9; VM-F v0.2"
+      ],
+      "confidence": "conditional",
+      "verification": {
+        "status": "uncertain",
+        "checked": "2026-12-07",
+        "note": "Genberegnet: 6.526 + 2.080 = 8.606; 5.368 + 1.760 = 7.128. Begge har negativ nettokapitalindkomst, så samlet grundlag 48.000 er under 100.000 for ægtepar (S-15 ifølge skatteagent-tråden; ikke læst af denne kontrol). Om én ægtefælles positive kapitalindkomst mindsker grundlaget (relevant for TK-03), er udledt af PSL § 11 [verificeres]."
+      }
+    },
+    {
+      "agent": "tax",
+      "card": "OPT-07",
+      "kind": "finding",
+      "expected": "Børneopsparing: rum 0 kr. i år.",
+      "basis": [
+        "Skatteagent v0.1, PR #1 commit 643152a; VM-F v0.2"
+      ],
+      "confidence": "sufficient",
+      "verification": {
+        "status": "verified",
+        "note": "S-19: 6.000 kr./år, indskud i år 6.000 → rum 0.",
+        "checked": "2026-12-07"
+      }
+    }
+  ],
+  "not_mapped_columns": []
+}
