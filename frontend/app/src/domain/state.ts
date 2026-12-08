@@ -36,6 +36,8 @@ export interface WorkState {
   conversation: Conversation[]
   /** A-059: nøgletal med i mødeforberedelsen og mødematerialet (forvalg = motorens forslag). */
   figures: Record<string, boolean>
+  /** Plancher til kunden: rådgiverens til/fra og rækkefølge (forslaget dannes af domain/slides.ts). */
+  slides?: { on: Record<string, boolean>; order: string[] }
 }
 
 export type Action =
@@ -52,6 +54,9 @@ export type Action =
   | { type: 'reorder'; group: string; ids: string[]; id: string; title: string; from: number; to: number; at: string }
   | { type: 'approvePlan'; at: string }
   | { type: 'figure'; id: string; value: boolean }
+  | { type: 'slideOn'; id: string; value: boolean }
+  | { type: 'slideOrder'; ids: string[] }
+  | { type: 'slideReset' }
 
 export function initialState(m: CaseModel): WorkState {
   const selection: Record<string, Selection> = {}
@@ -106,6 +111,15 @@ export function reducer(s: WorkState, a: Action): WorkState {
       return { ...s, planApproved: { at: a.at, changes: s.log.length } }
     case 'figure':
       return { ...s, figures: { ...s.figures, [a.id]: a.value } }
+    case 'slideOn':
+      return { ...s, slides: { on: { ...(s.slides?.on ?? {}), [a.id]: a.value }, order: s.slides?.order ?? [] } }
+    case 'slideOrder':
+      return { ...s, slides: { on: s.slides?.on ?? {}, order: a.ids } }
+    case 'slideReset': {
+      const { slides: _drop, ...rest } = s
+      void _drop
+      return rest
+    }
   }
 }
 

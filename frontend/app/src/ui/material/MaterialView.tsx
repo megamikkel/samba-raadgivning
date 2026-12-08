@@ -11,9 +11,11 @@ import { DUTY_DA, DUTY_SHORT_DA, WHO_DA } from '../../domain/labels'
 import { sambaDate } from '../../domain/format'
 import { MarkerText } from '../assistant/parts'
 import { PlanLog } from '../assistant/AssistantPanel'
+import { SlidesView } from './SlidesView'
 
 export function MaterialView({ model, state, dispatch, onBack, pinned = [] }: { model: CaseModel; state: WorkState; dispatch: (a: Action) => void; onBack: () => void; pinned?: string[] }) {
   const [showLog, setShowLog] = useState(false)
+  const [tab, setTab] = useState<'sheet' | 'slides'>('sheet')
   const items = selectedItems(model, state)
   const approved = items.filter((o) => state.approved[o.id]).length
   const done = items.filter((o) => state.done[o.id]).length
@@ -38,6 +40,12 @@ export function MaterialView({ model, state, dispatch, onBack, pinned = [] }: { 
       <h1 className="samba-title">Mødemateriale</h1>
       <div className="samba-customer"><b>Kunde:</b> {s.customer_name} ({s.customer_no}) · Møde {sambaDate(model.meeting.date)}</div>
 
+      <div className="mm-tabs mm-noprint" role="tablist" aria-label="Mødemateriale">
+        <button type="button" role="tab" aria-selected={tab === 'sheet'} onClick={() => setTab('sheet')} data-testid="tab-sheet">Mit mødeark</button>
+        <button type="button" role="tab" aria-selected={tab === 'slides'} onClick={() => setTab('slides')} data-testid="tab-slides">Plancher til kunden</button>
+      </div>
+
+      {tab === 'slides' ? <SlidesView model={model} state={state} dispatch={dispatch} pinned={pinned} /> : <>
       <div className="mm-sheet">
         <div className="mm-main">
           <section className="mm-sec mm-request">
@@ -135,6 +143,7 @@ export function MaterialView({ model, state, dispatch, onBack, pinned = [] }: { 
         <button className="samba-btn-ghost" type="button" onClick={onBack}>Tilbage</button>
         <button className="samba-btn-red" type="button" onClick={() => window.print()}>Udskriv</button>
       </div>
+      </>}
     </main>
   )
 }

@@ -294,3 +294,41 @@
   .mm-sheet { padding: 0; gap: 18px; grid-template-columns: minmax(0, 1fr) 220px; }
   .mm-item { break-inside: avoid; }
 }
+
+/* Mødemateriale: faner og plancher til kunden (funktion før udtryk) */
+.mm-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--s-line, #d8d8d8); margin: 10px 0 14px; }
+.mm-tabs button { border: 0; background: transparent; padding: 8px 14px; font-size: 12px; font-weight: 700; color: var(--s-text); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.mm-tabs button[aria-selected='true'] { color: var(--s-text); border-bottom-color: var(--s-red); }
+.sl { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 24px; align-items: start; }
+.sl-list { list-style: none; margin: 6px 0 12px; padding: 0; border-top: 1px solid var(--s-line, #e2e2e2); }
+.sl-list li { display: grid; grid-template-columns: 20px 1fr auto; gap: 8px; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--s-line, #e2e2e2); }
+.sl-list li.is-cur { background: #f3f6f6; }
+.sl-list li.is-off .sl-name { color: #9a9a9a; }
+.sl-name { border: 0; background: none; text-align: left; padding: 0; font-size: 12.5px; font-weight: 700; color: var(--s-text); cursor: pointer; }
+.sl-name small { display: block; font-weight: 400; font-size: 11px; color: #777; margin-top: 2px; }
+.sl-move { display: flex; gap: 3px; }
+.sl-actions { display: flex; gap: 14px; align-items: center; }
+.sl-note { font-size: 11px; color: #777; margin-top: 12px; line-height: 1.45; }
+.sl-slide { aspect-ratio: 16 / 9; background: #fff; border: 1px solid #d6d6d6; box-shadow: 0 1px 4px rgba(0,0,0,.08); padding: 4% 5%; position: relative; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+.sl-kicker { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--s-red); }
+.sl-slide h2 { margin: 0; font-size: 24px; color: var(--s-text); }
+.sl-lead { font-size: 15px; margin: 0; }
+.sl-muted { font-size: 12px; color: #777; margin: 0; }
+.sl-quote { font-size: 17px; font-style: italic; margin: 0; }
+.sl-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sl-tiles div { background: #f3f6f6; padding: 10px; }
+.sl-tiles span { display: block; font-size: 11px; color: #666; }
+.sl-tiles b { font-size: 18px; }
+.sl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; font-size: 13px; }
+.sl-cols h3 { font-size: 13px; margin: 0 0 4px; }
+.sl-cols ul { margin: 0; padding-left: 18px; }
+.sl-bigrow { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; font-size: 13px; }
+.sl-big { font-size: 40px; font-weight: 700; color: var(--s-teal); }
+.sl-bigrow p { margin: 4px 0 0; }
+.sl-scale-wrap { margin-top: 4px; }
+.sl-scale { position: relative; height: 12px; background: #e9e9e9; }
+.sl-scale .b { position: absolute; top: 0; bottom: 0; background: #b9d6d6; }
+.sl-scale .m { position: absolute; top: -4px; width: 3px; height: 20px; background: var(--s-text); transform: translateX(-1px); }
+.sl-axis { display: flex; justify-content: space-between; font-size: 10.5px; color: #777; margin-top: 4px; }
+.sl-q { background: #f3f6f6; padding: 8px 10px; font-size: 13px; }
+.sl-foot { position: absolute; left: 5%; right: 5%; bottom: 3%; font-size: 10px; color: #999; border-top: 1px solid #eee; padding-top: 4px; }

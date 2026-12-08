@@ -32,5 +32,12 @@ Koden ligger i historikken på grenen `claude/project-thread-exumdv` (commits "U
 ## Skærmbilleder før/efter
 `screenshots/ux-overdragelse/`: `TK-07`, `TK-04`, `TK-03`, `TK-06` før/efter samt `TK-07-efter-noegletal-detalje` og `TK-07-efter-fastgoer`. Gendan: `node scripts/shots-ux.mjs <mappe> [scale]`.
 
+## Mødemateriale: mødeark og plancher til kunden (DD-26)
+Mødematerialet har to faner. **Mit mødeark** er rådgiverens arbejdspapir: før mødet (hvad skal indhentes og af hvem), dagsorden med "Spørg kunden" og oplysningspligter, nøgletal (internt adskilt), kan printes. **Plancher til kunden** foreslår plancher ud fra mødeplanen; rådgiveren slår til/fra, flytter op/ned, ser planchen og henter de valgte som PowerPoint (pptxgenjs, indlejret i den selvstændige fil, dannes lokalt). Valget gemmes pr. sag i browseren; "Gendan forslag" nulstiller.
+
+Kontrol: enhedstests (ingen interne tal, lovkrav eller mangler på plancher; forvalg følger mødeplanen; TK-07 viser skalaen; til/fra, flyt, nulstil; filen har det rigtige antal plancher og gyldig metadata) og en browsertest, der henter filen og tæller plancherne. Alle 8 testkunders filer er åbnet og omdannet til PDF i LibreOffice uden fejl. Fundet undervejs: pptxgenjs escaper ikke '&' i firmanavn, hvilket gjorde filen ugyldig; rettet.
+
+Ikke lavet: bankens egen PowerPoint-skabelon [LSB leverer], redigering af planchetekst, plancher for produktforslag.
+
 ## Mangler
 - Koncentration som sammensætning (stablet søjle) er ikke lavet: der findes ingen koncentrationsberegning som nøgletal i backend.
