@@ -132,6 +132,17 @@ test('potentiel indtjening: mærket og under Medtag, hvis – ikke udeladt (TK-0
   await expect(page.getByTestId('oppline-TK-02/inv/INV-SAMLET')).toContainText('Kundens behov går først')
 })
 
+test('pensionens aldre: tidligste udbetaling 60 eller 65 år mod ønsket stop (TK-08, A-061)', async ({ page }) => {
+  await open(page, 'B', 'TK-08')
+  await expect(page.getByTestId('pt-tag')).toHaveCount(1)
+  await expect(page.getByTestId('pt-tag')).toHaveText('Tidligste udbetaling: 60 eller 65 år')
+  await unfold(page, 'TK-08/pension/PEN-UDBET')
+  await expect(page.getByTestId('pension-timeline')).toBeVisible()
+  await expect(page.getByTestId('pt-band')).toHaveCount(2)
+  await expect(page.getByTestId('pt-attention')).toContainText('3 år dækkes på anden måde')
+  await expect(page.getByTestId('pt-earliest')).toContainText('PBL § 42 A, stk. 2')
+})
+
 test('nøgletal til mødet: forslag, søgning og med i mødematerialet (TK-04, A-059)', async ({ page }) => {
   await open(page, 'B', 'TK-04')
   const kf = page.getByTestId('key-figures')

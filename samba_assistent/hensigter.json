@@ -49,7 +49,7 @@
     {
       "id": "overset",
       "label": "Har jeg overset noget",
-      "patterns": ["overset", "overse", "glemt", "noget (andet|mere) (jeg|vi) bør", "har jeg husket"],
+      "patterns": ["overset", "overse", "glemt", "noget (andet|mere) (jeg|vi) bør", "har jeg husket", "vigtigste", "lovkrav", "kritisk"],
       "agents": ["budget", "housing", "pension", "investment", "tax", "legal_check"],
       "topics": []
     },

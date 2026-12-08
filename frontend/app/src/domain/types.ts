@@ -183,6 +183,8 @@ export interface Pipeline {
   /** Fra v1.3 (A-059): nøgletal til mødet. */
   key_figures?: KeyFigures
   kren_estimates?: KrenSummary
+  /** A-061 (valgfri): pensionens aldre som tidslinje. null når sagen ikke har pensionsalder. */
+  pension_timeline?: PensionTimeline | null
   legal_instances: LegalInstance[]
   quality_log: { card_id: string; check: string; action: string; reason?: string }[]
 }
@@ -272,6 +274,8 @@ export interface SharedIndex {
   }
   topic_patterns: Record<string, string[]>
   topic_labels: Record<string, string>
+  /** Claudes forudberegnede fortolkning af sandsynlige formuleringer (8/12). Tom, når cachen ikke har dem. */
+  claude_interpretations?: { question: string; intent: string; parameters: { horizon_years?: number; amount_dkk?: number }; topic: string | null }[]
 }
 
 /** A-059: et nøgletal som i Samba Salgsoverblik, med kilde. status 'missing' = ikke oplyst; 'not_in_dataset' = findes ikke i testdata. */
@@ -326,3 +330,17 @@ export interface KrenEstimate {
 }
 
 export interface KrenSummary { version: string; assumption: string; rates: string; count: number; annual_low: number; annual_high: number; note_da: string }
+
+export interface PensionTimeline {
+  version: string
+  assumption: string
+  basis: string
+  age_now: number | null
+  planned_stop: number | null
+  state_pension_age: number | null
+  years_without_state_pension: number | null
+  earliest_payout: { status: 'known' | 'range' | 'unknown'; low: number | null; high: number | null; display: string; condition_da: string; basis: string; refs: string[] }
+  markers: { id: 'now' | 'stop' | 'state'; age: number; label: string; source_da: string }[]
+  attention_da: string | null
+  refs: string[]
+}

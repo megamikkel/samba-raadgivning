@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "39b12a7"
+  "git_sha": "d10eb0b"
  },
  "case": {
   "customer_case_id": "TK-03",
@@ -2616,6 +2616,7 @@
   "annual_high": 1500.0,
   "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
  },
+ "pension_timeline": null,
  "legal_instances": [
   {
    "record_type": "legal_instance",
@@ -2760,5 +2761,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "c80904f07972baf3"
+ "content_hash": "d9d812723717dd4c"
 }

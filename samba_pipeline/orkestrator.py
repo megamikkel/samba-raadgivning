@@ -11,7 +11,7 @@ import json
 import subprocess
 from datetime import date, datetime
 
-from samba_agenter import (boligagent, budgetagent, investeringsagent, kren, kvalitet, lovkontrol, moedehistorik, noegletal,
+from samba_agenter import (boligagent, budgetagent, investeringsagent, kren, kvalitet, lovkontrol, moedehistorik, noegletal, pensionsalder,
                            moedeindgang, pensionsagent, skatteagent)
 from samba_agenter.kort import AGENT_VERSION, Builder
 from samba_agenter.opslag import Kundedata
@@ -20,7 +20,7 @@ from samba_prioritering import motor
 from samba_produkt.agent import propose
 from samba_produkt.register import ProductRegister
 
-FORMAT_VERSION = "1.4"   # 1.4: kren_estimates + business_opportunity.kren_estimate (A-060); 1.1: meeting_history og items[].history (A-055); 1.2: udfald, afhængigheder, aktualitet (A-056, A-057); 1.3: key_figures (A-059)
+FORMAT_VERSION = "1.4"   # 1.1: meeting_history og items[].history (A-055); 1.2: udfald, afhængigheder, aktualitet (A-056, A-057); 1.3: key_figures (A-059), pension_timeline (A-061, valgfri); 1.4: kren_estimates + business_opportunity.kren_estimate (A-060)
 
 
 def _git_sha() -> str | None:
@@ -164,6 +164,7 @@ def koer(sag: dict, created_at: str | None = None, include_git_sha: bool = True)
         "calculations": sorted(calcs, key=lambda c: c["calc_id"]),
         "key_figures": kf,
         "kren_estimates": kren_sum,
+        "pension_timeline": pensionsalder.beregn(sag["information"], calcs, meeting["date"]),
         "legal_instances": lk.instances,
         "product_screening": screening,
         "quality_log": qlog,
