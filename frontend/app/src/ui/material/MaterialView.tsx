@@ -3,7 +3,7 @@
 // Intet her vises for kunden; visningen er rådgiverens arbejdsmateriale.
 
 import type { CaseModel } from '../../domain/adapter'
-import { selectedItems, type Action, type WorkState } from '../../domain/state'
+import { selectedFigures, selectedItems, type Action, type WorkState } from '../../domain/state'
 import { DUTY_DA, WHO_DA } from '../../domain/labels'
 import { sambaDate } from '../../domain/format'
 import { MarkerText } from '../assistant/parts'
@@ -23,6 +23,7 @@ export function MaterialView({ model, state, dispatch, onBack }: { model: CaseMo
   // Oplysningspligter for de valgte punkter, samlet én gang til mødet (MiFID II art. 24-25)
   const duties = new Map<string, string[]>()
   for (const o of items) for (const d of o.duties) duties.set(d, [...(duties.get(d) ?? []), o.title])
+  const figs = selectedFigures(model, state)
   const s = model.fixture.samba
   return (
     <main className="mm" aria-label="Mødemateriale" data-testid="material-view">
@@ -68,6 +69,18 @@ export function MaterialView({ model, state, dispatch, onBack }: { model: CaseMo
           </ol>
         </section>
         <aside className="mm-side">
+          {figs.length > 0 && (
+            <>
+              <h2 className="ra-label">Nøgletal</h2>
+              <table className="mm-figs" data-testid="material-figures">
+                <tbody>
+                  {figs.map((f) => (
+                    <tr key={f.id}><th scope="row">{f.label}</th><td>{f.status === 'known' ? f.display : 'Mangler'}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
           {duties.size > 0 && (
             <>
               <h2 className="ra-label">Oplysningspligter i mødet</h2>

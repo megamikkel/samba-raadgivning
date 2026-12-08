@@ -132,6 +132,20 @@ test('potentiel indtjening: mærket og under Medtag, hvis – ikke udeladt (TK-0
   await expect(page.getByTestId('oppline-TK-02/inv/INV-SAMLET')).toContainText('Kundens behov går først')
 })
 
+test('nøgletal til mødet: forslag, søgning og med i mødematerialet (TK-04, A-059)', async ({ page }) => {
+  await open(page, 'B', 'TK-04')
+  const kf = page.getByTestId('key-figures')
+  await expect(kf.getByTestId('kf-bol.afdragsfrihed')).toContainText('1/10 2027')
+  await expect(kf.getByTestId('kf-bank.kren')).toContainText('14.500 kr. pr. år')
+  await page.getByTestId('open-figures').click()
+  await page.getByTestId('figure-search').fill('hrg')
+  await page.getByTestId('fig-bank.hrg').check()
+  await page.getByRole('button', { name: '‹ Tilbage til opmærksomhedspunkter' }).click()
+  await expect(kf.getByTestId('kf-bank.hrg')).toContainText('6 af 10')
+  await page.getByTestId('open-material').click()
+  await expect(page.getByTestId('material-figures')).toContainText('HRG')
+})
+
 test('disposition sag 3 (TK-08): fælden fanges, rådgiveren retter og godkender mødeplanen', async ({ page }) => {
   await open(page, 'B', 'TK-08')
   const pri = page.locator('.ra-section-prioritize .ra-item')

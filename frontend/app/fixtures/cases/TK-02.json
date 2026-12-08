@@ -111,7 +111,7 @@
  },
  "pipeline": {
   "format": "samba.cue_cards",
-  "format_version": "1.2",
+  "format_version": "1.3",
   "fictional": true,
   "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
   "generated_at": "2026-12-14T07:00:00+01:00",
@@ -1558,7 +1558,7 @@
       "fictional": true,
       "card_type": "product_proposal",
       "source_agent": "product.loans_credit",
-      "created_at": "2026-12-14T06:00:00+00:00",
+      "created_at": "2026-12-14T07:00:00+01:00",
       "scope": [
        "household"
       ],
@@ -1717,7 +1717,7 @@
       "fictional": true,
       "card_type": "product_proposal",
       "source_agent": "product.loans_credit",
-      "created_at": "2026-12-14T06:00:00+00:00",
+      "created_at": "2026-12-14T07:00:00+01:00",
       "scope": [
        "household"
       ],
@@ -2173,6 +2173,545 @@
     "expression": "min(6.000 − 6.000; 72.000 − 42.000) = 0 · Kilder: S-02, S-04, S-13, S-19"
    }
   ],
+  "key_figures": {
+   "version": "0.1.0",
+   "assumption": "A-059",
+   "note": "Nøgletal fra kundeoplysninger og beregninger. KREN og HRG er opfundet til demo; øvrige bankinterne tal (fx score) findes ikke i testdata.",
+   "items": [
+    {
+     "id": "kyc.legitimation",
+     "group": "kyc",
+     "group_da": "Kend din kunde",
+     "label": "Legitimation",
+     "topics": [
+      "kyc"
+     ],
+     "status": "missing",
+     "display": "Ikke oplyst",
+     "suggested_reason": "Lovkrav om kundekendskab er prioriteret i mødeplanen."
+    },
+    {
+     "id": "kyc.skattehjemsted",
+     "group": "kyc",
+     "group_da": "Kend din kunde",
+     "label": "Skattemæssigt hjemsted",
+     "topics": [
+      "kyc",
+      "tax"
+     ],
+     "status": "known",
+     "value": "Danmark",
+     "display": "Danmark",
+     "share": null,
+     "source_type": "document",
+     "source_da": "dokument",
+     "as_of": "2026-12-02",
+     "refs": [
+      "TK-02/tax_residence"
+     ]
+    },
+    {
+     "id": "kyc.brug_af_konti",
+     "group": "kyc",
+     "group_da": "Kend din kunde",
+     "label": "Forventet brug af konti",
+     "topics": [
+      "kyc"
+     ],
+     "status": "known",
+     "value": 2,
+     "display": "Oplyst",
+     "share": null,
+     "source_type": "customer_statement",
+     "source_da": "kundeoplyst",
+     "as_of": "2026-12-02",
+     "refs": [
+      "TK-02/exp_deposits_count"
+     ]
+    },
+    {
+     "id": "kyc.pep",
+     "group": "kyc",
+     "group_da": "Kend din kunde",
+     "label": "Politisk eksponeret person (PEP)",
+     "topics": [
+      "kyc"
+     ],
+     "status": "not_in_dataset",
+     "display": "Ikke i testdata"
+    },
+    {
+     "id": "eng.indlaan",
+     "group": "engagement",
+     "group_da": "Engagement i banken",
+     "label": "Indlån i banken",
+     "topics": [
+      "budget",
+      "investment"
+     ],
+     "status": "known",
+     "value": 27700.0,
+     "display": "27.700 kr.",
+     "share": null,
+     "source_type": "bank_system",
+     "source_da": "banksystem",
+     "as_of": "2026-12-02",
+     "refs": [
+      "TK-02/deposits_own",
+      "TK-02/savings_accounts_own"
+     ],
+     "suggested_reason": "Relevant, fordi kunden beder selv om privatøkonomi og kredit."
+    },
+    {
+     "id": "eng.udlaan",
+     "group": "engagement",
+     "group_da": "Engagement i banken",
+     "label": "Udlån i banken",
+     "topics": [
+      "budget",
+      "housing"
+     ],
+     "status": "missing",
+     "display": "Ikke oplyst"
+    },
+    {
+     "id": "eng.realkredit",
+     "group": "engagement",
+     "group_da": "Engagement i banken",
+     "label": "Realkreditlån",
+     "topics": [
+      "housing"
+     ],
+     "status": "missing",
+     "display": "Ikke oplyst"
+    },
+    {
+     "id": "eng.depot",
+     "group": "engagement",
+     "group_da": "Engagement i banken",
+     "label": "Depot i banken",
+     "topics": [
+      "investment",
+      "tax"
+     ],
+     "status": "known",
+     "value": 14700,
+     "display": "14.700 kr.",
+     "share": null,
+     "source_type": "bank_system",
+     "source_da": "banksystem",
+     "as_of": "2026-12-02",
+     "refs": [
+      "TK-02/custody_own"
+     ]
+    },
+    {
+     "id": "eng.ask",
+     "group": "engagement",
+     "group_da": "Engagement i banken",
+     "label": "Aktiesparekonto",
+     "topics": [
+      "investment",
+      "tax"
+     ],
+     "status": "missing",
+     "display": "Ikke oplyst"
+    },
+    {
+     "id": "eng.pension",
+     "group": "engagement",
+     "group_da": "Engagement i banken",
+     "label": "Pension i alt",
+     "topics": [
+      "pension"
+     ],
+     "status": "known",
+     "value": 289300,
+     "display": "289.300 kr.",
+     "share": null,
+     "source_type": "customer_statement",
+     "source_da": "kundeoplyst",
+     "as_of": "2026-11-24",
+     "refs": [
+      "TK-02/pension_value"
+     ]
+    },
+    {
+     "id": "eng.boerneopsparing",
+     "group": "engagement",
+     "group_da": "Engagement i banken",
+     "label": "Børneopsparing, indskud i alt",
+     "topics": [
+      "tax"
+     ],
+     "status": "known",
+     "value": 42000,
+     "display": "42.000 kr.",
+     "share": null,
+     "source_type": "bank_system",
+     "source_da": "banksystem",
+     "as_of": "2026-12-02",
+     "refs": [
+      "TK-02/OPF/child_savings_total"
+     ]
+    },
+    {
+     "id": "ext.indlaan",
+     "group": "external",
+     "group_da": "Uden for banken",
+     "label": "Indlån i andre banker",
+     "topics": [
+      "budget"
+     ],
+     "status": "known",
+     "value": 164320.0,
+     "display": "164.320 kr.",
+     "share": null,
+     "source_type": "customer_statement",
+     "source_da": "kundeoplyst",
+     "as_of": "2026-12-02",
+     "refs": [
+      "TK-02/ext_deposits",
+      "TK-02/savings_accounts_ext"
+     ],
+     "suggested_reason": "Relevant, fordi kunden beder selv om privatøkonomi og kredit."
+    },
+    {
+     "id": "ext.gaeld",
+     "group": "external",
+     "group_da": "Uden for banken",
+     "label": "Gæld uden for banken",
+     "topics": [
+      "budget"
+     ],
+     "status": "known",
+     "value": 141700.0,
+     "display": "141.700 kr.",
+     "share": null,
+     "source_type": "customer_statement",
+     "source_da": "kundeoplyst",
+     "as_of": "2026-12-02",
+     "refs": [
+      "TK-02/ext_other_debt",
+      "TK-02/car_loan_ext",
+      "TK-02/su_balance"
+     ],
+     "suggested_reason": "Relevant, fordi kunden beder selv om privatøkonomi og kredit."
+    },
+    {
+     "id": "ext.depot",
+     "group": "external",
+     "group_da": "Uden for banken",
+     "label": "Depot i andre banker",
+     "topics": [
+      "investment"
+     ],
+     "status": "known",
+     "value": 0,
+     "display": "0 kr.",
+     "share": null,
+     "source_type": "customer_statement",
+     "source_da": "kundeoplyst",
+     "as_of": "2026-12-02",
+     "refs": [
+      "TK-02/ext_custody"
+     ]
+    },
+    {
+     "id": "oek.netto",
+     "group": "economy",
+     "group_da": "Økonomi",
+     "label": "Nettoindkomst, husstand",
+     "topics": [
+      "budget",
+      "housing"
+     ],
+     "status": "known",
+     "value": 25200,
+     "display": "25.200 kr. pr. md.",
+     "share": null,
+     "source_type": "customer_statement",
+     "source_da": "kundeoplyst",
+     "as_of": "2026-12-02",
+     "refs": [
+      "TK-02/net_income_hh"
+     ],
+     "suggested_reason": "Relevant, fordi kunden beder selv om privatøkonomi og kredit."
+    },
+    {
+     "id": "oek.raadighed",
+     "group": "economy",
+     "group_da": "Økonomi",
+     "label": "Rådighedsbeløb, husstand",
+     "topics": [
+      "budget",
+      "housing"
+     ],
+     "status": "known",
+     "value": 13568.0,
+     "display": "13.568 kr. pr. md.",
+     "share": null,
+     "source_type": "calculation",
+     "source_da": "beregnet",
+     "as_of": null,
+     "refs": [
+      "TK-02/calc/budget-raadighed"
+     ],
+     "expression": "25.200 − 11.632 = 13.568 kr. pr. måned"
+    },
+    {
+     "id": "oek.faste",
+     "group": "economy",
+     "group_da": "Økonomi",
+     "label": "Faste udgifter, husstand",
+     "topics": [
+      "budget"
+     ],
+     "status": "known",
+     "value": 11632,
+     "display": "11.632 kr. pr. md.",
+     "share": null,
+     "source_type": "customer_statement",
+     "source_da": "kundeoplyst",
+     "as_of": "2026-12-02",
+     "refs": [
+      "TK-02/fixed_costs_hh"
+     ]
+    },
+    {
+     "id": "bol.afdragsfrihed",
+     "group": "housing",
+     "group_da": "Bolig",
+     "label": "Afdragsfrihed udløber",
+     "topics": [
+      "housing"
+     ],
+     "status": "missing",
+     "display": "Ikke oplyst"
+    },
+    {
+     "id": "bol.rente",
+     "group": "housing",
+     "group_da": "Bolig",
+     "label": "Rente på realkreditlån",
+     "topics": [
+      "housing"
+     ],
+     "status": "missing",
+     "display": "Ikke oplyst"
+    },
+    {
+     "id": "bol.lantype",
+     "group": "housing",
+     "group_da": "Bolig",
+     "label": "Rentetype",
+     "topics": [
+      "housing"
+     ],
+     "status": "missing",
+     "display": "Ikke oplyst"
+    },
+    {
+     "id": "bol.koebspris",
+     "group": "housing",
+     "group_da": "Bolig",
+     "label": "Aftalt købspris",
+     "topics": [
+      "housing"
+     ],
+     "status": "missing",
+     "display": "Ikke oplyst"
+    },
+    {
+     "id": "bol.forhaand",
+     "group": "housing",
+     "group_da": "Bolig",
+     "label": "Foreløbigt realkreditlån",
+     "topics": [
+      "housing"
+     ],
+     "status": "missing",
+     "display": "Ikke oplyst"
+    },
+    {
+     "id": "inv.aktieandel",
+     "group": "investment",
+     "group_da": "Investering",
+     "label": "Aktieandel i depotet",
+     "topics": [
+      "investment"
+     ],
+     "status": "known",
+     "value": 0.0,
+     "display": "0 %",
+     "share": 0.0,
+     "source_type": "calculation",
+     "source_da": "beregnet",
+     "as_of": null,
+     "refs": [
+      "TK-02/calc/inv-aktieandel"
+     ],
+     "expression": "14.700 × 0 % = 0 DKK. Ud af 14.700 DKK er det 0 %."
+    },
+    {
+     "id": "inv.profil",
+     "group": "investment",
+     "group_da": "Investering",
+     "label": "Investeringsprofil",
+     "topics": [
+      "investment"
+     ],
+     "status": "known",
+     "value": "Lav",
+     "display": "Lav",
+     "share": null,
+     "source_type": "bank_system",
+     "source_da": "banksystem",
+     "as_of": "2026-12-02",
+     "refs": [
+      "TK-02/profile"
+     ]
+    },
+    {
+     "id": "inv.egnethed",
+     "group": "investment",
+     "group_da": "Investering",
+     "label": "Egnethedstest senest opdateret",
+     "topics": [
+      "investment"
+     ],
+     "status": "missing",
+     "display": "Ikke oplyst"
+    },
+    {
+     "id": "pen.ordninger",
+     "group": "pension",
+     "group_da": "Pension",
+     "label": "Pensionsordninger",
+     "topics": [
+      "pension"
+     ],
+     "status": "known",
+     "value": 3,
+     "display": "3 ordninger",
+     "share": null,
+     "source_type": "customer_statement",
+     "source_da": "kundeoplyst",
+     "as_of": "2026-11-24",
+     "refs": [
+      "TK-02/pension_count"
+     ]
+    },
+    {
+     "id": "pen.tilbagetraek",
+     "group": "pension",
+     "group_da": "Pension",
+     "label": "Planlagt tilbagetrækning",
+     "topics": [
+      "pension"
+     ],
+     "status": "missing",
+     "display": "Ikke oplyst"
+    },
+    {
+     "id": "skat.rentefradrag",
+     "group": "tax",
+     "group_da": "Skat",
+     "label": "Rentefradrag, skatteværdi",
+     "topics": [
+      "tax",
+      "housing"
+     ],
+     "status": "missing",
+     "display": "Ikke oplyst"
+    },
+    {
+     "id": "skat.personlig",
+     "group": "tax",
+     "group_da": "Skat",
+     "label": "Personlig indkomst pr. år",
+     "topics": [
+      "tax"
+     ],
+     "status": "known",
+     "value": 397200,
+     "display": "397.200 kr.",
+     "share": null,
+     "source_type": "document",
+     "source_da": "dokument",
+     "as_of": null,
+     "refs": [
+      "TK-02/personal_income_2025"
+     ]
+    },
+    {
+     "id": "bank.kren",
+     "group": "bank",
+     "group_da": "Bankens nøgletal (Samba)",
+     "label": "KREN, bankens indtjening pr. år",
+     "topics": [
+      "earnings"
+     ],
+     "status": "known",
+     "value": 4200,
+     "display": "4.200 kr. pr. år",
+     "share": null,
+     "source_type": "bank_system",
+     "source_da": "banksystem",
+     "as_of": "2026-11-30",
+     "refs": [
+      "TK-02/OPF/kren"
+     ],
+     "suggested_reason": "Mødeplanen har punkter med potentiel indtjening; KREN viser bankens nuværende indtjening på kunden."
+    },
+    {
+     "id": "bank.hrg",
+     "group": "bank",
+     "group_da": "Bankens nøgletal (Samba)",
+     "label": "HRG, bonitet (1-10, 10 er bedst)",
+     "topics": [
+      "budget",
+      "housing"
+     ],
+     "status": "known",
+     "value": 4,
+     "display": "4 af 10",
+     "share": 0.4,
+     "source_type": "bank_system",
+     "source_da": "banksystem",
+     "as_of": "2026-11-30",
+     "refs": [
+      "TK-02/OPF/hrg"
+     ]
+    },
+    {
+     "id": "bank.kundeafgang",
+     "group": "bank",
+     "group_da": "Bankens nøgletal (Samba)",
+     "label": "Risiko for kundeafgang",
+     "topics": [],
+     "status": "not_in_dataset",
+     "display": "Ikke i testdata"
+    },
+    {
+     "id": "bank.score",
+     "group": "bank",
+     "group_da": "Bankens nøgletal (Samba)",
+     "label": "Score (sikret/blanco)",
+     "topics": [],
+     "status": "not_in_dataset",
+     "display": "Ikke i testdata"
+    }
+   ],
+   "suggested": [
+    "kyc.legitimation",
+    "eng.indlaan",
+    "ext.indlaan",
+    "ext.gaeld",
+    "oek.netto",
+    "bank.kren"
+   ]
+  },
   "legal_instances": [
    {
     "record_type": "legal_instance",
@@ -2328,7 +2867,7 @@
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "45b7a211e735e79d"
+  "content_hash": "2be27008e289dbae"
  },
  "information": {
   "TK-02/birth_year": {
@@ -2889,6 +3428,26 @@
    "received_at": "2026-12-02T09:00:00+01:00",
    "source_type": "bank_system",
    "document_type": "[OPFUNDET] Børneopsparing, oversigt"
+  },
+  "TK-02/OPF/kren": {
+   "concept": "bank.kren_yearly",
+   "subject": "person:kunde",
+   "value": 4200,
+   "unit": "DKK/year",
+   "status": "documented",
+   "received_at": "2026-12-01T06:00:00+01:00",
+   "source_type": "bank_system",
+   "document_type": "[OPFUNDET] Samba Salgsoverblik – findes ikke i datasættet (A-059)"
+  },
+  "TK-02/OPF/hrg": {
+   "concept": "bank.hrg",
+   "subject": "person:kunde",
+   "value": 4,
+   "unit": "score_1_10",
+   "status": "documented",
+   "received_at": "2026-12-01T06:00:00+01:00",
+   "source_type": "bank_system",
+   "document_type": "[OPFUNDET] Samba Salgsoverblik – findes ikke i datasættet (A-059)"
   }
  },
  "assistant": {
@@ -3030,7 +3589,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -3150,7 +3709,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -3277,7 +3836,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -3486,7 +4045,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -3626,7 +4185,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -3742,7 +4301,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -3845,7 +4404,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -3956,7 +4515,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -4277,7 +4836,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -4595,7 +5154,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -4913,7 +5472,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -5231,7 +5790,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -5549,7 +6108,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -5867,7 +6426,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -6185,7 +6744,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -6503,7 +7062,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -6821,7 +7380,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -7139,7 +7698,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -7457,7 +8016,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -7576,7 +8135,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -7698,7 +8257,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -7846,7 +8405,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -7966,7 +8525,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",
@@ -8082,7 +8641,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "45b7a211e735e79d"
+      "pipeline_hash": "2be27008e289dbae"
      },
      {
       "step": "5 dokumentation",

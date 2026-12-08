@@ -2,7 +2,7 @@
 //   valgt til mødemateriale  ≠  fagligt vurderet  ≠  færdigbehandlet
 // Ingen af dem betyder, at noget vises for kunden.
 
-import type { AssistantAnswer, PipelineItem, PlanOutcome } from './types'
+import type { AssistantAnswer, KeyFigure, PipelineItem, PlanOutcome } from './types'
 import type { CaseModel, GroupKey, ObsItem } from './adapter'
 import { OUTCOME_DA } from './labels'
 
@@ -34,6 +34,8 @@ export interface WorkState {
   added: PipelineItem[]
   dismissed: string[]
   conversation: Conversation[]
+  /** A-059: nøgletal med i mødeforberedelsen og mødematerialet (forvalg = motorens forslag). */
+  figures: Record<string, boolean>
 }
 
 export type Action =
@@ -49,11 +51,14 @@ export type Action =
   | { type: 'setOutcome'; id: string; title: string; from: PlanOutcome; to: PlanOutcome; at: string }
   | { type: 'reorder'; group: string; ids: string[]; id: string; title: string; from: number; to: number; at: string }
   | { type: 'approvePlan'; at: string }
+  | { type: 'figure'; id: string; value: boolean }
 
 export function initialState(m: CaseModel): WorkState {
   const selection: Record<string, Selection> = {}
   for (const s of m.sections) for (const o of s.items) selection[o.id] = { selected: o.defaultSelected, by: 'forvalg' }
-  return { outcome: {}, order: {}, log: [], planApproved: null, selection, approved: {}, done: {}, added: [], dismissed: [], conversation: [] }
+  const figures: Record<string, boolean> = {}
+  for (const id of m.fixture.pipeline.key_figures?.suggested ?? []) figures[id] = true
+  return { outcome: {}, order: {}, log: [], planApproved: null, selection, approved: {}, done: {}, added: [], dismissed: [], conversation: [], figures }
 }
 
 export function reducer(s: WorkState, a: Action): WorkState {
@@ -99,6 +104,8 @@ export function reducer(s: WorkState, a: Action): WorkState {
       }
     case 'approvePlan':
       return { ...s, planApproved: { at: a.at, changes: s.log.length } }
+    case 'figure':
+      return { ...s, figures: { ...s.figures, [a.id]: a.value } }
   }
 }
 
@@ -125,6 +132,17 @@ export function arrange(m: CaseModel, s: WorkState): { key: GroupKey; label: str
   })
 }
 
+/** Nøgletal med i mødeforberedelsen, i katalogets rækkefølge med motorens forslag først. */
+export function selectedFigures(m: CaseModel, s: WorkState): KeyFigure[] {
+  const kf = m.fixture.pipeline.key_figures
+  if (!kf) return []
+  const on = (id: string) => s.figures?.[id] ?? false
+  const sug = kf.suggested.filter(on)
+  const rest = kf.items.filter((f) => on(f.id) && !sug.includes(f.id)).map((f) => f.id)
+  const by = Object.fromEntries(kf.items.map((f) => [f.id, f]))
+  return [...sug, ...rest].map((id) => by[id]).filter(Boolean)
+}
+
 export function selectedItems(m: CaseModel, s: WorkState): ObsItem[] {
   return arrange(m, s).flatMap((sec) => sec.items).filter((o) => isSelected(s, o.id))
 }
@@ -146,7 +164,7 @@ export function load(caseId: string, fallback: WorkState): WorkState {
     const raw = localStorage.getItem(KEY + caseId)
     if (!raw) return fallback
     const v = JSON.parse(raw) as WorkState
-    return { ...fallback, ...v, selection: { ...fallback.selection, ...v.selection } }
+    return { ...fallback, ...v, selection: { ...fallback.selection, ...v.selection }, figures: v.figures ?? fallback.figures }
   } catch {
     return fallback
   }

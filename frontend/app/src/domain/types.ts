@@ -180,6 +180,8 @@ export interface Pipeline {
   sections: Record<SectionKey, PipelineItem[]>
   document_checklist: { field: string; description: string; who_can_supply: string; card_ids: string[] }[]
   calculations: Calculation[]
+  /** Fra v1.3 (A-059): nøgletal til mødet. */
+  key_figures?: KeyFigures
   legal_instances: LegalInstance[]
   quality_log: { card_id: string; check: string; action: string; reason?: string }[]
 }
@@ -270,3 +272,23 @@ export interface SharedIndex {
   topic_patterns: Record<string, string[]>
   topic_labels: Record<string, string>
 }
+
+/** A-059: et nøgletal som i Samba Salgsoverblik, med kilde. status 'missing' = ikke oplyst; 'not_in_dataset' = findes ikke i testdata. */
+export interface KeyFigure {
+  id: string
+  group: string
+  group_da: string
+  label: string
+  topics: string[]
+  status: 'known' | 'missing' | 'not_in_dataset'
+  display: string
+  value?: number | string | null
+  share?: number | null
+  source_da?: string
+  as_of?: string | null
+  refs?: string[]
+  expression?: string
+  suggested_reason?: string
+}
+
+export interface KeyFigures { version: string; assumption: string; note: string; items: KeyFigure[]; suggested: string[] }

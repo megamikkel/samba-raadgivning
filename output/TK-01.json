@@ -1,6 +1,6 @@
 {
  "format": "samba.cue_cards",
- "format_version": "1.2",
+ "format_version": "1.3",
  "fictional": true,
  "status": "PROTOTYPE – fiktive data, regler og vægte ikke godkendt af banken",
  "generated_at": "2026-12-14T07:00:00+01:00",
@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "d0897c5"
+  "git_sha": "dd98bcf"
  },
  "case": {
   "customer_case_id": "TK-01",
@@ -1756,6 +1756,547 @@
    "expression": "Frit depot 2.700 − ASK 1.700 = 1.000 af afkast 10.000 · Kilder: S-02, S-04, S-13, S-16"
   }
  ],
+ "key_figures": {
+  "version": "0.1.0",
+  "assumption": "A-059",
+  "note": "Nøgletal fra kundeoplysninger og beregninger. KREN og HRG er opfundet til demo; øvrige bankinterne tal (fx score) findes ikke i testdata.",
+  "items": [
+   {
+    "id": "kyc.legitimation",
+    "group": "kyc",
+    "group_da": "Kend din kunde",
+    "label": "Legitimation",
+    "topics": [
+     "kyc"
+    ],
+    "status": "known",
+    "value": {
+     "type": "Pas",
+     "expires": "2029-08-15"
+    },
+    "display": "Pas, gyldig til 15/8 2029",
+    "share": null,
+    "source_type": "document",
+    "source_da": "dokument",
+    "as_of": "2026-12-02",
+    "refs": [
+     "TK-01/id_document"
+    ]
+   },
+   {
+    "id": "kyc.skattehjemsted",
+    "group": "kyc",
+    "group_da": "Kend din kunde",
+    "label": "Skattemæssigt hjemsted",
+    "topics": [
+     "kyc",
+     "tax"
+    ],
+    "status": "known",
+    "value": "Danmark",
+    "display": "Danmark",
+    "share": null,
+    "source_type": "document",
+    "source_da": "dokument",
+    "as_of": "2026-12-02",
+    "refs": [
+     "TK-01/tax_residence"
+    ]
+   },
+   {
+    "id": "kyc.brug_af_konti",
+    "group": "kyc",
+    "group_da": "Kend din kunde",
+    "label": "Forventet brug af konti",
+    "topics": [
+     "kyc"
+    ],
+    "status": "known",
+    "value": 1,
+    "display": "Oplyst",
+    "share": null,
+    "source_type": "customer_statement",
+    "source_da": "kundeoplyst",
+    "as_of": "2026-12-02",
+    "refs": [
+     "TK-01/exp_deposits_count"
+    ]
+   },
+   {
+    "id": "kyc.pep",
+    "group": "kyc",
+    "group_da": "Kend din kunde",
+    "label": "Politisk eksponeret person (PEP)",
+    "topics": [
+     "kyc"
+    ],
+    "status": "not_in_dataset",
+    "display": "Ikke i testdata"
+   },
+   {
+    "id": "eng.indlaan",
+    "group": "engagement",
+    "group_da": "Engagement i banken",
+    "label": "Indlån i banken",
+    "topics": [
+     "budget",
+     "investment"
+    ],
+    "status": "known",
+    "value": 10700.0,
+    "display": "10.700 kr.",
+    "share": null,
+    "source_type": "bank_system",
+    "source_da": "banksystem",
+    "as_of": "2026-12-02",
+    "refs": [
+     "TK-01/deposits_own",
+     "TK-01/savings_accounts_own"
+    ],
+    "suggested_reason": "Relevant, fordi kunden beder selv om privatøkonomi og kredit."
+   },
+   {
+    "id": "eng.udlaan",
+    "group": "engagement",
+    "group_da": "Engagement i banken",
+    "label": "Udlån i banken",
+    "topics": [
+     "budget",
+     "housing"
+    ],
+    "status": "missing",
+    "display": "Ikke oplyst"
+   },
+   {
+    "id": "eng.realkredit",
+    "group": "engagement",
+    "group_da": "Engagement i banken",
+    "label": "Realkreditlån",
+    "topics": [
+     "housing"
+    ],
+    "status": "missing",
+    "display": "Ikke oplyst"
+   },
+   {
+    "id": "eng.depot",
+    "group": "engagement",
+    "group_da": "Engagement i banken",
+    "label": "Depot i banken",
+    "topics": [
+     "investment",
+     "tax"
+    ],
+    "status": "known",
+    "value": 3500,
+    "display": "3.500 kr.",
+    "share": null,
+    "source_type": "bank_system",
+    "source_da": "banksystem",
+    "as_of": "2026-12-02",
+    "refs": [
+     "TK-01/custody_own"
+    ]
+   },
+   {
+    "id": "eng.ask",
+    "group": "engagement",
+    "group_da": "Engagement i banken",
+    "label": "Aktiesparekonto",
+    "topics": [
+     "investment",
+     "tax"
+    ],
+    "status": "missing",
+    "display": "Ikke oplyst"
+   },
+   {
+    "id": "eng.pension",
+    "group": "engagement",
+    "group_da": "Engagement i banken",
+    "label": "Pension i alt",
+    "topics": [
+     "pension"
+    ],
+    "status": "known",
+    "value": 0,
+    "display": "0 kr.",
+    "share": null,
+    "source_type": "customer_statement",
+    "source_da": "kundeoplyst",
+    "as_of": "2026-11-30",
+    "refs": [
+     "TK-01/pension_value"
+    ]
+   },
+   {
+    "id": "eng.boerneopsparing",
+    "group": "engagement",
+    "group_da": "Engagement i banken",
+    "label": "Børneopsparing, indskud i alt",
+    "topics": [
+     "tax"
+    ],
+    "status": "missing",
+    "display": "Ikke oplyst"
+   },
+   {
+    "id": "ext.indlaan",
+    "group": "external",
+    "group_da": "Uden for banken",
+    "label": "Indlån i andre banker",
+    "topics": [
+     "budget"
+    ],
+    "status": "known",
+    "value": 0.0,
+    "display": "0 kr.",
+    "share": null,
+    "source_type": "customer_statement",
+    "source_da": "kundeoplyst",
+    "as_of": "2026-12-02",
+    "refs": [
+     "TK-01/ext_deposits",
+     "TK-01/savings_accounts_ext"
+    ]
+   },
+   {
+    "id": "ext.gaeld",
+    "group": "external",
+    "group_da": "Uden for banken",
+    "label": "Gæld uden for banken",
+    "topics": [
+     "budget"
+    ],
+    "status": "known",
+    "value": 36500.0,
+    "display": "36.500 kr.",
+    "share": null,
+    "source_type": "customer_statement",
+    "source_da": "kundeoplyst",
+    "as_of": "2026-12-02",
+    "refs": [
+     "TK-01/ext_other_debt",
+     "TK-01/su_balance"
+    ],
+    "suggested_reason": "Relevant, fordi kunden beder selv om privatøkonomi og kredit."
+   },
+   {
+    "id": "ext.depot",
+    "group": "external",
+    "group_da": "Uden for banken",
+    "label": "Depot i andre banker",
+    "topics": [
+     "investment"
+    ],
+    "status": "known",
+    "value": 0,
+    "display": "0 kr.",
+    "share": null,
+    "source_type": "customer_statement",
+    "source_da": "kundeoplyst",
+    "as_of": "2026-12-02",
+    "refs": [
+     "TK-01/ext_custody"
+    ]
+   },
+   {
+    "id": "oek.netto",
+    "group": "economy",
+    "group_da": "Økonomi",
+    "label": "Nettoindkomst, husstand",
+    "topics": [
+     "budget",
+     "housing"
+    ],
+    "status": "known",
+    "value": 9100,
+    "display": "9.100 kr. pr. md.",
+    "share": null,
+    "source_type": "customer_statement",
+    "source_da": "kundeoplyst",
+    "as_of": "2026-12-02",
+    "refs": [
+     "TK-01/net_income_hh"
+    ],
+    "suggested_reason": "Relevant, fordi kunden beder selv om privatøkonomi og kredit."
+   },
+   {
+    "id": "oek.raadighed",
+    "group": "economy",
+    "group_da": "Økonomi",
+    "label": "Rådighedsbeløb, husstand",
+    "topics": [
+     "budget",
+     "housing"
+    ],
+    "status": "known",
+    "value": 3444.0,
+    "display": "3.444 kr. pr. md.",
+    "share": null,
+    "source_type": "calculation",
+    "source_da": "beregnet",
+    "as_of": null,
+    "refs": [
+     "TK-01/calc/budget-raadighed"
+    ],
+    "expression": "9.100 − 5.656 = 3.444 kr. pr. måned",
+    "suggested_reason": "Relevant, fordi kunden beder selv om privatøkonomi og kredit."
+   },
+   {
+    "id": "oek.faste",
+    "group": "economy",
+    "group_da": "Økonomi",
+    "label": "Faste udgifter, husstand",
+    "topics": [
+     "budget"
+    ],
+    "status": "known",
+    "value": 5656,
+    "display": "5.656 kr. pr. md.",
+    "share": null,
+    "source_type": "customer_statement",
+    "source_da": "kundeoplyst",
+    "as_of": "2026-12-02",
+    "refs": [
+     "TK-01/fixed_costs_hh"
+    ],
+    "suggested_reason": "Relevant, fordi kunden beder selv om privatøkonomi og kredit."
+   },
+   {
+    "id": "bol.afdragsfrihed",
+    "group": "housing",
+    "group_da": "Bolig",
+    "label": "Afdragsfrihed udløber",
+    "topics": [
+     "housing"
+    ],
+    "status": "missing",
+    "display": "Ikke oplyst"
+   },
+   {
+    "id": "bol.rente",
+    "group": "housing",
+    "group_da": "Bolig",
+    "label": "Rente på realkreditlån",
+    "topics": [
+     "housing"
+    ],
+    "status": "missing",
+    "display": "Ikke oplyst"
+   },
+   {
+    "id": "bol.lantype",
+    "group": "housing",
+    "group_da": "Bolig",
+    "label": "Rentetype",
+    "topics": [
+     "housing"
+    ],
+    "status": "missing",
+    "display": "Ikke oplyst"
+   },
+   {
+    "id": "bol.koebspris",
+    "group": "housing",
+    "group_da": "Bolig",
+    "label": "Aftalt købspris",
+    "topics": [
+     "housing"
+    ],
+    "status": "missing",
+    "display": "Ikke oplyst"
+   },
+   {
+    "id": "bol.forhaand",
+    "group": "housing",
+    "group_da": "Bolig",
+    "label": "Foreløbigt realkreditlån",
+    "topics": [
+     "housing"
+    ],
+    "status": "missing",
+    "display": "Ikke oplyst"
+   },
+   {
+    "id": "inv.aktieandel",
+    "group": "investment",
+    "group_da": "Investering",
+    "label": "Aktieandel i depotet",
+    "topics": [
+     "investment"
+    ],
+    "status": "known",
+    "value": 100.0,
+    "display": "100 %",
+    "share": 1.0,
+    "source_type": "calculation",
+    "source_da": "beregnet",
+    "as_of": null,
+    "refs": [
+     "TK-01/calc/inv-aktieandel"
+    ],
+    "expression": "3.500 × 100 % = 3.500 DKK. Ud af 3.500 DKK er det 100 %."
+   },
+   {
+    "id": "inv.profil",
+    "group": "investment",
+    "group_da": "Investering",
+    "label": "Investeringsprofil",
+    "topics": [
+     "investment"
+    ],
+    "status": "known",
+    "value": "Høj",
+    "display": "Høj",
+    "share": null,
+    "source_type": "bank_system",
+    "source_da": "banksystem",
+    "as_of": "2026-12-02",
+    "refs": [
+     "TK-01/profile"
+    ]
+   },
+   {
+    "id": "inv.egnethed",
+    "group": "investment",
+    "group_da": "Investering",
+    "label": "Egnethedstest senest opdateret",
+    "topics": [
+     "investment"
+    ],
+    "status": "missing",
+    "display": "Ikke oplyst"
+   },
+   {
+    "id": "pen.ordninger",
+    "group": "pension",
+    "group_da": "Pension",
+    "label": "Pensionsordninger",
+    "topics": [
+     "pension"
+    ],
+    "status": "known",
+    "value": 0,
+    "display": "0 ordninger",
+    "share": null,
+    "source_type": "customer_statement",
+    "source_da": "kundeoplyst",
+    "as_of": "2026-11-30",
+    "refs": [
+     "TK-01/pension_count"
+    ]
+   },
+   {
+    "id": "pen.tilbagetraek",
+    "group": "pension",
+    "group_da": "Pension",
+    "label": "Planlagt tilbagetrækning",
+    "topics": [
+     "pension"
+    ],
+    "status": "missing",
+    "display": "Ikke oplyst"
+   },
+   {
+    "id": "skat.rentefradrag",
+    "group": "tax",
+    "group_da": "Skat",
+    "label": "Rentefradrag, skatteværdi",
+    "topics": [
+     "tax",
+     "housing"
+    ],
+    "status": "missing",
+    "display": "Ikke oplyst"
+   },
+   {
+    "id": "skat.personlig",
+    "group": "tax",
+    "group_da": "Skat",
+    "label": "Personlig indkomst pr. år",
+    "topics": [
+     "tax"
+    ],
+    "status": "known",
+    "value": 47400,
+    "display": "47.400 kr.",
+    "share": null,
+    "source_type": "document",
+    "source_da": "dokument",
+    "as_of": null,
+    "refs": [
+     "TK-01/personal_income_2025"
+    ]
+   },
+   {
+    "id": "bank.kren",
+    "group": "bank",
+    "group_da": "Bankens nøgletal (Samba)",
+    "label": "KREN, bankens indtjening pr. år",
+    "topics": [
+     "earnings"
+    ],
+    "status": "known",
+    "value": 900,
+    "display": "900 kr. pr. år",
+    "share": null,
+    "source_type": "bank_system",
+    "source_da": "banksystem",
+    "as_of": "2026-11-30",
+    "refs": [
+     "TK-01/OPF/kren"
+    ],
+    "suggested_reason": "Mødeplanen har punkter med potentiel indtjening; KREN viser bankens nuværende indtjening på kunden."
+   },
+   {
+    "id": "bank.hrg",
+    "group": "bank",
+    "group_da": "Bankens nøgletal (Samba)",
+    "label": "HRG, bonitet (1-10, 10 er bedst)",
+    "topics": [
+     "budget",
+     "housing"
+    ],
+    "status": "known",
+    "value": 5,
+    "display": "5 af 10",
+    "share": 0.5,
+    "source_type": "bank_system",
+    "source_da": "banksystem",
+    "as_of": "2026-11-30",
+    "refs": [
+     "TK-01/OPF/hrg"
+    ]
+   },
+   {
+    "id": "bank.kundeafgang",
+    "group": "bank",
+    "group_da": "Bankens nøgletal (Samba)",
+    "label": "Risiko for kundeafgang",
+    "topics": [],
+    "status": "not_in_dataset",
+    "display": "Ikke i testdata"
+   },
+   {
+    "id": "bank.score",
+    "group": "bank",
+    "group_da": "Bankens nøgletal (Samba)",
+    "label": "Score (sikret/blanco)",
+    "topics": [],
+    "status": "not_in_dataset",
+    "display": "Ikke i testdata"
+   }
+  ],
+  "suggested": [
+   "eng.indlaan",
+   "ext.gaeld",
+   "oek.netto",
+   "oek.raadighed",
+   "oek.faste",
+   "bank.kren"
+  ]
+ },
  "legal_instances": [
   {
    "record_type": "legal_instance",
@@ -1883,5 +2424,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "78effb0b1b67c648"
+ "content_hash": "b2c87ba63f26f15b"
 }
