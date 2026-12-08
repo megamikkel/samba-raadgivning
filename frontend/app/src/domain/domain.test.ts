@@ -179,9 +179,27 @@ describe('nøgletal: fastgørelse og adskillelse (DD-24)', () => {
 // Plancher til kunden (8/12): kundevendt indhold, til/fra og rækkefølge, PowerPoint
 import { arrangeSlides, buildSlides } from './slides'
 import { slidesToPptx } from './pptx'
+import { suggestModules } from './moedekoncept'
 
 describe('plancher til kunden', () => {
   const ids = Object.keys(CASES)
+  it('følger Lån & Spars mødekoncept: faste slides i konceptets rækkefølge, moduler kun som henvisning', () => {
+    for (const id of ids) {
+      const m = buildCase(CASES[id])
+      const all = buildSlides(m, initialState(m))
+      const nos = all.filter((s) => s.concept).map((s) => s.concept!.no)
+      expect(nos, id).toEqual([...nos].sort((a, b) => a - b))
+      expect(nos[0], id).toBe(2)
+      expect(nos.at(-1), id).toBe(9)
+      expect(all.at(-1)!.title).toBe('Afslutning af mødet')
+    }
+    const m = buildCase(CASES['TK-07'])
+    const ag = buildSlides(m, initialState(m)).find((s) => s.id === 'dagsorden')!
+    expect(ag.bullets![0].items[0]).toBe('Hvad er forventningerne til mødet?')
+    expect(ag.bullets![0].items).toContain('Risikoen i dit depot')
+    const mods = suggestModules(selectedItems(m, initialState(m))).map((x) => x.ref.no)
+    expect(mods).toEqual([41, 47, 49, 53])
+  })
   it('indeholder aldrig interne tal, lovkrav, mangler eller antagelses-ID i brødtekst', () => {
     for (const id of ids) {
       const m = buildCase(CASES[id])

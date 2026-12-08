@@ -6,6 +6,8 @@ import type { CaseModel } from '../../domain/adapter'
 import type { Action, WorkState } from '../../domain/state'
 import { arrangeSlides, buildSlides, type Slide } from '../../domain/slides'
 import { slidesToPptx } from '../../domain/pptx'
+import { STANDARD, suggestModules } from '../../domain/moedekoncept'
+import { selectedItems } from '../../domain/state'
 
 export function SlidesView({ model, state, dispatch, pinned }: { model: CaseModel; state: WorkState; dispatch: (a: Action) => void; pinned: string[] }) {
   const all = useMemo(() => buildSlides(model, state, pinned), [model, state, pinned])
@@ -14,6 +16,7 @@ export function SlidesView({ model, state, dispatch, pinned }: { model: CaseMode
   const [busy, setBusy] = useState(false)
   const chosen = list.filter((x) => x.on).map((x) => x.slide)
   const current = list.find((x) => x.slide.id === cur)?.slide ?? list[0]?.slide
+  const modules = useMemo(() => suggestModules(selectedItems(model, state)), [model, state])
   const [drag, setDrag] = useState<string | null>(null)
   const listRef = useRef<HTMLOListElement>(null)
   // Træk og slip (brugerens ønske 8/12) i stedet for pile; pil op/ned på grebet virker stadig for tastaturet.
@@ -51,7 +54,7 @@ export function SlidesView({ model, state, dispatch, pinned }: { model: CaseMode
                 onKeyDown={(e) => { if (e.key === 'ArrowUp') { e.preventDefault(); move(slide.id, i - 1, true) } if (e.key === 'ArrowDown') { e.preventDefault(); move(slide.id, i + 1, true) } }}>⠿</span>
               <input type="checkbox" checked={on} onChange={(e) => dispatch({ type: 'slideOn', id: slide.id, value: e.target.checked })} aria-label={`Med i præsentationen: ${slide.name}`} data-testid={`slide-on-${slide.id}`} />
               <button type="button" className="sl-name" onClick={() => setCur(slide.id)} aria-current={current?.id === slide.id}>
-                {slide.name}<small>{slide.why}</small>
+                {slide.name}<small>{slide.why}{slide.concept && <span className="sl-concept" data-testid={`concept-${slide.id}`}> · mødekoncept {slide.concept.no}</span>}</small>
               </button>
             </li>
           ))}
@@ -67,6 +70,14 @@ export function SlidesView({ model, state, dispatch, pinned }: { model: CaseMode
       <div className="sl-preview">
         <p className="ra-label">Forhåndsvisning{current ? ` · ${list.findIndex((x) => x.slide.id === current.id) + 1} af ${list.length}` : ''}</p>
         {current && <SlidePreview s={current} />}
+        <div className="sl-modules" data-testid="concept-modules">
+          <p className="ra-label">Fra Lån & Spars mødekoncept</p>
+          <p className="mm-hint">Indsæt selv fra bankens deck. Samba henviser kun til slidenummer og overskrift.</p>
+          <ul>
+            {STANDARD.map((r) => <li key={r.no}><b>{r.no}</b> {r.name} <small>fast</small></li>)}
+            {modules.map(({ ref, because }) => <li key={ref.no} data-testid={`module-${ref.no}`} title={`Foreslået ud fra: ${because.join(', ')}`}><b>{ref.no}</b> {ref.name} <small>{because.join(' · ')}</small></li>)}
+          </ul>
+        </div>
       </div>
     </div>
   )
@@ -80,7 +91,7 @@ export function SlidePreview({ s }: { s: Slide }) {
       {s.kind === 'cover' && <><p className="sl-lead">{s.lead}</p><p className="sl-muted">{s.note}</p></>}
       {s.kind === 'request' && <p className="sl-quote">{s.lead}</p>}
       {s.tiles && <div className="sl-tiles">{s.tiles.map((t) => <div key={t.label}><span>{t.label}</span><b>{t.value}</b></div>)}</div>}
-      {s.bullets && <div className="sl-cols">{s.bullets.map((g) => <div key={g.head}><h3>{g.head}</h3><ul>{g.items.map((x) => <li key={x}>{x}</li>)}</ul></div>)}</div>}
+      {s.bullets && <div className="sl-cols">{s.bullets.map((g) => <div key={g.head}>{g.head && <h3>{g.head}</h3>}{g.head ? <ul>{g.items.map((x) => <li key={x}>{x}</li>)}</ul> : <ol>{g.items.map((x) => <li key={x}>{x}</li>)}</ol>}</div>)}</div>}
       {s.kind === 'point' && (
         <>
           {s.big ? (

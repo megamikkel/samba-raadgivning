@@ -5,11 +5,12 @@
 // Ingen sprogmodel. Alt mærkes som udkast.
 
 import type { CaseModel, ObsItem } from './adapter'
-import { selectedFigures, type WorkState } from './state'
+import { selectedFigures, selectedItems, type WorkState } from './state'
+import { FIXED, type ConceptRef } from './moedekoncept'
 import type { PipelineItem } from './types'
 import { sambaDate } from './format'
 
-export type SlideKind = 'cover' | 'request' | 'economy' | 'point' | 'next'
+export type SlideKind = 'cover' | 'agenda' | 'request' | 'areas' | 'economy' | 'point' | 'recommend' | 'next'
 
 export interface Slide {
   id: string
@@ -29,6 +30,8 @@ export interface Slide {
   question?: string
   footer: string
   defaultOn: boolean
+  /** Den slide i Lån & Spars mødekoncept, planchen svarer til (kun i vælgeren). */
+  concept?: ConceptRef
 }
 
 const KICKER: Record<string, string> = {
@@ -37,6 +40,10 @@ const KICKER: Record<string, string> = {
 /** Kortarter, der ikke bliver egne plancher: de er bankens interne kontrol eller mangler (går til "Næste skridt"). */
 const INTERNAL_KINDS = ['legal_requirement', 'data_gap', 'conflict']
 const DRAFT = 'Udkast, ikke godkendt af banken'
+/** Kundevendte emner for interne kort, der hører med på dagsordenen. */
+const AGENDA_TOPIC: Record<string, string> = { 'L-004': 'Dine mål med investeringerne', 'L-005': 'Afdragsfrihed på dit lån', 'PEN-VILKAAR': 'Dine pensionsvilkår', 'L-001': 'Fortrydelsesretten ved boligkøb' }
+/** Fagområder i kundens sprog (mødekonceptets ord, fx "Daglig økonomi"). */
+const AREA_CUSTOMER: Record<string, string> = { investment: 'Investering', pension: 'Pension', tax: 'Skat', housing: 'Bolig', budget: 'Daglig økonomi', wealth: 'Opsparing og formue' }
 
 function base(it: PipelineItem): string {
   return it.card.card_id.split('/').pop() ?? ''
@@ -101,8 +108,28 @@ export function buildSlides(m: CaseModel, s: WorkState, pinned: string[] = []): 
   const date = sambaDate(m.meeting.date)
   const foot = DRAFT
   const slides: Slide[] = []
-  slides.push({ id: 'forside', kind: 'cover', name: 'Forside', why: 'Navn og mødedato', kicker: 'Lån & Spar', title: fx.samba.subject, lead: `Møde med ${name}`, note: date, footer: foot, defaultOn: true })
-  slides.push({ id: 'oensket', kind: 'request', name: 'Det vil du gerne tale om', why: 'Kundens eget mødeønske', kicker: 'Dit ønske til mødet', title: 'Det vil du gerne tale om', lead: `"${m.meeting.request}"`, footer: foot, defaultOn: true })
+  const items = m.sections.flatMap((sec) => sec.items)
+  const chosen = selectedItems(m, s)
+  // Dagsorden og anbefaling: punkterne med på mødet i kundens sprog. Interne kontroller (lovkrav, mangler) står med et
+  // kundevendt emne, når et sådant findes; ellers udelades de.
+  const shown = chosen.filter((o) => eligible(o) || AGENDA_TOPIC[base(o.items[0])] || pointSlide(m, o).lead)
+  const topic = (o: ObsItem) => (eligible(o) || pointSlide(m, o).lead ? pointSlide(m, o).title ?? o.short : AGENDA_TOPIC[base(o.items[0])])
+  // Mødekonceptets faste forløb (slide 2–9): Velkommen, Dagsorden, Forventninger, Ønsker for fremtiden, … Anbefaling, Afslutning
+  slides.push({ id: 'forside', kind: 'cover', name: 'Velkommen', why: 'Kundens navn og mødedato', kicker: 'Lån & Spar', title: `Velkommen til ${name}`, lead: fx.samba.subject, note: date, footer: foot, defaultOn: true, concept: FIXED.velkommen })
+  slides.push({
+    id: 'dagsorden', kind: 'agenda', name: 'Dagsorden', why: 'Punkterne med på mødet, i mødeplanens rækkefølge', kicker: 'Mødet i dag', title: 'Dagsorden',
+    bullets: [{ head: '', items: ['Hvad er forventningerne til mødet?', ...shown.map(topic), 'Eventuelt', 'Opsamling på mødet'] }],
+    footer: foot, defaultOn: true, concept: FIXED.dagsorden,
+  })
+  slides.push({ id: 'oensket', kind: 'request', name: 'Forventninger til mødet', why: 'Kundens eget mødeønske', kicker: 'Dit ønske til mødet', title: 'Forventninger til mødet', lead: `"${m.meeting.request}"`, footer: foot, defaultOn: true, concept: FIXED.forventninger })
+  const ov = fx.pipeline.task_overview?.areas ?? []
+  if (ov.length) {
+    slides.push({
+      id: 'fremtid', kind: 'areas', name: 'Ønsker for fremtiden', why: 'Fagområderne i mødeforberedelsen', kicker: 'Dine ønsker', title: 'Ønsker for fremtiden',
+      tiles: ov.slice(0, 6).map((a) => ({ label: a.role === 'primary' ? 'Det vil du tale om' : 'Det ser vi også på', value: AREA_CUSTOMER[a.area] ?? a.area_da })),
+      footer: foot, defaultOn: true, concept: FIXED.fremtid,
+    })
+  }
 
   const figs = selectedFigures(m, s, pinned).filter((f) => f.group !== 'bank' && f.status === 'known' && f.id !== 'inv.profil')
   if (figs.length) {
@@ -114,7 +141,6 @@ export function buildSlides(m: CaseModel, s: WorkState, pinned: string[] = []): 
     })
   }
 
-  const items = m.sections.flatMap((sec) => sec.items)
   for (const o of items) {
     const outcome = s.outcome[o.id] ?? o.outcome
     if (outcome === 'omit' || !eligible(o)) continue
@@ -128,20 +154,27 @@ export function buildSlides(m: CaseModel, s: WorkState, pinned: string[] = []): 
     } as Slide)
   }
 
-  // Næste skridt: afgørende mangler på de valgte punkter, delt i det kunden sender og det banken gør
-  const chosen = items.filter((o) => s.selection[o.id]?.selected)
+  if (shown.length) {
+    slides.push({
+      id: 'anbefaling', kind: 'recommend', name: 'Min personlige anbefaling', why: 'Punkterne med på mødet', kicker: 'Optimering af økonomien', title: 'Min personlige anbefaling til dig',
+      bullets: [{ head: '', items: shown.map((o) => { const p = pointSlide(m, o); return p.big ? `${topic(o)}: ${p.big}` : topic(o) }) }],
+      footer: `${foot}. Anbefalingen gennemgås og tilpasses af rådgiveren på mødet.`, defaultOn: true, concept: FIXED.anbefaling,
+    })
+  }
+
+  // Afslutning: afgørende mangler på de valgte punkter, delt i det kunden sender og det banken gør
   const mine = new Set<string>(), ours = new Set<string>()
   for (const o of chosen) for (const it of o.items) for (const f of it.card.missing_fields) {
     if (!f.decisive || f.field === 'need.confidence' || f.field === 'adviser.review') continue
     ;(f.who_can_supply === 'customer' ? mine : ours).add(customerDoc(f.description))
   }
-  if (mine.size || ours.size) {
-    slides.push({
-      id: 'naeste', kind: 'next', name: 'Næste skridt', why: 'Det kunden sender · det banken gør', kicker: 'Efter mødet', title: 'Næste skridt',
-      bullets: [...(mine.size ? [{ head: 'Det sender du til os', items: [...mine] }] : []), ...(ours.size ? [{ head: 'Det gør vi', items: [...ours].map((x) => x.replace(/^Dine /, 'Henter dine ')) }] : [])],
-      footer: foot, defaultOn: true,
-    })
-  }
+  slides.push({
+    id: 'naeste', kind: 'next', name: 'Afslutning af mødet', why: mine.size || ours.size ? 'Næste skridt: det kunden sender · det banken gør' : 'Hvad har vi aftalt? Udfyldes på mødet', kicker: 'Næste skridt', title: 'Afslutning af mødet',
+    bullets: mine.size || ours.size
+      ? [...(mine.size ? [{ head: 'Det sender du til os', items: [...mine] }] : []), ...(ours.size ? [{ head: 'Det gør vi', items: [...ours].map((x) => x.replace(/^Dine /, 'Henter dine ')) }] : [])]
+      : [{ head: 'Hvad har vi aftalt?', items: ['Udfyldes på mødet'] }],
+    footer: foot, defaultOn: true, concept: FIXED.afslutning,
+  })
   return slides
 }
 
