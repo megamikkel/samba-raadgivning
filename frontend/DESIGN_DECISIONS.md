@@ -42,3 +42,4 @@
 | DD-O6 | Hvilken sprogmodel, hvor hostes den, og hvilke hensigter godkendes? | Se LLM_ORCHESTRATION §7. |
 | DD-O7 | Må tilføjede punkter fra assistenten gemmes som en del af sagens dokumentation? | Ja, med oprindelse "assistent" og rådgiverens godkendelse. |
 | DD-O8 | Panelbredde 380–460 px: nok ved 1366 px? | Ja i test; bekræft ved brugertest med rigtige skærme og zoom. |
+| DD-30 | 8/12 | **AI-mærker i rådgiverens sprog:** mærket "Sprogmodel" hedder nu "AI-resumé" ved læsningen af kundens ønske og "AI-forslag" ved mødeplanens tekst. Holdepunktet (mouseover) siger, hvad AI har gjort, og at rækkefølgen kommer fra bankens regler. Udseende uændret. | Brugerens ønske 8/12: "Sprogmodel" er ikke intuitivt for en rådgiver. |

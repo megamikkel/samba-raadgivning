@@ -152,7 +152,7 @@ function LlmReading({ model }: { model: CaseModel }) {
   if (!m?.reading_da) return null
   return (
     <div className="ra-llm" data-testid="llm-reading">
-      <p><span className="ra-llm-tag">Sprogmodel</span> {m.reading_da}</p>
+      <p><span className="ra-llm-tag" title="Skrevet af AI ud fra kundens egne ord. Det er en sammenfatning, ikke en vurdering. Mødeplanen følger bankens regler.">AI-resumé</span> {m.reading_da}</p>
       {m.differs_da && m.differs_da.length > 0 && (
         <p className="ra-muted" data-testid="llm-differs">Læser emnerne anderledes end reglerne ({m.differs_da.join('; ')}). Planen følger reglerne; vurdér selv.</p>
       )}
@@ -167,7 +167,7 @@ function PlanBar({ state, onApprove, brief }: { state: WorkState; onApprove: () 
   return (
     <section className={`ra-planbar${ok ? ' is-approved' : ''}`} aria-label="Mødeplan" data-testid="planbar">
       {brief?.brief_da && (
-        <p className="ra-plan-brief" data-testid="plan-brief"><span className="ra-llm-tag">Sprogmodel</span> {brief.brief_da}</p>
+        <p className="ra-plan-brief" data-testid="plan-brief"><span className="ra-llm-tag" title="Skrevet af AI ud fra motorens mødeplan. Rækkefølgen kommer fra bankens regler; AI formulerer kun teksten. Rådgiveren godkender.">AI-forslag</span> {brief.brief_da}</p>
       )}
       <p className="ra-planbar-text" data-testid="plan-status">
         {ok
