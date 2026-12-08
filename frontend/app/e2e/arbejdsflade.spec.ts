@@ -176,7 +176,7 @@ test('disposition sag 3 (TK-08): fælden fanges, rådgiveren retter og godkender
   await expect(page.getByTestId('plan-status')).toContainText('Mødeplan godkendt')
   await expect(page.getByTestId('plan-status')).toContainText('med 2 ændringer')
   await page.getByTestId('plan-log-toggle').click()
-  await expect(page.getByTestId('plan-log')).toContainText('udfald Medtag, hvis … → Prioritér til mødet')
+  await expect(page.getByTestId('plan-log')).toContainText('udfald Medtag, hvis → Prioritér til mødet')
   await page.getByTestId('open-material').click()
   await expect(page.getByTestId('material-plan')).toContainText('godkendt af rådgiveren (2 ændringer')
   await expect(page.getByTestId('mm-TK-08/pension/PEN-UDBET')).toBeVisible()
@@ -266,4 +266,13 @@ test('UX: fastgjort nøgletal følger med til boligcasen uden at skjule dens bol
   await expect(kf.getByTestId('kf-bol.afdragsfrihed')).toContainText('1/10 2027')       // boligcase: bolignøgletal
   await expect(kf.getByTestId('kf-compare')).toHaveCount(0)                               // ingen investeringsskala
   await expect(kf.getByTestId('kf-pen.tilbagetraek')).toBeVisible()                       // fastgjort, oven i forslaget
+})
+
+test('mødemateriale: før mødet, dagsorden og nøgletal; ændringsloggen er skjult', async ({ page }) => {
+  await open(page, 'B', 'TK-07')
+  await page.getByTestId('open-material').click()
+  await expect(page.getByTestId('material-before')).toContainText('Opdateret egnethedsvurdering')
+  await expect(page.getByTestId('mm-TK-07/lov/L-004')).toContainText('Spørg kunden')
+  await expect(page.getByTestId('material-figures')).toContainText('18,4 procentpoint over rammen')
+  await expect(page.getByTestId('plan-log')).toHaveCount(0)
 })

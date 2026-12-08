@@ -152,21 +152,6 @@
 .ra-sim { color: var(--s-sim); }
 
 /* Mødemateriale */
-.mm { padding: 14px 24px 60px; }
-.mm-note { margin: 0 0 14px 22px; font-size: 12px; color: var(--s-text-panel); background: var(--s-panel); padding: 10px 14px; max-width: 760px; }
-.mm-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; background: #fff; padding: 20px 22px; }
-.mm-status { margin: 0 0 10px; font-size: 12px; color: var(--s-text-panel); }
-.mm-list ol { margin: 0; padding: 0; list-style: none; }
-.mm-item { padding: 14px 0; border-bottom: 1px solid var(--s-line); }
-.mm-item h3 { margin: 0 0 4px; font-size: 14px; color: #1f1f1f; }
-.mm-item p { margin: 0 0 4px; font-size: 12.5px; line-height: 1.45; }
-.mm-item.is-done h3, .mm-item.is-done p { color: var(--s-text-muted); }
-.mm-q { color: #1f1f1f; }
-.mm-controls { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 8px; font-size: 12px; }
-.mm-controls label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
-.mm-controls input { accent-color: var(--s-teal); width: 14px; height: 14px; }
-.mm-by { margin-left: auto; font-size: 11px; }
-.mm-side { font-size: 12.5px; }
 
 @media print {
   .proto-bar, .samba-footer, .samba-crumb, .mm-controls button { display: none !important; }
@@ -188,8 +173,6 @@
 .ra-planbar-text { margin: 0; font-size: 11.5px; flex: 1 1 260px; }
 .ra-planbar-text .ra-why { margin-left: 8px; }
 .ra-planlog { margin: 4px 0 0; padding-left: 18px; font-size: 11px; width: 100%; }
-.mm-plan { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--s-line, #ddd); border-radius: var(--s-radius); font-size: 12px; background: #fafafa; }
-.mm-plan.is-approved { background: #f3f8f6; }
 
 .ra-duties { margin: 4px 0 0; padding: 0; list-style: none; font-size: 11.5px; color: var(--s-text, #333); }
 .ra-duties li { margin: 1px 0 0; }
@@ -242,9 +225,6 @@
 .kf-rows li.is-missing .kf-row-val { color: var(--s-text-muted); font-weight: 400; }
 .kf-rows .kf-src { grid-column: 1 / -1; padding-left: 20px; }
 .ra-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.mm-figs { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
-.mm-figs th { text-align: left; font-weight: 400; padding: 4px 0; border-bottom: 1px solid var(--s-line); }
-.mm-figs td { text-align: right; font-weight: 700; padding: 4px 0 4px 8px; border-bottom: 1px solid var(--s-line); white-space: nowrap; }
 
 /* --- UX-overdragelse 8/12 (DD-24) ------------------------------------------------------------------------ */
 /* Nøgletal: klik viser kilde og beregning; fælles kilde én gang; aktieandel mod ramme på én skala */
@@ -269,4 +249,48 @@
 .kf-pin[aria-pressed='true'] { background: var(--s-teal); border-color: var(--s-teal); color: #fff; }
 .kf-pin:focus-visible { outline: none; box-shadow: var(--s-focus); }
 
-.mm-figs-sub { font-size: 11px; color: var(--s-text-muted); padding-top: 10px !important; }
+
+/* Mødemateriale (omlagt 8/12): før mødet · dagsorden · nøgletal. Samme flader og typografi som Samba-sagen. */
+.mm { padding: 14px 24px 60px; }
+.mm-sheet { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; background: #fff; padding: 20px 24px; margin-top: 10px; }
+.mm-sec { padding: 0 0 16px; margin-bottom: 16px; border-bottom: 1px solid var(--s-line); }
+.mm-sec:last-child { border-bottom: 0; margin-bottom: 0; }
+.mm-request-text { margin: 0 0 6px; font-size: 15px; line-height: 1.4; color: var(--s-text-strong); }
+.mm-plan { margin: 0; font-size: 12px; color: var(--s-text-panel); }
+.mm-plan.is-approved { color: var(--s-teal); }
+.mm-h { margin: 0 0 8px; font-size: 15px; color: #1f1f1f; }
+.mm-h-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.mm-status { margin: 0; font-size: 11.5px; color: var(--s-text-muted); }
+.mm-small { font-size: 12.5px; margin: 0; }
+.mm-docs { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.mm-docs li { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; }
+.mm-box { flex: none; width: 10px; height: 10px; border: 1.5px solid var(--s-text-panel); border-radius: 2px; transform: translateY(1px); }
+.mm-list ol { margin: 0; padding: 0; list-style: none; }
+.mm-item { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--s-line); }
+.mm-n { font-size: 14px; font-weight: 700; color: var(--s-label); line-height: 1.3; }
+.mm-body h3 { margin: 0 0 3px; font-size: 14px; line-height: 1.3; color: #1f1f1f; }
+.mm-body p { margin: 0 0 3px; font-size: 12.5px; line-height: 1.45; color: var(--s-text); }
+.mm-q { color: #1f1f1f !important; }
+.mm-duty { font-size: 12px !important; }
+.mm-item.is-done .mm-body h3, .mm-item.is-done .mm-body p { color: var(--s-text-muted) !important; }
+.mm-controls { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; font-size: 11.5px; color: var(--s-text-panel); white-space: nowrap; }
+.mm-controls label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.mm-controls input { accent-color: var(--s-teal); width: 13px; height: 13px; margin: 0; }
+.mm-controls .ra-btn-text { font-size: 11.5px; padding: 0; }
+.mm-duties { margin-top: 10px; font-size: 12px; color: var(--s-text); }
+.mm-duties ul { margin: 4px 0 0; padding-left: 16px; }
+.mm-side { font-size: 12.5px; }
+.mm-figs { margin: 0 0 14px; }
+.mm-figs > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--s-line); font-size: 13px; }
+.mm-figs dt { color: var(--s-text); }
+.mm-figs dd { margin: 0; font-weight: 700; text-align: right; color: var(--s-text-strong); }
+.mm-fig-note { grid-column: 1 / -1; font-size: 11px; color: var(--s-text-muted); margin-top: -2px; }
+.mm-figs-sub { margin: 4px 0 0; font-size: 11px; font-weight: 400; color: var(--s-text-muted); }
+.mm-note { margin: 16px 0 0; font-size: 11px; color: var(--s-text-muted); line-height: 1.4; }
+@media (max-width: 1100px) { .mm-sheet { grid-template-columns: 1fr; } }
+@media print {
+  .proto-bar, .mm-noprint { display: none !important; }
+  .mm { padding: 0; }
+  .mm-sheet { padding: 0; gap: 18px; grid-template-columns: minmax(0, 1fr) 220px; }
+  .mm-item { break-inside: avoid; }
+}

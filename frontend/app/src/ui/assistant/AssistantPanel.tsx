@@ -182,7 +182,7 @@ export function PlanLog({ state }: { state: WorkState }) {
   return (
     <ol className="ra-planlog" data-testid="plan-log">
       {state.log.map((l, i) => (
-        <li key={i}>{timeDa(l.at)} · {l.title}: {l.kind === 'udfald' ? 'udfald' : 'flyttet'} {l.from} → {l.to}</li>
+        <li key={i}>{timeDa(l.at)} · {l.title}: {l.kind === 'udfald' ? 'udfald' : 'flyttet'} {l.from.replace(' …', '')} → {l.to.replace(' …', '')}</li>
       ))}
     </ol>
   )
