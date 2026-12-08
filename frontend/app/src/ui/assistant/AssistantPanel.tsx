@@ -42,13 +42,14 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
   const [busy, setBusy] = useState<string | null>(null)
   const [highlight, setHighlight] = useState<string | null>(null)
   const [openRows, setOpenRows] = useState<Record<string, boolean>>({})   // foldede punkter bevares ved Se hvorfor
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({})   // DD-35: udfoldede kategorier
   const [area, setArea] = useState<AreaKey | null>(null)   // fagligt overblik: filter, ændrer ikke status (DD-34)
   const scroller = useRef<HTMLDivElement>(null)
   const listScroll = useRef(0)
   const n = selectedItems(model, state).length
   const whyItem = why ? model.byId[why] : null
 
-  useEffect(() => { setWhy(null); setHist(false); setFigs(false); setArea(null) }, [model.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setWhy(null); setHist(false); setFigs(false); setArea(null); setOpenGroups({}) }, [model.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const openWhy = (id: string) => {
     listScroll.current = scroller.current?.scrollTop ?? 0
@@ -113,12 +114,12 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
             <section className="ra-request" aria-label="Kundens mødeønske">
               <h3 className="ra-label">Kundens mødeønske</h3>
               <p className="ra-request-text" data-testid="meeting-request">{model.meeting.request}</p>
-              <AreaOverview model={model} area={area} onArea={setArea} />
+              {!(variant === 'B' && model.byOutcome) && <AreaOverview model={model} area={area} onArea={setArea} />}
               {model.history && <HistoryCompact model={model} onOpen={openHist} />}
             </section>
             {variant === 'B' && model.byOutcome ? (
               <TaskList model={model} state={state} onWhy={openWhy} highlight={highlight} openRows={openRows} setOpenRows={setOpenRows} oppFocus={oppFocus} onOppFocus={onOppFocus}
-                area={area} onClearArea={() => setArea(null)} areaName={(a) => areaDa(model, a)}
+                areaName={(a) => areaDa(model, a)} openGroups={openGroups} setOpenGroups={setOpenGroups}
                 onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.short, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })} />
             ) : (
               <ObservationList model={model} state={state} variant={variant} openRows={openRows} setOpenRows={setOpenRows} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight} oppFocus={oppFocus} onOppFocus={onOppFocus}

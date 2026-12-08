@@ -387,6 +387,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": false,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -540,6 +541,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": false,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -684,6 +686,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": false,
+      "prerequisite_da": null,
       "basis": null
      }
     }
@@ -864,6 +867,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -1041,6 +1045,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -1198,6 +1203,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -1351,6 +1357,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     }
@@ -2024,7 +2031,7 @@
    "note_da": "Skøn i bankens regnemåde (volumen × årlig sats) med fiktive satser. Ændrer ikke mødeplanen."
   },
   "task_overview": {
-   "version": "0.1.0",
+   "version": "0.2.0",
    "basis": "A-062 (foreløbig)",
    "total": 5,
    "areas": [
@@ -2175,11 +2182,11 @@
    },
    {
     "step": "opgaver",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "merged": 0
    }
   ],
-  "content_hash": "8cc7b2981ae1d17f"
+  "content_hash": "535215993baf8ddc"
  },
  "information": {
   "TK-08/meeting_request": {
@@ -2517,7 +2524,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -2634,7 +2641,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -2761,7 +2768,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -2955,7 +2962,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -3095,7 +3102,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -3209,7 +3216,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -3312,7 +3319,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -3416,7 +3423,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -3687,6 +3694,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -3751,7 +3759,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -4019,6 +4027,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -4083,7 +4092,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -4351,6 +4360,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -4415,7 +4425,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -4683,6 +4693,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -4747,7 +4758,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -5015,6 +5026,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -5079,7 +5091,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -5347,6 +5359,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -5411,7 +5424,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -5679,6 +5692,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -5743,7 +5757,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -6011,6 +6025,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -6075,7 +6090,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -6343,6 +6358,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -6407,7 +6423,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -6675,6 +6691,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -6739,7 +6756,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -7007,6 +7024,7 @@
       "merged_card_ids": [],
       "merged_into": null,
       "critical": true,
+      "prerequisite_da": null,
       "basis": null
      }
     },
@@ -7071,7 +7089,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -7190,7 +7208,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -7305,7 +7323,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -7430,7 +7448,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -7549,7 +7567,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",
@@ -7666,7 +7684,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8cc7b2981ae1d17f"
+      "pipeline_hash": "535215993baf8ddc"
      },
      {
       "step": "5 dokumentation",

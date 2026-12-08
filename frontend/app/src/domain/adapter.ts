@@ -52,6 +52,7 @@ export interface ObsItem {
   critical: boolean
   /** Kort, som opgaven samler (A-062). De vises under opgaven, ikke som egne rækker. */
   merged: ObsItem[]
+  prereq: { title: string; detail: string } | null
 }
 
 export interface CaseModel {
@@ -126,6 +127,7 @@ export function toObsItem(it: PipelineItem, origin: 'agent' | 'assistant' = it.o
     firstQuestion: it.task?.first_question_da ?? c.first_question ?? null,
     critical: it.task?.critical ?? (c.observation_kind === 'legal_requirement' || !!c.critical_flag?.is_critical || decisive(it).length > 0),
     merged: [],
+    prereq: it.task?.prerequisite_da ?? null,
   }
 }
 

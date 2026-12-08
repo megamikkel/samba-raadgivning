@@ -123,6 +123,8 @@ export interface TaskInfo {
   merged_card_ids: string[]
   merged_into: string | null
   critical: boolean
+  /** Lovkrav, der skal være på plads før en bestemt rådgivning (vises samlet øverst). */
+  prerequisite_da?: { title: string; detail: string } | null
   basis: string | null
 }
 

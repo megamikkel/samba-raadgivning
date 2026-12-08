@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 AREA_DA = {"investment": "Investering", "pension": "Pension", "tax": "Skat", "budget": "Privatøkonomi",
            "housing": "Bolig", "wealth": "Formue"}
@@ -59,16 +59,19 @@ def _titel(kode: str, c: dict, merged: list[dict]) -> tuple[str, str | None]:
     if kode == "lov/L-004":
         if merged:
             aar = _m(r"(\d{4})-\d{2}-\d{2}", merged[0]["card"].get("finding")) or _m(r"fra (\d{4})", merged[0]["card"].get("headline"))
-            return "Afklar kundens ændrede investeringsmål", f"Ændrede mål · egnethedsvurdering fra {aar}" if aar else "Ændrede mål"
+            return "Afklar kundens investeringsmål", f"Ændrede mål · profil fra {aar}" if aar else "Ændrede mål"
         return "Opdatér egnethedsvurderingen", "Påkrævet før investeringsrådgivning"
     if kode == "inv/INV-EGNET":
         aar = _m(r"fra (\d{4})", h)
-        return "Afklar kundens ændrede investeringsmål", f"Egnethedsvurdering fra {aar}" if aar else None
+        return "Afklar kundens investeringsmål", f"Ændrede mål · profil fra {aar}" if aar else "Ændrede mål"
     if kode.startswith("inv/INV-KONC"):
         navn, pct = _m(r"Koncentration: (.+?)(?: \([^)]*\))? er ([\d,]+ %)", h), _m(r"er ([\d,]+ %) af depotet", h)
         enkelt = " · enkeltaktie" if "enkeltaktie" in h else ""
         if navn and pct:
-            return f"Drøft koncentrationen i {navn}", f"{pct} af depotet{enkelt}"
+            kort = re.sub(r"^Fiktiv\s+", "", re.sub(r"\s+A/S$", "", navn))
+            if enkelt:
+                return f"Drøft {kort}-aktien", f"{pct} af depotet"
+            return f"Drøft {kort}", f"{pct} af depotet"
     if kode == "inv/INV-ANDEL":
         pp, prof = _m(r"([\d,]+ procentpoint) over rammen", h), _m(r"profil (\w+)", h)
         if pp and prof:
@@ -79,7 +82,7 @@ def _titel(kode: str, c: dict, merged: list[dict]) -> tuple[str, str | None]:
     if kode == "inv/INV-SALG":
         gev, skat, aar = _m(r"aktiegevinsten ([\d.]+ kr\.)", f), _m(r"ved salg i \d{4}: ([\d.]+ kr\.)", f), _m(r"ved salg i (\d{4})", f)
         if gev and skat:
-            return "Beregn skat ved salg", f"Skat {skat} af gevinst på {gev} ved salg i {aar}"
+            return "Beregn skat ved salg", f"Skat {skat} ved salg i {aar}"
         return "Beregn skat ved salg", None
     if kode == "inv/INV-SAMLET":
         pct, formue = _m(r"er ([\d,]+ %) af formuen", h), _m(r"formuen på ([\d.]+ kr\.)", h)
@@ -192,9 +195,20 @@ def _titel(kode: str, c: dict, merged: list[dict]) -> tuple[str, str | None]:
     return h, None
 
 
+FORUDSAETNING = {   # lovkrav, der skal være på plads før en bestemt rådgivning (vises samlet øverst)
+    "lov/L-001": ("Afklar før handlen", "Fortrydelsesfristen"),
+    "lov/L-002": ("Afklar før ny kredit", "Kreditværdighedsvurdering"),
+    "lov/L-003": ("Afklar før ny aftale", "Legitimation og kundekendskab"),
+    "lov/L-004": ("Afklar før investeringsrådgivning", "Kundens investeringsmål og egnethedsoplysninger"),
+    "lov/L-005": ("Afklar før ny afdragsfrihed", "Kan kunden klare et fastforrentet lån med afdrag"),
+}
+
+
 def _omraade(kode: str, c: dict) -> str:
     if kode in WEALTH:
         return "wealth"
+    if kode == "inv/INV-SALG":   # skat ved salg: handlingen er skattemæssig (relateret: investering)
+        return "tax"
     d = c.get("domain")
     if d in AREA_DA:
         return d
@@ -238,7 +252,10 @@ def byg(items: list[dict], moede: dict) -> dict:
             "task_id": it["card_id"], "title_da": titel, "subtitle_da": under,
             "area": area, "areas_related": rel, "first_question_da": q,
             "merged_card_ids": [m["card_id"] for m in merged], "merged_into": flet.get(it["card_id"]),
-            "critical": kritisk, "basis": "A-062" if merged or it["card_id"] in flet else None,
+            "critical": kritisk,
+            "prerequisite_da": ({"title": FORUDSAETNING[kode][0], "detail": FORUDSAETNING[kode][1]}
+                                if kode in FORUDSAETNING and c.get("observation_kind") == "legal_requirement" else None),
+            "basis": "A-062" if merged or it["card_id"] in flet else None,
         }
         if it["card_id"] in flet:   # det samlede kort arver forælderens kritiske markering ikke; det står under den
             it["task"]["critical"] = False

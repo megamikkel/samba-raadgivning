@@ -46,7 +46,8 @@ def test_tk07_egnethed_samles_under_lovkravet_med_sporbarhed():
     l4, eg = by["TK-07/lov/L-004"], by["TK-07/inv/INV-EGNET"]
     assert l4["task"]["merged_card_ids"] == ["TK-07/inv/INV-EGNET"]
     assert eg["task"]["merged_into"] == "TK-07/lov/L-004"
-    assert l4["task"]["title_da"] == "Afklar kundens ændrede investeringsmål"
+    assert l4["task"]["title_da"] == "Afklar kundens investeringsmål"
+    assert l4["task"]["prerequisite_da"]["title"] == "Afklar før investeringsrådgivning"
     assert "2023" in l4["task"]["subtitle_da"]
     assert l4["task"]["critical"] is True
     # selvstændige handlinger bevares som egne opgaver
