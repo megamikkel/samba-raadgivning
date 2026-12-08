@@ -25,6 +25,12 @@ from .opslag import Kundedata
 NY, GL = "property:nyt", "property:nuvaerende"
 
 
+
+def _dmy(iso: str) -> str:
+    """Dato som 1/12 2026. Platformsuafhængig (Windows kender ikke %-d)."""
+    d = date.fromisoformat(iso)
+    return f"{d.day}/{d.month} {d.year}"
+
 def _rente_pct(v) -> Decimal | None:
     """Testkundernes rente står som brøk (0,0325) med enheden 'percent' (F-009): normaliseres til procent."""
     if v is None:
@@ -57,7 +63,7 @@ class BoligAgent(Builder):
         ids = [k.iid("housing.mortgage.interest_only"), k.iid("housing.mortgage.interest_only_end_date"),
                k.iid("housing.mortgage.balance_customer_share") or k.iid("housing.mortgage.balance")]
         st = k.status("housing.mortgage.interest_only_end_date")
-        dato = date.fromisoformat(slut).strftime("%-d/%-m %Y") if slut else "ukendt"
+        dato = _dmy(slut) if slut else "ukendt"
         self.card("BOL-AFDRAG", kind="finding", facets=["BOLIG", "BUDGET"], relation=self.relation("housing"),
                   headline=f"Afdragsfriheden udløber {dato}: ydelsen stiger",
                   need="Kunden skal kunne betale afdrag, når afdragsfriheden udløber.",
@@ -168,7 +174,7 @@ class BoligAgent(Builder):
                             last_time=due, recipient="Sælgers advokat/ejendomsmægler", form="Deponering/bankgaranti",
                             proof="Kvittering for deponering")
             self.card("BOL-DEPON", kind="deadline", scope=["household"], facets=["BOLIG"], relation=rel,
-                      headline=f"Deponering af {dk(amount)} kr. senest {date.fromisoformat(due).strftime('%-d/%-m %Y')}",
+                      headline=f"Deponering af {dk(amount)} kr. senest {_dmy(due)}",
                       need="Købesummens udbetaling skal deponeres rettidigt.",
                       finding=f"Købsaftalen kræver deponering af {dk(amount)} kr. senest {due}.",
                       significance="Overskrides fristen, kan sælger hæve handlen.",
