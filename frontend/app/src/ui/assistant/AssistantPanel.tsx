@@ -126,8 +126,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
             </section>
             {model.byOutcome && <PlanBar brief={model.fixture.language_model?.plan_brief} state={state} onApprove={() => dispatch({ type: 'approvePlan', at: new Date().toISOString() })} />}
             <ObservationList model={model} state={state} variant={variant} openRows={openRows} setOpenRows={setOpenRows} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight} oppFocus={oppFocus} onOppFocus={onOppFocus}
-              onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.title, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })}
-              onMove={(group, ids, o, from, to) => dispatch({ type: 'reorder', group, ids, id: o.id, title: o.title, from, to, at: new Date().toISOString() })} />
+              onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.title, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })} />
           </>
         )}
       </div>
@@ -172,7 +171,7 @@ function PlanBar({ state, onApprove, brief }: { state: WorkState; onApprove: () 
       <p className="ra-planbar-text" data-testid="plan-status">
         {ok
           ? <>Mødeplan godkendt {timeDa(ok.at)}{ok.changes ? ` med ${ok.changes} ${ok.changes === 1 ? 'ændring' : 'ændringer'}` : ' uden ændringer'} af motorens forslag.</>
-          : <>Motorens forslag til mødeplan{n ? ` · ${n} ${n === 1 ? 'ændring' : 'ændringer'} af dig` : ''}. Se grundlaget, ret udfald eller rækkefølge, og godkend.</>}
+          : <>Motorens forslag til mødeplan{n ? ` · ${n} ${n === 1 ? 'ændring' : 'ændringer'} af dig` : ''}. Vælg Med, Måske eller Ikke med ved punkterne, ret rækkefølgen i mødematerialet, og godkend.</>}
         {n > 0 && <button type="button" className="ra-why" onClick={() => setOpen(!open)} data-testid="plan-log-toggle">{open ? 'Skjul log' : 'Vis log'}</button>}
       </p>
       {!ok && <button type="button" className="ra-btn-primary" onClick={onApprove} data-testid="approve-plan">Godkend mødeplan</button>}

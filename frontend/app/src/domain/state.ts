@@ -95,7 +95,7 @@ export function reducer(s: WorkState, a: Action): WorkState {
     case 'setOutcome': {
       if (a.from === a.to) return s
       const outcome = { ...s.outcome, [a.id]: a.to }
-      const sel = a.to === 'prioritize' ? true : a.to === 'omit' ? false : (s.selection[a.id]?.selected ?? false)
+      const sel = a.to === 'prioritize'   // DD-31: Med = på dagsordenen; Måske og Ikke med er ikke
       return {
         ...s, outcome, planApproved: null,
         selection: { ...s.selection, [a.id]: { selected: sel, by: 'rådgiver' } },

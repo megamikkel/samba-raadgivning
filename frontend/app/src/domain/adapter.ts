@@ -151,6 +151,7 @@ export function buildCase(fx: CaseFixture, added: PipelineItem[] = []): CaseMode
       const base = groupProducts(its)
       for (const a of added) {
         const o = toObsItem(a, 'assistant')
+        if (!a.default_selected) o.outcome = 'include_if'   // DD-31: tilføjet fra assistenten = Måske, til rådgiveren vælger Med
         if (o.outcome === key) base.push(o)
       }
       return { key, label: OUTCOME_DA[key] ?? p.outcome_labels?.[key] ?? key, items: base }

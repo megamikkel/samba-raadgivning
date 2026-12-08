@@ -9,7 +9,7 @@ import { arrange, effectiveOutcome, isSelected, planChanged, type WorkState } fr
 import type { PlanOutcome } from '../../domain/types'
 import { PensionTimeline, timelineTarget } from './PensionTimeline'
 import type { PensionTimeline as PT } from '../../domain/types'
-import { AddedNote, DecisiveLine, DutyLine, HistoryLine, OpportunityLine, Observation, PlanControls, PlanLine, SelectBox, Title, WhyLink } from './parts'
+import { AddedNote, Choice, DecisiveLine, DutyLine, HistoryLine, OpportunityLine, Observation, PlanControls, PlanLine, SelectBox, Title, WhyLink } from './parts'
 
 export type Variant = 'A' | 'B' | 'C'
 const SHOW_FIRST = 5
@@ -22,7 +22,6 @@ interface Props {
   onWhy: (id: string) => void
   /** Rådgiverens ændringer af udfald og rækkefølge (format 1.2). */
   onOutcome?: (o: ObsItem, to: PlanOutcome) => void
-  onMove?: (group: string, ids: string[], o: ObsItem, from: number, to: number) => void
   highlight?: string | null
   /** Foldede punkter (variant B); ejes af panelet, så de bevares ved Se hvorfor. */
   openRows?: Record<string, boolean>
@@ -32,20 +31,21 @@ interface Props {
   onOppFocus?: (v: boolean) => void
 }
 
-interface PlanProps { outcome: PlanOutcome; changed: boolean; canUp: boolean; canDown: boolean; onOutcome: (o: PlanOutcome) => void; onMove: (d: -1 | 1) => void }
+interface PlanProps { outcome: PlanOutcome; changed: boolean; onOutcome: (o: PlanOutcome) => void }
 
 /** Altid synlige: lovkrav, frister, "skal håndteres", afgørende mangler og egne tilføjelser. */
 function mustShow(o: ObsItem): boolean {
   return !!o.marker || o.decisiveMissing.length > 0 || o.origin === 'assistant'
 }
 
-export function ObservationList({ model, state, variant, onToggle, onWhy, onOutcome, onMove, highlight, openRows: or, setOpenRows: sor, oppFocus = false, onOppFocus }: Props) {
+export function ObservationList({ model, state, variant, onToggle, onWhy, onOutcome, highlight, openRows: or, setOpenRows: sor, oppFocus = false, onOppFocus }: Props) {
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({})
   const [localOpen, setLocalOpen] = useState<Record<string, boolean>>({})
   const openRows = or ?? localOpen
   const setOpenRows = sor ?? setLocalOpen
   const groups = arrange(model, state)
-  const plan = model.byOutcome && onOutcome && onMove
+  // Rækkefølgen rettes i Mit mødeark (DD-31); listen har kun valget Med · Måske · Ikke med
+  const plan = model.byOutcome && onOutcome
   const shown = groups.flatMap((g) => g.items.map((o) => o.id))
   const anyOpen = shown.some((id) => openRows[id])
   const pt = model.fixture.pipeline.pension_timeline ?? null
@@ -63,14 +63,14 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
           <span>Opmærksomhedspunkter · <button type="button" className="ra-why" onClick={() => setOpenRows(anyOpen ? {} : Object.fromEntries(shown.map((id) => [id, true])))} data-testid="toggle-all">
             {anyOpen ? 'Fold alle sammen' : 'Fold alle ud'}
           </button>{nOpp > 0 && <> · <button type="button" className={`ra-opp-toggle${oppFocus ? ' is-on' : ''}`} aria-pressed={oppFocus} onClick={() => onOppFocus?.(!oppFocus)} data-testid="opp-count">{nOpp} med potentiel indtjening</button></>}</span>
-          <span aria-hidden="true">Til møde</span>
+          <span aria-hidden="true">Til mødet</span>
         </div>
       )}
       {groups.filter((s) => s.items.length).map((sec) => {
         const all = expandedSections[sec.key]
         // "Udelad fra overblikket": skjult, indtil rådgiveren folder gruppen ud (intet er slettet)
         const collapsed = sec.key === 'omit' && !all
-        const visible = collapsed ? [] : all ? sec.items : sec.items.filter((o, i) => i < SHOW_FIRST || mustShow(o) || (oppFocus && !!o.opportunity))
+        const visible = collapsed ? [] : all ? sec.items : sec.items.filter((o, i) => i < SHOW_FIRST || mustShow(o) || (oppFocus && !!o.opportunity) || planChanged(o, state))
         const hidden = sec.items.length - visible.length
         return (
           <section key={sec.key} className={`ra-section ra-section-${sec.key}`} aria-label={sec.label}>
@@ -79,17 +79,9 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
             </h3>
             <ul className="ra-items">
               {visible.map((o) => {
-                const idx = sec.items.indexOf(o)
-                const ids = sec.items.map((x) => x.id)
                 const pp: PlanProps | undefined = plan ? {
                   outcome: effectiveOutcome(state, o), changed: planChanged(o, state),
-                  canUp: idx > 0, canDown: idx < sec.items.length - 1,
                   onOutcome: (to) => onOutcome!(o, to),
-                  onMove: (d) => {
-                    const n = [...ids]; const j = idx + d
-                    ;[n[idx], n[j]] = [n[j], n[idx]]
-                    onMove!(sec.key, n, o, idx + 1, j + 1)
-                  },
                 } : undefined
                 return <Row key={o.id} o={o} variant={variant} checked={isSelected(state, o.id)} onToggle={() => onToggle(o.id)} onWhy={onWhy} highlight={highlight === o.id} plan={pp} pt={o.id === ptTarget ? pt : null}
                   open={!!openRows[o.id] || highlight === o.id} onOpen={(v) => setOpenRows({ ...openRows, [o.id]: v })} />
@@ -127,13 +119,13 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: open
   const [open, setOpen] = useState(mustShow(o))
   const gap = plan && (plan.outcome === 'include_if' ? !!o.condition : plan.outcome === 'prioritize' ? !!o.prepare : false)
     ? <PlanLine item={o} outcome={plan!.outcome} /> : plan?.outcome === 'omit' ? <PlanLine item={o} outcome="omit" /> : <DecisiveLine item={o} />
-  const ctl = plan ? <PlanControls item={o} {...plan} /> : null
+  const ctl = plan ? <PlanControls item={o} changed={plan.changed} /> : null
   const cls = `ra-item ra-item-${variant}${o.marker ? ` has-marker marker-${o.marker.kind}` : ''}${checked ? ' is-selected' : ''}${highlight ? ' is-highlight' : ''}${o.opportunity ? ' is-opp' : ''}`
   if (variant === 'C') {
     return (
       <li className={cls} data-testid={`item-${o.id}`}>
         <div className="ra-c-head">
-          <SelectBox item={o} checked={checked} onToggle={onToggle} />
+          {plan ? <Choice item={o} outcome={plan.outcome} onOutcome={plan.onOutcome} /> : <SelectBox item={o} checked={checked} onToggle={onToggle} />}
           <button type="button" className="ra-c-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
             <Title item={o} />
             <span className="ra-chev" aria-hidden="true">{open ? '▾' : '▸'}</span>
@@ -176,7 +168,7 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: open
             </div>
           )}
         </div>
-        <SelectBox item={o} checked={checked} onToggle={onToggle} />
+        {plan ? <Choice item={o} outcome={plan.outcome} onOutcome={plan.onOutcome} /> : <SelectBox item={o} checked={checked} onToggle={onToggle} />}
       </li>
     )
   }
@@ -190,7 +182,7 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: open
         <HistoryLine item={o} />
         <div className="ra-actions"><WhyLink item={o} onWhy={onWhy} /><AddedNote item={o} />{ctl}</div>
       </div>
-      <SelectBox item={o} checked={checked} onToggle={onToggle} />
+      {plan ? <Choice item={o} outcome={plan.outcome} onOutcome={plan.onOutcome} /> : <SelectBox item={o} checked={checked} onToggle={onToggle} />}
     </li>
   )
 }
