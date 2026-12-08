@@ -79,12 +79,12 @@ export function PlanLine({ item, outcome }: { item: ObsItem; outcome: PlanOutcom
 function lowerFirst(s: string) { return s.charAt(0).toLowerCase() + s.slice(1) }
 
 /** Rådgiverens styring af motorens forslag: skift udfald og flyt op/ned (hybrid intelligens). */
-/** Én beslutning pr. punkt (DD-31): Med · Måske · Ikke med. Motorens forslag er forvalgt; et klik flytter punktet
- *  til den rette gruppe og logges. "Med" = prioriteret og med i mødematerialet; rækkefølgen rettes i Mit mødeark. */
+/** Én beslutning pr. punkt (DD-31): Prioritér · Hvis tid · Udelad. Motorens forslag er forvalgt; et klik flytter punktet
+ *  til den rette gruppe og logges. "Prioritér" = på dagsordenen og med i mødematerialet; rækkefølgen rettes i Mit mødeark. */
 const CHOICES: { k: PlanOutcome; text: string; tid: string; title: string }[] = [
-  { k: 'prioritize', text: 'Med', tid: 'med', title: 'Med: prioriteret til mødet og med i mødematerialet' },
-  { k: 'include_if', text: 'Måske', tid: 'maaske', title: 'Måske: tages op, hvis der er tid, eller hvis kunden spørger' },
-  { k: 'omit', text: 'Ikke med', tid: 'ikke', title: 'Ikke med: udeladt fra overblikket (intet slettes)' },
+  { k: 'prioritize', text: 'Prioritér', tid: 'med', title: 'Prioritér: på dagsordenen og med i mødematerialet' },
+  { k: 'include_if', text: 'Hvis tid', tid: 'maaske', title: 'Hvis tid: tages op, hvis der er tid, eller hvis kunden spørger' },
+  { k: 'omit', text: 'Udelad', tid: 'ikke', title: 'Udelad: udeladt fra overblikket (intet slettes)' },
 ]
 
 export function Choice({ item, outcome, onOutcome }: { item: ObsItem; outcome: PlanOutcome; onOutcome: (o: PlanOutcome) => void }) {

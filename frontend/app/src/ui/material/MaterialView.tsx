@@ -105,7 +105,7 @@ export function MaterialView({ model, state, dispatch, onBack, pinned = [] }: { 
               <h2 className="mm-h">Dagsorden</h2>
               <p className="mm-status" data-testid="material-status">{items.length} valgt · {approved} fagligt vurderet · {done} færdigbehandlet</p>
             </div>
-            {items.length === 0 && <p className="ra-muted">Ingen punkter er med. Vælg "Med" ved punkterne i mødeforberedelsen.</p>}
+            {items.length === 0 && <p className="ra-muted">Ingen punkter er med. Vælg "Prioritér" ved punkterne i mødeforberedelsen.</p>}
             {items.length > 1 && model.byOutcome && <p className="mm-hint mm-noprint" data-testid="agenda-hint">Træk i nummeret for at ændre rækkefølgen. Ændringen logges i mødeplanen.</p>}
             <ol ref={listRef}>
               {items.map((o, i) => {
