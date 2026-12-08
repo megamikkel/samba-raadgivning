@@ -2866,8 +2866,8 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": false,
-    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
     "case_id": "TK-03",
     "question": "Bør kunden afvikle gæld før investering?",
     "intent": {
@@ -2904,7 +2904,7 @@
     "outcome_da": "Potentielt relevant",
     "points": [
      "Registreret gæld: billån i Lån & Spar 78.000 kr.",
-     "Realkreditlån 896.000 kr. med rente 0.0325 %."
+     "Realkreditlån 896.000 kr. med rente 3,25 %."
     ],
     "existing_card_ids": [],
     "proposed_item": {
@@ -3037,7 +3037,7 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Spørgsmålet kan ikke afgøres endnu: Renten på billånet i Lån & Spar (78.000 kr.) er ikke registreret, så gæld og investering kan ikke sammenlignes. Realkreditlånet er på 896.000 kr. med rente 0.0325 %.",
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
     "language_model_calls": [
      {
       "task": "fortolk",
@@ -3045,10 +3045,11 @@
      },
      {
       "task": "formuler",
-      "source": "claude"
+      "source": "simuleret",
+      "reason": "mangler i cache"
      }
     ],
-    "summary_source": "claude",
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -7700,8 +7701,8 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": false,
-    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
+    "simulated": true,
+    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
     "case_id": "TK-03",
     "question": "Hvad med investeringerne?",
     "intent": {
@@ -7738,7 +7739,7 @@
     "outcome_da": "Potentielt relevant",
     "points": [
      "Registreret gæld: billån i Lån & Spar 78.000 kr.",
-     "Realkreditlån 896.000 kr. med rente 0.0325 %."
+     "Realkreditlån 896.000 kr. med rente 3,25 %."
     ],
     "existing_card_ids": [],
     "proposed_item": {
@@ -7871,7 +7872,7 @@
     "missing": [],
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Spørgsmålet kan ikke afgøres endnu: Renten på billånet i Lån & Spar (78.000 kr.) er ikke registreret, så gæld og investering kan ikke sammenlignes. Realkreditlånet er på 896.000 kr. med rente 0.0325 %.",
+    "summary": "Fagagenterne har fundet et opmærksomhedspunkt, som ikke er på listen. Det kræver afklaring, før det kan bruges i rådgivningen.",
     "language_model_calls": [
      {
       "task": "fortolk",
@@ -7879,10 +7880,11 @@
      },
      {
       "task": "formuler",
-      "source": "claude"
+      "source": "simuleret",
+      "reason": "mangler i cache"
      }
     ],
-    "summary_source": "claude",
+    "summary_source": "simuleret",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -8209,8 +8211,9 @@
    "differs_da": []
   },
   "plan_brief": {
-   "source": "Claude Sonnet 5.5",
-   "brief_da": "Mødet skal først handle om aktieandelen på 100,0 % mod profil Høj, dernæst det samlede billede og rentefradraget, så den variable rente (3,25 %) på 896.000 kr. og aktiesparekonto. Indhent før mødet låneoversigt (lånetype, restløbetid, rentetilpasning, kursværdi) og dokumentation for fuld skattepligt."
+   "source": "simuleret",
+   "brief_da": null,
+   "rejected": []
   }
  }
 }

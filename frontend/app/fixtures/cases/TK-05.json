@@ -7656,8 +7656,9 @@
    ]
   },
   "plan_brief": {
-   "source": "Claude Sonnet 5.5",
-   "brief_da": "Mødet skal først og fremmest handle om, om kunden kan stoppe som 64-årig, og det afhænger af ordningernes vilkår. Tag også den uløste opgave om pensionsspecialist og aktieandelen, der er 30,0 procentpoint over rammen. Indhent type, udbyder og tidligste udbetalingsalder samt PensionsInfo-udskrift."
+   "source": "simuleret",
+   "brief_da": null,
+   "rejected": []
   }
  }
 }

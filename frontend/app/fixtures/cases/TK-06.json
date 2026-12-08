@@ -8612,8 +8612,9 @@
    ]
   },
   "plan_brief": {
-   "source": "Claude Sonnet 5.5",
-   "brief_da": "Mødet skal først og fremmest handle om fristerne: fortrydelsesfristen fredag 11/12 2026, deponering af 212.500 kr. senest 18/12 2026 og afklaring af købers finansieringsforbehold. Indhent før mødet købers underskriftsdato, indfrielsestilbud på realkreditlånet, bevilling af brofinansiering, ny boligudgift pr. måned og opdeling af faste udgifter."
+   "source": "simuleret",
+   "brief_da": null,
+   "rejected": []
   }
  }
 }

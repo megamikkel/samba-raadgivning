@@ -1539,7 +1539,7 @@
       "fictional": true,
       "card_type": "product_proposal",
       "source_agent": "product.loans_credit",
-      "created_at": "2026-12-14T07:00:00+01:00",
+      "created_at": "2026-12-14T06:00:00+00:00",
       "scope": [
        "household"
       ],
@@ -1692,7 +1692,7 @@
       "fictional": true,
       "card_type": "product_proposal",
       "source_agent": "product.loans_credit",
-      "created_at": "2026-12-14T07:00:00+01:00",
+      "created_at": "2026-12-14T06:00:00+00:00",
       "scope": [
        "household"
       ],
@@ -2297,7 +2297,7 @@
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "f44e050e55985e4c"
+  "content_hash": "fd713be011af2965"
  },
  "information": {
   "TK-02/birth_year": {
@@ -2998,7 +2998,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -3118,7 +3118,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -3245,7 +3245,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -3454,7 +3454,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -3593,7 +3593,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -3709,7 +3709,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -3812,7 +3812,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -4133,7 +4133,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -4451,7 +4451,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -4769,7 +4769,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -5087,7 +5087,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -5405,7 +5405,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -5723,7 +5723,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -6041,7 +6041,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -6359,7 +6359,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -6677,7 +6677,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -6995,7 +6995,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -7313,7 +7313,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -7432,7 +7432,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -7554,7 +7554,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -7702,7 +7702,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -7822,7 +7822,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -7938,7 +7938,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "f44e050e55985e4c"
+      "pipeline_hash": "fd713be011af2965"
      },
      {
       "step": "5 dokumentation",
@@ -7975,8 +7975,9 @@
    "differs_da": []
   },
   "plan_brief": {
-   "source": "Claude Sonnet 5.5",
-   "brief_da": "Mødet skal først handle om legitimation, da der ikke kan laves ny aftale før kundekendskabet er på plads, og derefter kreditvurdering og afklaring af medlåntagerens hæftelse på billånet. Indhent før mødet: gyldig legitimation, gældsoversigt fra de andre banker, aftale om frigørelse af medlåntager og opdeling af faste udgifter."
+   "source": "simuleret",
+   "brief_da": null,
+   "rejected": []
   }
  }
 }

@@ -8326,8 +8326,9 @@
    "differs_da": []
   },
   "plan_brief": {
-   "source": "Claude Sonnet 5.5",
-   "brief_da": "Mødet skal først og fremmest afklare egnethedsvurderingen, som er fra 2023 og skal opdateres, før der rådgives om Medico-aktien (29,2 % af depotet, 18,4 procentpoint over rammen). Indhent opdateret egnethedsvurdering, bæredygtighedspræferencer, ordningernes vilkår og PensionsInfo-udskrift."
+   "source": "simuleret",
+   "brief_da": null,
+   "rejected": []
   }
  }
 }

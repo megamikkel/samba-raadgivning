@@ -6753,8 +6753,9 @@
    "differs_da": []
   },
   "plan_brief": {
-   "source": "Claude Sonnet 5.5",
-   "brief_da": "Mødet skal først og fremmest handle om, at pensionsbrevet fra 2016 ikke kan bruges, så de aktuelle vilkår skal afklares først. Indhent før mødet vilkår for ordning B hos Fiktiv Pension B A/S (aldersgrænse og udbetalingsform) og oplysning om, om ordning A var arbejdsgiveradministreret eller havde arbejdsgiverindbetaling inden for 36 måneder."
+   "source": "simuleret",
+   "brief_da": null,
+   "rejected": []
   }
  }
 }

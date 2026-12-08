@@ -22,9 +22,11 @@ from datetime import date
 from decimal import Decimal
 
 from samba_agenter import kvalitet, moedeindgang
+from samba_agenter.boligagent import _rente_pct
 from samba_agenter.kort import Builder, dk
 from samba_agenter.opslag import Kundedata
 from samba_motor import budget
+from samba_motor.core import pct
 from samba_pipeline import orkestrator as pipeline
 from samba_prioritering import motor
 
@@ -153,7 +155,8 @@ def h_gaeld(kx: Kontekst, f: dict) -> dict:
     points = []
     if realkredit:
         points.append(f"Realkreditlån {dk(realkredit[0])} kr."
-                      + (f" med rente {realkredit[1]} %." if realkredit[1] is not None else ", renten er ikke oplyst."))
+                      + (f" med rente {pct(_rente_pct(realkredit[1]).normalize())}." if realkredit[1] is not None
+                         else ", renten er ikke oplyst."))
     if not lån:
         points.insert(0, "Der er ikke registreret forbrugsgæld eller banklån, som kan sammenlignes med en investering.")
         if eksist:

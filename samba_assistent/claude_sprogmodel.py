@@ -32,6 +32,8 @@ MODEL = "claude-sonnet-5-5"
 MODEL_DA = "Claude Sonnet 5.5"
 CACHE_FIL = Path(__file__).with_name("llm_cache.json")
 PROMPT_VERSION = "1"
+# Version pr. opgave: en ændret prompt for én opgave koster kun nye kald for den opgave.
+PROMPT_VERSIONER = {"sammenfat_plan": "2"}
 
 SYSTEM = (
     "Du er sprogmodellen i en rådgivningsassistent for bankrådgivere i en dansk bank. Du arbejder kun med fiktive "
@@ -54,7 +56,7 @@ def sikr_fiktiv(*objekter: dict) -> None:
 
 
 def _noegle(opgave: str, data) -> str:
-    s = json.dumps([PROMPT_VERSION, MODEL, opgave, data], ensure_ascii=False, sort_keys=True, default=str)
+    s = json.dumps([PROMPT_VERSIONER.get(opgave, PROMPT_VERSION), MODEL, opgave, data], ensure_ascii=False, sort_keys=True, default=str)
     return hashlib.sha256(s.encode("utf-8")).hexdigest()[:24]
 
 
@@ -112,7 +114,10 @@ class Klient:
 
 
 def _forbudt(tekst: str) -> list[str]:
-    return [why for p, why in kvalitet.FORBUDT if re.search(p, (tekst or "").lower())]
+    fejl = [why for p, why in kvalitet.FORBUDT if re.search(p, (tekst or "").lower())]
+    if Vagt.engelsk_decimal(tekst):
+        fejl.append("tal i engelsk format (punktum som decimaltegn)")
+    return fejl
 
 
 def _tal(s: str) -> set[str]:
@@ -235,7 +240,9 @@ class ClaudeSprogmodel:
                 "outdated": [f.get("concept") for f in po.get("outdated_information", [])]}
         prompt = ("Skriv en kort brief (to-tre sætninger, højst 360 tegn) til rådgiveren om mødeplanen: hvad mødet "
                   "først og fremmest skal handle om, og hvad der skal indhentes før mødet. Planen er besluttet af "
-                  "regler; du må ikke ændre rækkefølge eller tilføje punkter. Brug kun tal fra materialet.\n\n"
+                  "regler; du må ikke ændre rækkefølge eller tilføje punkter. Nævn højst de tre første punkter. "
+                  "Skriv hele, grammatisk korrekte danske sætninger uden opremsning af overskrifter. Brug kun tal "
+                  "fra materialet, skrevet præcis som der.\n\n"
                   f"Materiale: {json.dumps(data, ensure_ascii=False)}")
         schema = {"type": "object", "additionalProperties": False, "required": ["brief_da"],
                   "properties": {"brief_da": {"type": "string"}}}

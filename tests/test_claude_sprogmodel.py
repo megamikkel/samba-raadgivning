@@ -131,3 +131,17 @@ def test_klient_bruger_altid_den_offentlige_api(monkeypatch):
 def test_cachen_i_repoet_er_fiktiv():
     c = cs.Cache()
     assert c.d["fictional"] is True and c.d["model"] == cs.MODEL
+
+
+def test_engelsk_decimaltal_afvises(tmp_path):
+    from samba_assistent.sprogmodel import Vagt
+    assert Vagt.engelsk_decimal("rente 0.0325 %") and Vagt.engelsk_decimal("3.25 %")
+    assert not Vagt.engelsk_decimal("Realkreditlån 896.000 kr. med rente 3,25 %. Andel 78,4 %.")
+    m = model(tmp_path, SVAR_OK | {"Sammenfat svaret": {"summary": "Realkreditlånet har en rente på 0.0325 %."}})
+    out = spoerg(sag("TK-03"), "Bør kunden afvikle gæld før investering?", model=m)
+    assert "0.0325" not in out["summary"] and out["summary_source"] == "simuleret"
+
+
+def test_assistenten_viser_renten_i_procent():
+    out = spoerg(sag("TK-03"), "Bør kunden afvikle gæld før investering?")
+    assert any("rente 3,25 %" in p for p in out["points"])
