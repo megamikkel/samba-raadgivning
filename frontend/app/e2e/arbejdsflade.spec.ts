@@ -321,9 +321,17 @@ test('plancher til kunden: slå fra, flyt og hent som PowerPoint (TK-07)', async
   // slå forsiden fra og flyt mødeønsket øverst
   await page.getByTestId('slide-on-forside').uncheck()
   await expect(btn).toContainText(`(${n0 - 1})`)
-  await page.getByTestId('slide-up-oensket').click()
+  await expect(page.getByTestId('slides-hint')).toBeVisible()
+  await page.getByTestId('slide-oensket').dragTo(page.locator('.sl-list li').first())
   await expect(page.locator('[data-testid^="slide-"][data-testid$="oensket"]').first()).toBeVisible()
   const first = page.locator('.sl-list li').first()
+  await expect(first).toHaveAttribute('data-testid', 'slide-oensket')
+  // tastatur: pil ned på grebet flytter ét trin og beholder fokus
+  await page.getByTestId('slide-grip-oensket').focus()
+  await page.keyboard.press('ArrowDown')
+  await expect(page.locator('.sl-list li').nth(1)).toHaveAttribute('data-testid', 'slide-oensket')
+  await expect(page.getByTestId('slide-grip-oensket')).toBeFocused()
+  await page.keyboard.press('ArrowUp')
   await expect(first).toHaveAttribute('data-testid', 'slide-oensket')
   // forhåndsvisning af aktieandelen viser skalaen
   await view.locator('.sl-name', { hasText: 'Risikoen i dit depot' }).click()
