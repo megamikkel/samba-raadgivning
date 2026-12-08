@@ -13,7 +13,8 @@ Samba-tro udvidelse: venstre side er det eksisterende Samba-sagsbillede, højre 
 | [INTERACTION_SPEC.md](INTERACTION_SPEC.md) | Handlinger, tilstande, udfald, mødemateriale |
 | [LLM_ORCHESTRATION.md](LLM_ORCHESTRATION.md) | Sprogmodellens rolle, otte trin, kontrollag, integrationslag |
 | [FRONTEND_ACCEPTANCE.md](FRONTEND_ACCEPTANCE.md) | Acceptkriterier AK-01–13 og plan for brugervalidering |
-| [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | Trufne (DD-01–14) og åbne beslutninger (DD-O1–O8) |
+| [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | Trufne (DD-01–24) og åbne beslutninger (DD-O1–O8) |
+| [UX_OVERDRAGELSE_2026-12-08.md](UX_OVERDRAGELSE_2026-12-08.md) | Videreudvikling efter UX-overdragelsen: fagligt overblik, nøgletal, sammenlægning, accepttest, før/efter |
 
 ## Kør
 ```

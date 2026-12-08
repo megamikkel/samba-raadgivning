@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "dd98bcf"
+  "git_sha": "fc3f466"
  },
  "case": {
   "customer_case_id": "TK-06",
@@ -2387,7 +2387,7 @@
   }
  ],
  "key_figures": {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "assumption": "A-059",
   "note": "Nøgletal fra kundeoplysninger og beregninger. KREN og HRG er opfundet til demo; øvrige bankinterne tal (fx score) findes ikke i testdata.",
   "items": [
@@ -3008,5 +3008,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "990ecbef5acad056"
+ "content_hash": "df3f5964e4ac97ce"
 }

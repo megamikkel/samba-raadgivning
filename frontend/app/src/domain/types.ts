@@ -289,6 +289,24 @@ export interface KeyFigure {
   refs?: string[]
   expression?: string
   suggested_reason?: string
+  /** v0.2: aktieandel mod profilens ramme på én skala. Rammen er en mærket antagelse (A-040/A-052). */
+  compare?: FigureCompare
+}
+
+export interface FigureCompare {
+  kind: 'range'
+  profile: string
+  low: number
+  high: number
+  actual: number
+  gap_pp: number
+  position: 'over' | 'under' | 'inden for'
+  parameter: string
+  parameter_status: string
+  range_da: string
+  gap_da: string
+  refs: string[]
+  expression?: string
 }
 
 export interface KeyFigures { version: string; assumption: string; note: string; items: KeyFigure[]; suggested: string[] }

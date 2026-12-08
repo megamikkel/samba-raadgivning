@@ -7,7 +7,7 @@ import { useState } from 'react'
 import type { CaseModel, ObsItem } from '../../domain/adapter'
 import { arrange, effectiveOutcome, isSelected, planChanged, type WorkState } from '../../domain/state'
 import type { PlanOutcome } from '../../domain/types'
-import { AddedNote, DecisiveLine, DutyLine, HistoryLine, OpportunityLine, Observation, PlanControls, PlanLine, SelectBox, Title, WhyLink } from './parts'
+import { AddedNote, DecisiveLine, DutyLine, HistoryLine, KindLine, MergedList, OpportunityLine, Observation, PlanControls, PlanLine, QuestionLine, SelectBox, Title, WhyLink } from './parts'
 
 export type Variant = 'A' | 'B' | 'C'
 const SHOW_FIRST = 5
@@ -25,6 +25,8 @@ interface Props {
   /** Foldede punkter (variant B); ejes af panelet, så de bevares ved Se hvorfor. */
   openRows?: Record<string, boolean>
   setOpenRows?: (r: Record<string, boolean>) => void
+  /** Fagligt overblik (DD-23): kun disse punkter vises. Ændrer ikke afkrydsning, udfald eller rækkefølge. */
+  filter?: { ids: Set<string>; area: Set<string> } | null
 }
 
 interface PlanProps { outcome: PlanOutcome; changed: boolean; canUp: boolean; canDown: boolean; onOutcome: (o: PlanOutcome) => void; onMove: (d: -1 | 1) => void }
@@ -34,12 +36,13 @@ function mustShow(o: ObsItem): boolean {
   return !!o.marker || o.decisiveMissing.length > 0 || o.origin === 'assistant'
 }
 
-export function ObservationList({ model, state, variant, onToggle, onWhy, onOutcome, onMove, highlight, openRows: or, setOpenRows: sor }: Props) {
+export function ObservationList({ model, state, variant, onToggle, onWhy, onOutcome, onMove, highlight, openRows: or, setOpenRows: sor, filter }: Props) {
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({})
   const [localOpen, setLocalOpen] = useState<Record<string, boolean>>({})
   const openRows = or ?? localOpen
   const setOpenRows = sor ?? setLocalOpen
-  const groups = arrange(model, state)
+  const full = arrange(model, state)
+  const groups = filter ? full.map((g) => ({ ...g, items: g.items.filter((o) => filter.ids.has(o.id)) })) : full
   const plan = model.byOutcome && onOutcome && onMove
   const shown = groups.flatMap((g) => g.items.map((o) => o.id))
   const anyOpen = shown.some((id) => openRows[id])
@@ -67,20 +70,25 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
             </h3>
             <ul className="ra-items">
               {visible.map((o) => {
-                const idx = sec.items.indexOf(o)
-                const ids = sec.items.map((x) => x.id)
+                // Flyt op/ned sker i hele gruppen, også under et filter: byt med nærmeste synlige nabo
+                const all = full.find((g) => g.key === sec.key)!.items
+                const ids = all.map((x) => x.id)
+                const idx = ids.indexOf(o.id)
+                const fi = sec.items.indexOf(o)
                 const pp: PlanProps | undefined = plan ? {
                   outcome: effectiveOutcome(state, o), changed: planChanged(o, state),
-                  canUp: idx > 0, canDown: idx < sec.items.length - 1,
+                  canUp: fi > 0, canDown: fi < sec.items.length - 1,
                   onOutcome: (to) => onOutcome!(o, to),
                   onMove: (d) => {
-                    const n = [...ids]; const j = idx + d
+                    const j = ids.indexOf(sec.items[fi + d].id)
+                    const n = [...ids]
                     ;[n[idx], n[j]] = [n[j], n[idx]]
                     onMove!(sec.key, n, o, idx + 1, j + 1)
                   },
                 } : undefined
+                const extra = filter && !filter.area.has(o.id)
                 return <Row key={o.id} o={o} variant={variant} checked={isSelected(state, o.id)} onToggle={() => onToggle(o.id)} onWhy={onWhy} highlight={highlight === o.id} plan={pp}
-                  open={!!openRows[o.id] || highlight === o.id} onOpen={(v) => setOpenRows({ ...openRows, [o.id]: v })} />
+                  open={!!openRows[o.id] || highlight === o.id} onOpen={(v) => setOpenRows({ ...openRows, [o.id]: v })} mandatoryExtra={!!extra} />
               })}
             </ul>
             {hidden > 0 && (
@@ -96,8 +104,10 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
 }
 
 /** Korte mærker til den foldede linje: kun det, rådgiveren skal se uden at folde ud. */
-function tags(o: ObsItem, plan?: PlanProps): { text: string; kind?: 'gap' | 'opp'; title?: string }[] {
+function tags(o: ObsItem, plan?: PlanProps, mandatoryExtra?: boolean): { text: string; kind?: 'gap' | 'opp'; title?: string }[] {
   const t: { text: string; kind?: 'gap' | 'opp'; title?: string }[] = []
+  if (mandatoryExtra) t.push({ text: 'Obligatorisk forudsætning', title: 'Vises under alle filtre, fordi det er et lovkrav eller en frist' })
+  if (o.merged.length) t.push({ text: `Samler ${o.items.length} observationer`, title: o.items.map((it) => it.card.headline).join('\n') })
   if ((plan?.outcome === 'prioritize' && o.prepare) || (!plan && o.decisiveMissing.length)) t.push({ text: 'Afgørende mangel', kind: 'gap' })
   if (plan?.outcome === 'include_if' && o.condition) t.push({ text: o.dependsOn.length ? 'Afhænger af et andet punkt' : 'Betinget' })
   if (o.duties.length) t.push({ text: 'Oplysningspligt' })
@@ -107,7 +117,7 @@ function tags(o: ObsItem, plan?: PlanProps): { text: string; kind?: 'gap' | 'opp
   return t
 }
 
-function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: openB, onOpen }: { o: ObsItem; variant: Variant; checked: boolean; onToggle: () => void; onWhy: (id: string) => void; highlight: boolean; plan?: PlanProps; open?: boolean; onOpen?: (v: boolean) => void }) {
+function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: openB, onOpen, mandatoryExtra }: { o: ObsItem; variant: Variant; checked: boolean; onToggle: () => void; onWhy: (id: string) => void; highlight: boolean; plan?: PlanProps; open?: boolean; onOpen?: (v: boolean) => void; mandatoryExtra?: boolean }) {
   const [open, setOpen] = useState(mustShow(o))
   const gap = plan && (plan.outcome === 'include_if' ? !!o.condition : plan.outcome === 'prioritize' ? !!o.prepare : false)
     ? <PlanLine item={o} outcome={plan!.outcome} /> : plan?.outcome === 'omit' ? <PlanLine item={o} outcome="omit" /> : <DecisiveLine item={o} />
@@ -137,7 +147,7 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: open
   }
   if (variant === 'B') {
     const isOpen = !!openB
-    const tg = tags(o, plan)
+    const tg = tags(o, plan, mandatoryExtra)
     return (
       <li className={`${cls}${isOpen ? ' is-open' : ''}`} data-testid={`item-${o.id}`}>
         <div className="ra-main">
@@ -150,8 +160,10 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: open
           )}
           {isOpen && (
             <div className="ra-b-body">
-              <Observation item={o} clamp={false} />
+              {o.merged.length ? <MergedList item={o} /> : <Observation item={o} clamp={false} />}
               {gap}
+              <KindLine item={o} />
+              <QuestionLine item={o} />
               <DutyLine item={o} />
               <HistoryLine item={o} />
               <OpportunityLine item={o} />

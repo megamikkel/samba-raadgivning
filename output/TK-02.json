@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "dd98bcf"
+  "git_sha": "fc3f466"
  },
  "case": {
   "customer_case_id": "TK-02",
@@ -2063,7 +2063,7 @@
   }
  ],
  "key_figures": {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "assumption": "A-059",
   "note": "Nøgletal fra kundeoplysninger og beregninger. KREN og HRG er opfundet til demo; øvrige bankinterne tal (fx score) findes ikke i testdata.",
   "items": [
@@ -2440,7 +2440,24 @@
     "refs": [
      "TK-02/calc/inv-aktieandel"
     ],
-    "expression": "14.700 × 0 % = 0 DKK. Ud af 14.700 DKK er det 0 %."
+    "expression": "14.700 × 0 % = 0 DKK. Ud af 14.700 DKK er det 0 %.",
+    "compare": {
+     "kind": "range",
+     "profile": "Lav",
+     "low": 0.0,
+     "high": 30.0,
+     "actual": 0.0,
+     "gap_pp": 0.0,
+     "position": "inden for",
+     "parameter": "A-052",
+     "parameter_status": "fiktiv testværdi – Q-53 ikke besluttet af projektejer [LSB leverer: faktiske profiler]",
+     "range_da": "Lav 0–30 %",
+     "gap_da": "inden for rammen",
+     "refs": [
+      "TK-02/calc/inv-profilafvigelse"
+     ],
+     "expression": "0 % mod Lav 0–30 %: 0 procentpoint inden for rammen."
+    }
    },
    {
     "id": "inv.profil",
@@ -2756,5 +2773,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "2be27008e289dbae"
+ "content_hash": "1af5c0d992b52f25"
 }

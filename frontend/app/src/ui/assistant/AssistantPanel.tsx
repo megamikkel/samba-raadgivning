@@ -1,6 +1,6 @@
 // Højre side: rådgivningsassistenten. Mødeønske → opmærksomhedspunkter → (Se hvorfor) → tekstfelt.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CaseModel } from '../../domain/adapter'
 import { effectiveOutcome, isSelected, selectedItems, type Action, type WorkState } from '../../domain/state'
 import type { AssistantProvider } from '../../assistant/provider'
@@ -10,6 +10,8 @@ import { WhyView } from './WhyView'
 import { HistoryView } from './HistoryView'
 import { FiguresView } from './KeyFigures'
 import { AnswerDock, AskBox } from './Ask'
+import { AreaOverview } from './AreaOverview'
+import { buildOverview, filterIds } from '../../domain/overview'
 
 interface Props {
   model: CaseModel
@@ -23,9 +25,19 @@ interface Props {
   /** 'Alle nøgletal' (A-059): åbnes fra nøgletallene i Samba-sagen og vises her. */
   figsOpen?: boolean
   onFigsOpen?: (v: boolean) => void
+  /** Rådgiverens fastgjorte nøgletal (på tværs af sager). */
+  pinned?: string[]
+  onPin?: (id: string, value: boolean) => void
 }
 
-export function AssistantPanel({ model, state, dispatch, variant, provider, onOpenMaterial, embedded, figsOpen, onFigsOpen }: Props) {
+export function AssistantPanel({ model, state, dispatch, variant, provider, onOpenMaterial, embedded, figsOpen, onFigsOpen, pinned, onPin }: Props) {
+  const overview = useMemo(() => buildOverview(model), [model])
+  const [area, setArea] = useState<string | null>(null)   // standard: samlet overblik, intet skjult filter
+  const filter = useMemo(() => {
+    const ids = filterIds(model, overview, area)
+    const a = overview.areas.find((x) => x.key === area)
+    return ids && a ? { ids, area: new Set(a.ids) } : null
+  }, [model, overview, area])
   const [why, setWhy] = useState<string | null>(null)
   const [hist, setHist] = useState(false)
   const [figsLocal, setFigsLocal] = useState(false)
@@ -39,7 +51,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
   const n = selectedItems(model, state).length
   const whyItem = why ? model.byId[why] : null
 
-  useEffect(() => { setWhy(null); setHist(false); setFigs(false) }, [model.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setWhy(null); setHist(false); setFigs(false); setArea(null) }, [model.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const openWhy = (id: string) => {
     listScroll.current = scroller.current?.scrollTop ?? 0
@@ -98,16 +110,13 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
         ) : hist ? (
           <HistoryView model={model} onBack={back} onShow={show} />
         ) : figs ? (
-          <FiguresView model={model} state={state} dispatch={dispatch} onBack={back} />
+          <FiguresView model={model} state={state} dispatch={dispatch} onBack={back} pinned={pinned} onPin={onPin} />
         ) : (
           <>
             <section className="ra-request" aria-label="Kundens mødeønske">
               <h3 className="ra-label">Kundens mødeønske</h3>
               <p className="ra-request-text" data-testid="meeting-request">{model.meeting.request}</p>
-              <p className="ra-topics">
-                {model.meeting.topics.join(' · ')}
-                {model.meeting.derived.length > 0 && <span className="ra-muted">{model.meeting.topics.length ? ' · ' : ''}Også relevant: {model.meeting.derived.join(', ').toLowerCase()}</span>}
-              </p>
+              <AreaOverview overview={overview} area={area} onArea={setArea} />
               <LlmReading model={model} />
               {model.history && (
                 <p className="ra-history" data-testid="history-reminder">
@@ -119,7 +128,7 @@ export function AssistantPanel({ model, state, dispatch, variant, provider, onOp
               )}
             </section>
             {model.byOutcome && <PlanBar brief={model.fixture.language_model?.plan_brief} state={state} onApprove={() => dispatch({ type: 'approvePlan', at: new Date().toISOString() })} />}
-            <ObservationList model={model} state={state} variant={variant} openRows={openRows} setOpenRows={setOpenRows} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight}
+            <ObservationList model={model} state={state} variant={variant} filter={filter} openRows={openRows} setOpenRows={setOpenRows} onToggle={(id) => dispatch({ type: 'toggle', id })} onWhy={openWhy} highlight={highlight}
               onOutcome={(o, to) => dispatch({ type: 'setOutcome', id: o.id, title: o.title, from: effectiveOutcome(state, o), to, at: new Date().toISOString() })}
               onMove={(group, ids, o, from, to) => dispatch({ type: 'reorder', group, ids, id: o.id, title: o.title, from, to, at: new Date().toISOString() })} />
           </>

@@ -13,9 +13,9 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from samba_motor.core import kr, pct
+from samba_motor.core import Parameters, kr, pct
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 MAKS_FORSLAG = 6
 
 GRUPPER = {"kyc": "Kend din kunde", "engagement": "Engagement i banken", "external": "Uden for banken",
@@ -209,6 +209,31 @@ def _hrg(k: _Kilde):
     return _fra_rec(r, f"{int(r['value'])} af 10", share=int(r["value"]) / 10)
 
 
+def _sammenligning(k: _Kilde) -> dict | None:
+    """Aktieandel mod profilens ramme som én sammenligning (UX-overdragelse 8/12: samme skala for ramme, faktisk
+    andel og afvigelse). Rammen hentes fra den antagelse, motoren selv brugte (calc-parametre: A-040/A-052), og
+    mærkes med antagelsens status. Uden beregnet afvigelse eller kendt ramme gives ingen sammenligning: så vises
+    tallene hver for sig, og der drages ingen konklusion."""
+    andel, gap = k.calc("inv-aktieandel"), k.calc("inv-profilafvigelse")
+    prof = k.rec("investment.profile.name")
+    if not (andel and gap and prof and gap.get("result_status") == "calculated" and gap.get("parameters")):
+        return None
+    aid, navn = gap["parameters"][0], str(prof["value"])
+    try:
+        p = Parameters()
+        lo, hi = p.dec(aid, navn, "equity_min_pct"), p.dec(aid, navn, "equity_max_pct")
+        status = str(p._data[aid].get("status", ""))
+    except KeyError:
+        return None
+    v, g = Decimal(str(andel["result"]["value"])), Decimal(str(gap["result"]["value"]))
+    hvor = "over" if g > 0 else "under" if g < 0 else "inden for"
+    return {"kind": "range", "profile": navn, "low": float(lo), "high": float(hi), "actual": float(v),
+            "gap_pp": float(g), "position": hvor, "parameter": aid, "parameter_status": status,
+            "range_da": f"{navn} {lo}–{hi} %", "gap_da": (f"{pct(abs(g)).replace(' %', '')} procentpoint {hvor} rammen"
+                                                          if g else "inden for rammen"),
+            "refs": [gap["calc_id"]], "expression": gap.get("expression")}
+
+
 # id, gruppe, label, emner, beregning. Rækkefølgen er prioriteten inden for et emne.
 KATALOG = [
     ("kyc.legitimation", "kyc", "Legitimation", ["kyc"], _legitimation),
@@ -267,6 +292,10 @@ def beregn(info: list[dict], calcs: list[dict], moede: dict, plan_items: list[di
               "status": "known" if res else ("not_in_dataset" if fn is None else "missing")}
         it.update(res or {"display": "Ikke i testdata" if fn is None else "Ikke oplyst"})
         it["label"] = label + it.pop("label_suffix", "")
+        if fid == "inv.aktieandel" and res:
+            cmp_ = _sammenligning(k)
+            if cmp_:
+                it["compare"] = cmp_
         items.append(it)
     kendte = [x for x in items if x["status"] == "known"]
     forslag: list[tuple[str, str]] = []

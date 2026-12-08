@@ -9,7 +9,7 @@ import { sambaDate } from '../../domain/format'
 import { MarkerText } from '../assistant/parts'
 import { PlanLog } from '../assistant/AssistantPanel'
 
-export function MaterialView({ model, state, dispatch, onBack }: { model: CaseModel; state: WorkState; dispatch: (a: Action) => void; onBack: () => void }) {
+export function MaterialView({ model, state, dispatch, onBack, pinned = [] }: { model: CaseModel; state: WorkState; dispatch: (a: Action) => void; onBack: () => void; pinned?: string[] }) {
   const items = selectedItems(model, state)
   const approved = items.filter((o) => state.approved[o.id]).length
   const done = items.filter((o) => state.done[o.id]).length
@@ -23,7 +23,7 @@ export function MaterialView({ model, state, dispatch, onBack }: { model: CaseMo
   // Oplysningspligter for de valgte punkter, samlet én gang til mødet (MiFID II art. 24-25)
   const duties = new Map<string, string[]>()
   for (const o of items) for (const d of o.duties) duties.set(d, [...(duties.get(d) ?? []), o.title])
-  const figs = selectedFigures(model, state)
+  const figs = selectedFigures(model, state, pinned)
   const s = model.fixture.samba
   return (
     <main className="mm" aria-label="Mødemateriale" data-testid="material-view">
@@ -55,6 +55,11 @@ export function MaterialView({ model, state, dispatch, onBack }: { model: CaseMo
                 <li key={o.id} className={`mm-item${state.done[o.id] ? ' is-done' : ''}`} data-testid={`mm-${o.id}`}>
                   <h3><MarkerText item={o} />{o.title}</h3>
                   <p>{o.observation}</p>
+                  {o.merged.length > 0 && (
+                    <ul className="mm-merged" data-testid={`mm-merged-${o.id}`}>
+                      {o.items.slice(1).map((it) => <li key={it.card.card_id}>Samlet med: {it.card.headline}</li>)}
+                    </ul>
+                  )}
                   {c.significance && o.items.length === 1 && <p className="ra-muted">{c.significance}</p>}
                   {c.first_question && <p className="mm-q">Spørg kunden: {c.first_question}</p>}
                   <div className="mm-controls">
@@ -74,7 +79,11 @@ export function MaterialView({ model, state, dispatch, onBack }: { model: CaseMo
               <h2 className="ra-label">Nøgletal</h2>
               <table className="mm-figs" data-testid="material-figures">
                 <tbody>
-                  {figs.map((f) => (
+                  {figs.filter((f) => f.group !== 'bank').map((f) => (
+                    <tr key={f.id}><th scope="row">{f.label}</th><td>{f.status === 'known' ? f.display : 'Mangler'}{f.compare ? ` (${f.compare.gap_da}, ramme ${f.compare.range_da} antaget)` : ''}</td></tr>
+                  ))}
+                  {figs.some((f) => f.group === 'bank') && <tr><th colSpan={2} className="mm-figs-sub">Internt forretningsperspektiv (vises ikke for kunden)</th></tr>}
+                  {figs.filter((f) => f.group === 'bank').map((f) => (
                     <tr key={f.id}><th scope="row">{f.label}</th><td>{f.status === 'known' ? f.display : 'Mangler'}</td></tr>
                   ))}
                 </tbody>
