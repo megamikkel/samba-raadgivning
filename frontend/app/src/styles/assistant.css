@@ -245,3 +245,27 @@
 .mm-figs { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
 .mm-figs th { text-align: left; font-weight: 400; padding: 4px 0; border-bottom: 1px solid var(--s-line); }
 .mm-figs td { text-align: right; font-weight: 700; padding: 4px 0 4px 8px; border-bottom: 1px solid var(--s-line); white-space: nowrap; }
+
+/* Pensionens aldre (A-061) */
+.pt { margin: 10px 0 8px; padding: 10px 12px 8px; background: var(--s-panel); }
+.pt-head { font-size: 12px; font-weight: 700; color: var(--s-text-panel); margin-bottom: 6px; }
+.pt-axis { position: relative; height: 42px; margin: 0 8px; }
+.pt-line { position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: var(--s-text-muted); }
+.pt-bracket { position: absolute; top: 5px; height: 16px; border: 1px dashed var(--s-gap); border-bottom: 0; }
+.pt-e .pt-dot { border-radius: 0; width: 14px; height: 14px; border: 1px solid var(--s-gap); background: repeating-linear-gradient(135deg, var(--s-gap) 0 3px, var(--s-gap-bg) 3px 6px); }
+.pt-age { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-size: 11.5px; color: var(--s-text-panel); }
+.pt-short { position: absolute; top: 15px; height: 4px; background: var(--s-gap); }
+.pt-mark { position: absolute; top: 4px; transform: translateX(-50%); }
+.pt-dot { display: block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; background: var(--s-text-strong); }
+.pt-stop .pt-dot { background: #fff; border: 3px solid var(--s-text-strong); }
+.pt-state .pt-dot { border-radius: 2px; background: var(--s-teal); }
+.pt-legend { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; }
+.pt-key { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; background: var(--s-text-strong); border-radius: 50%; }
+.pt-l-stop .pt-key { background: #fff; border: 2px solid var(--s-text-strong); }
+.pt-l-state .pt-key { background: var(--s-teal); border-radius: 2px; }
+.pt-l-earliest .pt-key { border-radius: 0; background: repeating-linear-gradient(135deg, var(--s-gap) 0 3px, var(--s-gap-bg) 3px 6px); }
+.pt-l-earliest.is-unknown .pt-key { background: none; border: 1px dashed var(--s-gap); }
+.pt-src { color: var(--s-text-panel); }
+.pt-attn { margin: 6px 0 2px; font-size: 13px; font-weight: 700; color: var(--s-gap); }
+.pt-note { margin: 2px 0 0; font-size: 12px; color: var(--s-text-panel); }
+.ra-tag-pt { color: var(--s-gap); border-color: var(--s-gap); }

@@ -7,6 +7,8 @@ import { useState } from 'react'
 import type { CaseModel, ObsItem } from '../../domain/adapter'
 import { arrange, effectiveOutcome, isSelected, planChanged, type WorkState } from '../../domain/state'
 import type { PlanOutcome } from '../../domain/types'
+import { PensionTimeline, timelineTarget } from './PensionTimeline'
+import type { PensionTimeline as PT } from '../../domain/types'
 import { AddedNote, DecisiveLine, DutyLine, HistoryLine, OpportunityLine, Observation, PlanControls, PlanLine, SelectBox, Title, WhyLink } from './parts'
 
 export type Variant = 'A' | 'B' | 'C'
@@ -43,6 +45,8 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
   const plan = model.byOutcome && onOutcome && onMove
   const shown = groups.flatMap((g) => g.items.map((o) => o.id))
   const anyOpen = shown.some((id) => openRows[id])
+  const pt = model.fixture.pipeline.pension_timeline ?? null
+  const ptTarget = pt ? timelineTarget(groups.flatMap((g) => g.items.map((o) => o.id))) : null
   const nOpp = groups.reduce((n, g) => n + g.items.filter((o) => o.opportunity).length, 0)
   return (
     <div className={`ra-list ra-list-${variant}`} data-variant={variant}>
@@ -79,7 +83,7 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
                     onMove!(sec.key, n, o, idx + 1, j + 1)
                   },
                 } : undefined
-                return <Row key={o.id} o={o} variant={variant} checked={isSelected(state, o.id)} onToggle={() => onToggle(o.id)} onWhy={onWhy} highlight={highlight === o.id} plan={pp}
+                return <Row key={o.id} o={o} variant={variant} checked={isSelected(state, o.id)} onToggle={() => onToggle(o.id)} onWhy={onWhy} highlight={highlight === o.id} plan={pp} pt={o.id === ptTarget ? pt : null}
                   open={!!openRows[o.id] || highlight === o.id} onOpen={(v) => setOpenRows({ ...openRows, [o.id]: v })} />
               })}
             </ul>
@@ -96,8 +100,9 @@ export function ObservationList({ model, state, variant, onToggle, onWhy, onOutc
 }
 
 /** Korte mærker til den foldede linje: kun det, rådgiveren skal se uden at folde ud. */
-function tags(o: ObsItem, plan?: PlanProps): { text: string; kind?: 'gap' | 'opp'; title?: string }[] {
-  const t: { text: string; kind?: 'gap' | 'opp'; title?: string }[] = []
+function tags(o: ObsItem, plan?: PlanProps, pt?: PT | null): { text: string; kind?: 'gap' | 'opp' | 'pt'; title?: string }[] {
+  const t: { text: string; kind?: 'gap' | 'opp' | 'pt'; title?: string }[] = []
+  if (pt) t.push({ text: `Tidligste udbetaling: ${pt.earliest_payout.display}`, kind: 'pt', title: pt.attention_da ?? 'Pensionens aldre vises, når punktet foldes ud (A-061)' })
   if ((plan?.outcome === 'prioritize' && o.prepare) || (!plan && o.decisiveMissing.length)) t.push({ text: 'Afgørende mangel', kind: 'gap' })
   if (plan?.outcome === 'include_if' && o.condition) t.push({ text: o.dependsOn.length ? 'Afhænger af et andet punkt' : 'Betinget' })
   if (o.duties.length) t.push({ text: 'Oplysningspligt' })
@@ -107,7 +112,7 @@ function tags(o: ObsItem, plan?: PlanProps): { text: string; kind?: 'gap' | 'opp
   return t
 }
 
-function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: openB, onOpen }: { o: ObsItem; variant: Variant; checked: boolean; onToggle: () => void; onWhy: (id: string) => void; highlight: boolean; plan?: PlanProps; open?: boolean; onOpen?: (v: boolean) => void }) {
+function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: openB, onOpen, pt }: { o: ObsItem; variant: Variant; checked: boolean; onToggle: () => void; onWhy: (id: string) => void; highlight: boolean; plan?: PlanProps; open?: boolean; onOpen?: (v: boolean) => void; pt?: PT | null }) {
   const [open, setOpen] = useState(mustShow(o))
   const gap = plan && (plan.outcome === 'include_if' ? !!o.condition : plan.outcome === 'prioritize' ? !!o.prepare : false)
     ? <PlanLine item={o} outcome={plan!.outcome} /> : plan?.outcome === 'omit' ? <PlanLine item={o} outcome="omit" /> : <DecisiveLine item={o} />
@@ -137,7 +142,7 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: open
   }
   if (variant === 'B') {
     const isOpen = !!openB
-    const tg = tags(o, plan)
+    const tg = tags(o, plan, pt)
     return (
       <li className={`${cls}${isOpen ? ' is-open' : ''}`} data-testid={`item-${o.id}`}>
         <div className="ra-main">
@@ -146,13 +151,14 @@ function Row({ o, variant, checked, onToggle, onWhy, highlight, plan, open: open
             <Title item={o} />
           </button>
           {!isOpen && tg.length > 0 && (
-            <p className="ra-tags">{tg.map((x) => <span key={x.text} title={x.title} data-testid={x.kind === 'opp' ? `opp-${o.id}` : undefined} className={x.kind ? `ra-tag ra-tag-${x.kind}` : 'ra-tag'}>{x.text}</span>)}</p>
+            <p className="ra-tags">{tg.map((x) => <span key={x.text} title={x.title} data-testid={x.kind === 'opp' ? `opp-${o.id}` : x.kind === 'pt' ? 'pt-tag' : undefined} className={x.kind ? `ra-tag ra-tag-${x.kind}` : 'ra-tag'}>{x.text}</span>)}</p>
           )}
           {isOpen && (
             <div className="ra-b-body">
               <Observation item={o} clamp={false} />
               {gap}
               <DutyLine item={o} />
+              {pt && <PensionTimeline t={pt} />}
               <HistoryLine item={o} />
               <OpportunityLine item={o} />
               <div className="ra-actions"><WhyLink item={o} onWhy={onWhy} /><AddedNote item={o} />{ctl}</div>

@@ -182,6 +182,8 @@ export interface Pipeline {
   calculations: Calculation[]
   /** Fra v1.3 (A-059): nøgletal til mødet. */
   key_figures?: KeyFigures
+  /** A-061 (valgfri): pensionens aldre som tidslinje. null når sagen ikke har pensionsalder. */
+  pension_timeline?: PensionTimeline | null
   legal_instances: LegalInstance[]
   quality_log: { card_id: string; check: string; action: string; reason?: string }[]
 }
@@ -292,3 +294,17 @@ export interface KeyFigure {
 }
 
 export interface KeyFigures { version: string; assumption: string; note: string; items: KeyFigure[]; suggested: string[] }
+
+export interface PensionTimeline {
+  version: string
+  assumption: string
+  basis: string
+  age_now: number | null
+  planned_stop: number | null
+  state_pension_age: number | null
+  years_without_state_pension: number | null
+  earliest_payout: { status: 'known' | 'range' | 'unknown'; low: number | null; high: number | null; display: string; condition_da: string; basis: string; refs: string[] }
+  markers: { id: 'now' | 'stop' | 'state'; age: number; label: string; source_da: string }[]
+  attention_da: string | null
+  refs: string[]
+}

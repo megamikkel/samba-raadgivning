@@ -3210,6 +3210,43 @@
     "bank.kren"
    ]
   },
+  "pension_timeline": {
+   "version": "0.1.0",
+   "assumption": "A-061",
+   "basis": "PBL § 1 a og § 42 A, stk. 1-2 (LBK 1243/2024)",
+   "age_now": 57,
+   "planned_stop": 64,
+   "state_pension_age": null,
+   "years_without_state_pension": null,
+   "earliest_payout": {
+    "status": "unknown",
+    "low": null,
+    "high": null,
+    "display": "Ukendt",
+    "condition_da": "Ordningernes aftalevilkår mangler; en prognose dokumenterer ikke retten til udbetaling.",
+    "basis": "D-14",
+    "refs": []
+   },
+   "markers": [
+    {
+     "id": "now",
+     "age": 57,
+     "label": "I dag 57 år",
+     "source_da": "beregnet ud fra fødselsår"
+    },
+    {
+     "id": "stop",
+     "age": 64,
+     "label": "Ønsker at stoppe 64 år",
+     "source_da": "kundeoplyst"
+    }
+   ],
+   "attention_da": "Kunden vil stoppe som 64-årig. Om pensionen kan udbetales fra den alder, kendes ikke, før vilkårene er indhentet.",
+   "refs": [
+    "TK-07/OPF/birth_year",
+    "TK-07/OPF/planned_retirement_age"
+   ]
+  },
   "legal_instances": [
    {
     "record_type": "legal_instance",
@@ -3405,7 +3442,7 @@
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "5b763ed2ba12d6bc"
+  "content_hash": "3767da781833ae84"
  },
  "information": {
   "TK-07/OPF/meeting_request": {
@@ -3933,7 +3970,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -4053,7 +4090,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -4180,7 +4217,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -4403,7 +4440,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -4545,7 +4582,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -4668,7 +4705,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -4771,7 +4808,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -4878,7 +4915,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -5195,7 +5232,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -5510,7 +5547,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -5825,7 +5862,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -6140,7 +6177,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -6455,7 +6492,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -6770,7 +6807,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -7085,7 +7122,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -7400,7 +7437,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -7715,7 +7752,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -8030,7 +8067,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -8345,7 +8382,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -8465,7 +8502,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -8581,7 +8618,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -8706,7 +8743,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -8824,7 +8861,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
@@ -8944,7 +8981,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "5b763ed2ba12d6bc"
+      "pipeline_hash": "3767da781833ae84"
      },
      {
       "step": "5 dokumentation",
