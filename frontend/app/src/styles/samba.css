@@ -53,3 +53,10 @@ button { font-family: inherit; }
 .samba-btn-red { height: 31px; padding: 0 16px; border-radius: var(--s-radius-pill); background: var(--s-red); border: 0; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
 .samba-btn-red:hover { background: var(--s-red-hover); }
 .samba-messages { font-size: 12px; color: var(--s-text-muted); padding: 30px 0; }
+
+/* Nøgletal i sagen ved siden af opgaverne (DD-21, brugerens ønske 8/12) */
+.samba-tasks-row { display: grid; grid-template-columns: minmax(0, 363px) minmax(0, 1fr); column-gap: 28px; align-items: start; }
+.samba-figures .kf { padding-top: 0; border-bottom: 0; margin-bottom: 0; }
+.samba-figures .kf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.samba-figures .kf-val { white-space: normal; overflow: visible; font-size: 15px; line-height: 1.25; }
+@media (max-width: 1100px) { .samba-tasks-row { grid-template-columns: minmax(0, 1fr); row-gap: 18px; } }

@@ -23,7 +23,7 @@ const Star = () => (
   <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" fill="#6f6f6f"><path d="M6 1l1.5 3.2 3.4.4-2.5 2.3.7 3.4L6 8.6 2.9 10.3l.7-3.4L1.1 4.6l3.4-.4z" /></svg>
 )
 
-export function SambaCase({ fx, tab, onTab, side }: { fx: CaseFixture; tab: 'beskeder' | 'opgaver'; onTab: (t: 'beskeder' | 'opgaver') => void; side?: ReactNode }) {
+export function SambaCase({ fx, tab, onTab, side, figures }: { fx: CaseFixture; tab: 'beskeder' | 'opgaver'; onTab: (t: 'beskeder' | 'opgaver') => void; side?: ReactNode; figures?: ReactNode }) {
   const s = fx.samba
   const kunde = `${s.customer_name} (${s.customer_no})`
   return (
@@ -76,6 +76,8 @@ export function SambaCase({ fx, tab, onTab, side }: { fx: CaseFixture; tab: 'bes
               <div className="samba-field"><dt>Intern kommentar <Edit /></dt><dd>{s.internal_comment}</dd></div>
             </dl>
             <div className="samba-afbryd"><button className="samba-pill" type="button">Afbryd</button></div>
+            <div className={figures ? 'samba-tasks-row' : undefined}>
+            <div>
             <h2 className="samba-h2">Opgaver til {s.customer_name} <button className="samba-pill" type="button">+ Tilføj</button></h2>
             <ul className="samba-tasks">
               {s.tasks.filter((t) => t.status !== 'ikke_relevant').map((t) => (
@@ -85,6 +87,9 @@ export function SambaCase({ fx, tab, onTab, side }: { fx: CaseFixture; tab: 'bes
                 </li>
               ))}
             </ul>
+            </div>
+            {figures && <div className="samba-figures">{figures}</div>}
+            </div>
           </>
         )}
       </div>
