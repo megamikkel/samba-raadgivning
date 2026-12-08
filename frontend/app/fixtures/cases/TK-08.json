@@ -2658,17 +2658,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-08",
     "question": "Hvad talte vi om på de seneste møder, og er der uløste opgaver?",
     "intent": {
      "id": "historik",
      "label": "Kundens historik og tidligere møder",
      "matched_terms": [
-      "seneste møde",
-      "uløst",
-      "talte vi om"
+      "Claude Sonnet 5.5: historik"
      ],
      "parameters": {}
     },
@@ -2690,20 +2688,18 @@
     "history_summary": "Seneste møde var 8/4 2025 (610 dage siden) om privatøkonomi og kredit. Der er ingen uløste opgaver.",
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Seneste møde var 8/4 2025 (610 dage siden) om privatøkonomi og kredit. Der er ingen uløste opgaver.",
+    "summary": "Seneste møde var 8/4 2025 (610 dage siden), et rådgivningsmøde, hvor budgettet blev gennemgået; pensionen blev ikke drøftet. Der er ingen uløste opgaver fra tidligere møder.",
     "language_model_calls": [
      {
       "task": "fortolk",
-      "source": "simuleret",
-      "reason": "mangler i cache"
+      "source": "claude"
      },
      {
       "task": "formuler",
-      "source": "simuleret",
-      "reason": "mangler i cache"
+      "source": "claude"
      }
     ],
-    "summary_source": "simuleret",
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -2727,9 +2723,7 @@
       "step": "1 hensigt",
       "intent": "historik",
       "matched_terms": [
-       "seneste møde",
-       "uløst",
-       "talte vi om"
+       "Claude Sonnet 5.5: historik"
       ]
      },
      {

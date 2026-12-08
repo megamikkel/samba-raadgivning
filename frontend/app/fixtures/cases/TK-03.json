@@ -3980,17 +3980,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-03",
     "question": "Hvad talte vi om på de seneste møder, og er der uløste opgaver?",
     "intent": {
      "id": "historik",
      "label": "Kundens historik og tidligere møder",
      "matched_terms": [
-      "seneste møde",
-      "uløst",
-      "talte vi om"
+      "Claude Sonnet 5.5: historik"
      ],
      "parameters": {}
     },
@@ -4018,20 +4016,18 @@
     "history_summary": "Seneste møde var 5/11 2026 (39 dage siden) om investering og skat. 1 opgave fra tidligere møder er ikke løst.",
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Seneste møde var 5/11 2026 (39 dage siden) om investering og skat. 1 opgave fra tidligere møder er ikke løst.",
+    "summary": "Seneste møde 5/11 2026 (onlinemøde) handlede om børneopsparing og fordeling af fradrag mellem ægtefællerne; aktiesparekonto blev kun nævnt kort. Uløst: kunden skal bekræfte, om vedkommende stadig arbejder i udlandet (skattemæssigt hjemsted).",
     "language_model_calls": [
      {
       "task": "fortolk",
-      "source": "simuleret",
-      "reason": "mangler i cache"
+      "source": "claude"
      },
      {
       "task": "formuler",
-      "source": "simuleret",
-      "reason": "mangler i cache"
+      "source": "claude"
      }
     ],
-    "summary_source": "simuleret",
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -4055,9 +4051,7 @@
       "step": "1 hensigt",
       "intent": "historik",
       "matched_terms": [
-       "seneste møde",
-       "uløst",
-       "talte vi om"
+       "Claude Sonnet 5.5: historik"
       ]
      },
      {

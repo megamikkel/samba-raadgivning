@@ -4277,17 +4277,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-07",
     "question": "Hvad talte vi om på de seneste møder, og er der uløste opgaver?",
     "intent": {
      "id": "historik",
      "label": "Kundens historik og tidligere møder",
      "matched_terms": [
-      "seneste møde",
-      "uløst",
-      "talte vi om"
+      "Claude Sonnet 5.5: historik"
      ],
      "parameters": {}
     },
@@ -4312,20 +4310,18 @@
     "history_summary": "Seneste møde var 12/11 2026 (28 dage siden) om pension og skat. 1 opgave fra tidligere møder er ikke løst.",
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Seneste møde var 12/11 2026 (28 dage siden) om pension og skat. 1 opgave fra tidligere møder er ikke løst.",
+    "summary": "Seneste møde var 12/11 2026, hvor pensionsudbetaling fra 64 år og fradrag for pensionsindbetalinger blev drøftet. Uløst: Kunden skal sende udbetalingsplan for ratepensionen. Tidligere møde 10/5 2023: egnethedstest, profil Moderat.",
     "language_model_calls": [
      {
       "task": "fortolk",
-      "source": "simuleret",
-      "reason": "mangler i cache"
+      "source": "claude"
      },
      {
       "task": "formuler",
-      "source": "simuleret",
-      "reason": "mangler i cache"
+      "source": "claude"
      }
     ],
-    "summary_source": "simuleret",
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -4349,9 +4345,7 @@
       "step": "1 hensigt",
       "intent": "historik",
       "matched_terms": [
-       "seneste møde",
-       "uløst",
-       "talte vi om"
+       "Claude Sonnet 5.5: historik"
       ]
      },
      {
@@ -8471,9 +8465,8 @@
    "differs_da": []
   },
   "plan_brief": {
-   "source": "simuleret",
-   "brief_da": null,
-   "rejected": []
+   "source": "Claude Sonnet 5.5",
+   "brief_da": "Mødet skal først og fremmest handle om at opdatere egnethedsvurderingen, som er fra 2023, da kundens mål er ændret, og det skal ske før investeringsrådgivning. Næste punkt er koncentrationen, hvor Fiktiv Medico A/S udgør 29,2 % af depotet. Indhent før mødet en opdateret egnethedsvurdering og kundens bæredygtighedspræferencer."
   }
  }
 }
