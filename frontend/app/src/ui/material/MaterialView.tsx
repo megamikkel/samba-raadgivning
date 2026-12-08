@@ -105,7 +105,8 @@ export function MaterialView({ model, state, dispatch, onBack, pinned = [] }: { 
           {figs.length > 0 && (
             <>
               <h2 className="ra-label">Nøgletal</h2>
-              <dl className="mm-figs" data-testid="material-figures">
+              <div data-testid="material-figures">
+              <dl className="mm-figs">
                 {customerFigs.map((f) => (
                   <div key={f.id}>
                     <dt>{f.compare ? `Aktieandel mod profil ${f.compare.profile}` : f.label}</dt>
@@ -124,6 +125,7 @@ export function MaterialView({ model, state, dispatch, onBack, pinned = [] }: { 
                   </dl>
                 </>
               )}
+              </div>
             </>
           )}
           <p className="mm-note">Rådgiverens arbejdsmateriale. Afkrydsning er ikke en faglig godkendelse, og interne vurderinger vises ikke for kunden.</p>
