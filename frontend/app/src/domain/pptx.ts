@@ -37,8 +37,9 @@ export async function slidesToPptx(slides: Slide[], fileName: string, write = tr
       const colW = s.bullets.length > 1 ? 4.2 : 8.8
       s.bullets.forEach((g, i) => {
         const x = 0.6 + i * (colW + 0.4)
-        p.addText(g.head, { x, y: 1.6, w: colW, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: C.teal })
-        p.addText(g.items.map((t) => ({ text: t, options: { bullet: true, breakLine: true } })), { x, y: 2.05, w: colW, h: 2.6, fontFace: FONT, fontSize: 13, color: C.body, valign: 'top', paraSpaceAfter: 4 })
+        if (g.head) p.addText(g.head, { x, y: 1.6, w: colW, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: C.teal })
+        const numbered = s.kind === 'agenda' || s.kind === 'recommend'
+        p.addText(g.items.map((t) => ({ text: t, options: { bullet: numbered ? { type: 'number' as const } : true, breakLine: true } })), { x, y: g.head ? 2.05 : 1.6, w: colW, h: g.head ? 2.6 : 3.3, fontFace: FONT, fontSize: numbered ? 17 : 13, color: C.body, valign: 'top', paraSpaceAfter: 4 })
       })
     } else {
       if (s.big) {

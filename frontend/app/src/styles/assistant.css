@@ -469,3 +469,13 @@
    Bliver indholdet højere end skærmen, ruller listen som før, og Spørg Samba står nederst. */
 .ra-panel.ra-embedded { height: auto; max-height: calc(100vh - var(--proto-bar-h, 0px) - 24px); }
 .ra-panel.ra-embedded .ra-scroll { flex: 0 1 auto; }
+/* Mødekonceptet (8/12): henvisning til bankens slides; kun nummer og overskrift. */
+.sl-concept { color: var(--s-label); }
+.sl-modules { margin-top: 14px; border-top: 1px solid var(--s-line); padding-top: 10px; }
+.sl-modules ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: 12px; }
+.sl-modules li { padding: 3px 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.sl-modules li b { min-width: 20px; color: var(--s-label); }
+.sl-modules small { color: var(--s-text-muted); }
+.sl-cols ol { margin: 0; padding-left: 20px; }
+.sl-cols ol li { margin: 2px 0; }
+.sl-cols > div:only-child { grid-column: 1 / -1; }
