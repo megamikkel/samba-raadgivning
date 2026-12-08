@@ -395,6 +395,32 @@
    "prioritization": "Prioritering"
   }
  },
+ "claude_interpretations": [
+  {
+   "question": "Hvad med boligen?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "housing"
+  },
+  {
+   "question": "Hvad med pensionen?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "pension"
+  },
+  {
+   "question": "Hvad med budgettet?",
+   "intent": "emne",
+   "parameters": {},
+   "topic": "budget"
+  },
+  {
+   "question": "Hvad med investeringerne?",
+   "intent": "gaeld_foer_investering",
+   "parameters": {},
+   "topic": null
+  }
+ ],
  "topic_patterns": {
   "housing": [
    "\\bbolig",

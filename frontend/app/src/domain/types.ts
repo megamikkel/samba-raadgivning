@@ -273,6 +273,8 @@ export interface SharedIndex {
   }
   topic_patterns: Record<string, string[]>
   topic_labels: Record<string, string>
+  /** Claudes forudberegnede fortolkning af sandsynlige formuleringer (8/12). Tom, når cachen ikke har dem. */
+  claude_interpretations?: { question: string; intent: string; parameters: { horizon_years?: number; amount_dkk?: number }; topic: string | null }[]
 }
 
 /** A-059: et nøgletal som i Samba Salgsoverblik, med kilde. status 'missing' = ikke oplyst; 'not_in_dataset' = findes ikke i testdata. */

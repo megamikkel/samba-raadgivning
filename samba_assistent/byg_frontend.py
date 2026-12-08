@@ -57,6 +57,45 @@ PARITET = EKSEMPLER + [
     "Er der noget med boligen?", "Har jeg glemt noget vigtigt?", "Hvilken dokumentation skal jeg have fat i?",
     "Hvad er klokken?", "Bør kunden have en ASK?", "Køb af sommerhus om ti år", "Hvad med budgettet?",
     "Hvad talte vi om sidst?", "Er der uløste opgaver?", "Vis kundens historik"]
+# Sandsynlige formuleringer under demoen (8/12). Claude fortolker dem på forhånd (samme opgave og prompt som 'fortolk'),
+# så et frit skrevet spørgsmål, der ligner et af dem, får Claudes fortolkning i stedet for ordlisterne. Svarteksterne
+# er de samme forudberegnede svar pr. hensigt. Kun spørgsmålets ordlyd sendes til Claude, ingen kundedata.
+FORMULERINGER = [
+    # gæld/investering
+    "Skal kunden betale gæld ud før han investerer?", "Er det bedre at afdrage på lånet end at investere?",
+    "Giver det mening at indfri billånet?", "Skal overskydende likviditet bruges på gæld eller investering?",
+    "Bør kunden nedbringe kassekreditten først?", "Hvad giver bedst mening: afdrag eller opsparing?",
+    # skat
+    "Hvad betyder det skattemæssigt?", "Er der skattefordele kunden ikke udnytter?", "Hvad med rentefradraget?",
+    "Kan kunden spare skat på pensionen?", "Hvordan beskattes aktiesparekontoen?", "Er der noget med topskat?",
+    # produkt/ASK
+    "Skal kunden have en aktiesparekonto?", "Bør vi oprette en ASK til kunden?", "Er en ASK en god idé her?",
+    "Kan kunden få glæde af en aktiesparekonto?",
+    # manglende oplysninger
+    "Hvad skal jeg have indhentet før mødet?", "Hvilke dokumenter mangler?", "Hvad mangler vi af oplysninger?",
+    "Hvad skal kunden sende inden mødet?", "Er datagrundlaget i orden?", "Hvilke oplysninger er forældede?",
+    # overset
+    "Har jeg glemt noget?", "Er der noget, jeg ikke har set?", "Hvad er det vigtigste at tage op?",
+    "Er der noget kritisk i sagen?", "Hvad skal jeg være mest opmærksom på?", "Er der lovkrav, jeg skal huske?",
+    # historik
+    "Hvad aftalte vi sidste gang?", "Hvornår var kunden sidst til møde?", "Hvad blev drøftet på sidste møde?",
+    "Er der opgaver fra tidligere møder, der ikke er løst?", "Hvad har vi talt med kunden om før?",
+    # bilkøb
+    "Kunden vil købe bil om to år, hvad betyder det?", "Hvordan påvirker et bilkøb investeringerne?",
+    "Kan kunden både købe bil og investere?",
+    # uden for anbefaling
+    "Hvilke aktier skal kunden købe?", "Skal kunden sælge sine Novo-aktier?", "Hvilken investeringsforening er bedst?",
+    "Hvad skal kunden investere i?",
+    # uden for emne
+    "Hvem vinder Superligaen?", "Hvad skal jeg spise til frokost?", "Hvornår lukker banken?",
+    # fagområder (fortolkes som emne; ordlisterne afgør fagområdet)
+    "Hvad med boligen?", "Kan kunden klare afdragsfriheden udløber?", "Hvad sker der, når afdragsfriheden udløber?",
+    "Hvor meget stiger ydelsen?", "Skal kunden binde renten?", "Hvad med rentebinding på huset?",
+    "Hvad med pensionen?", "Hvornår kan kunden få udbetalt pension?", "Kan kunden stoppe som 62-årig?",
+    "Kan pensionen flyttes til banken?", "Hvad er tidligste udbetalingsalder?", "Hvad med budgettet?",
+    "Har kunden råd til det?", "Hvad er rådighedsbeløbet?", "Hvad med investeringerne?",
+    "Passer investeringerne til risikoprofilen?", "Er depotet for koncentreret?", "Hvad med kundens samlede risiko?",
+]
 TAL = ["", "et", "to", "tre", "fire", "fem", "seks", "syv", "otte", "ni", "ti"]
 
 
@@ -156,7 +195,16 @@ def main(ud: str = "frontend/app/fixtures/cases", online: bool = False, simulere
         f = model.fortolk(q, {})
         paritet.append({"question": q, "intent": f["intent"], "parameters": f.get("parameters", {}),
                         "topic": (f.get("topics") or [None])[0]})
-    shared = {"index": index, "parity": paritet, "intents": katalog(),
+    fortolkninger = []
+    if cm is not None:
+        for q in FORMULERINGER:
+            cm.spor = []
+            f = cm.fortolk(q, {})
+            if cm.spor and cm.spor[0].get("source") == "claude":
+                fortolkninger.append({"question": q, "intent": f["intent"], "parameters": f.get("parameters", {}),
+                                      "topic": (f.get("topics") or [None])[0]})
+        cm.cache.skriv()
+    shared = {"index": index, "parity": paritet, "intents": katalog(), "claude_interpretations": fortolkninger,
               "topic_patterns": moedeindgang.EMNER, "topic_labels": moedeindgang.LABEL,
               "built": date.today().isoformat()}
     with open(os.path.join(ud, "index.json"), "w", encoding="utf-8") as fh:
