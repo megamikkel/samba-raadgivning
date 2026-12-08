@@ -119,3 +119,37 @@ def test_sag3_beregninger_genberegnet_uafhaengigt():
 def test_overfoersel_anbefaler_ikke_flytning():
     c = items(kør("TK-08"))["pension/PEN-OVERF"]["card"]
     assert "anbefaler ikke" in c["significance"].lower()
+
+
+# ---------------------------------------------------------------- A-058 forretningsmuligheder (projektejer 8/12)
+def test_uloest_opgave_er_k2_og_udelades_ikke():
+    it = items(kør("TK-02"))["pension/PEN-FLERE"]
+    assert it["history"]["effect"] == "lifted"
+    assert it["customer_value_class"] == "K2"
+    assert it["outcome"] != "omit"
+
+
+def test_forretningsmulighed_udelades_ikke_men_er_ikke_forvalgt():
+    for tk, key in [("TK-02", "inv/INV-SAMLET"), ("TK-04", "pension/PEN-FLERE"), ("TK-04", "pension/PEN-SELVST"),
+                    ("TK-07", "budget/BUD-OPSP")]:
+        it = items(kør(tk))[key]
+        assert it["business_opportunity"]["basis"] == "A-058"
+        assert it["outcome"] == "include_if", (tk, key)
+        assert not it["default_selected"]
+        assert it["customer_value_class"] == "K3" or key == "pension/PEN-FLERE"
+
+
+def test_forretningsmulighed_flytter_ikke_kundens_punkter():
+    for tk in ("TK-01", "TK-02", "TK-03", "TK-04", "TK-05", "TK-06", "TK-07", "TK-08"):
+        out = kør(tk)
+        for it in items(out).values():
+            if it["outcome"] == "omit":
+                assert not it.get("business_opportunity"), (tk, it["card_id"])
+        inc = sorted((it for it in items(out).values() if it["outcome"] == "include_if"), key=lambda x: x["outcome_rank"])
+        # en mulighed, der ellers var udeladt, står aldrig før et K1/K2-punkt under 'Medtag, hvis'
+        set_mulighed = False
+        for it in inc:
+            if it.get("condition_da", "").startswith("Hvis der er tid efter kundens egne punkter"):
+                set_mulighed = True
+            elif set_mulighed and it["section"] == "prioritized":
+                assert it["customer_value_class"] == "K3", (tk, it["card_id"])

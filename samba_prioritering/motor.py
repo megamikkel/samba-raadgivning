@@ -39,8 +39,26 @@ KLASSE_DA = {"K1": "direkte svar på mødeønsket", "K2": "risiko for kunden ell
              "K3": "mulighed eller øvrigt fund"}
 
 
-def parametre() -> dict:
-    return json.load(open(_PARAM, encoding="utf-8"))["A-053"]
+def parametre(aid: str = "A-053") -> dict:
+    return json.load(open(_PARAM, encoding="utf-8"))[aid]
+
+
+KATEGORI_DA = {"pension": "pension", "investment": "investering", "accounts": "konti", "loans_credit": "lån og kredit",
+               "insurance": "forsikring", "payments": "betaling"}
+
+
+def _forretning(card: dict, a058: dict) -> dict | None:
+    """A-058 (foreløbig): en konkret mulighed for ny forretning for banken. Mærke, ingen score."""
+    if card["card_type"] == "product_proposal":
+        kat = card.get("product_category")
+        return {"category": kat, "category_da": KATEGORI_DA.get(kat, kat),
+                "label_da": "produktforslag: " + (card.get("product_name") or kat), "basis": "A-058"}
+    nøgle = card["card_id"].split("/", 1)[1]
+    k = a058["values"]["catalog"].get(nøgle)
+    if not k:
+        return None
+    return {"category": k["category"], "category_da": KATEGORI_DA.get(k["category"], k["category"]),
+            "label_da": k["label_da"], "basis": "A-058"}
 
 
 def _frist(card: dict) -> str | None:
@@ -146,6 +164,7 @@ def prioriter(cards: list[dict], meeting_date: date, business_value: dict | None
     """Returnerer {'sections': {...: [item]}, 'items': [...], 'rules': ...}. business_value: card_id -> 0-100 (valgfri).
     history: card_id -> kontekst fra samba_agenter.moedehistorik (valgfri, A-055)."""
     a053 = parametre()
+    a058 = parametre("A-058")
     w = a053["values"]["advisory_weights"]
     bv = business_value or {}
     items = []
@@ -153,6 +172,9 @@ def prioriter(cards: list[dict], meeting_date: date, business_value: dict | None
         sek = _sektion(c)
         kl = _klasse(c)
         fr = _frist(c)
+        hist = _historik(c, sek, (history or {}).get(c["card_id"]))
+        if hist and hist["effect"] == "lifted" and kl == "K3":
+            kl = "K2"   # uløst opgave fra et tidligere møde er K2 (modulets docstring, A-055)
         reasons = []
         if sek == "handle_first":
             reasons.append(f"Kritisk forhold: {c['critical_flag']['basis']}.")
@@ -174,7 +196,6 @@ def prioriter(cards: list[dict], meeting_date: date, business_value: dict | None
             if fr:
                 reasons.append(f"Tidspres: frist {fr}.")
             reasons.append("Grundlag: " + {"sufficient": "tilstrækkeligt belyst", "conditional": "betinget"}[c["confidence"]] + ".")
-        hist = _historik(c, sek, (history or {}).get(c["card_id"]))
         reasons = reasons[:3]
         if hist:
             reasons = reasons[:2] + [hist["reason"]]
@@ -187,6 +208,9 @@ def prioriter(cards: list[dict], meeting_date: date, business_value: dict | None
         })
         if hist:
             items[-1]["history"] = hist
+        opp = _forretning(c, a058)
+        if opp:
+            items[-1]["business_opportunity"] = opp
 
     def key(it):
         c = next(x for x in cards if x["card_id"] == it["card_id"])
@@ -209,7 +233,7 @@ def prioriter(cards: list[dict], meeting_date: date, business_value: dict | None
             it["_top"] = s == "prioritized" and i <= 3 and it["customer_value_class"] in ("K1", "K2") \
                 and (it.get("history") or {}).get("effect") != "demoted"
     _udfald(cards, sections)
-    return {"engine": "samba_prioritering", "version": VERSION, "parameters": "A-053, A-057",
+    return {"engine": "samba_prioritering", "version": VERSION, "parameters": "A-053, A-057, A-058",
             "parameter_status": a053["status"],
             "rule_order": ["Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
                            "Uafklaret eller ikke-klar → Kræver afklaring",
@@ -217,7 +241,8 @@ def prioriter(cards: list[dict], meeting_date: date, business_value: dict | None
                            "Kundeværdiklasse K1 → K2 → K3", "Uløst opgave fra tidligere møde først i klassen (A-055)",
                            "Nærhed til mødeønsket (eget fag før delaspekt)",
                            "Tidspres (frist)", "Korttype (frist, lovkrav, risiko, fund)", "Antal beregnede tal",
-                           "Forretningsværdi kun som tie-breaker"],
+                           "Forretningsværdi kun som tie-breaker",
+                           "Forretningsmulighed (A-058): mærkes og udelades aldrig, men flytter ikke punktet op"],
             "outcome_rules": OUTCOME_RULES,
             "sections": sections}
 
@@ -227,8 +252,10 @@ OUTCOME_RULES = [
     "i klasse K1 med direkte relation (det manglende indhentes før mødet); de højst 3 første prioriterede forslag i "
     "klasse K1/K2 (A-053, A-057)",
     "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er "
-    "den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger)",
-    "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt eller afhængighed",
+    "den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger); "
+    "forretningsmuligheder for banken, der ellers ville være udeladt (hvis der er tid, A-058)",
+    "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt, afhængighed "
+    "eller forretningsmulighed",
 ]
 SEKTION_ORDEN = {"handle_first": 0, "prioritized": 2, "needs_clarification": 3}
 
@@ -269,6 +296,12 @@ def _udfald(cards: list[dict], sections: dict) -> None:
             udf = "include_if"
             betingelse = "når dette er afklaret: " + "; ".join(overskrift(d) for d in deps[cid])
             it["priority_reasons"] = (["Afhænger af: " + overskrift(deps[cid][0]) + "."] + it["priority_reasons"])[:3]
+        elif it["customer_value_class"] == "K3" and c["meeting_request_link"]["relation"] != "direct" \
+                and not it.get("deadline") and kind not in ("legal_requirement", "deadline", "conflict") \
+                and c.get("source_agent") != "legal_check" and it.get("business_opportunity"):
+            udf = "include_if"   # A-058: forretningsmulighed udelades ikke, men kundens behov står først
+            betingelse = ("hvis der er tid efter kundens egne punkter: mulighed for banken ("
+                          + it["business_opportunity"]["label_da"] + ")")
         elif it["customer_value_class"] == "K3" and c["meeting_request_link"]["relation"] != "direct" \
                 and not it.get("deadline") and kind not in ("legal_requirement", "deadline", "conflict") \
                 and c.get("source_agent") != "legal_check":

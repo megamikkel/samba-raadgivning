@@ -11,7 +11,7 @@
   "quality_gate": "0.1.0",
   "prioritization": "0.3.0",
   "rule_catalogue": "0.1-udkast-ikke-godkendt",
-  "git_sha": "7d86bce"
+  "git_sha": "d0897c5"
  },
  "case": {
   "customer_case_id": "TK-03",
@@ -213,7 +213,7 @@
  "prioritization": {
   "engine": "samba_prioritering",
   "version": "0.3.0",
-  "parameters": "A-053, A-057",
+  "parameters": "A-053, A-057, A-058",
   "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
   "rule_order": [
    "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
@@ -225,12 +225,13 @@
    "Tidspres (frist)",
    "Korttype (frist, lovkrav, risiko, fund)",
    "Antal beregnede tal",
-   "Forretningsværdi kun som tie-breaker"
+   "Forretningsværdi kun som tie-breaker",
+   "Forretningsmulighed (A-058): mærkes og udelades aldrig, men flytter ikke punktet op"
   ],
   "outcome_rules": [
    "Prioritér: Håndtér først; det, som en vurdering i klasse K1 afhænger af (indhent før vurdering); uafklarede kort i klasse K1 med direkte relation (det manglende indhentes før mødet); de højst 3 første prioriterede forslag i klasse K1/K2 (A-053, A-057)",
-   "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger)",
-   "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt eller afhængighed"
+   "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger); forretningsmuligheder for banken, der ellers ville være udeladt (hvis der er tid, A-058)",
+   "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt, afhængighed eller forretningsmulighed"
   ]
  },
  "sections": {
@@ -441,6 +442,12 @@
      "score": null,
      "status": "unknown",
      "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+    },
+    "business_opportunity": {
+     "category": "investment",
+     "category_da": "investering",
+     "label_da": "investeringsrådgivning om den samlede formue",
+     "basis": "A-058"
     },
     "rank": 2,
     "depends_on": [],
@@ -873,6 +880,12 @@
      "days_before": 39,
      "reason": "Drøftet på mødet 5/11 2026 (39 dage før); tag det kun op, hvis kunden selv spørger (A-055).",
      "note_da": "Drøftet 5/11 2026: tag kun op, hvis kunden spørger"
+    },
+    "business_opportunity": {
+     "category": "accounts",
+     "category_da": "konti",
+     "label_da": "børneopsparing",
+     "basis": "A-058"
     },
     "rank": 5,
     "depends_on": [],
@@ -1346,6 +1359,12 @@
      "reason": "Drøftet på mødet 5/11 2026; kunden har selv bedt om emnet igen.",
      "note_da": "Drøftet 5/11 2026, kunden spørger igen"
     },
+    "business_opportunity": {
+     "category": "investment",
+     "category_da": "investering",
+     "label_da": "aktiesparekonto",
+     "basis": "A-058"
+    },
     "rank": 2,
     "depends_on": [],
     "prerequisite_for": [],
@@ -1448,7 +1467,7 @@
     "card_id": "TK-03/skat/DQ-01",
     "section": "needs_clarification",
     "section_da": "Kræver afklaring",
-    "customer_value_class": "K3",
+    "customer_value_class": "K2",
     "deadline": null,
     "priority_reasons": [
      "Modstridende oplysninger skal afklares.",
@@ -1458,7 +1477,7 @@
     "advisory_priority_score": {
      "score_status": "provisional",
      "known_subscores": {
-      "K": 40
+      "K": 70
      },
      "missing_criteria": [
       "O",
@@ -1467,7 +1486,7 @@
       "I",
       "T"
      ],
-     "partial_weighted_sum": 12.0,
+     "partial_weighted_sum": 21.0,
      "note": "Kun kendte delscorer; Ø, S, F og I kræver godkendte LSB-data (P-22 §4.1). Vægte A-053 er foreløbige."
     },
     "business_value": {
@@ -2100,5 +2119,5 @@
    "parameters": "A-053 (foreløbig)"
   }
  ],
- "content_hash": "c02c8452b27ff291"
+ "content_hash": "21aba7a9fdff54e5"
 }

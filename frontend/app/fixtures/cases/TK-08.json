@@ -194,7 +194,7 @@
   "prioritization": {
    "engine": "samba_prioritering",
    "version": "0.3.0",
-   "parameters": "A-053, A-057",
+   "parameters": "A-053, A-057, A-058",
    "parameter_status": "foreløbig – projektejer har ikke taget stilling (AB-011); Compliance ikke inddraget",
    "rule_order": [
     "Kritisk forhold (lovkrav, løbende frist, negativ økonomi) → Håndtér først",
@@ -206,12 +206,13 @@
     "Tidspres (frist)",
     "Korttype (frist, lovkrav, risiko, fund)",
     "Antal beregnede tal",
-    "Forretningsværdi kun som tie-breaker"
+    "Forretningsværdi kun som tie-breaker",
+    "Forretningsmulighed (A-058): mærkes og udelades aldrig, men flytter ikke punktet op"
    ],
    "outcome_rules": [
     "Prioritér: Håndtér først; det, som en vurdering i klasse K1 afhænger af (indhent før vurdering); uafklarede kort i klasse K1 med direkte relation (det manglende indhentes før mødet); de højst 3 første prioriterede forslag i klasse K1/K2 (A-053, A-057)",
-    "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger)",
-    "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt eller afhængighed"
+    "Medtag, hvis: kort, der afhænger af et andet kort; uafklarede kort og ikke-klare produktforslag (betingelsen er den afgørende mangel); øvrige K1/K2-forslag (hvis der er tid); nyligt drøftede emner (hvis kunden spørger); forretningsmuligheder for banken, der ellers ville være udeladt (hvis der er tid, A-058)",
+    "Udelad fra overblikket: klasse K3 uden relation til mødeønsket, uden frist, lovkrav, konflikt, afhængighed eller forretningsmulighed"
    ]
   },
   "sections": {
@@ -247,6 +248,12 @@
       "score": null,
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "business_opportunity": {
+      "category": "pension",
+      "category_da": "pension",
+      "label_da": "overførsel af pension til banken",
+      "basis": "A-058"
      },
      "rank": 1,
      "depends_on": [
@@ -374,6 +381,12 @@
       "score": null,
       "status": "unknown",
       "role": "tie-breaker inden for samme kundeværdiklasse og frist (A-053)"
+     },
+     "business_opportunity": {
+      "category": "pension",
+      "category_da": "pension",
+      "label_da": "ekstra pensionsindbetaling før folkepensionsalderen",
+      "basis": "A-058"
      },
      "rank": 2,
      "depends_on": [],
@@ -1508,7 +1521,7 @@
     "parameters": "A-053 (foreløbig)"
    }
   ],
-  "content_hash": "8ea84131d3a9eaa9"
+  "content_hash": "04e9baa0c18c99f6"
  },
  "information": {
   "TK-08/meeting_request": {
@@ -1826,7 +1839,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -1943,7 +1956,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -2070,7 +2083,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -2264,7 +2277,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -2404,7 +2417,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -2518,7 +2531,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -2621,7 +2634,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -2645,17 +2658,15 @@
     "format": "samba.assistent.svar",
     "version": "0.1.0",
     "fictional": true,
-    "simulated": true,
-    "language_model": "Simuleret sprogmodel (ordlister og skabeloner) – ikke en rigtig LLM",
+    "simulated": false,
+    "language_model": "Claude Sonnet 5.5 (forudberegnet på fiktive data, kontrolleret af vagt)",
     "case_id": "TK-08",
     "question": "Hvad talte vi om på de seneste møder, og er der uløste opgaver?",
     "intent": {
      "id": "historik",
      "label": "Kundens historik og tidligere møder",
      "matched_terms": [
-      "seneste møde",
-      "uløst",
-      "talte vi om"
+      "Claude Sonnet 5.5: historik"
      ],
      "parameters": {}
     },
@@ -2677,20 +2688,18 @@
     "history_summary": "Seneste møde var 8/4 2025 (610 dage siden) om privatøkonomi og kredit. Der er ingen uløste opgaver.",
     "calc_ids": [],
     "quality_log": [],
-    "summary": "Seneste møde var 8/4 2025 (610 dage siden) om privatøkonomi og kredit. Der er ingen uløste opgaver.",
+    "summary": "Seneste møde var 8/4 2025 (610 dage siden), et rådgivningsmøde, hvor budgettet blev gennemgået; pensionen blev ikke drøftet. Der er ingen uløste opgaver fra tidligere møder.",
     "language_model_calls": [
      {
       "task": "fortolk",
-      "source": "simuleret",
-      "reason": "mangler i cache"
+      "source": "claude"
      },
      {
       "task": "formuler",
-      "source": "simuleret",
-      "reason": "mangler i cache"
+      "source": "claude"
      }
     ],
-    "summary_source": "simuleret",
+    "summary_source": "claude",
     "guardrails": [
      {
       "check": "Kundeoplysninger uændrede",
@@ -2714,9 +2723,7 @@
       "step": "1 hensigt",
       "intent": "historik",
       "matched_terms": [
-       "seneste møde",
-       "uløst",
-       "talte vi om"
+       "Claude Sonnet 5.5: historik"
       ]
      },
      {
@@ -2731,7 +2738,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -3052,7 +3059,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -3370,7 +3377,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -3688,7 +3695,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -4006,7 +4013,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -4324,7 +4331,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -4642,7 +4649,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -4960,7 +4967,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -5278,7 +5285,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -5596,7 +5603,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -5914,7 +5921,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -6232,7 +6239,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -6351,7 +6358,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -6466,7 +6473,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -6591,7 +6598,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -6710,7 +6717,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",
@@ -6827,7 +6834,7 @@
      {
       "step": "4 analyser",
       "source": "agentkæden (samba_pipeline) og samba_motor",
-      "pipeline_hash": "8ea84131d3a9eaa9"
+      "pipeline_hash": "04e9baa0c18c99f6"
      },
      {
       "step": "5 dokumentation",

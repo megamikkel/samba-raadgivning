@@ -39,6 +39,12 @@ export function HistoryLine({ item }: { item: ObsItem }) {
   return <p className="ra-histline" data-testid={`history-${item.id}`}>{item.historyNote}</p>
 }
 
+/** A-058: forretningsmulighed for banken. Neutral linje; flytter ikke punktet op (kunden først, F-036). */
+export function OpportunityLine({ item }: { item: ObsItem }) {
+  if (!item.opportunity) return null
+  return <p className="ra-histline" data-testid={`oppline-${item.id}`}>Mulighed for banken: {item.opportunity}. Kundens behov går først.</p>
+}
+
 /** Oplysningspligter på kortet. Neutral linje: pligten er en handling i mødet, ikke en mangel (UX P6). */
 export function DutyLine({ item }: { item: ObsItem }) {
   if (!item.duties.length) return null

@@ -251,5 +251,52 @@
       ],
       "exempt_note": "investment.* er undtaget: egnethedsvurderingens alder behandles af A-042 (ingen aldersgrænse) og INV-EGNET."
     }
+  },
+  "A-058": {
+    "title": "Forretningsmuligheder for banken: mærke og 'Medtag, hvis' i stedet for 'Udelad'",
+    "source": "Projektejerens valg 8/12 2026 (beslutningskort): muligheder for ny forretning må ikke forsvinde under 'Udelad', men kundens behov står stadig først (F-036, MiFID II art. 23–24). Kataloget er Claudes forslag efter P-22's produktkategorier; ingen indtjeningstal fra banken.",
+    "status": "foreløbig – katalog foreslået af Claude, projektejer har valgt princippet; Compliance ikke inddraget",
+    "values": {
+      "rule": "Et kort med en forretningsmulighed udelades aldrig; det placeres under 'Medtag, hvis' (hvis der er tid) og mærkes. Mærket ændrer ikke kundeværdiklasse, rækkefølge eller forvalg.",
+      "catalog": {
+        "pension/PEN-FLERE": {
+          "category": "pension",
+          "label_da": "samling af pensionsordninger hos banken"
+        },
+        "pension/PEN-SELVST": {
+          "category": "pension",
+          "label_da": "pensionsordning og dækning til selvstændig"
+        },
+        "pension/PEN-OVERF": {
+          "category": "pension",
+          "label_da": "overførsel af pension til banken"
+        },
+        "skat/OPT-01": {
+          "category": "pension",
+          "label_da": "ekstra pensionsindbetaling med fradrag"
+        },
+        "skat/OPT-09": {
+          "category": "pension",
+          "label_da": "ekstra pensionsindbetaling før folkepensionsalderen"
+        },
+        "inv/INV-SAMLET": {
+          "category": "investment",
+          "label_da": "investeringsrådgivning om den samlede formue"
+        },
+        "budget/BUD-OPSP": {
+          "category": "investment",
+          "label_da": "placering af opsparing ud over reserven"
+        },
+        "skat/OPT-02": {
+          "category": "investment",
+          "label_da": "aktiesparekonto"
+        },
+        "skat/OPT-07": {
+          "category": "accounts",
+          "label_da": "børneopsparing"
+        }
+      },
+      "product_proposals": "Alle produktforslag fra produktforslagslaget er forretningsmuligheder i deres produktkategori."
+    }
   }
 }

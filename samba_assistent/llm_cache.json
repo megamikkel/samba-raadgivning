@@ -279,6 +279,13 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "1a1f8075a2528263661dc5da": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om, at en ny afdragsfrihed kræver, at kunden kan klare et fastforrentet lån med afdrag, og at partnerens indkomst indgår i husstandens nettoindkomst. Før mødet skal ejendomsværdien indhentes til belåningsgrad og bidrag."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "1b0b27bb4e613ca0812b0dac": {
    "task": "formuler",
    "output": {
@@ -552,6 +559,13 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "448c26595dd99a2c33f3cc12": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om at opdatere egnethedsvurderingen, som er fra 2023, da kundens mål er ændret, og det skal ske før investeringsrådgivning. Næste punkt er koncentrationen, hvor Fiktiv Medico A/S udgør 29,2 % af depotet. Indhent før mødet en opdateret egnethedsvurdering og kundens bæredygtighedspræferencer."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "45352e278b83eff7972b0b54": {
    "task": "formuler",
    "output": {
@@ -587,6 +601,13 @@
    "task": "sammenfat_plan",
    "output": {
     "brief_da": "Mødet skal først handle om aktieandelen på 100,0 % mod profil Høj, dernæst det samlede billede og rentefradraget, så den variable rente (3,25 %) på 896.000 kr. og aktiesparekonto. Indhent før mødet låneoversigt (lånetype, restløbetid, rentetilpasning, kursværdi) og dokumentation for fuld skattepligt."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "50e14d48c5c7e30a042a02f5": {
+   "task": "sammenfat_plan",
+   "output": {
+    "brief_da": "Mødet skal først og fremmest handle om at få kundekendskabet på plads, da der ikke kan laves en ny aftale uden legitimation, og om kreditværdighedsvurderingen. Indhent før mødet gyldig legitimation (pas eller kørekort) samt en gældsoversigt fra de andre banker med rente, restgæld og løbetid."
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -759,6 +780,13 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "7597f39d482349df0201df8e": {
+   "task": "formuler",
+   "output": {
+    "summary": "Seneste møde var 8/4 2025 (610 dage siden), et rådgivningsmøde, hvor budgettet blev gennemgået; pensionen blev ikke drøftet. Der er ingen uløste opgaver fra tidligere møder."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "75b6c212dc1513f495925c44": {
    "task": "fortolk",
    "output": {
@@ -835,6 +863,13 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "82b11ab1ea56b5578c0245b0": {
+   "task": "formuler",
+   "output": {
+    "summary": "Seneste møde var telefonmødet 20/11 2026 om budget ved nedsat tid; 18/6 2026 handlede om nedsat tid og tidlig tilbagetrækning. To opgaver fra 18/6 er uløste: kunden skal sende PensionsInfo-oversigt, og banken skal booke møde med pensionsspecialist."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "82bf139af6c00e0195aa1a4d": {
    "task": "formuler",
    "output": {
@@ -893,6 +928,20 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "8933f322e5414016ecb2826c": {
+   "task": "formuler",
+   "output": {
+    "summary": "Seneste møde 8/10 2026 drejede sig om depotgennemgang (koncentration i Novo Nordisk B, aktieandel over profil); kunden ønskede uændret depot. Uløst: kunden skal sende årsrapport 2025; i juni 2025 blev lånomlægning udskudt."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "8969d247138f4929128cb0eb": {
+   "task": "formuler",
+   "output": {
+    "summary": "Seneste møde 5/11 2026 (onlinemøde) handlede om børneopsparing og fordeling af fradrag mellem ægtefællerne; aktiesparekonto blev kun nævnt kort. Uløst: kunden skal bekræfte, om vedkommende stadig arbejder i udlandet (skattemæssigt hjemsted)."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "8a199d925ae85ddd30bfd689": {
    "task": "formuler",
    "output": {
@@ -900,10 +949,33 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "8d072eee69b2e22a5055405f": {
+   "task": "formuler",
+   "output": {
+    "summary": "Seneste møde var 21/10 2026 (telefon, 54 dage siden): kunden spurgte til opsparing i aktier, fik forklaret aktiesparekonto og skat, og ville vente, til en buffer er på plads. Der er ingen uløste opgaver; velkomstmødet 12/3 2026 gennemgik budget og oprettede konti."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "8d6528860c94c4b9359adee2": {
    "task": "formuler",
    "output": {
     "summary": "Systemet giver ikke købs- eller salgsanbefalinger (D-11), så den faglige vurdering må ligge hos rådgiveren. Assistenten kan belyse grundlaget for samtalen: kundens profil, koncentration samt gevinst og skat ved salg."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "8eaebcfd199ce03c6357e9e3": {
+   "task": "fortolk",
+   "output": {
+    "intent": "historik",
+    "horizon_years": null,
+    "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "91ad77752db7cb536119f3c9": {
+   "task": "formuler",
+   "output": {
+    "summary": "Seneste møde var 15/9 2026 om skilsmisse og overtagelse af billånet alene; tidligere møde 3/11 2025 handlede om pensionsordninger. Tre opgaver er uløste hos kunden: skilsmisseaftale, kopi af pas/kørekort og PensionsInfo-oversigt."
    },
    "served_by": "claude-sonnet-5-5"
   },
@@ -1246,6 +1318,20 @@
    },
    "served_by": "claude-sonnet-5-5"
   },
+  "c21555ce0182ec6d64e0b7fb": {
+   "task": "formuler",
+   "output": {
+    "summary": "Seneste møde var 14/4 2026 (239 dage siden), hvor der var tale om forhåndsgodkendelse til huskøb (købsbevis) og budget for to voksne. Der er ingen uløste opgaver fra tidligere møder."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "c2b673dead79b7e1b3e83bd2": {
+   "task": "formuler",
+   "output": {
+    "summary": "Seneste møde var 12/11 2026, hvor pensionsudbetaling fra 64 år og fradrag for pensionsindbetalinger blev drøftet. Uløst: Kunden skal sende udbetalingsplan for ratepensionen. Tidligere møde 10/5 2023: egnethedstest, profil Moderat."
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
   "c306acb944537ec6a6cef8e5": {
    "task": "formuler",
    "output": {
@@ -1496,6 +1582,13 @@
     "intent": "bilkoeb",
     "horizon_years": 10,
     "amount_dkk": null
+   },
+   "served_by": "claude-sonnet-5-5"
+  },
+  "f210296e674e0acb308aacc6": {
+   "task": "formuler",
+   "output": {
+    "summary": "Nej, assistenten finder ingen nye punkter ud over de 3 allerede identificerede. Dog er 3 punkter med risiko, lovkrav eller direkte relation endnu ikke foreslået til mødematerialet, og der er ingen fund inden for Bolig."
    },
    "served_by": "claude-sonnet-5-5"
   },
